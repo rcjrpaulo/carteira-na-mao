@@ -230,7 +230,11 @@ try {
   await ir('/minhas-erradas/');
   await pagina.waitForSelector('#erradas-total');
   igual(Number(await texto('#erradas-total')), totalErradas, 'total da lista de erradas');
-  igual(Number(await texto('#erradas-devidas')), totalErradas, 'todas disponíveis para revisar agora');
+  // Quem errou em um simulado e acertou a mesma questão no seguinte já tem 1 acerto seguido,
+  // com revisão só amanhã: por isso "para revisar agora" pode ser menor que o total.
+  const devidasAgora = Object.values(e.erradas).filter((item) => item.d <= Date.now()).length;
+  igual(Number(await texto('#erradas-devidas')), devidasAgora, 'contagem do que está disponível para revisar agora');
+  confere(devidasAgora > 0 && devidasAgora <= totalErradas, 'há erradas para revisar agora');
   await pagina.click('#revisar-erradas');
   await pagina.waitForSelector('.questao[data-id]');
   const idE1 = await pagina.$eval('.questao', (el) => el.dataset.id);
@@ -353,6 +357,10 @@ try {
     if (!r.ok || !corpo.includes('<svg')) quebradas.push(src);
   }
   igual(quebradas.length, 0, `todas as imagens de placa existem e são SVG (${quebradas.join(', ')})`);
+  // Arquivo existir não basta: o navegador precisa conseguir desenhar cada um.
+  await pagina.evaluate(() => Promise.all([...document.querySelectorAll('.grade-placas img')].map((img) => { img.loading = 'eager'; return img.decode().catch(() => {}); })));
+  const naoDesenhadas = await pagina.$$eval('.grade-placas img', (is) => is.filter((i) => !(i.complete && i.naturalWidth > 0)).map((i) => i.getAttribute('src').split('/').pop()));
+  igual(naoDesenhadas.length, 0, `o navegador desenha todas as placas do catálogo (${naoDesenhadas.join(', ')})`);
 
   // ------------------------------------------------------------ Progresso
   etapa('Progresso');
@@ -361,6 +369,9 @@ try {
   igual(await texto('#n-simulados'), '3', 'progresso conta os simulados');
   igual(await pagina.$eval('#prontidao', (el) => el.dataset.nivel), 'vermelho', 'indicador vermelho com média 14 nos 3 últimos (22, 19 e 1)');
   igual((await pagina.$$('#tabela-simulados tbody tr')).length, 3, 'histórico lista os 3 simulados');
+  const textoProntidao = await texto('#prontidao');
+  confere(!textoProntidao.includes('http') && !textoProntidao.includes('[object'), 'indicador de prontidão sem texto técnico vazado');
+  if (textoProntidao.includes('Assuntos para reforçar')) confere((await pagina.$$('#prontidao a[href*="/treino/?m="]')).length > 0, 'assuntos para reforçar viram links de treino');
   igual((await pagina.$$('.barras li')).length, banco.modulos.length, 'uma barra por assunto');
   await ir('/');
   confere(await pagina.$eval('#retomar', (el) => !el.hidden && el.textContent.includes('Último simulado')), 'início mostra "continue de onde parou"');

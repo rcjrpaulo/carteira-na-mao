@@ -136,7 +136,7 @@ const DESENHOS = {
   'IND-turistico': () =>
     `<rect x="4" y="30" width="112" height="60" rx="6" fill="#6b3f1d"/><rect x="8" y="34" width="104" height="52" rx="4" fill="none" stroke="${BRANCO}" stroke-width="2.500"/>${texto('Cachoeira', 52, 66, 17, { cor: BRANCO })}<path d="M92 60h12M98 53l7 7-7 7" fill="none" stroke="${BRANCO}" stroke-width="3.500"/>`,
   'IND-educativa': () =>
-    `<rect x="4" y="28" width="112" height="64" rx="5" fill="${BRANCO}" stroke="${PRETO}" stroke-width="3"/>${texto('USE O CINTO', 60, 56, 14)}${texto('DE SEGURANÇA', 60, 76, 14)}`,
+    `<rect x="4" y="28" width="112" height="64" rx="5" fill="${BRANCO}" stroke="${PRETO}" stroke-width="3"/>${texto('USE O CINTO', 60, 56, 12)}${texto('DE SEGURANÇA', 60, 74, 12)}`,
   'IND-rodovia': () =>
     `<path d="M22 10h76v52q0 34-38 50Q22 96 22 62z" fill="${BRANCO}" stroke="${PRETO}" stroke-width="5"/>${texto('BR', 60, 46, 26)}${texto('116', 60, 82, 32)}`,
 };
@@ -156,6 +156,7 @@ const REGULAMENTACAO = [
   ['R-7', 'Proibido ultrapassar', 'Proíbe a ultrapassagem no trecho sinalizado.', 'Vale mesmo que a pintura do chão esteja apagada. A placa prevalece sobre as normas gerais (CTB, art. 89).'],
   ['R-9', 'Proibido trânsito de caminhões', 'Proíbe a circulação de caminhões na via ou no trecho.', 'Costuma vir com placa complementar de horário ou de peso.'],
   ['R-10', 'Proibido trânsito de veículos automotores', 'Proíbe a circulação de qualquer veículo automotor na via ou no trecho.', 'Comum em ruas de pedestres e áreas de lazer.'],
+  ['R-11', 'Proibido trânsito de veículos de tração animal', 'Proíbe a circulação de carroças e outros veículos puxados por animais na via ou no trecho.', 'A tarja vermelha sobre o desenho indica proibição.'],
   ['R-12', 'Proibido trânsito de bicicletas', 'Proíbe a circulação de bicicletas na via ou no trecho.', 'Não confunda com a R-34, que tem a bicicleta sem tarja e reserva a via para elas.'],
   ['R-14', 'Peso bruto total máximo permitido', 'Proíbe o trânsito de veículo cujo peso bruto total (veículo mais carga) passe do valor indicado.', 'O número da placa varia conforme a via; o desenho aqui usa 10 t como exemplo.'],
   ['R-15', 'Altura máxima permitida', 'Proíbe o trânsito de veículo, com a carga, mais alto do que o valor indicado.', 'Aparece antes de viadutos, túneis e passarelas. O valor aqui (4,0 m) é exemplo.'],
@@ -168,12 +169,15 @@ const REGULAMENTACAO = [
   ['R-25c', 'Siga em frente ou à esquerda', 'Permite apenas seguir em frente ou virar à esquerda.', 'Virar à direita fica proibido.'],
   ['R-25d', 'Siga em frente ou à direita', 'Permite apenas seguir em frente ou virar à direita.', 'Virar à esquerda fica proibido.'],
   ['R-26', 'Siga em frente', 'Obriga o condutor a seguir em frente; conversões ficam proibidas.', 'Seta sem tarja é obrigação; seta com tarja vermelha é proibição.'],
+  ['R-27', 'Ônibus, caminhões e veículos de grande porte, mantenham-se à direita', 'Obriga ônibus, caminhões e outros veículos de grande porte a circular pela faixa da direita.', 'Sem tarja: é uma placa de obrigação. A regra geral do art. 29, IV, do CTB já reserva a direita aos veículos mais lentos e de maior porte.'],
   ['R-28', 'Duplo sentido de circulação', 'Informa que a via ou a pista passa a ter circulação nos dois sentidos.', 'Atenção redobrada ao sair de via de mão única: pode vir veículo no sentido contrário.'],
   ['R-29', 'Proibido trânsito de pedestres', 'Proíbe a circulação de pedestres na via ou no trecho.', 'Vale para pedestres, não para veículos.'],
   ['R-32', 'Circulação exclusiva de ônibus', 'Reserva a via, a pista ou a faixa para a circulação de ônibus.', 'Transitar em faixa exclusiva de transporte coletivo é infração gravíssima (CTB, art. 184, III).'],
   ['R-33', 'Sentido de circulação na rotatória', 'Indica o sentido obrigatório de circulação na rotatória.', 'Em rotatória sem sinalização de preferência, quem já está circulando nela tem a preferência (CTB, art. 29, III, b).'],
   ['R-34', 'Circulação exclusiva de bicicletas', 'Reserva a via, a pista ou a faixa para a circulação de bicicletas.', 'Transitar com veículo automotor em ciclovia ou ciclofaixa é infração gravíssima (CTB, art. 193).'],
+  ['R-35a', 'Ciclista, transite à esquerda', 'Determina que o ciclista circule pelo lado esquerdo da área sinalizada, compartilhada com pedestres.', 'Usada em calçadas e passeios compartilhados; há também a versão para a direita (R-35b).'],
   ['R-37', 'Proibido trânsito de motocicletas, motonetas e ciclomotores', 'Proíbe a circulação de motocicletas, motonetas e ciclomotores na via ou no trecho.', 'Comum em vias expressas, túneis e corredores de ônibus.'],
+  ['R-40', 'Trânsito proibido a carros de mão', 'Proíbe a circulação de carros de mão na via ou no trecho.', 'Carro de mão é o veículo de propulsão humana usado para transportar pequenas cargas (CTB, Anexo I).'],
 ];
 
 /** [código, nome oficial, o que há adiante] */
@@ -237,7 +241,7 @@ const ADVERTENCIA = [
   ['A-38', 'Largura limitada', 'um ponto com restrição de largura para os veículos'],
   ['A-39', 'Passagem de nível sem barreira', 'um cruzamento com linha férrea sem cancela'],
   ['A-40', 'Passagem de nível com barreira', 'um cruzamento com linha férrea com cancela'],
-  ['A-41', 'Cruz de Santo André', 'o local exato do cruzamento com a linha férrea'],
+  ['A-41a', 'Cruz de Santo André', 'o local exato do cruzamento com a linha férrea'],
   ['A-42a', 'Início de pista dupla', 'o início de um trecho com pistas separadas por canteiro ou obstáculo'],
   ['A-42b', 'Fim de pista dupla', 'o fim do trecho com pistas separadas; os dois sentidos voltam a dividir a mesma pista'],
   ['A-42c', 'Pista dividida', 'a divisão da pista em duas, no mesmo sentido, por um obstáculo'],

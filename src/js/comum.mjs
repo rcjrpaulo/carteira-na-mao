@@ -105,7 +105,7 @@ export function el(tag, attrs = {}, ...filhos) {
     else if (valor === true) no.setAttribute(chave, '');
     else no.setAttribute(chave, String(valor));
   }
-  for (const filho of filhos.flat()) {
+  for (const filho of filhos.flat(Infinity)) {
     if (filho === null || filho === undefined || filho === false) continue;
     no.append(filho instanceof Node ? filho : document.createTextNode(String(filho)));
   }

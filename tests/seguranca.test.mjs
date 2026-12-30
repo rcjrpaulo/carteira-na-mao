@@ -7,7 +7,7 @@ import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import * as n from '../src/js/nucleo.mjs';
 import { inline, renderizarBlocos, blocos, esc } from '../scripts/lib/markdown.mjs';
-import { limparSvg, problemasDoSvg } from '../scripts/lib/svg.mjs';
+import { limparSvg, problemasDoSvg, erroDeEstrutura } from '../scripts/lib/svg.mjs';
 import { validarConfig, cspMeta, cspCabecalho, diretivasCsp, arquivoHeaders, securityTxt, urlHttps } from '../scripts/lib/seguranca.mjs';
 import { validarBanco, validarGuias } from '../scripts/lib/validacao.mjs';
 import { carregarConteudo, RAIZ } from '../scripts/lib/conteudo.mjs';
@@ -379,12 +379,25 @@ test('limparSvg recusa conteúdo ativo ou externo', () => {
 });
 
 test('limparSvg limpa metadados e troca estilo embutido por atributos', () => {
-  const sujo = '<?xml version="1.0"?>\n<!-- comentário <script>alert(1)</script> -->\n<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">\n<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" viewBox="0 0 10 10"><metadata><x>y</x></metadata><path inkscape:label="a" fill="#000" style="fill:#ffd700;stroke:none;-inkscape-font-specification:x" d="M0 0h10"/><g id="g1"><use xlink:href="#g1"/></g></svg>';
+  const sujo = '<?xml version="1.0"?>\n<!-- comentário <script>alert(1)</script> -->\n<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">\n<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 10 10"><metadata><x>y</x></metadata><path inkscape:label="a" fill="#000" style="fill:#ffd700;stroke:none;-inkscape-font-specification:x" d="M0 0h10"/><g id="g1"><use xlink:href="#g1"/></g></svg>';
   const limpo = limparSvg(sujo);
   assert.ok(!/<!--|DOCTYPE|metadata|inkscape|style=/.test(limpo), limpo);
   assert.ok(limpo.includes('<path fill="#ffd700" d="M0 0h10" stroke="none"/>'), limpo);
   assert.ok(limpo.includes('xlink:href="#g1"'), 'referência interna continua');
   assert.deepEqual(problemasDoSvg(limpo), []);
+});
+
+test('erroDeEstrutura acusa XML que o navegador não conseguiria desenhar', () => {
+  assert.equal(erroDeEstrutura('<svg xmlns="http://www.w3.org/2000/svg"><g><path d="M0 0"/></g></svg>'), '');
+  assert.match(erroDeEstrutura('<svg xmlns="http://www.w3.org/2000/svg"><g><path d="M0 0"/></svg>'), /fechamento inesperado/);
+  assert.match(erroDeEstrutura('<svg xmlns="http://www.w3.org/2000/svg"><g></g></sodipodi:namedview></svg>'), /prefixo|fechamento/);
+  assert.match(erroDeEstrutura('<svg xmlns="http://www.w3.org/2000/svg"><g>'), /não foi fechada/);
+  assert.match(erroDeEstrutura('<svg xmlns="http://www.w3.org/2000/svg"><use xlink:href="#a"/></svg>'), /prefixo "xlink:"/);
+  assert.match(erroDeEstrutura('<svg xmlns="http://www.w3.org/2000/svg"><path d="M0 0" < /></svg>'), /sobra/);
+  // Arquivo de editor (Inkscape) com namedview que tem filhos: a limpeza tira o bloco inteiro.
+  const inkscape = '<svg xmlns="http://www.w3.org/2000/svg" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" sodipodi:docname="x.svg"><sodipodi:namedview id="base"><inkscape:grid type="xygrid" id="g1"/></sodipodi:namedview><path sodipodi:nodetypes="cc" inkscape:r_cx="true" d="M0 0h1"/></svg>';
+  const limpo = limparSvg(inkscape);
+  assert.equal(limpo, '<svg xmlns="http://www.w3.org/2000/svg"><path d="M0 0h1"/></svg>');
 });
 
 test('todas as placas publicadas (Commons e desenhadas por código) estão limpas', () => {

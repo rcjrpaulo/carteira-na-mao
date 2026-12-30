@@ -41,11 +41,37 @@ function estilosParaAtributos(svg) {
   });
 }
 
+/**
+ * Confere a estrutura do XML: toda tag aberta é fechada na ordem certa, não sobra "<" solto e
+ * todo prefixo usado (xlink:, por exemplo) tem o namespace declarado. Um arquivo mal formado
+ * não aparece no navegador. Devolve a descrição do erro, ou '' se está tudo certo.
+ */
+export function erroDeEstrutura(svg) {
+  const corpo = svg.replace(/^\s*<\?xml[^>]*\?>/, '');
+  const TAG = /<(\/?)([A-Za-z][\w:.-]*)((?:\s+[\w:.-]+\s*=\s*(?:"[^"]*"|'[^']*'))*)\s*(\/?)>/g;
+  if (/</.test(corpo.replace(TAG, ''))) return 'sobra "<" fora de uma tag';
+  const declarados = new Set([...corpo.matchAll(/\sxmlns:([\w.-]+)\s*=/g)].map((m) => m[1]));
+  declarados.add('xml').add('xmlns');
+  const pilha = [];
+  for (const m of corpo.matchAll(TAG)) {
+    const [, fecha, nome, attrs, sozinha] = m;
+    const prefixos = [nome, ...[...attrs.matchAll(/\s([\w.-]+):[\w.-]+\s*=/g)].map((a) => `${a[1]}:x`)].filter((x) => x.includes(':')).map((x) => x.split(':')[0]);
+    const semNamespace = prefixos.find((x) => !declarados.has(x));
+    if (semNamespace) return `prefixo "${semNamespace}:" sem namespace declarado`;
+    if (fecha) {
+      if (pilha.pop() !== nome) return `fechamento inesperado de </${nome}>`;
+    } else if (!sozinha) pilha.push(nome);
+  }
+  return pilha.length ? `<${pilha.pop()}> não foi fechada` : '';
+}
+
 /** Devolve a lista de problemas de um SVG (vazia se está limpo). */
 export function problemasDoSvg(svg) {
   const problemas = PERIGOS_SVG.filter(([re]) => re.test(svg)).map(([, nome]) => nome);
   if (!/^\s*(?:<\?xml[^>]*\?>\s*)?<svg[\s>]/.test(svg)) problemas.push('não começa com <svg>');
   if (/\sstyle\s*=/.test(svg)) problemas.push('atributo style');
+  const malFormado = erroDeEstrutura(svg);
+  if (malFormado) problemas.push(`XML mal formado (${malFormado})`);
   return problemas;
 }
 
@@ -59,12 +85,18 @@ export function limparSvg(texto) {
     .replace(/^\uFEFF/, '')
     .replace(/<!--[\s\S]*?-->/g, '')
     .replace(/<!DOCTYPE[^>[]*(\[[\s\S]*?\])?>/gi, (doctype) => (/<!ENTITY/i.test(doctype) ? doctype : ''))
-    .replace(/<metadata[\s\S]*?<\/metadata>/gi, '')
-    .replace(/<sodipodi:namedview[\s\S]*?(\/>|<\/sodipodi:namedview>)/gi, '')
-    .replace(/\s(?:inkscape|sodipodi):[a-z-]+="[^"]*"/gi, '')
-    .replace(/\sxmlns:(?:inkscape|sodipodi|dc|cc|rdf|svg)="[^"]*"/gi, '')
-    .replace(/\n\s*\n/g, '\n')
-    .trim();
+    .replace(/<metadata\b[^>]*\/>/gi, '')
+    .replace(/<metadata\b[\s\S]*?<\/metadata>/gi, '')
+    // Elementos de editor (Inkscape/Sodipodi): primeiro os que se fecham sozinhos, depois os com conteúdo.
+    .replace(/<(?:inkscape|sodipodi):[\w.-]+\b[^>]*\/>/gi, '')
+    .replace(/<((?:inkscape|sodipodi):[\w.-]+)\b[^>]*>[\s\S]*?<\/\1>/gi, '')
+    .replace(/\s(?:inkscape|sodipodi):[\w.-]+\s*=\s*(?:"[^"]*"|'[^']*')/gi, '');
+  // Declarações de namespace que ficaram sem uso.
+  for (const prefixo of ['inkscape', 'sodipodi', 'dc', 'cc', 'rdf', 'svg', 'xlink']) {
+    const semDeclaracao = svg.replace(new RegExp(`\\sxmlns:${prefixo}\\s*=\\s*(?:"[^"]*"|'[^']*')`, 'gi'), '');
+    if (!new RegExp(`[<\\s/]${prefixo}:`).test(semDeclaracao)) svg = semDeclaracao;
+  }
+  svg = svg.replace(/\n\s*\n/g, '\n').trim();
   svg = estilosParaAtributos(svg);
   const problemas = problemasDoSvg(svg);
   if (problemas.length) throw new Error(`conteúdo não permitido: ${problemas.join(', ')}`);
