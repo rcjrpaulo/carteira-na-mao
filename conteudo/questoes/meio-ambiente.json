@@ -827,8 +827,8 @@
       "equipamento obrigatório dos automóveis, usado quando o veículo fica imobilizado na via."
     ],
     "correta": 3,
-    "explicacao": "O dispositivo de sinalização luminosa ou refletora de emergência, independente do sistema de iluminação do veículo, está na lista de equipamentos obrigatórios dos veículos automotores. Ele serve para a sinalização de advertência que o CTB exige sempre que o veículo fica imobilizado no leito viário em emergência. O pisca-alerta ajuda, mas não o substitui.",
-    "base": "Resolução Contran nº 912/2022, art. 2º, I; CTB, art. 46",
+    "explicacao": "O dispositivo de sinalização luminosa ou refletora de emergência, independente do sistema de iluminação do veículo (triângulo de segurança), está na lista de equipamentos obrigatórios dos automóveis e deve ficar bem acondicionado no veículo. Ele serve para a sinalização de advertência que o CTB exige sempre que o veículo fica imobilizado no leito viário em emergência. O pisca-alerta ajuda, mas não o substitui.",
+    "base": "Resolução Contran nº 993/2023, art. 3º e Anexo I; CTB, art. 46",
     "placa": null,
     "dificuldade": 2
   },
@@ -844,8 +844,8 @@
       "Infração leve, punida apenas com advertência por escrito."
     ],
     "correta": 0,
-    "explicacao": "Roda sobressalente, macaco e chave de roda fazem parte dos equipamentos obrigatórios. Conduzir o veículo sem equipamento obrigatório, ou com ele ineficiente ou inoperante, é infração grave, com retenção para regularização. A regulamentação dispensa esses itens em alguns casos, como o dos veículos com pneus capazes de rodar vazios ou com sistema de reparo de emergência.",
-    "base": "CTB, art. 230, IX; Resolução Contran nº 912/2022, arts. 2º e 3º",
+    "explicacao": "Roda sobressalente, macaco e chave de roda fazem parte dos equipamentos obrigatórios. Conduzir o veículo sem equipamento obrigatório, ou com ele ineficiente ou inoperante, é infração grave, com retenção para regularização. A regulamentação dispensa esses itens em alguns casos, como o dos veículos com pneus capazes de trafegar sem ar ou com dispositivo automático de enchimento emergencial.",
+    "base": "CTB, art. 230, IX; Resolução Contran nº 993/2023, arts. 3º e 8º e Anexo I",
     "placa": null,
     "dificuldade": 3
   },
@@ -929,8 +929,8 @@
       "Engate para reboque, bagageiro de teto e protetor de cárter."
     ],
     "correta": 0,
-    "explicacao": "A lista de equipamentos obrigatórios dos veículos automotores inclui, entre outros, espelhos retrovisores, limpador de para-brisa, para-sol para o condutor, velocímetro, buzina, cinto de segurança e o dispositivo de sinalização de emergência. Antes de sair, o condutor deve verificar se eles existem e funcionam. Itens de conforto não são obrigatórios.",
-    "base": "Resolução Contran nº 912/2022, art. 2º, I; CTB, arts. 27 e 105",
+    "explicacao": "A lista de equipamentos obrigatórios dos automóveis inclui, entre outros, espelhos retrovisores, limpador de para-brisa, para-sol para o condutor, velocímetro, buzina, cinto de segurança e o dispositivo de sinalização de emergência. Antes de sair, o condutor deve verificar se eles existem e funcionam. Itens de conforto não são obrigatórios.",
+    "base": "Resolução Contran nº 993/2023, art. 3º e Anexo I; CTB, arts. 27 e 105",
     "placa": null,
     "dificuldade": 1
   },
