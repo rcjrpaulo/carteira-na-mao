@@ -86,3 +86,7 @@ Outras fontes:
 - Os 12 guias foram escritos em uma passada e conferidos no formato e nas fontes citadas, não frase a frase.
 - Banco com 104 questões: os simulados repetem bastante até o banco crescer.
 - Linux e Windows: `npm run e2e` e `npm run og` foram rodados só no macOS.
+
+## Acréscimos da ampliação do banco (30/12/2026)
+- Equipamentos obrigatórios: a Resolução Contran 912/2022 foi revogada pelo art. 10 da Resolução Contran 993/2023. Cite a 993/2023 (e seu Anexo I); não volte a citar a 912.
+- Primeiros socorros: parte das questões se apoia na cartilha "Noções de Primeiros Socorros no Trânsito" (Denatran/ABRAMET, 2005), conferida com a página atual do SAMU 192 onde há sobreposição. A questão pri-051 (exceção do remédio de uso contínuo do cardíaco) foi retirada por se apoiar só nessa cartilha antiga; o id não deve ser reaproveitado.

@@ -850,23 +850,6 @@
     "dificuldade": 2
   },
   {
-    "id": "pri-051",
-    "modulo": "primeiros-socorros",
-    "tema": "o-que-nao-fazer",
-    "enunciado": "A regra é não dar nada para a vítima de um sinistro ingerir. Que situação a cartilha de primeiros socorros no trânsito apoiada pelo Denatran trata como exceção?",
-    "alternativas": [
-      "A da pessoa cardíaca que já usa, por rotina, um remédio de emergência.",
-      "A da vítima que sente dor forte: ela pode tomar um analgésico comum, com pouca água.",
-      "A da vítima que está sonolenta: ela pode tomar café bem forte, para se manter acordada.",
-      "A da vítima que sente muita sede e está consciente: ela pode beber água em pequenos goles."
-    ],
-    "correta": 0,
-    "explicacao": "Nada deve ser dado à vítima para ingerir, nem água, porque ela pode ter lesões internas e precisar de cirurgia. A exceção descrita é a da pessoa cardíaca que usa habitualmente um medicamento em situações de emergência, em geral colocado embaixo da língua: não se deve impedir que ela o use. Não se trata de oferecer remédio por conta própria.",
-    "base": "Portaria Senatran nº 923/2025 (o que não fazer em primeiros socorros); cartilha Noções de Primeiros Socorros no Trânsito (Denatran/ABRAMET)",
-    "placa": null,
-    "dificuldade": 3
-  },
-  {
     "id": "pri-052",
     "modulo": "primeiros-socorros",
     "tema": "o-que-nao-fazer",
