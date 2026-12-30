@@ -1,0 +1,393 @@
+[
+  {
+    "id": "sin-001",
+    "modulo": "sinalizacao",
+    "tema": "placas-de-regulamentacao",
+    "enunciado": "O que a placa abaixo determina ao condutor?",
+    "alternativas": [
+      "Reduzir a velocidade e passar com cuidado, sem precisar parar.",
+      "Dar a preferência apenas se houver outro veículo se aproximando.",
+      "Parar o veículo antes de entrar na via ou de cruzá-la.",
+      "Não seguir em frente, pois a via adiante é contramão."
+    ],
+    "correta": 2,
+    "explicacao": "A R-1, de formato octogonal e com a palavra PARE, obriga a parada total do veículo antes de entrar ou cruzar a via, mesmo que não venha ninguém. Só reduzir não basta. Avançar a parada obrigatória é infração gravíssima.",
+    "base": "CTB, Anexo II (placa R-1) e art. 208",
+    "placa": "R-1",
+    "dificuldade": 1
+  },
+  {
+    "id": "sin-002",
+    "modulo": "sinalizacao",
+    "tema": "placas-de-regulamentacao",
+    "enunciado": "Em um trecho sinalizado com a placa abaixo, o que é permitido?",
+    "alternativas": [
+      "Nem parar nem estacionar, mesmo para embarque ou desembarque rápido.",
+      "Parar para embarque e desembarque, mas não estacionar.",
+      "Estacionar por até cinco minutos, desde que o pisca-alerta fique ligado.",
+      "Estacionar somente fora do horário comercial."
+    ],
+    "correta": 0,
+    "explicacao": "A R-6c tem a letra E cortada por dois traços em X: fica proibido parar e estacionar. Ela é diferente da R-6a, que tem um traço só e proíbe apenas o estacionamento. O pisca-alerta não autoriza parar em local proibido.",
+    "base": "CTB, Anexo II (placa R-6c) e arts. 181 e 182",
+    "placa": "R-6c",
+    "dificuldade": 1
+  },
+  {
+    "id": "sin-003",
+    "modulo": "sinalizacao",
+    "tema": "placas-de-regulamentacao",
+    "enunciado": "Você precisa deixar um passageiro em uma rua sinalizada com a placa abaixo. O que a regra permite?",
+    "alternativas": [
+      "Nada: a placa proíbe qualquer imobilização do veículo.",
+      "Estacionar, desde que o condutor permaneça dentro do veículo.",
+      "Estacionar por tempo curto com o pisca-alerta ligado.",
+      "Parar apenas o tempo necessário para o desembarque, sem atrapalhar o trânsito."
+    ],
+    "correta": 3,
+    "explicacao": "A R-6a proíbe estacionar, não parar. Parada é a imobilização pelo tempo estritamente necessário para embarque ou desembarque de passageiros; estacionamento é ficar mais do que isso, com ou sem o condutor dentro. Onde o estacionamento é proibido, a parada deve se limitar a esse tempo e não pode perturbar o fluxo.",
+    "base": "CTB, art. 47 e Anexo I (definições de parada e estacionamento); Anexo II (placa R-6a)",
+    "placa": "R-6a",
+    "dificuldade": 2
+  },
+  {
+    "id": "sin-004",
+    "modulo": "sinalizacao",
+    "tema": "placas-de-regulamentacao",
+    "enunciado": "Ao chegar a um cruzamento com a placa abaixo, o condutor deve:",
+    "alternativas": [
+      "parar sempre, por completo, como na placa PARE.",
+      "dar passagem aos veículos da via em que vai entrar ou que vai cruzar.",
+      "seguir normalmente, pois a placa dá preferência de passagem a quem a vê primeiro.",
+      "buzinar para avisar que vai entrar no cruzamento."
+    ],
+    "correta": 1,
+    "explicacao": "A R-2 (triângulo com a ponta para baixo) obriga a dar a preferência a quem circula na outra via. O condutor reduz e só entra quando não atrapalhar ninguém; se a via estiver livre, não precisa parar por completo. Deixar de dar a preferência onde há essa placa é infração grave.",
+    "base": "CTB, Anexo II (placa R-2) e art. 215, II",
+    "placa": "R-2",
+    "dificuldade": 1
+  },
+  {
+    "id": "sin-005",
+    "modulo": "sinalizacao",
+    "tema": "placas-de-regulamentacao",
+    "enunciado": "A placa abaixo, colocada na entrada de uma rua, indica que:",
+    "alternativas": [
+      "é proibido parar e estacionar naquela rua.",
+      "a rua está fechada para obras.",
+      "é proibido entrar ou seguir em frente por aquela via.",
+      "a rua é exclusiva para pedestres."
+    ],
+    "correta": 2,
+    "explicacao": "A R-3 (círculo vermelho com faixa branca horizontal) significa sentido proibido: o condutor não pode entrar naquela via ou pista. Entrar é transitar na contramão em via de sentido único, infração gravíssima.",
+    "base": "CTB, Anexo II (placa R-3) e art. 186, II",
+    "placa": "R-3",
+    "dificuldade": 1
+  },
+  {
+    "id": "sin-006",
+    "modulo": "sinalizacao",
+    "tema": "placas-de-regulamentacao",
+    "enunciado": "Em uma via de trânsito rápido há a placa abaixo. O CTB prevê 80 km/h para vias de trânsito rápido sem sinalização. Qual é o limite nesse trecho?",
+    "alternativas": [
+      "80 km/h, porque a lei vale mais do que a placa.",
+      "70 km/h, a média entre os dois valores.",
+      "O condutor escolhe o que achar mais seguro.",
+      "60 km/h, porque vale o que a placa determina."
+    ],
+    "correta": 3,
+    "explicacao": "Os limites do art. 61 só valem onde não existe sinalização. O órgão de trânsito pode fixar, por placa, velocidade maior ou menor do que a geral, e a placa prevalece sobre as normas gerais de circulação.",
+    "base": "CTB, art. 61, caput e § 2º, e art. 89, III",
+    "placa": "R-19",
+    "dificuldade": 2
+  },
+  {
+    "id": "sin-007",
+    "modulo": "sinalizacao",
+    "tema": "placas-de-regulamentacao",
+    "enunciado": "Qual é a característica visual predominante das placas de regulamentação?",
+    "alternativas": [
+      "Formato circular, fundo branco, orla vermelha e símbolo preto.",
+      "Formato de losango, fundo amarelo e símbolo preto.",
+      "Formato retangular, fundo verde e letras brancas.",
+      "Formato retangular, fundo azul, quadro interno branco e símbolo preto."
+    ],
+    "correta": 0,
+    "explicacao": "A maioria das placas de regulamentação é circular, com fundo branco, orla vermelha e símbolo preto. As exceções de formato são a R-1 (octogonal) e a R-2 (triangular). Losango amarelo é advertência; retângulos verdes e azuis são placas de indicação.",
+    "base": "CTB, Anexo II (sinalização vertical de regulamentação)",
+    "placa": null,
+    "dificuldade": 1
+  },
+  {
+    "id": "sin-008",
+    "modulo": "sinalizacao",
+    "tema": "placas-de-advertencia",
+    "enunciado": "A placa abaixo adverte o condutor de que há, adiante:",
+    "alternativas": [
+      "uma ponte estreita.",
+      "uma lombada ou saliência na pista.",
+      "uma depressão ou valeta no meio da pista.",
+      "um trecho de pista irregular."
+    ],
+    "correta": 1,
+    "explicacao": "A A-18 mostra uma única elevação: adverte para saliência ou lombada. A depressão (A-19) tem o desenho invertido, com um rebaixo, e a pista irregular (A-17) mostra várias ondulações. Em todas, a conduta é reduzir a velocidade antes do obstáculo.",
+    "base": "CTB, Anexo II (placa A-18)",
+    "placa": "A-18",
+    "dificuldade": 2
+  },
+  {
+    "id": "sin-009",
+    "modulo": "sinalizacao",
+    "tema": "placas-de-advertencia",
+    "enunciado": "O que a placa abaixo avisa?",
+    "alternativas": [
+      "Que é proibido o trânsito de pedestres.",
+      "Que há uma área escolar adiante.",
+      "Que pedestres devem andar pela esquerda.",
+      "Que há uma faixa de travessia de pedestres adiante."
+    ],
+    "correta": 3,
+    "explicacao": "A A-32b adverte para uma passagem sinalizada de pedestres adiante. Por ser placa de advertência (amarela), não proíbe nada: avisa para o condutor reduzir e se preparar para dar a prioridade a quem atravessa na faixa.",
+    "base": "CTB, Anexo II (placa A-32b) e art. 70",
+    "placa": "A-32b",
+    "dificuldade": 1
+  },
+  {
+    "id": "sin-010",
+    "modulo": "sinalizacao",
+    "tema": "placas-de-advertencia",
+    "enunciado": "Ao ver a placa abaixo, o condutor deve esperar encontrar adiante:",
+    "alternativas": [
+      "um semáforo.",
+      "um cruzamento com linha férrea.",
+      "uma placa de parada obrigatória.",
+      "um posto de fiscalização."
+    ],
+    "correta": 0,
+    "explicacao": "A A-14 traz o desenho de um semáforo dentro do losango amarelo e adverte que há sinalização semafórica à frente. É usada, por exemplo, depois de curvas ou em rodovias, onde o condutor poderia ser surpreendido por um sinal fechado.",
+    "base": "CTB, Anexo II (placa A-14)",
+    "placa": "A-14",
+    "dificuldade": 1
+  },
+  {
+    "id": "sin-011",
+    "modulo": "sinalizacao",
+    "tema": "placas-de-advertencia",
+    "enunciado": "Diante da placa abaixo, qual é a conduta correta?",
+    "alternativas": [
+      "Acelerar para passar logo pelo trecho.",
+      "Manter a velocidade e ligar o pisca-alerta até o fim do trecho sinalizado.",
+      "Reduzir a velocidade e redobrar a atenção a trabalhadores e máquinas.",
+      "Parar no acostamento e aguardar a liberação da pista por um agente."
+    ],
+    "correta": 2,
+    "explicacao": "A A-24 adverte para obras na pista ou ao lado dela. Pode haver trabalhadores, máquinas, desvios e pista mais estreita. O condutor deve reduzir a velocidade com antecedência e seguir a sinalização temporária do trecho. Deixar de reduzir a velocidade ao se aproximar de locais sinalizados com advertência de obras ou de trabalhadores na pista é infração grave.",
+    "base": "CTB, Anexo II (placa A-24) e art. 220, VII",
+    "placa": "A-24",
+    "dificuldade": 1
+  },
+  {
+    "id": "sin-012",
+    "modulo": "sinalizacao",
+    "tema": "placas-de-advertencia",
+    "enunciado": "Qual é a função das placas de advertência?",
+    "alternativas": [
+      "Impor proibições, obrigações e restrições, sob pena de multa.",
+      "Alertar para condições potencialmente perigosas adiante.",
+      "Indicar direções, distâncias e serviços.",
+      "Transmitir mensagens educativas de segurança."
+    ],
+    "correta": 1,
+    "explicacao": "As placas de advertência alertam os usuários para situações de risco à frente, indicando sua natureza. Em geral têm forma de losango, fundo amarelo e símbolo preto. Impor proibições é papel das placas de regulamentação; indicar direções e serviços, das placas de indicação.",
+    "base": "CTB, Anexo II (sinalização vertical de advertência)",
+    "placa": null,
+    "dificuldade": 1
+  },
+  {
+    "id": "sin-013",
+    "modulo": "sinalizacao",
+    "tema": "placas-de-advertencia",
+    "enunciado": "A placa abaixo aparece antes de um cruzamento com linha férrea sem cancela. Segundo o CTB, o que o condutor deve fazer ao chegar à linha?",
+    "alternativas": [
+      "Buzinar e atravessar sem reduzir.",
+      "Atravessar devagar, sem necessidade de parar.",
+      "Parar apenas se ouvir o apito ou vir o farol do trem.",
+      "Parar o veículo antes de transpor a linha férrea."
+    ],
+    "correta": 3,
+    "explicacao": "A A-39 adverte para passagem de nível sem barreira. O CTB trata como infração gravíssima deixar de parar o veículo antes de transpor linha férrea. Sem cancela, toda a segurança depende do condutor: parar, olhar para os dois lados, ouvir e só então cruzar.",
+    "base": "CTB, art. 212 e Anexo II (placa A-39)",
+    "placa": "A-39",
+    "dificuldade": 2
+  },
+  {
+    "id": "sin-014",
+    "modulo": "sinalizacao",
+    "tema": "placas-de-indicacao",
+    "enunciado": "Uma placa retangular de fundo verde, com letras e setas brancas, serve para:",
+    "alternativas": [
+      "proibir a entrada na via indicada.",
+      "advertir sobre perigo no trecho.",
+      "orientar sobre direção e distância de destinos.",
+      "indicar atrativos turísticos."
+    ],
+    "correta": 2,
+    "explicacao": "As placas de orientação de destino têm fundo verde e ajudam o condutor a escolher o caminho, indicando localidades, direções e distâncias. São placas de indicação: não impõem obrigação. Atrativos turísticos usam fundo marrom.",
+    "base": "CTB, Anexo II (sinalização vertical de indicação)",
+    "placa": null,
+    "dificuldade": 1
+  },
+  {
+    "id": "sin-015",
+    "modulo": "sinalizacao",
+    "tema": "placas-de-indicacao",
+    "enunciado": "As placas que indicam serviços auxiliares, como pronto-socorro, abastecimento e borracharia, têm fundo de que cor?",
+    "alternativas": [
+      "Azul.",
+      "Amarelo.",
+      "Marrom.",
+      "Vermelho."
+    ],
+    "correta": 0,
+    "explicacao": "As placas de serviços auxiliares têm fundo azul, com um quadro branco onde aparece o símbolo do serviço. Amarelo é a cor das placas de advertência, marrom identifica atrativos turísticos e o vermelho aparece na orla das placas de regulamentação.",
+    "base": "CTB, Anexo II (placas de serviços auxiliares)",
+    "placa": null,
+    "dificuldade": 2
+  },
+  {
+    "id": "sin-016",
+    "modulo": "sinalizacao",
+    "tema": "sinalizacao-horizontal",
+    "enunciado": "Na pintura do pavimento, para que serve a cor amarela nas linhas longitudinais?",
+    "alternativas": [
+      "Para separar faixas de trânsito do mesmo sentido.",
+      "Para separar fluxos de sentidos opostos.",
+      "Para marcar ciclovias e ciclofaixas.",
+      "Para indicar vagas de pessoas com deficiência."
+    ],
+    "correta": 1,
+    "explicacao": "Nas marcas longitudinais, o amarelo separa movimentos de sentidos opostos e o branco separa faixas do mesmo sentido e delimita o bordo da pista. O vermelho aparece em ciclovias e ciclofaixas, e o azul, em símbolos como o de vagas para pessoas com deficiência.",
+    "base": "CTB, Anexo II (sinalização horizontal, padrão de cores)",
+    "placa": null,
+    "dificuldade": 1
+  },
+  {
+    "id": "sin-017",
+    "modulo": "sinalizacao",
+    "tema": "sinalizacao-horizontal",
+    "enunciado": "Você segue por uma rodovia de pista simples com linha dupla contínua amarela no centro. O que essa marca significa?",
+    "alternativas": [
+      "A ultrapassagem é permitida só para quem vai no seu sentido.",
+      "A ultrapassagem é permitida para os dois sentidos, com atenção.",
+      "A ultrapassagem é permitida apenas durante o dia.",
+      "A ultrapassagem é proibida para os dois sentidos."
+    ],
+    "correta": 3,
+    "explicacao": "A linha dupla contínua amarela separa fluxos opostos e proíbe a ultrapassagem e a transposição para os dois sentidos. Ultrapassar pela contramão onde há linha dupla contínua ou simples contínua amarela é infração gravíssima, com multa multiplicada por cinco.",
+    "base": "CTB, art. 203, V, e Anexo II (marcas longitudinais)",
+    "placa": null,
+    "dificuldade": 1
+  },
+  {
+    "id": "sin-018",
+    "modulo": "sinalizacao",
+    "tema": "sinalizacao-horizontal",
+    "enunciado": "No centro da pista há duas linhas amarelas lado a lado: a do seu lado é contínua e a do lado oposto é seccionada. Você pode ultrapassar?",
+    "alternativas": [
+      "Não. A linha contínua do seu lado proíbe a ultrapassagem para você.",
+      "Sim, pois basta uma das linhas ser seccionada.",
+      "Sim, desde que o veículo da frente esteja abaixo do limite.",
+      "Não, e o sentido contrário também não pode."
+    ],
+    "correta": 0,
+    "explicacao": "Na linha dupla formada por uma contínua e uma seccionada, vale a linha que está mais perto do condutor. Quem tem a contínua do seu lado não pode ultrapassar; quem tem a seccionada pode, se houver segurança.",
+    "base": "CTB, Anexo II (marcas longitudinais) e art. 203, V",
+    "placa": null,
+    "dificuldade": 2
+  },
+  {
+    "id": "sin-019",
+    "modulo": "sinalizacao",
+    "tema": "sinalizacao-horizontal",
+    "enunciado": "O semáforo fecha e você para o veículo em cima da faixa de pedestres. Essa conduta:",
+    "alternativas": [
+      "é permitida, se não houver pedestre atravessando naquele momento.",
+      "é permitida, se o veículo ficar com as rodas dianteiras antes da faixa.",
+      "é infração de trânsito de natureza média.",
+      "só é infração se um agente mandar recuar e o condutor se recusar."
+    ],
+    "correta": 2,
+    "explicacao": "O veículo deve parar antes da linha de retenção, deixando a faixa livre. Parar sobre a faixa de pedestres na mudança de sinal luminoso é infração média, haja ou não pedestre atravessando naquele instante.",
+    "base": "CTB, art. 183",
+    "placa": null,
+    "dificuldade": 2
+  },
+  {
+    "id": "sin-020",
+    "modulo": "sinalizacao",
+    "tema": "semaforos-gestos-e-sons",
+    "enunciado": "O que a luz amarela do semáforo determina ao condutor?",
+    "alternativas": [
+      "Que acelere para aproveitar o tempo que resta.",
+      "Que pare, a não ser que a parada crie situação de perigo.",
+      "Que siga normalmente, pois o amarelo vale como o sinal verde.",
+      "Que pare apenas se houver pedestres aguardando."
+    ],
+    "correta": 1,
+    "explicacao": "A luz amarela indica atenção e avisa que o sinal vai fechar: o condutor deve parar, salvo se a parada resultar em perigo para os veículos que vêm atrás. Não é convite para acelerar.",
+    "base": "CTB, Anexo II (sinalização semafórica)",
+    "placa": null,
+    "dificuldade": 1
+  },
+  {
+    "id": "sin-021",
+    "modulo": "sinalizacao",
+    "tema": "semaforos-gestos-e-sons",
+    "enunciado": "Um agente de trânsito emite dois silvos breves com o apito. O que esse sinal sonoro significa?",
+    "alternativas": [
+      "Siga.",
+      "Diminua a marcha.",
+      "Acenda as luzes.",
+      "Pare."
+    ],
+    "correta": 3,
+    "explicacao": "Os sinais sonoros do agente são: um silvo breve, siga; dois silvos breves, pare; um silvo longo, diminua a marcha. Eles devem ser usados junto com os gestos do agente.",
+    "base": "CTB, Anexo II (sinais sonoros)",
+    "placa": null,
+    "dificuldade": 2
+  },
+  {
+    "id": "sin-022",
+    "modulo": "sinalizacao",
+    "tema": "hierarquia-da-sinalizacao",
+    "enunciado": "O semáforo está vermelho, mas um agente de trânsito faz sinal para você seguir. O que fazer?",
+    "alternativas": [
+      "Aguardar o sinal verde, pois o semáforo vale mais.",
+      "Seguir apenas se não houver placa de PARE no local.",
+      "Obedecer ao agente e seguir, com atenção.",
+      "Parar e perguntar ao agente o que ele quis dizer."
+    ],
+    "correta": 2,
+    "explicacao": "A ordem de prevalência é: ordens do agente de trânsito sobre as normas de circulação e os outros sinais; semáforo sobre os demais sinais; sinais sobre as demais normas. Com o agente atuando, vale a ordem dele.",
+    "base": "CTB, art. 89",
+    "placa": null,
+    "dificuldade": 1
+  },
+  {
+    "id": "sin-023",
+    "modulo": "sinalizacao",
+    "tema": "hierarquia-da-sinalizacao",
+    "enunciado": "O que o CTB prevê quando a sinalização de um local é insuficiente ou está incorreta?",
+    "alternativas": [
+      "As sanções por desobediência a essa sinalização não são aplicadas.",
+      "O condutor é multado mesmo assim, pois deve conhecer a via.",
+      "A multa é aplicada pela metade do valor.",
+      "A infração passa a ser de responsabilidade do proprietário do veículo."
+    ],
+    "correta": 0,
+    "explicacao": "O CTB determina que não serão aplicadas as sanções por inobservância à sinalização quando ela for insuficiente ou incorreta. O órgão com circunscrição sobre a via é o responsável pela implantação da sinalização e responde pela falta ou colocação incorreta.",
+    "base": "CTB, art. 90, caput e § 1º",
+    "placa": null,
+    "dificuldade": 3
+  }
+]

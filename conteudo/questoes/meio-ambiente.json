@@ -1,0 +1,257 @@
+[
+  {
+    "id": "mei-001",
+    "modulo": "meio-ambiente",
+    "tema": "poluicao-e-emissoes",
+    "enunciado": "Um veículo circula soltando fumaça preta em nível acima do permitido pelo Contran. O que o CTB prevê?",
+    "alternativas": [
+      "Nenhuma penalidade, apenas orientação ao condutor.",
+      "Infração leve, com advertência.",
+      "Infração grave, com retenção do veículo para regularização.",
+      "Infração gravíssima, com cassação do documento de habilitação."
+    ],
+    "correta": 2,
+    "explicacao": "Transitar com o veículo produzindo fumaça, gases ou partículas em níveis superiores aos fixados pelo Contran é infração grave, com multa e retenção do veículo para regularização. Fumaça em excesso costuma indicar motor desregulado, filtro sujo ou combustível de má qualidade.",
+    "base": "CTB, art. 231, III",
+    "placa": null,
+    "dificuldade": 2
+  },
+  {
+    "id": "mei-002",
+    "modulo": "meio-ambiente",
+    "tema": "poluicao-e-emissoes",
+    "enunciado": "Conduzir veículo com descarga livre ou com o silenciador do motor defeituoso é:",
+    "alternativas": [
+      "infração grave, com retenção do veículo para regularização.",
+      "permitido para motocicletas de qualquer cilindrada.",
+      "infração leve, sem medida administrativa.",
+      "permitido durante o dia, desde que fora de áreas residenciais."
+    ],
+    "correta": 0,
+    "explicacao": "O escapamento com silenciador em bom estado reduz o ruído do motor. Conduzir com descarga livre ou silenciador defeituoso, deficiente ou inoperante é infração grave, com multa e retenção do veículo para regularização. O ruído excessivo é uma forma de poluição.",
+    "base": "CTB, art. 230, XI",
+    "placa": null,
+    "dificuldade": 2
+  },
+  {
+    "id": "mei-003",
+    "modulo": "meio-ambiente",
+    "tema": "poluicao-e-emissoes",
+    "enunciado": "Usar no veículo equipamento de som em volume ou frequência não autorizados pelo Contran é infração de que natureza?",
+    "alternativas": [
+      "Leve.",
+      "Média.",
+      "Gravíssima.",
+      "Grave."
+    ],
+    "correta": 3,
+    "explicacao": "O som automotivo em volume ou frequência não autorizados é infração grave, com multa e retenção do veículo para regularização. Além de poluição sonora, o som alto tira a atenção do condutor e impede que ele ouça buzinas e sirenes.",
+    "base": "CTB, art. 228",
+    "placa": null,
+    "dificuldade": 2
+  },
+  {
+    "id": "mei-004",
+    "modulo": "meio-ambiente",
+    "tema": "poluicao-e-emissoes",
+    "enunciado": "Um passageiro joga uma lata pela janela do carro em movimento. Como o CTB trata essa conduta?",
+    "alternativas": [
+      "Não é infração de trânsito, apenas falta de educação.",
+      "É infração média, por atirar do veículo objetos ou substâncias.",
+      "É infração leve, punida só com advertência.",
+      "É infração apenas se o objeto atingir outro veículo ou um pedestre."
+    ],
+    "correta": 1,
+    "explicacao": "Atirar do veículo ou abandonar na via objetos ou substâncias é infração média. O lixo na via suja a cidade, entope bueiros e pode causar sinistros, sobretudo com motociclistas e ciclistas. O dever de não lançar objetos na via vale para todos os usuários.",
+    "base": "CTB, art. 172 e art. 26, II",
+    "placa": null,
+    "dificuldade": 1
+  },
+  {
+    "id": "mei-005",
+    "modulo": "meio-ambiente",
+    "tema": "conducao-economica",
+    "enunciado": "Qual destes hábitos reduz o consumo de combustível e a emissão de poluentes?",
+    "alternativas": [
+      "Acelerar forte nas saídas e frear em cima do obstáculo.",
+      "Esticar as marchas até o limite de rotação do motor.",
+      "Acelerar de forma progressiva e antecipar as paradas, mantendo a velocidade constante.",
+      "Esquentar o motor por vários minutos, parado, antes de sair."
+    ],
+    "correta": 2,
+    "explicacao": "A condução suave gasta menos: acelerar aos poucos, trocar de marcha no momento certo, manter velocidade constante e tirar o pé com antecedência quando o sinal fecha à frente. Arrancadas, freadas bruscas e motor em alta rotação aumentam o consumo, a poluição e o desgaste do veículo.",
+    "base": "Portaria Senatran nº 923/2025 (direção sustentável)",
+    "placa": null,
+    "dificuldade": 1
+  },
+  {
+    "id": "mei-006",
+    "modulo": "meio-ambiente",
+    "tema": "conducao-economica",
+    "enunciado": "Rodar com os pneus abaixo da pressão recomendada pelo fabricante provoca:",
+    "alternativas": [
+      "aumento do consumo de combustível e desgaste irregular dos pneus.",
+      "redução do consumo, porque o pneu fica mais macio.",
+      "mais aderência ao solo e frenagens mais curtas em qualquer tipo de piso.",
+      "nenhum efeito, se o pneu for novo."
+    ],
+    "correta": 0,
+    "explicacao": "O pneu murcho deforma mais, aumenta a resistência ao rolamento e faz o motor trabalhar mais, elevando o consumo. Também desgasta as bordas da banda de rodagem, esquenta e prejudica a estabilidade. A calibragem deve seguir o manual e ser feita com os pneus frios.",
+    "base": "Portaria Senatran nº 923/2025 (manutenção preventiva e direção sustentável); CTB, art. 27",
+    "placa": null,
+    "dificuldade": 1
+  },
+  {
+    "id": "mei-007",
+    "modulo": "meio-ambiente",
+    "tema": "conducao-economica",
+    "enunciado": "Para economizar combustível, um condutor desce a serra com o câmbio em ponto morto. Essa prática:",
+    "alternativas": [
+      "é recomendada pelos fabricantes, pois o motor consome menos combustível.",
+      "é permitida em descidas com menos de um quilômetro.",
+      "é permitida, desde que o motor fique ligado.",
+      "é infração e é perigosa, pois o veículo fica sem o freio-motor."
+    ],
+    "correta": 3,
+    "explicacao": "Transitar com o veículo desligado ou desengrenado em declive é infração média, com retenção do veículo. Sem marcha engatada, perde-se o freio-motor e os freios trabalham sozinhos, podendo superaquecer e falhar. Nos carros com injeção eletrônica, descer engrenado e sem acelerar nem sequer gasta combustível.",
+    "base": "CTB, art. 231, IX",
+    "placa": null,
+    "dificuldade": 2
+  },
+  {
+    "id": "mei-008",
+    "modulo": "meio-ambiente",
+    "tema": "manutencao-preventiva",
+    "enunciado": "Qual é a profundidade mínima dos sulcos da banda de rodagem para um pneu poder circular?",
+    "alternativas": [
+      "0,5 mm.",
+      "1,6 mm.",
+      "3,0 mm.",
+      "Não há limite, desde que o pneu não esteja furado."
+    ],
+    "correta": 1,
+    "explicacao": "É proibida a circulação de veículo com pneu cujo desgaste tenha atingido os indicadores (as saliências TWI no fundo dos sulcos) ou cuja profundidade remanescente seja inferior a 1,6 mm. Pneu careca perde aderência, principalmente na chuva. Conduzir veículo em mau estado de conservação, comprometendo a segurança, é infração grave.",
+    "base": "Resolução Contran nº 913/2022, art. 4º; CTB, art. 230, XVIII",
+    "placa": null,
+    "dificuldade": 2
+  },
+  {
+    "id": "mei-009",
+    "modulo": "meio-ambiente",
+    "tema": "manutencao-preventiva",
+    "enunciado": "Com o veículo em movimento, a luz vermelha de pressão do óleo acende no painel. O que fazer?",
+    "alternativas": [
+      "Seguir até o destino e verificar depois.",
+      "Acelerar para aumentar a pressão do óleo.",
+      "Parar em local seguro assim que possível e desligar o motor.",
+      "Desligar o ar-condicionado e continuar a viagem em velocidade baixa."
+    ],
+    "correta": 2,
+    "explicacao": "A luz vermelha do óleo indica falta de pressão de lubrificação. Continuar rodando pode fundir o motor em poucos minutos. O certo é parar em local seguro, desligar o motor, verificar o nível e pedir assistência. No painel, luz vermelha pede parada; luz amarela pede verificação em breve.",
+    "base": "Portaria Senatran nº 923/2025 (manutenção preventiva); CTB, art. 27",
+    "placa": null,
+    "dificuldade": 2
+  },
+  {
+    "id": "mei-010",
+    "modulo": "meio-ambiente",
+    "tema": "manutencao-preventiva",
+    "enunciado": "O ponteiro de temperatura sobe até o vermelho e você para o carro. Que cuidado é essencial?",
+    "alternativas": [
+      "Abrir a tampa do reservatório de arrefecimento na hora, para aliviar a pressão.",
+      "Jogar água fria sobre o motor quente.",
+      "Completar o reservatório com o motor ligado.",
+      "Não abrir a tampa do sistema de arrefecimento enquanto o motor estiver quente."
+    ],
+    "correta": 3,
+    "explicacao": "Com o motor superaquecido, o líquido de arrefecimento está sob pressão e muito quente. Abrir a tampa pode lançar vapor e líquido fervente e causar queimaduras graves. O certo é desligar o motor, esperar esfriar e pedir assistência. Água fria sobre o motor quente pode trincar peças.",
+    "base": "Portaria Senatran nº 923/2025 (manutenção preventiva)",
+    "placa": null,
+    "dificuldade": 2
+  },
+  {
+    "id": "mei-011",
+    "modulo": "meio-ambiente",
+    "tema": "manutencao-preventiva",
+    "enunciado": "O que o CTB manda o condutor verificar antes de colocar o veículo em circulação?",
+    "alternativas": [
+      "O funcionamento dos equipamentos obrigatórios e se há combustível suficiente para chegar ao destino.",
+      "Apenas a calibragem dos pneus.",
+      "Somente se os documentos estão no porta-luvas.",
+      "Nada, pois a verificação é feita na revisão anual."
+    ],
+    "correta": 0,
+    "explicacao": "Antes de sair, o condutor deve verificar a existência e as boas condições dos equipamentos de uso obrigatório e assegurar-se de que há combustível suficiente para chegar ao destino. Ficar com o veículo imobilizado na via por falta de combustível é infração média.",
+    "base": "CTB, arts. 27 e 180",
+    "placa": null,
+    "dificuldade": 1
+  },
+  {
+    "id": "mei-012",
+    "modulo": "meio-ambiente",
+    "tema": "equipamentos-obrigatorios",
+    "enunciado": "Circular com uma lâmpada de farol ou de lanterna queimada é:",
+    "alternativas": [
+      "permitido durante o dia.",
+      "infração leve, sem multa.",
+      "permitido, se a outra lâmpada do par estiver funcionando.",
+      "infração média."
+    ],
+    "correta": 3,
+    "explicacao": "Conduzir o veículo com defeito no sistema de iluminação ou de sinalização, ou com lâmpadas queimadas, é infração média. As luzes servem para ver e para ser visto: uma lanterna de freio ou uma seta apagada tira dos outros a informação sobre o que você vai fazer.",
+    "base": "CTB, art. 230, XXII",
+    "placa": null,
+    "dificuldade": 2
+  },
+  {
+    "id": "mei-013",
+    "modulo": "meio-ambiente",
+    "tema": "equipamentos-obrigatorios",
+    "enunciado": "Para que serve o encosto de cabeça, equipamento obrigatório dos veículos automotores?",
+    "alternativas": [
+      "Para dar conforto em viagens longas.",
+      "Para limitar o movimento brusco da cabeça para trás e reduzir lesões no pescoço em colisões.",
+      "Para apoiar a cabeça quando o condutor estiver cansado.",
+      "Para substituir o cinto de segurança nos bancos traseiros."
+    ],
+    "correta": 1,
+    "explicacao": "Em uma colisão, principalmente traseira, a cabeça é lançada para trás e depois para a frente (efeito chicote). O encosto de cabeça limita esse movimento e protege a coluna cervical. Deve ser regulado com o topo na altura do topo da cabeça. É equipamento obrigatório e não substitui o cinto.",
+    "base": "CTB, art. 105, III",
+    "placa": null,
+    "dificuldade": 1
+  },
+  {
+    "id": "mei-014",
+    "modulo": "meio-ambiente",
+    "tema": "cidadania-e-convivio",
+    "enunciado": "Em dia de chuva, um condutor passa em velocidade por uma poça e joga água nos pedestres da calçada. Essa conduta:",
+    "alternativas": [
+      "não é infração de trânsito, pois não houve contato do veículo com nenhum dos pedestres.",
+      "só é infração se for de propósito.",
+      "é infração média, por usar o veículo para arremessar água sobre pedestres.",
+      "é infração apenas em vias com faixa de pedestres."
+    ],
+    "correta": 2,
+    "explicacao": "Usar o veículo para arremessar água ou detritos sobre pedestres ou outros veículos é infração média. O texto da lei não exige intenção: cabe ao condutor reduzir a velocidade e desviar da poça quando há gente por perto. É regra de respeito a quem está a pé.",
+    "base": "CTB, art. 171",
+    "placa": null,
+    "dificuldade": 1
+  },
+  {
+    "id": "mei-015",
+    "modulo": "meio-ambiente",
+    "tema": "cidadania-e-convivio",
+    "enunciado": "De acordo com o CTB, o trânsito em condições seguras é:",
+    "alternativas": [
+      "um privilégio de quem tem habilitação.",
+      "uma responsabilidade exclusiva dos condutores.",
+      "um serviço prestado apenas a quem paga os tributos do veículo.",
+      "um direito de todos e um dever dos órgãos e entidades do Sistema Nacional de Trânsito."
+    ],
+    "correta": 3,
+    "explicacao": "O CTB afirma que o trânsito, em condições seguras, é um direito de todos e dever dos órgãos e entidades do Sistema Nacional de Trânsito, que devem adotar as medidas para assegurar esse direito. Isso vale para pedestres, ciclistas, passageiros e condutores.",
+    "base": "CTB, art. 1º, § 2º",
+    "placa": null,
+    "dificuldade": 1
+  }
+]

@@ -1,0 +1,91 @@
+[
+  {
+    "id": "sinalizacao",
+    "prefixo": "sin",
+    "nome": "Sinalização viária",
+    "bloco": "Sinalização viária de trânsito",
+    "descricao": "Placas de regulamentação, advertência e indicação, pintura no chão, semáforos, gestos e sons, e qual sinal vale mais quando há conflito.",
+    "temas": [
+      { "id": "placas-de-regulamentacao", "nome": "Placas de regulamentação", "descricao": "Proibições, obrigações e restrições: o que cada placa de orla vermelha manda fazer." },
+      { "id": "placas-de-advertencia", "nome": "Placas de advertência", "descricao": "As placas amarelas que avisam sobre perigo adiante." },
+      { "id": "placas-de-indicacao", "nome": "Placas de indicação", "descricao": "Orientação de destino, serviços, atrativos e mensagens educativas." },
+      { "id": "sinalizacao-horizontal", "nome": "Sinalização horizontal", "descricao": "Linhas, cores e marcas pintadas no pavimento." },
+      { "id": "semaforos-gestos-e-sons", "nome": "Semáforos, gestos e sons", "descricao": "Luzes do semáforo, gestos do agente e do condutor e sinais de apito." },
+      { "id": "hierarquia-da-sinalizacao", "nome": "Hierarquia da sinalização", "descricao": "Agente, semáforo, placas e normas gerais: quem prevalece." }
+    ]
+  },
+  {
+    "id": "infracoes",
+    "prefixo": "inf",
+    "nome": "Infrações, penalidades e habilitação",
+    "bloco": "Infrações de trânsito",
+    "descricao": "Natureza das infrações, pontos, multas, suspensão, cassação, crimes de trânsito e as regras da habilitação.",
+    "temas": [
+      { "id": "natureza-pontos-e-multas", "nome": "Natureza, pontos e multas", "descricao": "Leve, média, grave e gravíssima: pontos, valores e fator multiplicador." },
+      { "id": "penalidades-e-medidas-administrativas", "nome": "Penalidades e medidas administrativas", "descricao": "Multa, suspensão, cassação, retenção e remoção do veículo." },
+      { "id": "habilitacao-e-documentos", "nome": "Habilitação e documentos", "descricao": "Categorias, Permissão para Dirigir, validade e porte de documentos." },
+      { "id": "alcool-e-crimes-de-transito", "nome": "Álcool e crimes de trânsito", "descricao": "Lei seca, recusa ao bafômetro e os crimes previstos no CTB." },
+      { "id": "infracoes-mais-cometidas", "nome": "Infrações mais cometidas", "descricao": "Velocidade, celular, cinto, sinal vermelho, estacionamento e ultrapassagem." },
+      { "id": "notificacao-defesa-e-recursos", "nome": "Notificação, defesa e recursos", "descricao": "Prazos, indicação do condutor, descontos e recursos." }
+    ]
+  },
+  {
+    "id": "circulacao",
+    "prefixo": "cir",
+    "nome": "Normas de circulação e conduta",
+    "bloco": "Normas de circulação, conduta e direção defensiva",
+    "descricao": "Preferência, ultrapassagem, velocidade, luzes, parada e estacionamento, e a convivência com pedestres e ciclistas.",
+    "temas": [
+      { "id": "regras-gerais-de-circulacao", "nome": "Regras gerais de circulação", "descricao": "Lado de circulação, faixas, manobras e deveres do condutor." },
+      { "id": "preferencia-e-cruzamentos", "nome": "Preferência e cruzamentos", "descricao": "Quem passa primeiro em cruzamentos, rotatórias e diante de veículos de emergência." },
+      { "id": "ultrapassagem", "nome": "Ultrapassagem", "descricao": "Onde pode, onde não pode e como fazer." },
+      { "id": "velocidade-e-tipos-de-via", "nome": "Velocidade e tipos de via", "descricao": "Classificação das vias e limites quando não há placa." },
+      { "id": "parada-e-estacionamento", "nome": "Parada e estacionamento", "descricao": "Diferença entre parar e estacionar e as regras de posição." },
+      { "id": "luzes-e-buzina", "nome": "Luzes e buzina", "descricao": "Farol baixo, farol alto, pisca-alerta e uso da buzina." },
+      { "id": "pedestres-ciclistas-e-motociclistas", "nome": "Pedestres, ciclistas e motociclistas", "descricao": "Prioridades e regras específicas de cada um." }
+    ]
+  },
+  {
+    "id": "direcao-defensiva",
+    "prefixo": "dir",
+    "nome": "Direção defensiva",
+    "bloco": "Normas de circulação, conduta e direção defensiva",
+    "descricao": "Prevenção de sinistros: atenção, previsão, distância, velocidade adequada e condições adversas.",
+    "temas": [
+      { "id": "fundamentos-da-direcao-defensiva", "nome": "Fundamentos da direção defensiva", "descricao": "Conhecimento, atenção, previsão, decisão e habilidade." },
+      { "id": "condicoes-adversas", "nome": "Condições adversas", "descricao": "Chuva, neblina, noite, pista ruim, trânsito intenso e problemas do veículo." },
+      { "id": "distancia-e-frenagem", "nome": "Distância e frenagem", "descricao": "Tempo de reação, distância de seguimento e distância de parada." },
+      { "id": "fator-humano", "nome": "Fator humano", "descricao": "Álcool, sono, celular, pressa e emoções ao volante." },
+      { "id": "visibilidade-e-pontos-cegos", "nome": "Visibilidade e pontos cegos", "descricao": "Ver e ser visto: retrovisores, faróis e sinalização antecipada." },
+      { "id": "convivencia-no-transito", "nome": "Convivência no trânsito", "descricao": "Cuidados com pedestres, ciclistas, motociclistas e veículos grandes." }
+    ]
+  },
+  {
+    "id": "primeiros-socorros",
+    "prefixo": "pri",
+    "nome": "Primeiros socorros",
+    "bloco": "Meio ambiente e primeiros socorros",
+    "descricao": "O que fazer e o que não fazer até a chegada do socorro especializado.",
+    "temas": [
+      { "id": "seguranca-e-sinalizacao-do-local", "nome": "Segurança e sinalização do local", "descricao": "Proteger a si mesmo, a vítima e os outros usuários da via." },
+      { "id": "acionamento-do-socorro", "nome": "Acionamento do socorro", "descricao": "Quem chamar e o que informar." },
+      { "id": "avaliacao-e-cuidados-com-a-vitima", "nome": "Avaliação e cuidados com a vítima", "descricao": "Consciência, respiração, sangramentos e o que informar ao socorro." },
+      { "id": "o-que-nao-fazer", "nome": "O que não fazer", "descricao": "Mover a vítima, tirar o capacete, dar líquidos e outros erros." },
+      { "id": "deveres-legais-no-sinistro", "nome": "Deveres legais no sinistro", "descricao": "Omissão de socorro, preservação do local e outras obrigações do CTB." }
+    ]
+  },
+  {
+    "id": "meio-ambiente",
+    "prefixo": "mei",
+    "nome": "Meio ambiente, veículo e cidadania",
+    "bloco": "Meio ambiente e primeiros socorros",
+    "descricao": "Poluição, condução econômica, manutenção preventiva, equipamentos obrigatórios e convívio social.",
+    "temas": [
+      { "id": "poluicao-e-emissoes", "nome": "Poluição e emissões", "descricao": "Gases, fumaça e ruído produzidos pelos veículos." },
+      { "id": "conducao-economica", "nome": "Condução econômica", "descricao": "Como dirigir gastando menos combustível e poluindo menos." },
+      { "id": "manutencao-preventiva", "nome": "Manutenção preventiva", "descricao": "Pneus, freios, óleo, luzes e o painel do veículo." },
+      { "id": "equipamentos-obrigatorios", "nome": "Equipamentos obrigatórios", "descricao": "Cinto, encosto de cabeça, luzes e o que o condutor deve conferir antes de sair." },
+      { "id": "cidadania-e-convivio", "nome": "Cidadania e convívio", "descricao": "Respeito, responsabilidade e deveres de todos os usuários da via." }
+    ]
+  }
+]

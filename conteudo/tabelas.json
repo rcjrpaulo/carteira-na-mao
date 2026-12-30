@@ -1,0 +1,84 @@
+{
+  "conferidoEm": "2026-12-30",
+  "naturezas": [
+    { "natureza": "Leve", "pontos": 3, "valor": 88.38 },
+    { "natureza": "Média", "pontos": 4, "valor": 130.16 },
+    { "natureza": "Grave", "pontos": 5, "valor": 195.23 },
+    { "natureza": "Gravíssima", "pontos": 7, "valor": 293.47 }
+  ],
+  "multiplicadores": [
+    { "fator": 2, "exemplo": "Dirigir veículo de categoria diferente da habilitação (art. 162, III)" },
+    { "fator": 3, "exemplo": "Dirigir sem possuir habilitação (art. 162, I); velocidade mais de 50% acima do limite (art. 218, III)" },
+    { "fator": 5, "exemplo": "Ultrapassar pela contramão em linha contínua amarela (art. 203, V); omissão de socorro (art. 176)" },
+    { "fator": 10, "exemplo": "Dirigir sob influência de álcool (art. 165); recusar o teste (art. 165-A); disputar corrida (art. 173)" }
+  ],
+  "suspensao": [
+    { "situacao": "Duas ou mais infrações gravíssimas em 12 meses", "limite": "20 pontos" },
+    { "situacao": "Uma infração gravíssima em 12 meses", "limite": "30 pontos" },
+    { "situacao": "Nenhuma infração gravíssima em 12 meses", "limite": "40 pontos" },
+    { "situacao": "Condutor que exerce atividade remunerada ao veículo", "limite": "40 pontos, qualquer que seja a natureza das infrações" }
+  ],
+  "infracoes": [
+    { "conduta": "Dirigir sem possuir CNH, Permissão para Dirigir ou ACC", "artigo": "162, I", "natureza": "Gravíssima", "fator": 3, "extra": "Retenção do veículo até a apresentação de condutor habilitado" },
+    { "conduta": "Dirigir com a habilitação cassada ou com o direito de dirigir suspenso", "artigo": "162, II", "natureza": "Gravíssima", "fator": 3, "extra": "Recolhimento da habilitação e retenção do veículo; leva à cassação (art. 263)" },
+    { "conduta": "Dirigir veículo de categoria diferente da habilitação", "artigo": "162, III", "natureza": "Gravíssima", "fator": 2, "extra": "Retenção do veículo até a apresentação de condutor habilitado" },
+    { "conduta": "Dirigir com a CNH vencida há mais de 30 dias", "artigo": "162, V", "natureza": "Gravíssima", "fator": 1, "extra": "Retenção do veículo até a apresentação de condutor habilitado" },
+    { "conduta": "Dirigir sob a influência de álcool ou de outra substância psicoativa", "artigo": "165", "natureza": "Gravíssima", "fator": 10, "extra": "Suspensão do direito de dirigir por 12 meses; multa em dobro na reincidência em 12 meses" },
+    { "conduta": "Recusar o teste do bafômetro ou outro exame", "artigo": "165-A", "natureza": "Gravíssima", "fator": 10, "extra": "Suspensão do direito de dirigir por 12 meses" },
+    { "conduta": "Condutor ou passageiro sem cinto de segurança", "artigo": "167", "natureza": "Grave", "fator": 1, "extra": "Retenção do veículo até a colocação do cinto" },
+    { "conduta": "Transportar criança sem observar as normas de segurança", "artigo": "168", "natureza": "Gravíssima", "fator": 1, "extra": "Retenção do veículo até sanar a irregularidade" },
+    { "conduta": "Dirigir sem atenção ou sem os cuidados indispensáveis à segurança", "artigo": "169", "natureza": "Leve", "fator": 1, "extra": "" },
+    { "conduta": "Atirar do veículo ou abandonar na via objetos ou substâncias", "artigo": "172", "natureza": "Média", "fator": 1, "extra": "" },
+    { "conduta": "Disputar corrida (racha)", "artigo": "173", "natureza": "Gravíssima", "fator": 10, "extra": "Suspensão do direito de dirigir; multa em dobro na reincidência em 12 meses" },
+    { "conduta": "Exibir manobra perigosa, arrancada brusca ou derrapagem", "artigo": "175", "natureza": "Gravíssima", "fator": 10, "extra": "Suspensão do direito de dirigir; multa em dobro na reincidência em 12 meses" },
+    { "conduta": "Condutor envolvido em sinistro com vítima deixar de prestar ou providenciar socorro", "artigo": "176, I", "natureza": "Gravíssima", "fator": 5, "extra": "Suspensão do direito de dirigir" },
+    { "conduta": "Ficar com o veículo imobilizado na via por falta de combustível", "artigo": "180", "natureza": "Média", "fator": 1, "extra": "Remoção do veículo" },
+    { "conduta": "Estacionar na calçada, sobre a faixa de pedestres, em ciclovia ou ciclofaixa", "artigo": "181, VIII", "natureza": "Grave", "fator": 1, "extra": "Remoção do veículo" },
+    { "conduta": "Estacionar em fila dupla", "artigo": "181, XI", "natureza": "Grave", "fator": 1, "extra": "Remoção do veículo" },
+    { "conduta": "Estacionar onde a placa proíbe estacionar (R-6a)", "artigo": "181, XVIII", "natureza": "Média", "fator": 1, "extra": "Remoção do veículo" },
+    { "conduta": "Estacionar onde a placa proíbe parar e estacionar (R-6c)", "artigo": "181, XIX", "natureza": "Grave", "fator": 1, "extra": "Remoção do veículo" },
+    { "conduta": "Estacionar em vaga de pessoa com deficiência ou de idoso, sem credencial", "artigo": "181, XX", "natureza": "Gravíssima", "fator": 1, "extra": "Remoção do veículo" },
+    { "conduta": "Parar sobre a faixa de pedestres na mudança de sinal luminoso", "artigo": "183", "natureza": "Média", "fator": 1, "extra": "" },
+    { "conduta": "Transitar pela contramão em via de sentido único", "artigo": "186, II", "natureza": "Gravíssima", "fator": 1, "extra": "" },
+    { "conduta": "Deixar de dar passagem a veículo de emergência em serviço de urgência", "artigo": "189", "natureza": "Gravíssima", "fator": 1, "extra": "" },
+    { "conduta": "Deixar de guardar distância de segurança lateral e frontal", "artigo": "192", "natureza": "Grave", "fator": 1, "extra": "" },
+    { "conduta": "Transitar em calçada, ciclovia, ciclofaixa, canteiro ou acostamento", "artigo": "193", "natureza": "Gravíssima", "fator": 3, "extra": "" },
+    { "conduta": "Deixar de sinalizar com antecedência a manobra (seta ou gesto de braço)", "artigo": "196", "natureza": "Grave", "fator": 1, "extra": "" },
+    { "conduta": "Deixar de guardar 1,50 m ao passar ou ultrapassar bicicleta", "artigo": "201", "natureza": "Média", "fator": 1, "extra": "" },
+    { "conduta": "Ultrapassar pelo acostamento, em interseções ou em passagens de nível", "artigo": "202", "natureza": "Gravíssima", "fator": 5, "extra": "" },
+    { "conduta": "Ultrapassar pela contramão em curva sem visibilidade, ponte, viaduto, túnel ou onde há linha contínua amarela", "artigo": "203", "natureza": "Gravíssima", "fator": 5, "extra": "Multa em dobro na reincidência em 12 meses" },
+    { "conduta": "Avançar o sinal vermelho do semáforo ou a parada obrigatória", "artigo": "208", "natureza": "Gravíssima", "fator": 1, "extra": "" },
+    { "conduta": "Deixar de parar antes de transpor linha férrea", "artigo": "212", "natureza": "Gravíssima", "fator": 1, "extra": "" },
+    { "conduta": "Deixar de dar preferência a pedestre que está na faixa", "artigo": "214, I", "natureza": "Gravíssima", "fator": 1, "extra": "" },
+    { "conduta": "Velocidade até 20% acima do limite", "artigo": "218, I", "natureza": "Média", "fator": 1, "extra": "" },
+    { "conduta": "Velocidade mais de 20% e até 50% acima do limite", "artigo": "218, II", "natureza": "Grave", "fator": 1, "extra": "" },
+    { "conduta": "Velocidade mais de 50% acima do limite", "artigo": "218, III", "natureza": "Gravíssima", "fator": 3, "extra": "Suspensão do direito de dirigir" },
+    { "conduta": "Usar a buzina entre 22h e 6h ou de forma prolongada", "artigo": "227", "natureza": "Leve", "fator": 1, "extra": "" },
+    { "conduta": "Conduzir veículo em mau estado de conservação, comprometendo a segurança (pneu careca, por exemplo)", "artigo": "230, XVIII", "natureza": "Grave", "fator": 1, "extra": "Retenção do veículo para regularização" },
+    { "conduta": "Conduzir veículo com lâmpada queimada ou defeito na iluminação", "artigo": "230, XXII", "natureza": "Média", "fator": 1, "extra": "" },
+    { "conduta": "Conduzir motocicleta sem capacete ou com passageiro sem capacete", "artigo": "244, I e II", "natureza": "Gravíssima", "fator": 1, "extra": "Suspensão do direito de dirigir; retenção do veículo e recolhimento da habilitação" },
+    { "conduta": "Deixar de manter o farol baixo aceso à noite ou, de dia, em túnel, sob chuva ou neblina", "artigo": "250, I", "natureza": "Média", "fator": 1, "extra": "" },
+    { "conduta": "Dirigir com apenas uma das mãos, com fones de ouvido ou falando ao telefone", "artigo": "252, V e VI", "natureza": "Média", "fator": 1, "extra": "" },
+    { "conduta": "Dirigir segurando ou manuseando o telefone celular", "artigo": "252, parágrafo único", "natureza": "Gravíssima", "fator": 1, "extra": "" }
+  ],
+  "velocidade": {
+    "urbanas": [
+      { "via": "Via de trânsito rápido", "descricao": "Acessos especiais, trânsito livre, sem cruzamentos em nível, sem acesso direto aos lotes e sem travessia de pedestres em nível", "limite": "80 km/h" },
+      { "via": "Via arterial", "descricao": "Cruzamentos em nível, em geral com semáforo; dá acesso aos lotes e às vias secundárias e locais e liga regiões da cidade", "limite": "60 km/h" },
+      { "via": "Via coletora", "descricao": "Coleta e distribui o trânsito que precisa entrar nas vias de trânsito rápido ou arteriais, ou sair delas", "limite": "40 km/h" },
+      { "via": "Via local", "descricao": "Cruzamentos em nível sem semáforo; destinada ao acesso local ou a áreas restritas", "limite": "30 km/h" }
+    ],
+    "rurais": [
+      { "via": "Rodovia de pista dupla", "veiculos": "Automóveis, camionetas, caminhonetes e motocicletas", "limite": "110 km/h" },
+      { "via": "Rodovia de pista dupla", "veiculos": "Demais veículos", "limite": "90 km/h" },
+      { "via": "Rodovia de pista simples", "veiculos": "Automóveis, camionetas, caminhonetes e motocicletas", "limite": "100 km/h" },
+      { "via": "Rodovia de pista simples", "veiculos": "Demais veículos", "limite": "90 km/h" },
+      { "via": "Estrada (via rural não pavimentada)", "veiculos": "Todos os veículos", "limite": "60 km/h" }
+    ],
+    "excesso": [
+      { "faixa": "Até 20% acima do limite", "natureza": "Média", "consequencia": "Multa de R$ 130,16 e 4 pontos" },
+      { "faixa": "Mais de 20% e até 50% acima do limite", "natureza": "Grave", "consequencia": "Multa de R$ 195,23 e 5 pontos" },
+      { "faixa": "Mais de 50% acima do limite", "natureza": "Gravíssima", "consequencia": "Multa de R$ 880,41 (três vezes), 7 pontos e suspensão do direito de dirigir" }
+    ]
+  }
+}

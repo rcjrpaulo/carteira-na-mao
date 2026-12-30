@@ -1,0 +1,257 @@
+[
+  {
+    "id": "dir-001",
+    "modulo": "direcao-defensiva",
+    "tema": "fundamentos-da-direcao-defensiva",
+    "enunciado": "O que melhor define a direção defensiva?",
+    "alternativas": [
+      "Dirigir sempre abaixo da velocidade mínima da via.",
+      "Dirigir reagindo com firmeza aos erros dos outros condutores, para que eles aprendam a respeitar as regras.",
+      "Dirigir de modo a evitar sinistros, apesar dos erros dos outros e das condições adversas.",
+      "Dirigir apenas em horários de pouco movimento."
+    ],
+    "correta": 2,
+    "explicacao": "Direção defensiva é conduzir de forma a evitar sinistros mesmo diante das ações incorretas de outras pessoas e de condições adversas de tempo, via, luz, trânsito e veículo. Não significa andar devagar demais nem deixar de circular: significa antecipar o risco e agir antes que ele vire colisão.",
+    "base": "CTB, art. 28; Portaria Senatran nº 923/2025 (bloco de normas de circulação, conduta e direção defensiva)",
+    "placa": null,
+    "dificuldade": 1
+  },
+  {
+    "id": "dir-002",
+    "modulo": "direcao-defensiva",
+    "tema": "fundamentos-da-direcao-defensiva",
+    "enunciado": "Você vê uma bola rolar para a rua e, antes de qualquer criança aparecer, já tira o pé do acelerador. Que elemento da direção defensiva você aplicou?",
+    "alternativas": [
+      "Previsão.",
+      "Habilidade.",
+      "Conhecimento.",
+      "Resistência."
+    ],
+    "correta": 0,
+    "explicacao": "Previsão é antecipar o que pode acontecer a partir dos sinais que a via dá (a bola indica que uma criança pode vir atrás) e preparar a reação. Os elementos clássicos da direção defensiva são conhecimento, atenção, previsão, decisão e habilidade.",
+    "base": "CTB, art. 28; Portaria Senatran nº 923/2025 (percepção de risco)",
+    "placa": null,
+    "dificuldade": 1
+  },
+  {
+    "id": "dir-003",
+    "modulo": "direcao-defensiva",
+    "tema": "distancia-e-frenagem",
+    "enunciado": "A distância total de parada de um veículo é a soma de quais distâncias?",
+    "alternativas": [
+      "Da distância de seguimento com a distância lateral.",
+      "Da distância de frenagem com o comprimento do veículo e a largura da faixa de trânsito.",
+      "Da distância de reação com a distância de seguimento.",
+      "Da distância percorrida durante o tempo de reação com a distância de frenagem."
+    ],
+    "correta": 3,
+    "explicacao": "Entre perceber o perigo e pisar no freio, o veículo continua andando: é a distância de reação. Depois de acionado o freio, ele ainda percorre a distância de frenagem até parar. A soma das duas é a distância de parada, que cresce muito com a velocidade e com a pista molhada.",
+    "base": "CTB, art. 29, II; Portaria Senatran nº 923/2025 (velocidade segura)",
+    "placa": null,
+    "dificuldade": 2
+  },
+  {
+    "id": "dir-004",
+    "modulo": "direcao-defensiva",
+    "tema": "distancia-e-frenagem",
+    "enunciado": "Em pista seca e com boa visibilidade, como o condutor de automóvel pode conferir, na prática, se está a uma distância segura do veículo da frente?",
+    "alternativas": [
+      "Mantendo sempre um carro de distância, em qualquer velocidade.",
+      "Contando pelo menos dois segundos entre a passagem do veículo da frente e a sua por um mesmo ponto fixo.",
+      "Ficando perto o bastante para ler a placa do veículo da frente.",
+      "Acompanhando a distância usada pelos demais motoristas da via."
+    ],
+    "correta": 1,
+    "explicacao": "A regra prática dos dois segundos usa um ponto fixo (poste, placa, sombra): quando o veículo da frente passa por ele, conta-se \"mil e um, mil e dois\". Se você chegar ao ponto antes de terminar, está perto demais. Como a medida é em tempo, ela se ajusta sozinha à velocidade. Com chuva, à noite ou com veículo pesado, o intervalo deve ser maior.",
+    "base": "CTB, art. 29, II, e art. 192",
+    "placa": null,
+    "dificuldade": 2
+  },
+  {
+    "id": "dir-005",
+    "modulo": "direcao-defensiva",
+    "tema": "distancia-e-frenagem",
+    "enunciado": "Começa a chover forte na rodovia. O que o condutor deve fazer com a velocidade e a distância do veículo da frente?",
+    "alternativas": [
+      "Manter as duas, pois os pneus novos compensam a pista molhada.",
+      "Aumentar a velocidade para sair logo da chuva.",
+      "Reduzir a velocidade e aumentar a distância.",
+      "Reduzir a distância para enxergar melhor as lanternas do veículo da frente."
+    ],
+    "correta": 2,
+    "explicacao": "Com a pista molhada, a aderência cai e a distância de frenagem aumenta. A distância de segurança deve considerar a velocidade e as condições climáticas, e não guardá-la é infração grave. Deixar de reduzir a velocidade sob chuva também é infração grave.",
+    "base": "CTB, art. 29, II, art. 192 e art. 220, VIII",
+    "placa": null,
+    "dificuldade": 1
+  },
+  {
+    "id": "dir-006",
+    "modulo": "direcao-defensiva",
+    "tema": "condicoes-adversas",
+    "enunciado": "Em uma poça longa, o carro começa a aquaplanar e a direção fica leve. Qual é a reação correta?",
+    "alternativas": [
+      "Tirar o pé do acelerador aos poucos e segurar o volante firme, sem frear bruscamente.",
+      "Frear com força e reduzir a marcha de uma vez, para recuperar a aderência dos pneus com o asfalto.",
+      "Girar o volante rapidamente para os dois lados.",
+      "Acelerar para atravessar a água mais depressa."
+    ],
+    "correta": 0,
+    "explicacao": "Na aquaplanagem, uma camada de água separa os pneus do asfalto e o carro perde contato com o solo. Frear forte ou esterçar pode fazer o veículo rodar quando a aderência voltar. O certo é aliviar o acelerador, manter o volante firme e reto e esperar os pneus voltarem a tocar a pista. Prevenção: velocidade menor na chuva e pneus em bom estado.",
+    "base": "CTB, arts. 28 e 43; Portaria Senatran nº 923/2025 (velocidade segura)",
+    "placa": null,
+    "dificuldade": 2
+  },
+  {
+    "id": "dir-007",
+    "modulo": "direcao-defensiva",
+    "tema": "condicoes-adversas",
+    "enunciado": "Sob neblina densa, com o veículo em movimento, qual é o uso correto das luzes?",
+    "alternativas": [
+      "Farol alto, para iluminar mais longe.",
+      "Apenas as luzes de posição (lanternas).",
+      "Pisca-alerta ligado durante todo o trecho.",
+      "Farol baixo, com velocidade reduzida."
+    ],
+    "correta": 3,
+    "explicacao": "Sob chuva, neblina ou cerração, o CTB manda usar o farol baixo, mesmo de dia. O farol alto reflete nas gotículas e piora a visão. O pisca-alerta é para imobilizações e situações de emergência; usá-lo fora desses casos é infração média.",
+    "base": "CTB, art. 40, I, b, e V, e art. 251, I",
+    "placa": null,
+    "dificuldade": 2
+  },
+  {
+    "id": "dir-008",
+    "modulo": "direcao-defensiva",
+    "tema": "condicoes-adversas",
+    "enunciado": "À noite, um veículo vem no sentido contrário com o farol alto e ofusca sua visão. O que fazer?",
+    "alternativas": [
+      "Acender o farol alto também, para ele perceber.",
+      "Reduzir a velocidade e guiar-se pela margem direita da pista, sem olhar para os faróis.",
+      "Fechar os olhos por um instante até ele passar.",
+      "Frear bruscamente e parar na faixa de rolamento, com o pisca-alerta ligado, até o veículo passar."
+    ],
+    "correta": 1,
+    "explicacao": "Olhar direto para os faróis prolonga o ofuscamento. O condutor deve reduzir a velocidade e usar como referência a linha de bordo ou a margem direita da pista até o veículo passar. Revidar com farol alto ofusca o outro condutor e é infração grave.",
+    "base": "CTB, art. 40, II, e art. 223",
+    "placa": null,
+    "dificuldade": 2
+  },
+  {
+    "id": "dir-009",
+    "modulo": "direcao-defensiva",
+    "tema": "fator-humano",
+    "enunciado": "Sobre o efeito do álcool em quem dirige, qual afirmação está correta?",
+    "alternativas": [
+      "Café forte, banho frio e uma refeição reforçada eliminam o efeito do álcool em poucos minutos.",
+      "Pequenas doses melhoram os reflexos e a atenção.",
+      "O álcool reduz os reflexos e a noção de risco, e só o tempo o elimina do organismo.",
+      "O efeito só existe quando a pessoa se sente embriagada."
+    ],
+    "correta": 2,
+    "explicacao": "O álcool aumenta o tempo de reação, prejudica a visão e a coordenação e dá falsa sensação de confiança, mesmo em pequenas doses e antes de a pessoa se sentir alterada. Café, banho ou comida não aceleram a eliminação. Pela lei, qualquer concentração de álcool já configura infração.",
+    "base": "CTB, arts. 165 e 276; Portaria Senatran nº 923/2025 (fator humano)",
+    "placa": null,
+    "dificuldade": 1
+  },
+  {
+    "id": "dir-010",
+    "modulo": "direcao-defensiva",
+    "tema": "fator-humano",
+    "enunciado": "Em uma viagem longa, você percebe que está com sono e os olhos pesam. Qual é a atitude segura?",
+    "alternativas": [
+      "Parar em local seguro e descansar antes de seguir.",
+      "Abrir o vidro e aumentar o volume do som.",
+      "Acelerar para chegar mais rápido ao destino.",
+      "Tomar café ou energético e continuar dirigindo sem parar."
+    ],
+    "correta": 0,
+    "explicacao": "O sono reduz a atenção e pode levar a cochilos de poucos segundos, suficientes para o veículo sair da pista. Vento no rosto, música alta e café só mascaram o cansaço por pouco tempo. A única medida eficaz é parar em local seguro e descansar.",
+    "base": "CTB, art. 28; Portaria Senatran nº 923/2025 (fator humano e saúde do condutor)",
+    "placa": null,
+    "dificuldade": 1
+  },
+  {
+    "id": "dir-011",
+    "modulo": "direcao-defensiva",
+    "tema": "fator-humano",
+    "enunciado": "A 60 km/h, quantos metros, aproximadamente, um veículo percorre nos 3 segundos em que o condutor olha para a tela do celular?",
+    "alternativas": [
+      "10 metros.",
+      "20 metros.",
+      "30 metros.",
+      "50 metros."
+    ],
+    "correta": 3,
+    "explicacao": "60 km/h equivalem a cerca de 16,7 metros por segundo (60 dividido por 3,6). Em 3 segundos são uns 50 metros percorridos sem olhar para a via, mais do que o comprimento de dez carros. Por isso segurar ou manusear o celular ao dirigir é infração gravíssima.",
+    "base": "CTB, art. 252, parágrafo único (o cálculo é de conversão de unidades)",
+    "placa": null,
+    "dificuldade": 3
+  },
+  {
+    "id": "dir-012",
+    "modulo": "direcao-defensiva",
+    "tema": "visibilidade-e-pontos-cegos",
+    "enunciado": "Antes de mudar de faixa, como o condutor deve lidar com os pontos cegos dos retrovisores?",
+    "alternativas": [
+      "Mudar de faixa rapidamente, para ficar pouco tempo exposto.",
+      "Sinalizar com antecedência, olhar os retrovisores e conferir com um breve movimento de cabeça.",
+      "Confiar só no retrovisor interno, que cobre toda a traseira.",
+      "Buzinar e mudar de faixa, pois o aviso sonoro basta."
+    ],
+    "correta": 1,
+    "explicacao": "Os espelhos não mostram tudo: há áreas laterais em que uma moto ou um carro some da visão. Antes de qualquer deslocamento lateral, o condutor deve se certificar de que pode fazer a manobra sem perigo e indicar a intenção com a seta, com antecedência. Regular bem os espelhos e virar levemente a cabeça reduz o ponto cego.",
+    "base": "CTB, arts. 34 e 35",
+    "placa": null,
+    "dificuldade": 2
+  },
+  {
+    "id": "dir-013",
+    "modulo": "direcao-defensiva",
+    "tema": "visibilidade-e-pontos-cegos",
+    "enunciado": "Em uma via sem iluminação, você usa o farol alto. Em que momento deve trocar para o farol baixo?",
+    "alternativas": [
+      "Somente quando o outro condutor piscar os faróis.",
+      "Apenas ao entrar em área urbana.",
+      "Ao cruzar com outro veículo ou ao seguir atrás de um.",
+      "Nunca, pois em via escura o farol alto é sempre obrigatório."
+    ],
+    "correta": 2,
+    "explicacao": "Nas vias não iluminadas, o condutor deve usar luz alta, exceto ao cruzar com outro veículo ou ao segui-lo. O facho alto ofusca quem vem de frente e também quem vai à frente, pelos retrovisores. Transitar com luz alta perturbando a visão de outro condutor é infração grave.",
+    "base": "CTB, art. 40, II, e art. 223",
+    "placa": null,
+    "dificuldade": 2
+  },
+  {
+    "id": "dir-014",
+    "modulo": "direcao-defensiva",
+    "tema": "convivencia-no-transito",
+    "enunciado": "Você estaciona junto à calçada e vai sair do carro pelo lado da rua. Que cuidado o CTB exige?",
+    "alternativas": [
+      "Certificar-se, antes de abrir a porta, de que isso não cria perigo para você nem para os outros.",
+      "Abrir a porta rapidamente, para ficar pouco tempo na pista.",
+      "Ligar o pisca-alerta, o que dá preferência a quem desembarca.",
+      "Nenhum cuidado especial, pois quem vem atrás deve desviar."
+    ],
+    "correta": 0,
+    "explicacao": "Condutor e passageiros não devem abrir a porta, deixá-la aberta ou descer sem antes se certificarem de que isso não constitui perigo para eles e para os outros usuários. Portas abertas de surpresa são causa comum de sinistros com ciclistas e motociclistas. O desembarque dos passageiros deve ser sempre pelo lado da calçada.",
+    "base": "CTB, art. 49",
+    "placa": null,
+    "dificuldade": 1
+  },
+  {
+    "id": "dir-015",
+    "modulo": "direcao-defensiva",
+    "tema": "convivencia-no-transito",
+    "enunciado": "Segundo o CTB, como se distribui a responsabilidade pela segurança entre os diferentes usuários da via?",
+    "alternativas": [
+      "Cada um responde só por si, sem dever de cuidado com os demais.",
+      "Os pedestres são responsáveis pela segurança de todos os veículos.",
+      "Os veículos menores respondem pela segurança dos maiores.",
+      "Os veículos maiores respondem pela segurança dos menores, os motorizados pela dos não motorizados, e todos pela dos pedestres."
+    ],
+    "correta": 3,
+    "explicacao": "Em ordem decrescente, os veículos de maior porte são sempre responsáveis pela segurança dos menores, os motorizados pelos não motorizados e, juntos, pela incolumidade dos pedestres. É a regra de proteção do mais vulnerável.",
+    "base": "CTB, art. 29, § 2º",
+    "placa": null,
+    "dificuldade": 1
+  }
+]
