@@ -253,5 +253,855 @@
     "base": "CTB, art. 1º, § 2º",
     "placa": null,
     "dificuldade": 1
+  },
+  {
+    "id": "mei-016",
+    "modulo": "meio-ambiente",
+    "tema": "poluicao-e-emissoes",
+    "enunciado": "Na inspeção dos veículos em circulação prevista no CTB, quem estabelece a forma e a periodicidade da avaliação de emissão de gases poluentes e de ruído?",
+    "alternativas": [
+      "O Departamento de Trânsito (Detran) de cada estado.",
+      "O Conselho Nacional de Trânsito (Contran).",
+      "O Instituto Nacional de Metrologia (Inmetro).",
+      "O Conselho Nacional do Meio Ambiente (Conama)."
+    ],
+    "correta": 3,
+    "explicacao": "O CTB prevê que os veículos em circulação tenham avaliadas, por inspeção, as condições de segurança e de controle de emissão de gases poluentes e de ruído. A forma e a periodicidade são definidas pelo Contran para os itens de segurança e pelo Conama para a emissão de gases e o ruído. Veículo reprovado fica sujeito a retenção.",
+    "base": "CTB, art. 104, caput e § 5º",
+    "placa": null,
+    "dificuldade": 3
+  },
+  {
+    "id": "mei-017",
+    "modulo": "meio-ambiente",
+    "tema": "poluicao-e-emissoes",
+    "enunciado": "Um veículo circula deixando na pista um rastro de óleo lubrificante que vaza do motor. Essa situação é:",
+    "alternativas": [
+      "permitida, se o vazamento for pequeno e o nível do óleo for completado.",
+      "infração gravíssima, com retenção do veículo para regularização.",
+      "infração média, sem nenhuma medida administrativa sobre o veículo.",
+      "infração leve, pois o prejuízo é apenas do proprietário do veículo."
+    ],
+    "correta": 1,
+    "explicacao": "Transitar com o veículo derramando sobre a via combustível ou lubrificante que esteja utilizando é infração gravíssima, com retenção do veículo para regularização. O óleo na pista derruba motociclistas e ciclistas, e a chuva o leva para o solo e para os rios.",
+    "base": "CTB, art. 231, II, b",
+    "placa": null,
+    "dificuldade": 2
+  },
+  {
+    "id": "mei-018",
+    "modulo": "meio-ambiente",
+    "tema": "poluicao-e-emissoes",
+    "enunciado": "Por que não se deve deixar um motor a combustão funcionando em local fechado, como uma garagem sem ventilação?",
+    "alternativas": [
+      "Porque o motor só polui quando está frio, e o local fechado impede que esquente.",
+      "Porque o ruído do motor em marcha lenta danifica a estrutura da garagem.",
+      "Porque o motor parado consome todo o combustível do tanque em poucos minutos.",
+      "Porque o escapamento libera monóxido de carbono, um gás tóxico."
+    ],
+    "correta": 3,
+    "explicacao": "A queima do combustível produz monóxido de carbono (CO), gás que não tem cheiro nem cor e que, ao ser respirado, impede o sangue de transportar oxigênio. Em ambiente fechado ele se acumula depressa e pode matar. Manobre e saia: não deixe o motor ligado dentro da garagem.",
+    "base": "Portaria Senatran nº 923/2025 (poluição atmosférica); CTB, art. 104",
+    "placa": null,
+    "dificuldade": 1
+  },
+  {
+    "id": "mei-019",
+    "modulo": "meio-ambiente",
+    "tema": "poluicao-e-emissoes",
+    "enunciado": "Qual é a função do catalisador instalado no sistema de escapamento dos veículos?",
+    "alternativas": [
+      "Aumentar a potência do motor quando ele trabalha em altas rotações.",
+      "Reduzir o ruído produzido pelo motor, função igual à do silenciador.",
+      "Transformar parte dos gases tóxicos em gases menos nocivos.",
+      "Filtrar as impurezas do combustível antes de ele chegar ao motor."
+    ],
+    "correta": 2,
+    "explicacao": "O catalisador provoca reações químicas que convertem boa parte dos gases mais nocivos do escapamento em gases menos prejudiciais. O dispositivo de controle de emissão de gases poluentes e de ruído é equipamento obrigatório dos veículos. Retirá-lo ou rodar com ele danificado aumenta muito a poluição.",
+    "base": "CTB, art. 105, V; Portaria Senatran nº 923/2025 (redução de emissões)",
+    "placa": null,
+    "dificuldade": 2
+  },
+  {
+    "id": "mei-020",
+    "modulo": "meio-ambiente",
+    "tema": "poluicao-e-emissoes",
+    "enunciado": "O que é o Proconve?",
+    "alternativas": [
+      "O programa do Contran que define os valores das multas por infrações ambientais.",
+      "O cadastro nacional dos veículos reprovados nas vistorias dos Detrans.",
+      "O programa de descontos no licenciamento para veículos elétricos e híbridos.",
+      "O programa nacional de controle da poluição do ar por veículos."
+    ],
+    "correta": 3,
+    "explicacao": "O Programa de Controle da Poluição do Ar por Veículos Automotores (Proconve) foi instituído pelo Conama em 1986 e vem reduzindo, por fases, os limites de emissão exigidos dos veículos. É por causa dele que os veículos mais novos poluem muito menos do que os antigos, desde que a manutenção esteja em dia.",
+    "base": "Resolução Conama nº 18/1986 (Proconve); CTB, art. 104",
+    "placa": null,
+    "dificuldade": 3
+  },
+  {
+    "id": "mei-021",
+    "modulo": "meio-ambiente",
+    "tema": "poluicao-e-emissoes",
+    "enunciado": "O alarme de um carro dispara repetidamente, sem motivo, e perturba a vizinhança. Usar indevidamente no veículo aparelho de alarme ou que produza sons que perturbem o sossego público é infração de natureza:",
+    "alternativas": [
+      "média.",
+      "grave.",
+      "leve.",
+      "gravíssima."
+    ],
+    "correta": 0,
+    "explicacao": "Usar indevidamente no veículo aparelho de alarme ou que produza sons e ruído que perturbem o sossego público, em desacordo com as normas do Contran, é infração média. O ruído também é poluição. Não confunda com o som automotivo em volume não autorizado, que é infração grave.",
+    "base": "CTB, arts. 228 e 229",
+    "placa": null,
+    "dificuldade": 2
+  },
+  {
+    "id": "mei-022",
+    "modulo": "meio-ambiente",
+    "tema": "poluicao-e-emissoes",
+    "enunciado": "Qual destas atitudes do condutor ajuda a reduzir a poluição sonora nas cidades?",
+    "alternativas": [
+      "Retirar o silenciador do escapamento, para o motor trabalhar mais solto e render melhor.",
+      "Manter o escapamento em bom estado e buzinar só quando necessário.",
+      "Acelerar repetidas vezes com o veículo parado, para aquecer o motor mais depressa.",
+      "Buzinar para avisar os demais motoristas, sempre que o semáforo abrir à frente."
+    ],
+    "correta": 1,
+    "explicacao": "O ruído do trânsito causa estresse e prejudica a saúde de quem vive e trabalha perto das vias. O condutor colabora mantendo o escapamento e o silenciador em ordem, evitando aceleradas desnecessárias e usando a buzina apenas em toque breve, nas situações permitidas. Descarga livre ou silenciador defeituoso é infração grave.",
+    "base": "CTB, arts. 41 e 227, e art. 230, XI; Portaria Senatran nº 923/2025 (poluição atmosférica e sonora)",
+    "placa": null,
+    "dificuldade": 1
+  },
+  {
+    "id": "mei-023",
+    "modulo": "meio-ambiente",
+    "tema": "poluicao-e-emissoes",
+    "enunciado": "Depois de trocar o óleo do motor por conta própria, qual é o destino correto do óleo usado?",
+    "alternativas": [
+      "Entregá-lo em um ponto de coleta, como posto ou oficina.",
+      "Enterrá-lo no quintal, em um local afastado das plantas.",
+      "Despejá-lo no ralo ou no bueiro, com bastante água corrente.",
+      "Queimá-lo, para que não ocupe espaço no lixo de casa."
+    ],
+    "correta": 0,
+    "explicacao": "O óleo lubrificante usado é resíduo perigoso: contamina o solo e a água. A lei obriga o consumidor a devolvê-lo, com as embalagens, aos comerciantes ou distribuidores, que o encaminham aos fabricantes. O destino previsto é a reciclagem por rerrefino. Por isso o mais simples é trocar o óleo em posto ou oficina, que já tem a coleta.",
+    "base": "Lei nº 12.305/2010, art. 33, IV e § 4º; Resolução Conama nº 362/2005",
+    "placa": null,
+    "dificuldade": 2
+  },
+  {
+    "id": "mei-024",
+    "modulo": "meio-ambiente",
+    "tema": "poluicao-e-emissoes",
+    "enunciado": "Pneus velhos e baterias usadas de veículos devem ser:",
+    "alternativas": [
+      "queimados em local aberto, para reduzir o volume do material.",
+      "colocados no lixo comum, desde que embalados em sacos reforçados.",
+      "deixados em terrenos baldios afastados das casas e das ruas.",
+      "devolvidos ao comércio ou a pontos de coleta, para a destinação adequada."
+    ],
+    "correta": 3,
+    "explicacao": "Pneus, pilhas e baterias estão entre os produtos com logística reversa obrigatória: o consumidor devolve ao comerciante, que repassa ao fabricante ou importador para a destinação ambientalmente adequada. Pneu abandonado acumula água e vira criadouro de mosquitos; bateria contém chumbo e ácido. A queima a céu aberto é proibida.",
+    "base": "Lei nº 12.305/2010, art. 33, II e III, e §§ 4º a 6º, e art. 47",
+    "placa": null,
+    "dificuldade": 2
+  },
+  {
+    "id": "mei-025",
+    "modulo": "meio-ambiente",
+    "tema": "poluicao-e-emissoes",
+    "enunciado": "Qual gás emitido na queima de combustíveis pelos veículos é o principal associado ao aquecimento global?",
+    "alternativas": [
+      "O ozônio (O3).",
+      "O dióxido de enxofre (SO2).",
+      "O dióxido de carbono (CO2).",
+      "O monóxido de carbono (CO)."
+    ],
+    "correta": 2,
+    "explicacao": "O dióxido de carbono (CO2), ou gás carbônico, é produzido em toda queima de combustível e é o principal gás do efeito estufa ligado ao aquecimento global. O monóxido de carbono (CO) é outro gás: é o mais perigoso para quem o respira, por ser tóxico. Gastar menos combustível é a forma direta de emitir menos CO2.",
+    "base": "Portaria Senatran nº 923/2025 (poluição atmosférica; redução de emissões)",
+    "placa": null,
+    "dificuldade": 2
+  },
+  {
+    "id": "mei-026",
+    "modulo": "meio-ambiente",
+    "tema": "conducao-economica",
+    "enunciado": "Você vai esperar alguém por vários minutos, com o carro estacionado. O que é melhor para o bolso e para o meio ambiente?",
+    "alternativas": [
+      "Acelerar de vez em quando, para o motor não esfriar.",
+      "Deixar o motor em marcha lenta, que não gasta.",
+      "Desligar o motor.",
+      "Manter o motor ligado, com o ar-condicionado no máximo."
+    ],
+    "correta": 2,
+    "explicacao": "Motor ligado com o veículo parado consome combustível e emite poluentes sem levar ninguém a lugar nenhum. Em esperas mais longas, desligue. Acelerar com o carro parado só aumenta o gasto e o ruído.",
+    "base": "Portaria Senatran nº 923/2025 (condução econômica; redução de emissões)",
+    "placa": null,
+    "dificuldade": 1
+  },
+  {
+    "id": "mei-027",
+    "modulo": "meio-ambiente",
+    "tema": "conducao-economica",
+    "enunciado": "Qual destes hábitos aumenta o consumo de combustível sem necessidade?",
+    "alternativas": [
+      "Rodar com o porta-malas cheio de objetos pesados sem uso.",
+      "Calibrar os pneus com a pressão indicada no manual do veículo.",
+      "Tirar o pé do acelerador com antecedência ao ver o semáforo fechar.",
+      "Trocar o filtro de ar do motor no prazo recomendado pelo fabricante."
+    ],
+    "correta": 0,
+    "explicacao": "Quanto mais peso o veículo carrega, mais energia o motor gasta para movê-lo. Objetos esquecidos no porta-malas e bagageiros de teto vazios, que aumentam a resistência do ar, elevam o consumo. As outras três atitudes fazem o contrário: ajudam a gastar menos.",
+    "base": "Portaria Senatran nº 923/2025 (condução econômica; boas práticas ambientais)",
+    "placa": null,
+    "dificuldade": 1
+  },
+  {
+    "id": "mei-028",
+    "modulo": "meio-ambiente",
+    "tema": "conducao-economica",
+    "enunciado": "Em rodovia, o que acontece com o consumo de combustível quando o condutor mantém uma velocidade muito alta?",
+    "alternativas": [
+      "Aumenta, porque a resistência do ar cresce muito com a velocidade.",
+      "Não muda, pois o consumo depende apenas da marcha engatada.",
+      "Diminui, porque a viagem dura menos e o motor fica menos tempo ligado.",
+      "Diminui, porque em alta velocidade o motor trabalha mais solto."
+    ],
+    "correta": 0,
+    "explicacao": "A força que o ar faz contra o veículo cresce rapidamente com a velocidade, e o motor precisa de mais combustível para vencê-la. Rodar em velocidade moderada e constante, dentro do limite, gasta menos, polui menos e ainda dá mais tempo para reagir a um imprevisto.",
+    "base": "Portaria Senatran nº 923/2025 (condução econômica; velocidade inteligente como escolha consciente); CTB, art. 43",
+    "placa": null,
+    "dificuldade": 2
+  },
+  {
+    "id": "mei-029",
+    "modulo": "meio-ambiente",
+    "tema": "conducao-economica",
+    "enunciado": "Para gastar menos combustível ao rodar em velocidade constante, como o condutor deve usar o câmbio?",
+    "alternativas": [
+      "Usar a terceira marcha em qualquer velocidade ou tipo de via.",
+      "Manter sempre uma marcha baixa, com o motor em alta rotação.",
+      "Alternar entre a marcha engatada e o ponto morto.",
+      "Usar a marcha mais alta que o motor aceitar sem trepidar."
+    ],
+    "correta": 3,
+    "explicacao": "Motor em rotação alta consome mais. Em velocidade constante, a marcha mais alta possível, sem que o motor trepide ou perca força, mantém a rotação baixa e o consumo menor. Em subidas e retomadas, reduza a marcha para não forçar o motor. O ponto morto com o veículo em movimento é inseguro e, em declive, é infração.",
+    "base": "Portaria Senatran nº 923/2025 (condução econômica); CTB, art. 231, IX",
+    "placa": null,
+    "dificuldade": 2
+  },
+  {
+    "id": "mei-030",
+    "modulo": "meio-ambiente",
+    "tema": "conducao-economica",
+    "enunciado": "Como o planejamento dos deslocamentos ajuda a reduzir o consumo de combustível e as emissões?",
+    "alternativas": [
+      "Permite reunir tarefas em uma só saída e evitar rotas congestionadas.",
+      "Ajuda porque permite rodar mais tempo em marcha lenta, que é a condição mais econômica.",
+      "Ajuda só em viagens longas; nos trajetos dentro da cidade não faz nenhuma diferença.",
+      "Não ajuda: o consumo depende somente do modelo e da potência do motor do veículo."
+    ],
+    "correta": 0,
+    "explicacao": "Planejar o trajeto evita voltas desnecessárias, congestionamentos e saídas repetidas para resolver o que caberia em uma só viagem. O conteúdo oficial inclui o planejamento de trajetos entre as práticas de mobilidade consciente. Marcha lenta em congestionamento é gasto de combustível sem deslocamento.",
+    "base": "Portaria Senatran nº 923/2025 (mobilidade consciente: planejamento de trajetos)",
+    "placa": null,
+    "dificuldade": 1
+  },
+  {
+    "id": "mei-031",
+    "modulo": "meio-ambiente",
+    "tema": "conducao-economica",
+    "enunciado": "Para um trajeto de poucos quarteirões, qual é a escolha mais sustentável?",
+    "alternativas": [
+      "Ir de carro, acelerando forte para aquecer o motor.",
+      "Ir a pé ou de bicicleta.",
+      "Ir de carro, pois o motor frio polui menos.",
+      "Ir de carro com os vidros abertos, sem ar-condicionado."
+    ],
+    "correta": 1,
+    "explicacao": "Nos primeiros minutos de funcionamento, com o motor ainda frio, o veículo consome e polui mais. Em trajetos muito curtos ele roda o tempo todo nessa condição. Caminhar ou pedalar não emite nada e faz bem à saúde. O conteúdo oficial trata das alternativas sustentáveis de mobilidade.",
+    "base": "Portaria Senatran nº 923/2025 (alternativas sustentáveis de mobilidade)",
+    "placa": null,
+    "dificuldade": 1
+  },
+  {
+    "id": "mei-032",
+    "modulo": "meio-ambiente",
+    "tema": "conducao-economica",
+    "enunciado": "Do ponto de vista ambiental, qual é a vantagem do transporte coletivo e da carona solidária?",
+    "alternativas": [
+      "Menos veículos para levar o mesmo número de pessoas.",
+      "Nenhuma, pois um ônibus sempre polui mais do que um automóvel.",
+      "A dispensa do uso do cinto de segurança pelos passageiros.",
+      "Apenas a economia com o pagamento de estacionamento."
+    ],
+    "correta": 0,
+    "explicacao": "Um ônibus cheio ou um carro com quatro pessoas substitui vários veículos com um só ocupante. Com menos veículos nas ruas, caem o consumo de combustível, as emissões por pessoa transportada e os congestionamentos. É uma das alternativas sustentáveis de mobilidade do conteúdo oficial.",
+    "base": "Portaria Senatran nº 923/2025 (alternativas sustentáveis de mobilidade)",
+    "placa": null,
+    "dificuldade": 2
+  },
+  {
+    "id": "mei-033",
+    "modulo": "meio-ambiente",
+    "tema": "conducao-economica",
+    "enunciado": "Qual destes problemas de manutenção aumenta o consumo de combustível e a emissão de poluentes?",
+    "alternativas": [
+      "Filtro de ar sujo e velas desgastadas.",
+      "Lâmpada da luz de placa queimada.",
+      "Encosto de cabeça mal regulado.",
+      "Palhetas do limpador de para-brisa ressecadas e riscando o vidro."
+    ],
+    "correta": 0,
+    "explicacao": "Filtro de ar entupido e velas gastas prejudicam a queima do combustível: o motor rende menos, gasta mais e emite mais poluentes. Os outros itens também precisam de reparo, por segurança, mas não alteram o consumo. Manter o motor regulado reduz custos e emissões.",
+    "base": "Portaria Senatran nº 923/2025 (manutenção preventiva: redução de custos e emissões)",
+    "placa": null,
+    "dificuldade": 2
+  },
+  {
+    "id": "mei-034",
+    "modulo": "meio-ambiente",
+    "tema": "conducao-economica",
+    "enunciado": "O uso do ar-condicionado influencia o consumo de combustível?",
+    "alternativas": [
+      "Sim: ele reduz o consumo, porque ajuda a resfriar o motor.",
+      "Não, desde que os vidros fiquem abertos ao mesmo tempo.",
+      "Não: o ar-condicionado funciona apenas com a energia da bateria.",
+      "Sim: ele exige mais do motor, por isso convém usá-lo com moderação."
+    ],
+    "correta": 3,
+    "explicacao": "Nos veículos a combustão, o compressor do ar-condicionado é movido pelo motor, que gasta mais combustível para mantê-lo funcionando. Usar o equipamento com moderação e em temperatura confortável, sem exagero, reduz esse gasto. Ligar o ar com os vidros abertos só desperdiça energia.",
+    "base": "Portaria Senatran nº 923/2025 (condução econômica; boas práticas ambientais)",
+    "placa": null,
+    "dificuldade": 2
+  },
+  {
+    "id": "mei-035",
+    "modulo": "meio-ambiente",
+    "tema": "conducao-economica",
+    "enunciado": "Qual é a principal vantagem ambiental do veículo totalmente elétrico em relação ao veículo a combustão, durante o uso?",
+    "alternativas": [
+      "Não precisa de pneus calibrados nem de alinhamento.",
+      "Dispensa qualquer tipo de manutenção preventiva.",
+      "Não emite gases pelo escapamento e faz menos ruído.",
+      "Pode circular pelas ciclovias e pelas calçadas."
+    ],
+    "correta": 2,
+    "explicacao": "O veículo elétrico não queima combustível enquanto roda: não solta gases pelo escapamento e é mais silencioso. Ele continua sendo um veículo automotor, sujeito às mesmas regras de circulação, e precisa de manutenção de pneus, freios e suspensão. O conteúdo oficial inclui as tecnologias limpas na mobilidade consciente.",
+    "base": "Portaria Senatran nº 923/2025 (mobilidade consciente: tecnologias limpas)",
+    "placa": null,
+    "dificuldade": 1
+  },
+  {
+    "id": "mei-036",
+    "modulo": "meio-ambiente",
+    "tema": "manutencao-preventiva",
+    "enunciado": "O que caracteriza a manutenção preventiva de um veículo?",
+    "alternativas": [
+      "Lavar e encerar o veículo toda semana, para conservar a pintura e os vidros.",
+      "Consertar o veículo somente depois que alguma peça quebra ou para de funcionar.",
+      "Trocar as peças originais por outras mais baratas, sempre que houver oferta.",
+      "Revisar e trocar componentes nos prazos, antes que apresentem defeito."
+    ],
+    "correta": 3,
+    "explicacao": "Manutenção preventiva é agir antes da falha: seguir o plano de revisões do manual e verificar regularmente pneus, freios, luzes, fluidos e suspensão. Consertar só depois da quebra é manutenção corretiva, que costuma sair mais cara e pode deixar o veículo parado na via ou causar um sinistro.",
+    "base": "Portaria Senatran nº 923/2025 (manutenção preventiva e segurança veicular); CTB, art. 27",
+    "placa": null,
+    "dificuldade": 1
+  },
+  {
+    "id": "mei-037",
+    "modulo": "meio-ambiente",
+    "tema": "manutencao-preventiva",
+    "enunciado": "Para que servem os indicadores de desgaste (TWI), pequenas saliências no fundo dos sulcos do pneu?",
+    "alternativas": [
+      "Para indicar a pressão correta de calibragem de cada pneu.",
+      "Para aumentar a aderência do pneu em pista molhada.",
+      "Para registrar a data em que o pneu foi fabricado.",
+      "Para mostrar que o pneu chegou ao limite de desgaste."
+    ],
+    "correta": 3,
+    "explicacao": "Todo pneu deve ter indicadores de desgaste no fundo do desenho da banda de rodagem. Quando a borracha se gasta até ficar no nível dessas saliências, o pneu atingiu o limite e não pode mais circular. A regulamentação diz que a profundidade remanescente é constatada visualmente por meio desses indicadores.",
+    "base": "Resolução Contran nº 913/2022, art. 3º, a, e art. 4º, caput e § 1º",
+    "placa": null,
+    "dificuldade": 2
+  },
+  {
+    "id": "mei-038",
+    "modulo": "meio-ambiente",
+    "tema": "manutencao-preventiva",
+    "enunciado": "O que a regulamentação exige dos dois pneus montados em um mesmo eixo do veículo?",
+    "alternativas": [
+      "Nada: cada roda pode usar o pneu que estiver disponível no momento da troca.",
+      "Que sejam de construção idêntica, mesmo tamanho e mesma carga.",
+      "Que sejam de marcas diferentes, para que o desgaste de um compense o do outro.",
+      "Que o pneu do lado direito seja sempre mais novo do que o do lado esquerdo."
+    ],
+    "correta": 1,
+    "explicacao": "Quando no mesmo eixo e simetricamente montados, os pneus devem ser de idêntica construção, mesmo tamanho e mesma carga, em aros de dimensões iguais. Pneus diferentes no mesmo eixo fazem o veículo puxar para um lado e frear de forma desigual. A exceção é o uso do estepe, em caso de emergência.",
+    "base": "Resolução Contran nº 913/2022, art. 4º, § 2º",
+    "placa": null,
+    "dificuldade": 3
+  },
+  {
+    "id": "mei-039",
+    "modulo": "meio-ambiente",
+    "tema": "manutencao-preventiva",
+    "enunciado": "O pedal do freio está mais baixo e mais mole do que o normal, e a luz de freio do painel acendeu. O que fazer?",
+    "alternativas": [
+      "Levar o veículo para verificação imediata do sistema de freios.",
+      "Completar o reservatório do fluido com água, até a próxima revisão.",
+      "Continuar usando o carro e bombear o pedal antes de cada parada.",
+      "Usar apenas o freio de estacionamento durante alguns dias."
+    ],
+    "correta": 0,
+    "explicacao": "Pedal baixo ou esponjoso e luz de advertência acesa indicam problema no sistema, como nível baixo de fluido, vazamento ou pastilhas gastas. Freio é item de segurança: não se adia. Água no lugar do fluido compromete a frenagem. Conduzir veículo em mau estado de conservação, comprometendo a segurança, é infração grave.",
+    "base": "Portaria Senatran nº 923/2025 (manutenção preventiva e segurança veicular); CTB, art. 230, XVIII",
+    "placa": null,
+    "dificuldade": 2
+  },
+  {
+    "id": "mei-040",
+    "modulo": "meio-ambiente",
+    "tema": "manutencao-preventiva",
+    "enunciado": "O volante vibra em determinadas velocidades e o carro puxa para um lado em linha reta. Esses sintomas indicam necessidade de:",
+    "alternativas": [
+      "troca do óleo e do filtro de óleo do motor.",
+      "balanceamento e alinhamento.",
+      "regulagem da altura do facho dos faróis.",
+      "troca das palhetas do limpador de para-brisa."
+    ],
+    "correta": 1,
+    "explicacao": "Vibração no volante costuma indicar rodas desbalanceadas; carro puxando para um lado e pneus gastos de forma irregular indicam direção desalinhada. Os dois problemas pioram a estabilidade, aumentam o consumo e encurtam a vida dos pneus. A verificação deve ser feita nas revisões e depois de impactos fortes em buracos.",
+    "base": "Portaria Senatran nº 923/2025 (manutenção preventiva e segurança veicular); CTB, art. 27",
+    "placa": null,
+    "dificuldade": 2
+  },
+  {
+    "id": "mei-041",
+    "modulo": "meio-ambiente",
+    "tema": "manutencao-preventiva",
+    "enunciado": "Por que amortecedores gastos comprometem a segurança do veículo?",
+    "alternativas": [
+      "Porque impedem o funcionamento das luzes de freio.",
+      "Porque pioram a estabilidade e aumentam a distância de frenagem.",
+      "Porque aumentam sozinhos a pressão interna dos pneus.",
+      "Porque fazem o motor esquentar além da temperatura normal."
+    ],
+    "correta": 1,
+    "explicacao": "Os amortecedores mantêm os pneus em contato com o solo. Gastos, deixam o carro balançando, com menos aderência em curvas e em pisos irregulares, e a frenagem fica mais longa. O desgaste é gradual e o condutor se acostuma sem perceber, por isso a verificação periódica é importante.",
+    "base": "Portaria Senatran nº 923/2025 (manutenção preventiva e segurança veicular); CTB, art. 230, XVIII",
+    "placa": null,
+    "dificuldade": 2
+  },
+  {
+    "id": "mei-042",
+    "modulo": "meio-ambiente",
+    "tema": "manutencao-preventiva",
+    "enunciado": "Um veículo circula com pneus carecas e freios em más condições, comprometendo a segurança. Para o CTB, conduzir veículo em mau estado de conservação é:",
+    "alternativas": [
+      "infração média, sem nenhuma medida administrativa.",
+      "infração grave, com retenção do veículo para regularização.",
+      "assunto do proprietário, que a fiscalização não pode avaliar.",
+      "infração leve, punida somente com advertência por escrito."
+    ],
+    "correta": 1,
+    "explicacao": "Conduzir o veículo em mau estado de conservação, comprometendo a segurança, ou reprovado na inspeção de segurança e de emissão de poluentes e ruído, é infração grave, com multa e retenção do veículo para regularização. A manutenção em dia é obrigação de quem põe o veículo na rua.",
+    "base": "CTB, art. 230, XVIII",
+    "placa": null,
+    "dificuldade": 2
+  },
+  {
+    "id": "mei-043",
+    "modulo": "meio-ambiente",
+    "tema": "manutencao-preventiva",
+    "enunciado": "Por que faróis desregulados, com o facho apontando para cima, são um problema?",
+    "alternativas": [
+      "Porque só atrapalham o próprio condutor, e não os demais.",
+      "Porque descarregam a bateria em poucos minutos de uso.",
+      "Porque ofuscam os outros condutores e iluminam mal a pista.",
+      "Porque aumentam muito o consumo de combustível."
+    ],
+    "correta": 2,
+    "explicacao": "O farol desregulado joga a luz nos olhos de quem vem em sentido contrário e deixa de iluminar o trecho de pista que deveria. Transitar com o farol desregulado, perturbando a visão de outro condutor, é infração grave, com retenção do veículo para regularização. A regulagem deve ser conferida nas revisões e depois da troca de lâmpadas.",
+    "base": "CTB, art. 223",
+    "placa": null,
+    "dificuldade": 2
+  },
+  {
+    "id": "mei-044",
+    "modulo": "meio-ambiente",
+    "tema": "manutencao-preventiva",
+    "enunciado": "Manchas de óleo que aparecem no chão da garagem, embaixo do motor, devem ser tratadas como:",
+    "alternativas": [
+      "algo normal em qualquer veículo com mais de um ano.",
+      "sinal de vazamento, que precisa ser reparado.",
+      "problema só de aparência, sem efeito no veículo.",
+      "sinal de excesso de óleo, que dispensa providências."
+    ],
+    "correta": 1,
+    "explicacao": "Mancha no chão indica vazamento de óleo ou de outro fluido. Além do risco de danificar o motor ou os freios, o que vaza na garagem também vaza na rua: derramar lubrificante na via é infração gravíssima, deixa a pista escorregadia e contamina o solo e a água.",
+    "base": "Portaria Senatran nº 923/2025 (manutenção preventiva: prevenção de riscos); CTB, art. 231, II, b",
+    "placa": null,
+    "dificuldade": 1
+  },
+  {
+    "id": "mei-045",
+    "modulo": "meio-ambiente",
+    "tema": "manutencao-preventiva",
+    "enunciado": "Como conferir corretamente o nível do óleo do motor pela vareta?",
+    "alternativas": [
+      "Em uma ladeira, logo depois de desligar o motor, com a frente do veículo voltada para baixo.",
+      "Em piso plano, com o motor desligado, vendo se o nível está entre o mínimo e o máximo.",
+      "Sem olhar as marcas: o certo é completar sempre acima do máximo, para ter uma margem de segurança.",
+      "Com o motor ligado e acelerado, para o óleo circular e marcar o nível real na ponta da vareta."
+    ],
+    "correta": 1,
+    "explicacao": "A medição é feita em piso plano, com o motor desligado, depois de alguns minutos para o óleo descer ao cárter, seguindo o manual do veículo. O nível deve ficar entre as marcas de mínimo e de máximo: óleo de menos prejudica a lubrificação, e óleo demais também faz mal ao motor. A troca segue o prazo indicado pelo fabricante.",
+    "base": "Portaria Senatran nº 923/2025 (manutenção preventiva: conservação do veículo); CTB, art. 27",
+    "placa": null,
+    "dificuldade": 2
+  },
+  {
+    "id": "mei-046",
+    "modulo": "meio-ambiente",
+    "tema": "equipamentos-obrigatorios",
+    "enunciado": "Em que vias o uso do cinto de segurança é obrigatório?",
+    "alternativas": [
+      "Em todas as vias, mas só para quem viaja nos bancos dianteiros.",
+      "Apenas nos trechos em que a velocidade permitida passa de 40 km/h.",
+      "Em todas as vias do território nacional, para condutor e passageiros.",
+      "Apenas nas rodovias e nas vias de trânsito rápido, para todos os ocupantes."
+    ],
+    "correta": 2,
+    "explicacao": "O uso do cinto é obrigatório para condutor e passageiros em todas as vias do território nacional, na cidade ou na estrada, em qualquer banco e em qualquer velocidade. Deixar de usá-lo é infração grave, com retenção do veículo até que o infrator coloque o cinto.",
+    "base": "CTB, arts. 65 e 167",
+    "placa": null,
+    "dificuldade": 1
+  },
+  {
+    "id": "mei-047",
+    "modulo": "meio-ambiente",
+    "tema": "equipamentos-obrigatorios",
+    "enunciado": "Qual é a forma correta de usar o cinto de segurança de três pontos?",
+    "alternativas": [
+      "Faixa diagonal por baixo do braço, para que ela não encoste no pescoço nem incomode.",
+      "Faixa diagonal sobre o ombro e o peito e faixa inferior sobre o quadril.",
+      "Faixa diagonal atrás das costas, usando só a parte inferior do cinto.",
+      "Faixa inferior sobre a barriga, com alguma folga para facilitar a respiração."
+    ],
+    "correta": 1,
+    "explicacao": "O cinto protege quando se apoia nas partes fortes do corpo: o ombro, o peito e os ossos do quadril. Passado por baixo do braço, atrás das costas ou sobre a barriga, ele pode causar lesões graves em uma colisão. Deve ficar ajustado, sem folgas e sem estar torcido. O cinto é equipamento obrigatório do veículo.",
+    "base": "CTB, art. 65 e art. 105, I; Portaria Senatran nº 923/2025 (prevenção de riscos)",
+    "placa": null,
+    "dificuldade": 2
+  },
+  {
+    "id": "mei-048",
+    "modulo": "meio-ambiente",
+    "tema": "equipamentos-obrigatorios",
+    "enunciado": "Sobre o air bag frontal, incluído entre os equipamentos obrigatórios pelo CTB, é correto afirmar que ele:",
+    "alternativas": [
+      "deve ser desligado pelo condutor em rodovias.",
+      "dispensa o uso do cinto nos bancos dianteiros.",
+      "complementa o cinto, sem substituí-lo.",
+      "só funciona se o cinto estiver desafivelado."
+    ],
+    "correta": 2,
+    "explicacao": "O CTB chama o air bag de equipamento suplementar de retenção: ele complementa o cinto. Sem o cinto, o ocupante é lançado contra a bolsa enquanto ela ainda infla, o que pode causar lesões graves. Os dois equipamentos foram projetados para trabalhar juntos.",
+    "base": "CTB, art. 105, I e VII",
+    "placa": null,
+    "dificuldade": 2
+  },
+  {
+    "id": "mei-049",
+    "modulo": "meio-ambiente",
+    "tema": "equipamentos-obrigatorios",
+    "enunciado": "O dispositivo de sinalização refletora de emergência, conhecido como triângulo, é:",
+    "alternativas": [
+      "equipamento exigido somente de caminhões e ônibus, por causa do tamanho desses veículos.",
+      "dispensado nos automóveis que têm pisca-alerta, pois os dois equipamentos têm a mesma função.",
+      "item opcional, exigido apenas de quem viaja por rodovias federais ou estaduais de pista simples.",
+      "equipamento obrigatório dos automóveis, usado quando o veículo fica imobilizado na via."
+    ],
+    "correta": 3,
+    "explicacao": "O dispositivo de sinalização luminosa ou refletora de emergência, independente do sistema de iluminação do veículo, está na lista de equipamentos obrigatórios dos veículos automotores. Ele serve para a sinalização de advertência que o CTB exige sempre que o veículo fica imobilizado no leito viário em emergência. O pisca-alerta ajuda, mas não o substitui.",
+    "base": "Resolução Contran nº 912/2022, art. 2º, I; CTB, art. 46",
+    "placa": null,
+    "dificuldade": 2
+  },
+  {
+    "id": "mei-050",
+    "modulo": "meio-ambiente",
+    "tema": "equipamentos-obrigatorios",
+    "enunciado": "Em uma fiscalização, constata-se que um automóvel cujo projeto prevê estepe circula sem a roda sobressalente e sem o macaco. Qual é a consequência prevista no CTB?",
+    "alternativas": [
+      "Infração grave, com retenção do veículo.",
+      "Infração gravíssima, com suspensão do direito de dirigir.",
+      "Nenhuma, pois o estepe e o macaco são itens opcionais.",
+      "Infração leve, punida apenas com advertência por escrito."
+    ],
+    "correta": 0,
+    "explicacao": "Roda sobressalente, macaco e chave de roda fazem parte dos equipamentos obrigatórios. Conduzir o veículo sem equipamento obrigatório, ou com ele ineficiente ou inoperante, é infração grave, com retenção para regularização. A regulamentação dispensa esses itens em alguns casos, como o dos veículos com pneus capazes de rodar vazios ou com sistema de reparo de emergência.",
+    "base": "CTB, art. 230, IX; Resolução Contran nº 912/2022, arts. 2º e 3º",
+    "placa": null,
+    "dificuldade": 3
+  },
+  {
+    "id": "mei-051",
+    "modulo": "meio-ambiente",
+    "tema": "equipamentos-obrigatorios",
+    "enunciado": "Segundo o CTB, quais são os equipamentos obrigatórios das bicicletas?",
+    "alternativas": [
+      "Buzina elétrica, velocímetro e extintor de incêndio.",
+      "Luz de freio, setas dianteiras e cinto de segurança.",
+      "Campainha, sinalização noturna e espelho retrovisor do lado esquerdo.",
+      "Capacete, farol de LED e placa de identificação traseira."
+    ],
+    "correta": 2,
+    "explicacao": "Para as bicicletas, o CTB exige a campainha, a sinalização noturna dianteira, traseira, lateral e nos pedais, e o espelho retrovisor do lado esquerdo. O capacete é recomendável para a segurança do ciclista, mas não aparece nessa lista.",
+    "base": "CTB, art. 105, VI",
+    "placa": null,
+    "dificuldade": 2
+  },
+  {
+    "id": "mei-052",
+    "modulo": "meio-ambiente",
+    "tema": "equipamentos-obrigatorios",
+    "enunciado": "Para circular de motocicleta, o que o CTB exige quanto ao capacete?",
+    "alternativas": [
+      "Capacete somente nas rodovias, ficando opcional nas ruas e avenidas da cidade.",
+      "Capacete com viseira ou óculos para o condutor, e capacete para o passageiro.",
+      "Capacete somente para o condutor, ficando opcional para quem vai na garupa.",
+      "Capacete de qualquer tipo, incluídos os de ciclismo e os de uso em obras."
+    ],
+    "correta": 1,
+    "explicacao": "Condutores de motocicletas, motonetas e ciclomotores só podem circular com capacete de segurança, com viseira ou óculos protetores, e os passageiros também devem usar capacete. Conduzir sem capacete, ou levar passageiro sem ele, é infração gravíssima, com suspensão do direito de dirigir. Usar o capacete sem viseira ou óculos de proteção é infração média.",
+    "base": "CTB, art. 54, I, art. 55, I, e art. 244, I, II e X",
+    "placa": null,
+    "dificuldade": 1
+  },
+  {
+    "id": "mei-053",
+    "modulo": "meio-ambiente",
+    "tema": "equipamentos-obrigatorios",
+    "enunciado": "A luz de rodagem diurna (DRL), incluída entre os equipamentos obrigatórios pelo CTB, serve para:",
+    "alternativas": [
+      "iluminar a pista à noite, no lugar do farol baixo do veículo.",
+      "avisar os demais condutores de que o veículo está em marcha à ré.",
+      "tornar o veículo mais visível durante o dia.",
+      "substituir as luzes indicadoras de direção nas mudanças de faixa."
+    ],
+    "correta": 2,
+    "explicacao": "A luz de rodagem diurna acende com o veículo em funcionamento e serve para que ele seja visto de dia. Não ilumina a pista: à noite, em túneis e sob chuva, neblina ou cerração, o farol baixo continua obrigatório. Os veículos que não têm essa luz devem acender os faróis, mesmo de dia, nas rodovias de pista simples fora dos perímetros urbanos.",
+    "base": "CTB, art. 105, VIII, e art. 40, I e § 2º",
+    "placa": null,
+    "dificuldade": 2
+  },
+  {
+    "id": "mei-054",
+    "modulo": "meio-ambiente",
+    "tema": "equipamentos-obrigatorios",
+    "enunciado": "Conduzir o veículo com o sistema de iluminação e de sinalização alterado, por exemplo com as lanternas traseiras escurecidas a ponto de reduzir a luz de freio, é:",
+    "alternativas": [
+      "permitido, desde que as lâmpadas não estejam queimadas.",
+      "infração grave, com retenção do veículo para regularização.",
+      "permitido durante o dia e proibido apenas durante a noite.",
+      "infração leve, punida somente com advertência por escrito."
+    ],
+    "correta": 1,
+    "explicacao": "Conduzir o veículo com o equipamento do sistema de iluminação e de sinalização alterado é infração grave, com retenção para regularização. As luzes têm cor, intensidade e posição definidas para que todos entendam o que o veículo vai fazer. Uma luz de freio escurecida atrasa a reação de quem vem atrás.",
+    "base": "CTB, art. 230, XIII",
+    "placa": null,
+    "dificuldade": 2
+  },
+  {
+    "id": "mei-055",
+    "modulo": "meio-ambiente",
+    "tema": "equipamentos-obrigatorios",
+    "enunciado": "Qual destes conjuntos reúne itens que fazem parte dos equipamentos obrigatórios dos automóveis, segundo a regulamentação do Contran?",
+    "alternativas": [
+      "Retrovisores, limpador de para-brisa, velocímetro e buzina.",
+      "Central multimídia, câmera de ré e ar-condicionado digital.",
+      "Rádio com conexão sem fio, sensor de estacionamento e teto solar.",
+      "Engate para reboque, bagageiro de teto e protetor de cárter."
+    ],
+    "correta": 0,
+    "explicacao": "A lista de equipamentos obrigatórios dos veículos automotores inclui, entre outros, espelhos retrovisores, limpador de para-brisa, para-sol para o condutor, velocímetro, buzina, cinto de segurança e o dispositivo de sinalização de emergência. Antes de sair, o condutor deve verificar se eles existem e funcionam. Itens de conforto não são obrigatórios.",
+    "base": "Resolução Contran nº 912/2022, art. 2º, I; CTB, arts. 27 e 105",
+    "placa": null,
+    "dificuldade": 1
+  },
+  {
+    "id": "mei-056",
+    "modulo": "meio-ambiente",
+    "tema": "cidadania-e-convivio",
+    "enunciado": "Para o CTB, o que é trânsito?",
+    "alternativas": [
+      "O congestionamento que se forma nas vias urbanas nos horários de maior movimento de veículos.",
+      "Apenas o deslocamento de veículos automotores licenciados pelas ruas, avenidas e rodovias pavimentadas.",
+      "A circulação de veículos e de cargas, sem incluir as pessoas a pé nem os animais conduzidos.",
+      "A utilização das vias por pessoas, veículos e animais, para circulação, parada e estacionamento."
+    ],
+    "correta": 3,
+    "explicacao": "Considera-se trânsito a utilização das vias por pessoas, veículos e animais, isolados ou em grupos, conduzidos ou não, para fins de circulação, parada, estacionamento e operação de carga ou descarga. O pedestre e o ciclista fazem parte do trânsito tanto quanto os veículos motorizados.",
+    "base": "CTB, art. 1º, § 1º",
+    "placa": null,
+    "dificuldade": 1
+  },
+  {
+    "id": "mei-057",
+    "modulo": "meio-ambiente",
+    "tema": "cidadania-e-convivio",
+    "enunciado": "Segundo o CTB, a que os órgãos e entidades de trânsito devem dar prioridade em suas ações?",
+    "alternativas": [
+      "À defesa da vida, incluídos a saúde e o meio ambiente.",
+      "À fluidez do trânsito de automóveis nas vias de maior movimento.",
+      "À arrecadação de recursos por meio da aplicação de multas.",
+      "À redução do tempo de viagem no transporte de cargas."
+    ],
+    "correta": 0,
+    "explicacao": "Os órgãos e entidades do Sistema Nacional de Trânsito darão prioridade em suas ações à defesa da vida, nela incluída a preservação da saúde e do meio ambiente. A fluidez importa, mas vem depois da segurança. O mesmo valor orienta a conduta de cada pessoa que usa a via.",
+    "base": "CTB, art. 1º, § 5º",
+    "placa": null,
+    "dificuldade": 2
+  },
+  {
+    "id": "mei-058",
+    "modulo": "meio-ambiente",
+    "tema": "cidadania-e-convivio",
+    "enunciado": "Um cidadão sofre um dano por causa de erro na manutenção de um serviço de trânsito a cargo de um órgão público. O que diz o CTB?",
+    "alternativas": [
+      "O cidadão não tem direito a reparação, pois circular é risco de cada um.",
+      "O órgão só responde se ficar provada a má-fé de um servidor.",
+      "O órgão responde objetivamente pelo dano, no âmbito de sua competência.",
+      "A responsabilidade é sempre do condutor que estava mais próximo."
+    ],
+    "correta": 2,
+    "explicacao": "Os órgãos e entidades do Sistema Nacional de Trânsito respondem objetivamente, no âmbito de suas competências, por danos causados aos cidadãos em virtude de ação, omissão ou erro na execução e manutenção de programas, projetos e serviços que garantam o direito ao trânsito seguro. Responder objetivamente significa que não é preciso provar a culpa de um agente.",
+    "base": "CTB, art. 1º, § 3º",
+    "placa": null,
+    "dificuldade": 3
+  },
+  {
+    "id": "mei-059",
+    "modulo": "meio-ambiente",
+    "tema": "cidadania-e-convivio",
+    "enunciado": "Os moradores de um bairro querem pedir uma faixa de pedestres em frente a uma escola. O que o CTB garante?",
+    "alternativas": [
+      "Qualquer cidadão pode pedir a sinalização por escrito, e o órgão deve responder por escrito.",
+      "O órgão de trânsito pode arquivar o pedido sem analisar e sem dar retorno a quem pediu.",
+      "Somente vereadores e deputados podem encaminhar pedidos de sinalização aos órgãos de trânsito.",
+      "O pedido só é aceito com abaixo-assinado de todos os moradores da rua onde fica a escola."
+    ],
+    "correta": 0,
+    "explicacao": "Todo cidadão ou entidade civil tem o direito de solicitar, por escrito, aos órgãos do Sistema Nacional de Trânsito, sinalização, fiscalização e implantação de equipamentos de segurança, e de sugerir alterações em normas. Os órgãos têm o dever de analisar as solicitações e responder por escrito, dizendo se o pedido pode ou não ser atendido.",
+    "base": "CTB, arts. 72 e 73",
+    "placa": null,
+    "dificuldade": 2
+  },
+  {
+    "id": "mei-060",
+    "modulo": "meio-ambiente",
+    "tema": "cidadania-e-convivio",
+    "enunciado": "Segundo o CTB, onde deve ser promovida a educação para o trânsito?",
+    "alternativas": [
+      "Na pré-escola e nas escolas de todos os níveis de ensino.",
+      "Somente nos cursos de formação de novos condutores.",
+      "Somente nos cursos de reciclagem para condutores infratores.",
+      "Somente em campanhas durante a Semana Nacional de Trânsito."
+    ],
+    "correta": 0,
+    "explicacao": "A educação para o trânsito é direito de todos e dever prioritário dos componentes do Sistema Nacional de Trânsito. Ela deve ser promovida na pré-escola e nas escolas de 1º, 2º e 3º graus, com ações coordenadas entre os órgãos de trânsito e de educação. Formar bons condutores começa muito antes da habilitação.",
+    "base": "CTB, arts. 74 e 76",
+    "placa": null,
+    "dificuldade": 2
+  },
+  {
+    "id": "mei-061",
+    "modulo": "meio-ambiente",
+    "tema": "cidadania-e-convivio",
+    "enunciado": "Em que período do ano o CTB manda comemorar a Semana Nacional de Trânsito?",
+    "alternativas": [
+      "De 1º a 7 de janeiro.",
+      "De 18 a 25 de novembro.",
+      "De 18 a 25 de setembro.",
+      "De 1º a 7 de maio."
+    ],
+    "correta": 2,
+    "explicacao": "A Semana Nacional de Trânsito é comemorada todos os anos entre 18 e 25 de setembro. Nesse período se concentram campanhas educativas dos órgãos de trânsito, das escolas e da sociedade. O CTB é de 23 de setembro de 1997, data que cai dentro da semana.",
+    "base": "CTB, art. 326",
+    "placa": null,
+    "dificuldade": 2
+  },
+  {
+    "id": "mei-062",
+    "modulo": "meio-ambiente",
+    "tema": "cidadania-e-convivio",
+    "enunciado": "Segundo o CTB, em que deve ser aplicada a receita arrecadada com as multas de trânsito?",
+    "alternativas": [
+      "Livremente, em qualquer despesa do governo responsável pelo órgão que aplicou a multa.",
+      "Exclusivamente no pagamento de salários e de gratificações dos agentes de trânsito.",
+      "Exclusivamente na construção de novas rodovias e na compra de viaturas policiais.",
+      "Só nas finalidades da lei, como sinalização, fiscalização e educação de trânsito."
+    ],
+    "correta": 3,
+    "explicacao": "A receita das multas deve ser aplicada exclusivamente em sinalização, engenharia de tráfego e de campo, policiamento, fiscalização, renovação de frota circulante, educação de trânsito e custeio do processo de habilitação de condutores de baixa renda. O órgão deve publicar todo ano, na internet, quanto arrecadou e como aplicou.",
+    "base": "CTB, art. 320, caput e § 2º",
+    "placa": null,
+    "dificuldade": 2
+  },
+  {
+    "id": "mei-063",
+    "modulo": "meio-ambiente",
+    "tema": "cidadania-e-convivio",
+    "enunciado": "O CTB prevê infrações também para os pedestres?",
+    "alternativas": [
+      "Não: apenas os condutores e os proprietários de veículos podem ser autuados.",
+      "Sim: andar fora da faixa própria ou da passarela, por exemplo, é infração leve.",
+      "Sim, mas somente quando o pedestre provoca um sinistro de trânsito com vítima.",
+      "Não: no trânsito, o pedestre tem apenas direitos, sem nenhum dever previsto em lei."
+    ],
+    "correta": 1,
+    "explicacao": "O CTB lista condutas proibidas ao pedestre, como permanecer ou andar na pista de rolamento, atravessar dentro das áreas de cruzamento sem sinalização para isso, andar fora da faixa própria ou da passarela e desobedecer à sinalização específica. São infrações leves, com multa de 50% do valor da infração leve. Todos os usuários da via têm direitos e deveres.",
+    "base": "CTB, art. 254",
+    "placa": null,
+    "dificuldade": 2
+  },
+  {
+    "id": "mei-064",
+    "modulo": "meio-ambiente",
+    "tema": "cidadania-e-convivio",
+    "enunciado": "Um condutor é multado por uma conduta que também configura crime de trânsito e que causou danos a outra pessoa. O pagamento da multa encerra a responsabilidade dele?",
+    "alternativas": [
+      "Não quanto ao crime, mas a indenização é cancelada com o pagamento.",
+      "Sim, desde que a multa seja paga dentro do prazo de vencimento.",
+      "Não: a multa não afasta o crime nem o dever de reparar os danos.",
+      "Sim: ninguém pode ser punido mais de uma vez pelo mesmo fato."
+    ],
+    "correta": 2,
+    "explicacao": "São três responsabilidades independentes. A administrativa gera multa, pontos e suspensão. A penal vale para os crimes de trânsito: o CTB diz que a aplicação das suas penalidades não elide as punições por ilícitos penais. A civil é o dever de reparar o dano causado a outra pessoa. Uma não substitui a outra.",
+    "base": "CTB, art. 256, § 1º; Lei nº 10.406/2002 (Código Civil), art. 927",
+    "placa": null,
+    "dificuldade": 3
+  },
+  {
+    "id": "mei-065",
+    "modulo": "meio-ambiente",
+    "tema": "cidadania-e-convivio",
+    "enunciado": "Que dever geral o CTB impõe a todos os usuários das vias, sejam condutores, ciclistas ou pedestres?",
+    "alternativas": [
+      "Circular somente pelo lado esquerdo da via, de frente para os veículos.",
+      "Portar documento de habilitação sempre que estiverem na via pública.",
+      "Dar passagem a qualquer veículo maior ou mais veloz que o seu.",
+      "Abster-se de atos que criem perigo ou obstáculo para o trânsito."
+    ],
+    "correta": 3,
+    "explicacao": "Os usuários das vias terrestres devem abster-se de todo ato que possa constituir perigo ou obstáculo para o trânsito de veículos, de pessoas ou de animais, ou causar danos a propriedades públicas ou privadas, e de obstruir o trânsito ou torná-lo perigoso, atirando, depositando ou abandonando objetos ou substâncias na via. A regra vale para quem dirige, pedala ou anda a pé.",
+    "base": "CTB, art. 26",
+    "placa": null,
+    "dificuldade": 1
   }
 ]
