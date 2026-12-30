@@ -1,17 +1,24 @@
 // npm run e2e: testes de ponta a ponta no navegador (Chrome instalado na máquina, via puppeteer-core).
 // Sobe o servidor local sob o basePath, faz um simulado inteiro e confere nota, revisão,
 // minhas erradas, treino, questão do dia, quiz de placas, progresso, impressão e responsividade.
+// Segurança e privacidade: toda requisição é interceptada e o teste falha se alguma sair da
+// origem do site; entradas maliciosas (URL e localStorage) não podem virar HTML; e uma segunda
+// versão do site, gerada com AdSense e GA4 de teste, prova que nada do Google é pedido antes do
+// consentimento (os endereços do Google são respondidos aqui mesmo, sem sair da máquina).
 // Requer "npm run build" antes. Porta: PORTA (padrão 8102).
-import { mkdtempSync } from 'node:fs';
+import { mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { execFileSync } from 'node:child_process';
 import puppeteer from 'puppeteer-core';
 import { criarServidor } from './servir.mjs';
-import { carregarConfig } from './lib/conteudo.mjs';
+import { carregarConfig, RAIZ } from './lib/conteudo.mjs';
 import { caminhoDoChrome } from './lib/chrome.mjs';
 
 const PORTA = Number(process.env.PORTA || 8102);
-const base = (carregarConfig().basePath || '').replace(/\/$/, '');
+const config = carregarConfig();
+const base = (config.basePath || '').replace(/\/$/, '');
+const ORIGEM = `http://localhost:${PORTA}`;
 const URL_BASE = `http://localhost:${PORTA}${base}`;
 let verificacoes = 0;
 const falhas = [];
@@ -25,8 +32,10 @@ function confere(condicao, descricao) {
 const igual = (obtido, esperado, descricao) => confere(obtido === esperado, `${descricao} (esperado ${JSON.stringify(esperado)}, veio ${JSON.stringify(obtido)})`);
 const etapa = (nome) => console.log(`- ${nome}`);
 
-const servidor = criarServidor();
-await new Promise((ok, erro) => servidor.once('error', erro).listen(PORTA, '127.0.0.1', ok));
+const escutar = (srv) => new Promise((ok, erro) => srv.once('error', erro).listen(PORTA, '127.0.0.1', ok));
+const fechar = (srv) => new Promise((ok) => srv.close(ok));
+let servidor = criarServidor();
+await escutar(servidor);
 const navegador = await puppeteer.launch({
   executablePath: caminhoDoChrome(),
   headless: true,
@@ -43,6 +52,29 @@ try {
   pagina.on('pageerror', (e) => errosConsole.push(`${pagina.url()}: ${e.message}`));
   pagina.on('response', (r) => r.status() >= 400 && respostasRuins.push(`${r.status()} ${r.url()}`));
   pagina.on('requestfailed', (r) => respostasRuins.push(`falhou ${r.url()}`));
+  // Sem animação de rolagem, para os cliques caírem no lugar certo.
+  const MIDIA = [{ name: 'prefers-reduced-motion', value: 'reduce' }];
+  await pagina.emulateMediaFeatures(MIDIA);
+  // Toda requisição passa por aqui. Fora da origem do site: bloqueia e registra (o teste falha).
+  const foraDaOrigem = [];
+  const pedidosGoogle = [];
+  let simularGoogle = false;
+  await pagina.setRequestInterception(true);
+  pagina.on('request', (r) => {
+    const url = r.url();
+    if (url.startsWith(`${ORIGEM}/`)) return r.continue();
+    if (simularGoogle && /^https:\/\/(www\.googletagmanager\.com|pagead2\.googlesyndication\.com)\//.test(url)) {
+      pedidosGoogle.push(url);
+      return r.respond({ status: 200, contentType: 'text/javascript', headers: { 'access-control-allow-origin': '*' }, body: '/* resposta simulada pelo teste */' });
+    }
+    foraDaOrigem.push(url);
+    return r.abort();
+  });
+  const dialogos = [];
+  pagina.on('dialog', async (d) => {
+    dialogos.push(d.message());
+    await d.dismiss();
+  });
   const ir = (caminho) => pagina.goto(`${URL_BASE}${caminho}`, { waitUntil: 'networkidle0' });
   const texto = (seletor) => pagina.$eval(seletor, (e) => e.textContent.trim());
   const existe = async (seletor) => (await pagina.$(seletor)) !== null;
@@ -59,6 +91,8 @@ try {
   confere((await texto('h1')).length > 10, 'início tem título');
   igual(await pagina.$eval('html', (e) => e.lang), 'pt-BR', 'lang da página');
   confere(!(await pagina.$eval('#retomar', (e) => !e.hidden)), 'sem dados guardados, a caixa "continue de onde parou" fica escondida');
+  confere((await pagina.$eval('.rodape', (r) => r.textContent)).includes('Preferências de privacidade'), 'rodapé tem o link permanente de preferências de privacidade');
+  igual(await pagina.$eval('meta[http-equiv="Content-Security-Policy"]', (m) => m.content.includes("script-src 'self';") && !m.content.includes('unsafe') && !m.content.includes('http')), true, 'CSP restritiva na página');
   await pagina.keyboard.press('Tab');
   igual(await pagina.evaluate(() => document.activeElement.className), 'pular', 'primeiro Tab leva ao link de pular para o conteúdo');
   igual((await pagina.goto(`${URL_BASE}/nao-existe/`)).status(), 404, 'endereço inexistente responde 404');
@@ -295,7 +329,8 @@ try {
     await pagina.waitForFunction((n) => document.querySelector('.questao-meta')?.textContent.startsWith(`Placa ${n} de`), {}, i + 1);
     const codigo = await pagina.$eval('.questao', (el) => el.dataset.codigo);
     igual((await pagina.$$('.quiz-opcoes button')).length, 4, 'quiz mostra 4 opções');
-    confere((await pagina.$eval('.quiz-placa img', (img) => img.complete && img.naturalWidth)) > 0, `imagem da placa ${codigo} carregou`);
+    const carregou = await pagina.waitForFunction(() => { const img = document.querySelector('.quiz-placa img'); return img && img.complete && img.naturalWidth > 0; }, { timeout: 5000 }).then(() => true, () => false);
+    confere(carregou, `imagem da placa ${codigo} carregou`);
     const escolha = i === 0 ? await pagina.$$eval('.quiz-opcoes button', (bs, c) => bs.find((b) => b.dataset.codigo !== c).dataset.codigo, codigo) : codigo;
     await pagina.click(`.quiz-opcoes button[data-codigo="${escolha}"]`);
     confere((await texto('.veredito')).includes(i === 0 ? 'Você errou' : 'Você acertou'), `quiz corrige a placa ${i + 1}`);
@@ -363,6 +398,76 @@ try {
   igual(await pagina.$eval('#imprimir', (el) => getComputedStyle(el.closest('.nao-imprimir')).display), 'none', 'na impressão os botões somem');
   await pagina.emulateMediaType('screen');
 
+  // ------------------------------------------------------------ Entradas maliciosas
+  etapa('Entradas maliciosas na URL e no armazenamento');
+  const payload = '<img src=x onerror="window.__xss=1">';
+  const semInjecao = async (descricao) => {
+    const r = await pagina.evaluate(() => ({ xss: window.__xss === 1, injetados: document.querySelectorAll('img[src="x"], script:not([src]):not([type]), [onerror], [onclick], [onload]').length, poluido: {}.poluido }));
+    confere(!r.xss && r.injetados === 0 && r.poluido === undefined, `${descricao} (xss=${r.xss}, injetados=${r.injetados})`);
+  };
+  await ir(`/treino/?m=${encodeURIComponent(payload)}&t=${encodeURIComponent('"><script>window.__xss=1</script>')}&n=${encodeURIComponent('1;alert(1)')}`);
+  await pagina.waitForSelector('button.cartao');
+  await semInjecao('treino com assunto malicioso na URL cai na tela de escolha');
+  await ir(`/treino/?m=sinalizacao&t=${encodeURIComponent(payload)}&n=${encodeURIComponent('-5<script>')}`);
+  await pagina.waitForSelector('.questao[data-id]');
+  await semInjecao('treino ignora tema e quantidade maliciosos');
+  confere((await texto('.questao-meta')).includes('de 10'), 'quantidade inválida volta para o padrão de 10 questões');
+  await ir(`/simulado-para-imprimir/?n=${encodeURIComponent(payload)}`);
+  await pagina.waitForSelector('#folha');
+  await semInjecao('simulado para imprimir ignora número malicioso');
+  confere(/^[1-9]\d{0,3}$/.test(await pagina.$eval('#folha', (f) => f.dataset.numero)), 'número do simulado impresso é sempre um inteiro de 1 a 9999');
+  confere(/\?n=\d{1,4}$/.test(pagina.url()), 'endereço é corrigido para um número válido');
+  await ir(`/questoes/${qPlaca.id}/?x=${encodeURIComponent(payload)}#${encodeURIComponent(payload)}`);
+  await semInjecao('página de questão ignora parâmetro e âncora desconhecidos');
+  await ir(`/?next=${encodeURIComponent('https://evil.example/')}&url=${encodeURIComponent('//evil.example')}&redirect=${encodeURIComponent('javascript:alert(1)')}`);
+  await new Promise((ok) => setTimeout(ok, 300));
+  confere(pagina.url().startsWith(`${URL_BASE}/?next=`), 'nenhum parâmetro de URL redireciona a página');
+  // Armazenamento adulterado: chaves com HTML, __proto__, tipos errados e JSON quebrado.
+  await pagina.evaluate((p) => {
+    const estado = { v: 1, q: { [p]: { r: 1, a: 1, u: 1 }, 'sin-001': { r: 2, a: 1, u: Date.now() } }, erradas: { [p]: { s: 0, d: 0, e: 1 }, 'sin-001': { s: 0, d: 0, e: 1 }, 'zzz-999': { s: 0, d: 0, e: 1 } }, simulados: [{ t: p, acertos: p, total: 30, aprovado: true, seg: p, porModulo: { [p]: { acertos: 1, total: 1 } } }, { t: Date.now(), acertos: 21, total: 30, aprovado: true, seg: 100, porModulo: {} }, p], placas: { r: p, a: p } };
+    localStorage.setItem('cnm:v1', JSON.stringify(estado).replace('{"v":1,', '{"v":1,"__proto__":{"poluido":1},'));
+    localStorage.setItem('cnm:simulado', JSON.stringify({ ids: [p, '__proto__'], ordens: { [p]: [p] }, respostas: { [p]: p }, fim: Date.now() + 1e6, limite: 3600, atual: p }));
+    localStorage.setItem('cnm:qdd', JSON.stringify({ data: p, id: p, marcada: p }));
+    localStorage.setItem('cnm:consentimento', JSON.stringify({ v: 1, ads: true, ga: true, em: Date.now() }));
+  }, payload);
+  for (const caminho of ['/', '/progresso/', '/minhas-erradas/', '/simulado/', '/questao-do-dia/', '/treino/', '/placas/quiz/', '/privacidade/']) {
+    await ir(caminho);
+    await semInjecao(`${caminho} com armazenamento adulterado`);
+  }
+  await ir('/progresso/');
+  await pagina.waitForSelector('#prontidao');
+  igual(await texto('#n-simulados'), '2', 'progresso só conta os registros de simulado com formato válido');
+  confere(!(await texto('#conteudo')).includes('<img'), 'nenhum texto adulterado aparece no progresso');
+  await ir('/minhas-erradas/');
+  igual(Number(await texto('#erradas-total')), 1, 'minhas erradas só lista ids que existem no banco');
+  await ir('/simulado/');
+  await pagina.waitForSelector('#comecar-simulado');
+  confere(!(await existe('#continuar-simulado')), 'simulado em andamento adulterado é descartado');
+  igual(await pagina.evaluate(() => localStorage.getItem('cnm:simulado')), null, 'e removido do armazenamento');
+  await pagina.evaluate(() => {
+    for (const chave of ['cnm:v1', 'cnm:simulado', 'cnm:qdd', 'cnm:consentimento']) localStorage.setItem(chave, '{isto não é json');
+  });
+  for (const caminho of ['/', '/progresso/', '/simulado/', '/questao-do-dia/']) {
+    await ir(caminho);
+    await semInjecao(`${caminho} com JSON quebrado no armazenamento`);
+  }
+  await pagina.waitForSelector('.questao[data-id]');
+
+  etapa('Apagar meus dados deste aparelho (política de privacidade)');
+  await pagina.evaluate(() => {
+    localStorage.setItem('cnm:v1', JSON.stringify({ v: 1, q: { 'sin-001': { r: 1, a: 1, u: 1 } }, erradas: {}, simulados: [], placas: { r: 0, a: 0 } }));
+    localStorage.setItem('outro-site:chave', 'não é deste site');
+  });
+  await ir('/privacidade/');
+  confere((await texto('h1')) === 'Política de privacidade' && (await existe('#preferencias')), 'política de privacidade com a seção de preferências');
+  await pagina.click('[data-apagar-dados]');
+  igual(await pagina.evaluate(() => Object.keys(localStorage).filter((k) => k.startsWith('cnm:')).length), 4, 'o primeiro clique só pede confirmação');
+  await pagina.click('[data-apagar-dados]');
+  igual(await pagina.evaluate(() => Object.keys(localStorage).filter((k) => k.startsWith('cnm:')).length), 0, 'o segundo clique apaga tudo o que é do site');
+  igual(await pagina.evaluate(() => localStorage.getItem('outro-site:chave')), 'não é deste site', 'chaves de outros sites do mesmo domínio não são tocadas');
+  confere((await texto('#apagar-aviso')).includes('foi apagado'), 'a página confirma que apagou');
+  await pagina.evaluate(() => localStorage.clear());
+
   // ------------------------------------------------------------ Responsivo, tema escuro e monetização desligada
   etapa('Responsivo em 320 px e 390 px, tema escuro');
   const semRolagemLateral = async (caminho, largura) => {
@@ -382,26 +487,143 @@ try {
   confere((await pagina.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)) <= 0, 'simulado em andamento cabe em 320px');
   await pagina.evaluate(() => localStorage.clear());
   await pagina.setViewport({ width: 1100, height: 900 });
-  await pagina.emulateMediaFeatures([{ name: 'prefers-color-scheme', value: 'light' }]);
+  await pagina.emulateMediaFeatures([...MIDIA, { name: 'prefers-color-scheme', value: 'light' }]);
   await ir('/');
   const claro = await pagina.evaluate(() => getComputedStyle(document.body).backgroundColor);
-  await pagina.emulateMediaFeatures([{ name: 'prefers-color-scheme', value: 'dark' }]);
+  await pagina.emulateMediaFeatures([...MIDIA, { name: 'prefers-color-scheme', value: 'dark' }]);
   const escuro = await pagina.evaluate(() => getComputedStyle(document.body).backgroundColor);
   confere(claro !== escuro, `tema escuro muda o fundo (${claro} x ${escuro})`);
-  await pagina.emulateMediaFeatures([{ name: 'prefers-color-scheme', value: 'light' }]);
+  await pagina.emulateMediaFeatures([...MIDIA, { name: 'prefers-color-scheme', value: 'light' }]);
   igual((await pagina.$$('.ad-slot')).length, 0, 'sem AdSense configurado não há espaço de anúncio');
   confere(!(await existe('#consentimento')), 'sem AdSense nem GA4 não há aviso de cookies');
   const terceiros = await pagina.evaluate(() => performance.getEntriesByType('resource').filter((r) => !r.name.startsWith(location.origin)).map((r) => r.name));
   igual(terceiros.length, 0, 'nenhum recurso de outro domínio é carregado');
 
-  igual(errosConsole.length, 0, `sem erros no console (${errosConsole.slice(0, 3).join(' | ')})`);
+  igual(errosConsole.length, 0, `sem erros no console, inclusive de Content-Security-Policy (${errosConsole.slice(0, 3).join(' | ')})`);
   igual(respostasRuins.length, 0, `sem requisições com erro (${respostasRuins.slice(0, 3).join(' | ')})`);
+  igual(foraDaOrigem.length, 0, `configuração padrão: nenhuma requisição sai da origem do site em todo o teste (${foraDaOrigem.slice(0, 3).join(' | ')})`);
+  igual(dialogos.length, 0, `nenhum alert/confirm foi aberto (${dialogos.join(' | ')})`);
+  igual((await pagina.cookies()).length, 0, 'configuração padrão: o site não grava nenhum cookie');
+
+  // ------------------------------------------------------------ Consentimento (site gerado com AdSense e GA4 de teste)
+  etapa('Consentimento: versão com AdSense e GA4 de teste');
+  const pastaTeste = mkdtempSync(join(tmpdir(), 'cnm-consentimento-'));
+  writeFileSync(join(pastaTeste, 'config.json'), JSON.stringify({ ...config, adsenseClient: 'ca-pub-0000000000000000', ga4Id: 'G-TESTE12345', emailContato: 'contato@exemplo.com.br' }));
+  execFileSync(process.execPath, [join(RAIZ, 'scripts', 'build.mjs')], { env: { ...process.env, CNM_CONFIG: join(pastaTeste, 'config.json'), CNM_DIST: join(pastaTeste, 'dist') }, stdio: 'pipe' });
+  await fechar(servidor);
+  servidor = criarServidor({ dist: join(pastaTeste, 'dist') });
+  await escutar(servidor);
+  simularGoogle = true;
+  const zerar = () => {
+    pedidosGoogle.length = 0;
+  };
+  const camadas = () => pagina.evaluate(() => (window.dataLayer ? Array.from(window.dataLayer).map((a) => Array.from(a).map((x) => (x instanceof Date ? 'data' : x))) : null));
+  const escolhaGuardada = () => pagina.evaluate(() => JSON.parse(localStorage.getItem('cnm:consentimento') || 'null'));
+  const avisoVisivel = () => pagina.$eval('#consentimento', (c) => !c.hidden);
+  const NEGADO = { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied' };
+  const doAds = () => pedidosGoogle.filter((u) => u.includes('pagead2.googlesyndication.com')).length;
+  const doGa = () => pedidosGoogle.filter((u) => u.includes('googletagmanager.com')).length;
+
+  await ir('/');
+  confere(await avisoVisivel(), 'primeira visita: o aviso de privacidade aparece');
+  igual(pedidosGoogle.length, 0, 'antes da escolha, nenhuma requisição ao Google');
+  igual(await camadas(), null, 'antes da escolha, nem o dataLayer existe');
+  igual((await pagina.cookies()).length, 0, 'antes da escolha, nenhum cookie');
+  igual(await pagina.$$eval('#consentimento input[type=checkbox]', (cs) => cs.filter((c) => c.checked).length), 0, 'nenhuma caixa pré-marcada');
+  igual(await pagina.$$eval('.ad-slot', (vs) => vs.filter((v) => v.getBoundingClientRect().height > 0).length), 0, 'sem consentimento, o espaço de anúncio não ocupa lugar');
+  const botoes = await pagina.$$eval('#consentimento [data-consentir="tudo"], #consentimento [data-consentir="nada"]', (bs) => bs.map((b) => ({ classe: b.className, altura: Math.round(b.getBoundingClientRect().height), fonte: getComputedStyle(b).fontSize, fundo: getComputedStyle(b).backgroundColor })));
+  confere(botoes.length === 2 && botoes[0].classe === botoes[1].classe && botoes[0].altura === botoes[1].altura && botoes[0].fundo === botoes[1].fundo, 'aceitar e recusar têm o mesmo destaque visual');
+  await ir('/simulado/');
+  confere((await avisoVisivel()) && pedidosGoogle.length === 0, 'navegar sem escolher não carrega nada e o aviso continua');
+  await pagina.click('#comecar-simulado');
+  await pagina.waitForSelector('.questao[data-id]');
+  confere(pedidosGoogle.length === 0, 'usar o site sem responder ao aviso não carrega nada');
+  await pagina.evaluate(() => localStorage.removeItem('cnm:simulado'));
+
+  await pagina.click('[data-consentir="nada"]');
+  confere(!(await avisoVisivel()), 'recusar fecha o aviso com um clique');
+  let escolha = await escolhaGuardada();
+  confere(escolha && escolha.ads === false && escolha.ga === false, 'a recusa fica guardada só no navegador');
+  await ir('/');
+  confere(!(await avisoVisivel()) && pedidosGoogle.length === 0 && (await camadas()) === null, 'depois de recusar: sem aviso, sem requisição ao Google, sem dataLayer');
+  igual((await pagina.cookies()).length, 0, 'depois de recusar, nenhum cookie');
+
+  await ir('/privacidade/');
+  confere((await texto('#preferencias-estado')).includes('Anúncios: recusado'), 'a política mostra a escolha atual');
+  await pagina.click('[data-abrir-preferencias]');
+  confere(await pagina.$eval('#consentimento-opcoes', (o) => !o.hidden), 'preferências abrem com as opções separadas');
+  igual(await pagina.$$eval('#consentimento input[type=checkbox]', (cs) => cs.filter((c) => c.checked).length), 0, 'depois de recusar, as caixas continuam desmarcadas');
+  zerar();
+  await pagina.click('#consentir-ads');
+  await pagina.click('[data-consentir="salvar"]');
+  await pagina.waitForFunction(() => document.querySelector('.ad-slot.ativo'));
+  await new Promise((ok) => setTimeout(ok, 300));
+  confere(doAds() === 1 && doGa() === 0, `aceitar só anúncios carrega só o AdSense (ads=${doAds()}, ga=${doGa()})`);
+  let dl = await camadas();
+  igual(JSON.stringify(dl[0]), JSON.stringify(['consent', 'default', NEGADO]), 'Consent Mode v2: o primeiro comando é o padrão com tudo negado');
+  igual(JSON.stringify(dl[1]), JSON.stringify(['consent', 'update', { ...NEGADO, ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted' }]), 'depois, a atualização só com o que foi aceito');
+  zerar();
+  await ir('/');
+  confere(doAds() === 1 && doGa() === 0, 'na visita seguinte a escolha é lembrada: só AdSense');
+  confere((await pagina.$eval('.ad-slot.ativo .ad-rotulo', (r) => r.textContent)) === 'Publicidade', 'o anúncio aparece identificado como publicidade');
+
+  await ir('/privacidade/');
+  await pagina.click('[data-abrir-preferencias]');
+  igual(await pagina.$eval('#consentir-ads', (c) => c.checked), true, 'as preferências mostram o que a pessoa aceitou');
+  zerar();
+  await pagina.click('#consentir-ga');
+  await pagina.click('[data-consentir="salvar"]');
+  await new Promise((ok) => setTimeout(ok, 400));
+  confere(doGa() === 1, 'aceitar estatísticas carrega o GA4');
+  dl = await camadas();
+  confere(dl.some((a) => a[0] === 'consent' && a[1] === 'update' && a[2].analytics_storage === 'granted') && dl.some((a) => a[0] === 'config' && a[1] === 'G-TESTE12345'), 'GA4 é configurado só depois do consentimento');
+
+  // Revogar: apaga os cookies de terceiros gravados no site e recarrega sem os scripts.
+  await pagina.evaluate(() => {
+    document.cookie = '_ga=GA1.1.teste; path=/';
+    document.cookie = '__gads=ID=teste; path=/';
+    document.cookie = 'outro=fica; path=/';
+  });
+  await pagina.click('[data-abrir-preferencias]');
+  await pagina.click('#consentir-ads');
+  await pagina.click('#consentir-ga');
+  zerar();
+  await Promise.all([pagina.waitForNavigation({ waitUntil: 'networkidle0' }), pagina.click('[data-consentir="salvar"]')]);
+  escolha = await escolhaGuardada();
+  confere(escolha.ads === false && escolha.ga === false, 'revogar grava a recusa');
+  confere(pedidosGoogle.length === 0 && (await camadas()) === null, 'depois de revogar, a página recarrega sem nada do Google');
+  const cookies = (await pagina.cookies()).map((ck) => ck.name);
+  confere(!cookies.includes('_ga') && !cookies.includes('__gads') && cookies.includes('outro'), `revogar apaga os cookies de anúncios e estatísticas (ficaram: ${cookies.join(', ')})`);
+  await pagina.deleteCookie({ name: 'outro', url: `${URL_BASE}/` });
+
+  await pagina.click('[data-abrir-preferencias]');
+  zerar();
+  await pagina.click('[data-consentir="tudo"]');
+  await new Promise((ok) => setTimeout(ok, 400));
+  confere(doAds() === 1 && doGa() === 1, 'aceitar tudo carrega os dois serviços');
+  // Escolha vencida (mais de 12 meses) ou adulterada: volta a perguntar e não carrega nada.
+  for (const [descricao, valor] of [['vencida', { v: 1, ads: true, ga: true, em: Date.now() - 400 * 86400000 }], ['adulterada', { v: 1, ads: 'true', ga: 1, em: Date.now() }], ['no formato antigo', 'sim']]) {
+    await pagina.evaluate((v) => localStorage.setItem('cnm:consentimento', JSON.stringify(v)), valor);
+    zerar();
+    await ir('/');
+    confere((await avisoVisivel()) && pedidosGoogle.length === 0, `escolha ${descricao}: pergunta de novo e não carrega nada`);
+  }
+  await pagina.click('[data-consentir="tudo"]');
+  await ir('/privacidade/');
+  await pagina.click('[data-apagar-dados]');
+  await pagina.click('[data-apagar-dados]');
+  igual(await escolhaGuardada(), null, 'apagar meus dados também apaga a escolha de privacidade');
+  zerar();
+  await ir('/');
+  confere((await avisoVisivel()) && pedidosGoogle.length === 0, 'depois de apagar, o site volta ao estado inicial: pergunta e não carrega nada');
+  igual(foraDaOrigem.length, 0, `com AdSense e GA4, só os dois endereços esperados do Google foram pedidos (${foraDaOrigem.slice(0, 3).join(' | ')})`);
+  igual(errosConsole.length, 0, `versão com anúncios: sem erros no console nem bloqueio da CSP (${errosConsole.slice(0, 3).join(' | ')})`);
 } catch (erro) {
   falhas.push(`exceção: ${erro.message}`);
   console.error(erro);
 } finally {
   await navegador.close();
-  await new Promise((ok) => servidor.close(ok));
+  await fechar(servidor);
 }
 
 console.log(`\nE2E: ${verificacoes} verificações, ${falhas.length} falha(s).`);
