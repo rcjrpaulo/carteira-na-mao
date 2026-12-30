@@ -158,7 +158,7 @@ export function inteiroEntre(valor, minimo, maximo, padrao) {
   const n = typeof valor === 'string' && /^-?\d{1,9}$/.test(valor.trim()) ? Number(valor) : valor;
   return Number.isInteger(n) && n >= minimo && n <= maximo ? n : padrao;
 }
-const contagem = (v) => inteiroEntre(v, 0, MAX_CONTAGEM, 0);
+const contagem = (v) => (typeof v === 'number' ? inteiroEntre(v, 0, MAX_CONTAGEM, 0) : 0);
 const dataMs = (v) => (Number.isFinite(v) && v >= 0 && v <= MAX_DATA_MS ? Math.floor(v) : 0);
 /** Pares [chave, valor] próprios do objeto cujas chaves casam com o padrão (ignora __proto__ e afins). */
 function entradasValidas(obj, padrao) {

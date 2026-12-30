@@ -153,7 +153,7 @@ test('monetização ligada: anúncios identificados, consentimento, Pix e afilia
   assert.ok(inicio.includes('id="consentimento"') && inicio.includes('data-ads="ca-pub-0000000000000000"') && inicio.includes('data-ga="G-TESTE"'));
   assert.ok(inicio.includes('chave-pix-de-teste'));
   const guias = ligado.html.get('/guias/');
-  assert.ok(guias.includes('rel="sponsored nofollow noopener"') && guias.includes('link de afiliado'));
+  assert.ok(guias.includes('rel="sponsored nofollow noopener noreferrer"') && guias.includes('link de afiliado'));
   assert.ok(ligado.html.get('/contato/').includes('mailto:contato@exemplo.com.br'));
   assert.ok(ligado.html.get('/privacidade/').includes('Google AdSense') && ligado.html.get('/privacidade/').includes('Google Analytics 4'));
   assert.ok(!ligado.html.get('/simulado-para-imprimir/').includes('class="ad-slot"'), 'página de impressão não leva anúncio');
