@@ -304,5 +304,855 @@
     "base": "CTB, arts. 37 e 204",
     "placa": null,
     "dificuldade": 3
+  },
+  {
+    "id": "cir-019",
+    "modulo": "circulacao",
+    "tema": "regras-gerais-de-circulacao",
+    "enunciado": "Em uma avenida com três faixas no mesmo sentido, a que se destina a faixa da esquerda?",
+    "alternativas": [
+      "Aos veículos mais lentos e de maior porte.",
+      "À ultrapassagem e ao deslocamento dos veículos de maior velocidade.",
+      "Apenas a quem vai virar à esquerda adiante.",
+      "Ao uso exclusivo de motocicletas."
+    ],
+    "correta": 1,
+    "explicacao": "Quando a pista tem várias faixas no mesmo sentido, as da direita destinam-se aos veículos mais lentos e de maior porte, e as da esquerda, à ultrapassagem e aos veículos de maior velocidade. Quem está na esquerda e percebe que o veículo de trás quer ultrapassar deve ir para a direita, sem acelerar.",
+    "base": "CTB, arts. 29, IV, e 30, I",
+    "placa": null,
+    "dificuldade": 1
+  },
+  {
+    "id": "cir-020",
+    "modulo": "circulacao",
+    "tema": "regras-gerais-de-circulacao",
+    "enunciado": "Seu carro para no meio de uma avenida porque o combustível acabou. Como o CTB trata essa situação?",
+    "alternativas": [
+      "Como imprevisto mecânico, sem nenhuma infração.",
+      "Como infração leve, sem medida administrativa.",
+      "Como infração média, com remoção do veículo.",
+      "Como infração grave, com retenção do veículo."
+    ],
+    "correta": 2,
+    "explicacao": "Antes de colocar o veículo em circulação, o condutor deve verificar os equipamentos obrigatórios e assegurar-se de que há combustível suficiente para chegar ao destino. Ter o veículo imobilizado na via por falta de combustível é infração média (4 pontos, R$ 130,16), com remoção do veículo.",
+    "base": "CTB, arts. 27 e 180",
+    "placa": null,
+    "dificuldade": 2
+  },
+  {
+    "id": "cir-021",
+    "modulo": "circulacao",
+    "tema": "regras-gerais-de-circulacao",
+    "enunciado": "Antes de mudar de faixa, de fazer uma conversão ou de iniciar um retorno, o que o condutor deve fazer?",
+    "alternativas": [
+      "Ligar o pisca-alerta e mantê-lo aceso até terminar a manobra.",
+      "Dar um toque de buzina para avisar os veículos próximos.",
+      "Indicar a manobra com antecedência, pela seta ou por gesto convencional de braço.",
+      "Piscar o farol alto para quem vem atrás."
+    ],
+    "correta": 2,
+    "explicacao": "Antes de qualquer manobra que implique deslocamento lateral (transposição de faixas, conversões à direita ou à esquerda e retornos), o condutor deve indicar seu propósito de forma clara e com a devida antecedência, pela luz indicadora de direção ou por gesto convencional de braço. Deixar de sinalizar é infração grave.",
+    "base": "CTB, arts. 35 e 196",
+    "placa": null,
+    "dificuldade": 1
+  },
+  {
+    "id": "cir-022",
+    "modulo": "circulacao",
+    "tema": "regras-gerais-de-circulacao",
+    "enunciado": "Você sai da garagem de um prédio e vai entrar na rua. Quem tem a preferência?",
+    "alternativas": [
+      "O veículo que sai da garagem, desde que dê seta.",
+      "Os veículos e os pedestres que estão transitando pela via.",
+      "Quem vier pela direita, como em um cruzamento.",
+      "O veículo que sai da garagem, pois os pedestres devem esperar na calçada."
+    ],
+    "correta": 1,
+    "explicacao": "O condutor que vai ingressar em uma via vindo de um lote lindeiro (garagem, posto, estacionamento, terreno) deve dar preferência aos veículos e aos pedestres que estejam transitando por ela. Entrar ou sair de áreas lindeiras sem as precauções com a segurança de pedestres e de outros veículos é infração média.",
+    "base": "CTB, arts. 36 e 216",
+    "placa": null,
+    "dificuldade": 1
+  },
+  {
+    "id": "cir-023",
+    "modulo": "circulacao",
+    "tema": "regras-gerais-de-circulacao",
+    "enunciado": "Você trafega por uma rua de mão única e vai virar à esquerda na próxima esquina. Onde deve posicionar o veículo antes da conversão?",
+    "alternativas": [
+      "O mais próximo possível do bordo esquerdo da pista.",
+      "No centro da pista, para ter espaço para a curva.",
+      "Junto ao bordo direito, abrindo a curva.",
+      "Em qualquer faixa, desde que a seta esteja ligada."
+    ],
+    "correta": 0,
+    "explicacao": "Para sair da via pelo lado esquerdo em pista de um só sentido, o condutor deve se aproximar o máximo possível do bordo esquerdo. Se a pista tiver circulação nos dois sentidos, deve se aproximar do eixo ou da linha divisória. Deixar de deslocar o veículo com antecedência para a faixa do lado da manobra é infração média.",
+    "base": "CTB, arts. 38, II, e 197",
+    "placa": null,
+    "dificuldade": 2
+  },
+  {
+    "id": "cir-024",
+    "modulo": "circulacao",
+    "tema": "regras-gerais-de-circulacao",
+    "enunciado": "Você estaciona junto à calçada com dois passageiros no banco de trás. Por qual lado eles devem desembarcar?",
+    "alternativas": [
+      "Pelo lado da calçada.",
+      "Pelo lado em que cada um estiver sentado.",
+      "Pelo lado da rua, para não atrapalhar os pedestres.",
+      "Por qualquer lado, desde que o pisca-alerta esteja ligado."
+    ],
+    "correta": 0,
+    "explicacao": "O embarque e o desembarque devem ocorrer sempre do lado da calçada, exceto para o condutor. Além disso, ninguém deve abrir a porta, deixá-la aberta ou descer do veículo sem antes se certificar de que isso não constitui perigo para si e para os outros usuários da via, como ciclistas e motociclistas.",
+    "base": "CTB, art. 49",
+    "placa": null,
+    "dificuldade": 1
+  },
+  {
+    "id": "cir-025",
+    "modulo": "circulacao",
+    "tema": "regras-gerais-de-circulacao",
+    "enunciado": "Em uma rodovia, um motorista dirige colado na traseira do carro da frente para forçá-lo a dar passagem. Que infração ele comete?",
+    "alternativas": [
+      "Nenhuma, pois o CTB não fixa distância em metros entre os veículos.",
+      "Leve, por conduta desatenta.",
+      "Grave, por não guardar distância de segurança do veículo da frente.",
+      "Gravíssima, com suspensão do direito de dirigir."
+    ],
+    "correta": 2,
+    "explicacao": "O condutor deve guardar distância de segurança lateral e frontal entre o seu veículo e os demais, considerando a velocidade e as condições do local, da circulação, do veículo e do clima. O CTB não fixa essa distância em metros, mas deixar de guardá-la é infração grave (5 pontos, R$ 195,23).",
+    "base": "CTB, arts. 29, II, e 192",
+    "placa": null,
+    "dificuldade": 2
+  },
+  {
+    "id": "cir-026",
+    "modulo": "circulacao",
+    "tema": "regras-gerais-de-circulacao",
+    "enunciado": "Como o CTB distribui a responsabilidade pela segurança entre os usuários da via?",
+    "alternativas": [
+      "Cada usuário responde apenas pela própria segurança, seja ele condutor, ciclista ou pedestre.",
+      "Os veículos maiores respondem pela segurança dos menores, os motorizados pela dos não motorizados e todos pela dos pedestres.",
+      "Os pedestres e os ciclistas devem zelar sozinhos pela própria segurança, pois os veículos têm a preferência nas vias.",
+      "Os veículos menores respondem pela segurança dos maiores, que têm mais dificuldade para manobrar e frear."
+    ],
+    "correta": 1,
+    "explicacao": "Respeitadas as normas de circulação e conduta, em ordem decrescente, os veículos de maior porte são sempre responsáveis pela segurança dos menores, os motorizados pela dos não motorizados e, juntos, pela incolumidade dos pedestres. Quanto maior o risco que o veículo oferece, maior o dever de cuidado.",
+    "base": "CTB, art. 29, § 2º",
+    "placa": null,
+    "dificuldade": 1
+  },
+  {
+    "id": "cir-027",
+    "modulo": "circulacao",
+    "tema": "preferencia-e-cruzamentos",
+    "enunciado": "Uma avenida cruza em nível os trilhos de um VLT (veículo leve sobre trilhos), em local sem semáforo e sem agente de trânsito. Quem tem a preferência de passagem?",
+    "alternativas": [
+      "Quem vier pela direita.",
+      "O veículo que se desloca sobre trilhos.",
+      "Quem chegar primeiro ao cruzamento.",
+      "Quem estiver na via mais larga."
+    ],
+    "correta": 1,
+    "explicacao": "Os veículos que se deslocam sobre trilhos, como trens, bondes e VLTs, têm preferência de passagem sobre os demais, respeitadas as normas de circulação. Eles precisam de muito mais espaço para frear e não conseguem desviar.",
+    "base": "CTB, art. 29, XII",
+    "placa": null,
+    "dificuldade": 1
+  },
+  {
+    "id": "cir-028",
+    "modulo": "circulacao",
+    "tema": "preferencia-e-cruzamentos",
+    "enunciado": "Um comboio de veículos oficiais se aproxima precedido de batedores, com sirene e luzes acionadas. O que o CTB estabelece?",
+    "alternativas": [
+      "A prioridade de passagem existe apenas para ambulâncias e bombeiros.",
+      "O comboio deve seguir a ordem normal do trânsito, sem prioridade.",
+      "A prioridade dos batedores vale somente em rodovias.",
+      "Os veículos precedidos de batedores têm prioridade de passagem."
+    ],
+    "correta": 3,
+    "explicacao": "Os veículos precedidos de batedores têm prioridade de passagem, respeitadas as demais normas de circulação. Deixar de dar passagem a veículos precedidos de batedores, assim como aos de socorro, de polícia, de fiscalização de trânsito e às ambulâncias em serviço de urgência, devidamente identificados por alarme sonoro e iluminação intermitente, é infração gravíssima.",
+    "base": "CTB, arts. 29, VI, e 189",
+    "placa": null,
+    "dificuldade": 2
+  },
+  {
+    "id": "cir-029",
+    "modulo": "circulacao",
+    "tema": "preferencia-e-cruzamentos",
+    "enunciado": "Em um congestionamento, uma ambulância segue atrás de você com a sirene e as luzes desligadas. Ela tem prioridade de passagem nesse momento?",
+    "alternativas": [
+      "Sim. Ambulâncias têm prioridade em qualquer situação.",
+      "Sim, mas apenas se estiver transportando paciente.",
+      "Não. A prioridade depende de serviço de urgência, com alarme sonoro e iluminação intermitente acionados.",
+      "Não. Ambulâncias só têm prioridade quando escoltadas por batedores."
+    ],
+    "correta": 2,
+    "explicacao": "Os veículos de socorro, de polícia, de fiscalização de trânsito e as ambulâncias têm prioridade e livre circulação quando em serviço de urgência. A obrigação de deixar a passagem livre vale quando os dispositivos de alarme sonoro e iluminação intermitente estão acionados, e esses dispositivos só podem ser usados na efetiva prestação de serviço de urgência.",
+    "base": "CTB, art. 29, VII, a, c e e",
+    "placa": null,
+    "dificuldade": 2
+  },
+  {
+    "id": "cir-030",
+    "modulo": "circulacao",
+    "tema": "preferencia-e-cruzamentos",
+    "enunciado": "Uma ambulância com sirene e luzes acionadas abre caminho no congestionamento. Um motorista cola atrás dela para aproveitar a passagem. Essa conduta é:",
+    "alternativas": [
+      "permitida, desde que ele mantenha distância segura.",
+      "infração leve.",
+      "infração gravíssima, com suspensão do direito de dirigir.",
+      "infração grave."
+    ],
+    "correta": 3,
+    "explicacao": "Seguir veículo em serviço de urgência que esteja com prioridade de passagem devidamente identificada por alarme sonoro e iluminação intermitente é infração grave (5 pontos, R$ 195,23). Além de perigoso, isso atrapalha o socorro e os condutores que abriram espaço para a ambulância.",
+    "base": "CTB, art. 190",
+    "placa": null,
+    "dificuldade": 2
+  },
+  {
+    "id": "cir-031",
+    "modulo": "circulacao",
+    "tema": "preferencia-e-cruzamentos",
+    "enunciado": "Em uma avenida de mão dupla, você vai virar à esquerda para entrar em outra rua, e um veículo se aproxima no sentido contrário. Quem passa primeiro?",
+    "alternativas": [
+      "Você, porque já sinalizou a conversão.",
+      "Você, se começar a conversão antes de ele chegar.",
+      "Quem estiver em maior velocidade.",
+      "O veículo que vem no sentido contrário."
+    ],
+    "correta": 3,
+    "explicacao": "Durante a manobra de mudança de direção, o condutor deve ceder passagem aos pedestres e ciclistas e aos veículos que transitem em sentido contrário pela pista da via da qual vai sair. Para virar à esquerda em pista de dois sentidos, ele se aproxima do eixo da pista e aguarda o momento seguro.",
+    "base": "CTB, art. 38, II e parágrafo único",
+    "placa": null,
+    "dificuldade": 1
+  },
+  {
+    "id": "cir-032",
+    "modulo": "circulacao",
+    "tema": "preferencia-e-cruzamentos",
+    "enunciado": "Você trafega por uma via preferencial e se aproxima de um cruzamento. Qual é a conduta prevista no CTB?",
+    "alternativas": [
+      "Transitar em velocidade moderada, de modo a poder parar com segurança se for preciso.",
+      "Manter a velocidade, pois a preferência é sua.",
+      "Acelerar para liberar o cruzamento o quanto antes.",
+      "Ligar o pisca-alerta e passar sem reduzir."
+    ],
+    "correta": 0,
+    "explicacao": "Ao se aproximar de qualquer tipo de cruzamento, o condutor deve demonstrar prudência especial, transitando em velocidade moderada, de forma que possa deter o veículo com segurança para dar passagem a pedestres e a veículos que tenham o direito de preferência. Ter a preferência não dispensa o cuidado.",
+    "base": "CTB, art. 44",
+    "placa": null,
+    "dificuldade": 1
+  },
+  {
+    "id": "cir-033",
+    "modulo": "circulacao",
+    "tema": "ultrapassagem",
+    "enunciado": "A ultrapassagem deve ser feita pela esquerda. Em que situação o CTB admite ultrapassar pela direita?",
+    "alternativas": [
+      "Quando a faixa da esquerda estiver congestionada.",
+      "Quando o veículo da frente for um caminhão lento.",
+      "Quando o veículo da frente estiver sinalizando que vai entrar à esquerda.",
+      "Em rodovias, usando o acostamento."
+    ],
+    "correta": 2,
+    "explicacao": "A ultrapassagem de outro veículo em movimento deve ser feita pela esquerda, exceto quando o veículo a ser ultrapassado estiver sinalizando o propósito de entrar à esquerda. Fora dessa situação, ultrapassar pela direita é infração média. Pelo acostamento a ultrapassagem nunca é permitida.",
+    "base": "CTB, arts. 29, IX, e 199",
+    "placa": null,
+    "dificuldade": 2
+  },
+  {
+    "id": "cir-034",
+    "modulo": "circulacao",
+    "tema": "ultrapassagem",
+    "enunciado": "Você vai começar uma ultrapassagem e vê pelo retrovisor que o carro de trás já ligou a seta e começou a ultrapassar você. O que fazer?",
+    "alternativas": [
+      "Aguardar e não iniciar a ultrapassagem.",
+      "Sair para a esquerda logo, pois quem está à frente tem preferência.",
+      "Acelerar para ultrapassar antes dele.",
+      "Frear bruscamente para que ele passe rápido."
+    ],
+    "correta": 0,
+    "explicacao": "Antes de ultrapassar, o condutor deve se certificar de que nenhum condutor que venha atrás tenha começado uma manobra para ultrapassá-lo, de que quem o precede na mesma faixa não indicou o propósito de ultrapassar um terceiro e de que a faixa que vai tomar está livre em extensão suficiente. Quem está sendo ultrapassado também não deve acelerar.",
+    "base": "CTB, arts. 29, X, e 30",
+    "placa": null,
+    "dificuldade": 2
+  },
+  {
+    "id": "cir-035",
+    "modulo": "circulacao",
+    "tema": "ultrapassagem",
+    "enunciado": "Um ônibus está parado no ponto, embarcando e desembarcando passageiros. Você vem atrás e vai passar por ele pela esquerda. O que o CTB determina?",
+    "alternativas": [
+      "Passar depressa, para sair logo do ponto cego do ônibus.",
+      "Buzinar de forma contínua para alertar os passageiros.",
+      "Passar pela direita, entre o ônibus e a calçada.",
+      "Reduzir a velocidade e redobrar a atenção, ou parar, pela segurança dos pedestres."
+    ],
+    "correta": 3,
+    "explicacao": "Quem vai ultrapassar veículo de transporte coletivo parado para embarque ou desembarque deve reduzir a velocidade, dirigindo com atenção redobrada, ou parar o veículo, com vistas à segurança dos pedestres, que podem surgir pela frente do ônibus. Ultrapassar pela direita ônibus ou veículo escolar parado para embarque ou desembarque é infração gravíssima.",
+    "base": "CTB, arts. 31 e 200",
+    "placa": null,
+    "dificuldade": 1
+  },
+  {
+    "id": "cir-036",
+    "modulo": "circulacao",
+    "tema": "ultrapassagem",
+    "enunciado": "Em uma rodovia, um motorista sai da pista e usa o acostamento para ultrapassar um caminhão que seguia mais devagar. Qual é a infração?",
+    "alternativas": [
+      "Gravíssima, com multa multiplicada por cinco.",
+      "Gravíssima, com multa multiplicada por três.",
+      "Grave, com multa simples.",
+      "Média, a mesma de ultrapassar pela direita."
+    ],
+    "correta": 0,
+    "explicacao": "Ultrapassar outro veículo pelo acostamento é infração gravíssima com multa multiplicada por cinco (R$ 1.467,35). A pegadinha é a multa multiplicada por três, que é a de quem apenas transita pelo acostamento, sem ultrapassar ninguém. O acostamento serve para emergências, e nunca como faixa de ultrapassagem.",
+    "base": "CTB, arts. 193 e 202, I",
+    "placa": null,
+    "dificuldade": 3
+  },
+  {
+    "id": "cir-037",
+    "modulo": "circulacao",
+    "tema": "ultrapassagem",
+    "enunciado": "Vários caminhões seguem em fila, devagar, por uma rodovia de pista simples. O que o CTB exige deles?",
+    "alternativas": [
+      "Que andem bem próximos uns dos outros, para ocupar menos espaço e permitir a ultrapassagem de todos de uma só vez.",
+      "Que sigam pelo acostamento, para liberar a pista.",
+      "Que mantenham entre si distância suficiente para que quem os ultrapassa possa entrar na fila com segurança.",
+      "Que parem a cada dez quilômetros para dar passagem aos demais."
+    ],
+    "correta": 2,
+    "explicacao": "Os veículos mais lentos, quando em fila, devem manter distância suficiente entre si para permitir que os veículos que os ultrapassem possam se intercalar na fila com segurança. Assim, quem ultrapassa não precisa vencer vários veículos de uma só vez pela contramão.",
+    "base": "CTB, art. 30, parágrafo único",
+    "placa": null,
+    "dificuldade": 2
+  },
+  {
+    "id": "cir-038",
+    "modulo": "circulacao",
+    "tema": "ultrapassagem",
+    "enunciado": "Em uma rodovia de pista dupla, você segue pela faixa da esquerda e passa à frente de um caminhão que vai mais devagar pela faixa da direita, sem mudar de faixa. Para o CTB, esse movimento é:",
+    "alternativas": [
+      "ultrapassagem.",
+      "transposição de faixas.",
+      "ultrapassagem pela esquerda sem sinalização.",
+      "passagem por outro veículo."
+    ],
+    "correta": 3,
+    "explicacao": "Ultrapassagem é o movimento de passar à frente de outro veículo que se desloca no mesmo sentido, em menor velocidade e na mesma faixa, sendo necessário sair e retornar à faixa de origem. Quando os veículos estão em faixas distintas e um simplesmente passa à frente do outro, o CTB chama o movimento de passagem por outro veículo.",
+    "base": "CTB, Anexo I (ultrapassagem e passagem por outro veículo)",
+    "placa": null,
+    "dificuldade": 3
+  },
+  {
+    "id": "cir-039",
+    "modulo": "circulacao",
+    "tema": "ultrapassagem",
+    "enunciado": "Em uma rodovia de pista simples, um motorista insiste em uma ultrapassagem com um carro vindo de frente e força a passagem entre os dois veículos, que estão prestes a se cruzar. Qual é a punição?",
+    "alternativas": [
+      "Infração gravíssima, com multa multiplicada por cinco.",
+      "Infração gravíssima, com multa multiplicada por dez e suspensão do direito de dirigir.",
+      "Infração grave, com multa simples.",
+      "Infração gravíssima, com multa simples."
+    ],
+    "correta": 1,
+    "explicacao": "Forçar passagem entre veículos que, transitando em sentidos opostos, estejam na iminência de passar um pelo outro ao realizar operação de ultrapassagem é infração gravíssima, com multa multiplicada por dez (R$ 2.934,70) e suspensão do direito de dirigir. A multa é aplicada em dobro na reincidência em até 12 meses.",
+    "base": "CTB, art. 191",
+    "placa": null,
+    "dificuldade": 3
+  },
+  {
+    "id": "cir-040",
+    "modulo": "circulacao",
+    "tema": "ultrapassagem",
+    "enunciado": "Você acabou de passar à frente do veículo que estava ultrapassando. Como concluir a manobra?",
+    "alternativas": [
+      "Permanecer na faixa da esquerda até a próxima saída.",
+      "Voltar à faixa de origem imediatamente, mesmo sem espaço.",
+      "Voltar à faixa de origem, sinalizando, sem fechar o veículo ultrapassado.",
+      "Reduzir a velocidade ainda na faixa da esquerda."
+    ],
+    "correta": 2,
+    "explicacao": "Ao efetuar a ultrapassagem, o condutor deve sinalizar a manobra com antecedência, deixar distância lateral de segurança e, depois de ultrapassar, retomar a faixa de origem, acionando a seta ou fazendo gesto de braço, com os cuidados necessários para não pôr em perigo nem obstruir o trânsito dos veículos que ultrapassou.",
+    "base": "CTB, art. 29, XI",
+    "placa": null,
+    "dificuldade": 1
+  },
+  {
+    "id": "cir-041",
+    "modulo": "circulacao",
+    "tema": "velocidade-e-tipos-de-via",
+    "enunciado": "Uma via urbana não tem cruzamentos em nível, não dá acesso direto aos imóveis e não tem travessia de pedestres em nível. Como ela se classifica e qual é o limite quando não há placa?",
+    "alternativas": [
+      "Via arterial, com limite de 60 km/h.",
+      "Via de trânsito rápido, com limite de 80 km/h.",
+      "Rodovia, com limite de 110 km/h.",
+      "Via de trânsito rápido, com limite de 100 km/h."
+    ],
+    "correta": 1,
+    "explicacao": "A via de trânsito rápido é caracterizada por acessos especiais com trânsito livre, sem interseções em nível, sem acessibilidade direta aos lotes lindeiros e sem travessia de pedestres em nível. Onde não houver sinalização, seu limite é de 80 km/h. A via arterial tem cruzamentos em nível e limite de 60 km/h; rodovia é via rural.",
+    "base": "CTB, art. 61, § 1º, I, a, e Anexo I (via de trânsito rápido)",
+    "placa": null,
+    "dificuldade": 2
+  },
+  {
+    "id": "cir-042",
+    "modulo": "circulacao",
+    "tema": "velocidade-e-tipos-de-via",
+    "enunciado": "Uma rua liga um bairro residencial a uma avenida arterial, coletando e distribuindo o trânsito da região. Sem placa de velocidade, qual é o limite nessa via coletora?",
+    "alternativas": [
+      "30 km/h.",
+      "50 km/h.",
+      "40 km/h.",
+      "60 km/h."
+    ],
+    "correta": 2,
+    "explicacao": "A via coletora serve para coletar e distribuir o trânsito que precisa entrar nas vias de trânsito rápido ou arteriais, ou sair delas. Onde não houver sinalização, seu limite é de 40 km/h. Os demais limites urbanos são 80 km/h (trânsito rápido), 60 km/h (arterial) e 30 km/h (local).",
+    "base": "CTB, art. 61, § 1º, I, c, e Anexo I (via coletora)",
+    "placa": null,
+    "dificuldade": 1
+  },
+  {
+    "id": "cir-043",
+    "modulo": "circulacao",
+    "tema": "velocidade-e-tipos-de-via",
+    "enunciado": "Em uma rodovia de pista dupla sem placa de velocidade, qual é o limite para automóveis, camionetas, caminhonetes e motocicletas?",
+    "alternativas": [
+      "100 km/h.",
+      "110 km/h.",
+      "120 km/h.",
+      "90 km/h."
+    ],
+    "correta": 1,
+    "explicacao": "Nas rodovias de pista dupla sem sinalização, o limite é de 110 km/h para automóveis, camionetas, caminhonetes e motocicletas, e de 90 km/h para os demais veículos. Nas rodovias de pista simples, o limite para esses veículos leves é de 100 km/h.",
+    "base": "CTB, art. 61, § 1º, II, a e b",
+    "placa": null,
+    "dificuldade": 2
+  },
+  {
+    "id": "cir-044",
+    "modulo": "circulacao",
+    "tema": "velocidade-e-tipos-de-via",
+    "enunciado": "Um ônibus trafega por uma rodovia sem placa de velocidade. Qual é o limite para ele, seja a pista simples ou dupla?",
+    "alternativas": [
+      "90 km/h.",
+      "80 km/h.",
+      "100 km/h.",
+      "110 km/h."
+    ],
+    "correta": 0,
+    "explicacao": "Nas rodovias sem sinalização, automóveis, camionetas, caminhonetes e motocicletas podem trafegar a até 110 km/h em pista dupla e 100 km/h em pista simples. Para os demais veículos, como ônibus e caminhões, o limite é de 90 km/h nos dois tipos de pista.",
+    "base": "CTB, art. 61, § 1º, II, a, 2, e b, 2",
+    "placa": null,
+    "dificuldade": 2
+  },
+  {
+    "id": "cir-045",
+    "modulo": "circulacao",
+    "tema": "velocidade-e-tipos-de-via",
+    "enunciado": "Para o CTB, o que é uma estrada e qual é o seu limite de velocidade quando não há sinalização?",
+    "alternativas": [
+      "É a via rural pavimentada, com limite de 100 km/h.",
+      "É a via rural não pavimentada, com limite de 60 km/h.",
+      "É qualquer via fora da cidade, com limite de 80 km/h.",
+      "É a via rural não pavimentada, com limite de 40 km/h."
+    ],
+    "correta": 1,
+    "explicacao": "As vias rurais se dividem em rodovias, que são pavimentadas, e estradas, que não são pavimentadas. Nas estradas sem sinalização, o limite é de 60 km/h para todos os veículos. No dia a dia as palavras se misturam, mas para o CTB a diferença está no pavimento.",
+    "base": "CTB, art. 61, § 1º, II, c, e Anexo I (estrada e rodovia)",
+    "placa": null,
+    "dificuldade": 2
+  },
+  {
+    "id": "cir-046",
+    "modulo": "circulacao",
+    "tema": "velocidade-e-tipos-de-via",
+    "enunciado": "Você está em uma via com limite de 80 km/h quando começa uma chuva forte, com pouca visibilidade. O que o CTB exige?",
+    "alternativas": [
+      "Reduzir para uma velocidade compatível com as condições, mesmo abaixo do limite.",
+      "Manter 80 km/h, pois o limite da via não muda com o tempo.",
+      "Ligar o pisca-alerta e manter a velocidade.",
+      "Parar na faixa em que estiver até a chuva passar."
+    ],
+    "correta": 0,
+    "explicacao": "O limite da via é o máximo, e não a velocidade recomendada para qualquer situação. Ao regular a velocidade, o condutor deve observar as condições da via, do veículo, da carga, do tempo e a intensidade do trânsito. Deixar de reduzir a velocidade de forma compatível com a segurança sob chuva, neblina ou cerração, ou quando houver má visibilidade, é infração grave.",
+    "base": "CTB, arts. 43 e 220, VIII e IX",
+    "placa": null,
+    "dificuldade": 1
+  },
+  {
+    "id": "cir-047",
+    "modulo": "circulacao",
+    "tema": "parada-e-estacionamento",
+    "enunciado": "Em uma rua de mão dupla, você vê uma vaga do outro lado, cruza a pista e estaciona de frente para os veículos que circulam por aquele lado. Essa forma de estacionar é:",
+    "alternativas": [
+      "infração média, por estacionar na contramão de direção.",
+      "regular, desde que o carro fique junto ao meio-fio.",
+      "infração leve, punida com advertência verbal.",
+      "infração gravíssima, por transitar na contramão."
+    ],
+    "correta": 0,
+    "explicacao": "Nas paradas e nos estacionamentos, o veículo deve ficar no sentido do fluxo, paralelo ao bordo da pista e junto à guia da calçada, salvo sinalização que indique outra forma. Estacionar na contramão de direção é infração média (4 pontos, R$ 130,16).",
+    "base": "CTB, arts. 48 e 181, XV",
+    "placa": null,
+    "dificuldade": 2
+  },
+  {
+    "id": "cir-048",
+    "modulo": "circulacao",
+    "tema": "parada-e-estacionamento",
+    "enunciado": "Um caminhão para em um trecho com placa de proibido estacionar, sem nenhuma regulamentação de carga e descarga, e passa quinze minutos descarregando mercadorias. A situação é regular?",
+    "alternativas": [
+      "Sim: carga e descarga é considerada parada.",
+      "Sim, desde que o pisca-alerta fique ligado.",
+      "Sim, desde que o motorista permaneça na cabine.",
+      "Não: a operação de carga ou descarga é considerada estacionamento."
+    ],
+    "correta": 3,
+    "explicacao": "A operação de carga ou descarga é regulamentada pelo órgão com circunscrição sobre a via e é considerada estacionamento. Onde o estacionamento é proibido, só se admite a parada pelo tempo indispensável para embarque ou desembarque de passageiros. Estacionar em local e horário proibidos pela placa é infração média, com remoção do veículo.",
+    "base": "CTB, arts. 47 e 181, XVIII",
+    "placa": null,
+    "dificuldade": 2
+  },
+  {
+    "id": "cir-049",
+    "modulo": "circulacao",
+    "tema": "parada-e-estacionamento",
+    "enunciado": "Em uma rodovia com acostamento, um motorista estaciona o carro sobre a pista de rolamento para conferir o mapa no celular. Qual é a infração?",
+    "alternativas": [
+      "Leve, com remoção do veículo.",
+      "Gravíssima, com remoção do veículo.",
+      "Média, sem remoção do veículo.",
+      "Grave, com retenção do veículo."
+    ],
+    "correta": 1,
+    "explicacao": "Nas vias com acostamento, os veículos parados ou estacionados devem ficar fora da pista de rolamento. Estacionar na pista de rolamento das estradas, das rodovias, das vias de trânsito rápido e das vias dotadas de acostamento é infração gravíssima, com remoção do veículo. Apenas parar na pista, nessas vias, já é infração grave.",
+    "base": "CTB, arts. 48, § 1º, 181, V, e 182, V",
+    "placa": null,
+    "dificuldade": 2
+  },
+  {
+    "id": "cir-050",
+    "modulo": "circulacao",
+    "tema": "parada-e-estacionamento",
+    "enunciado": "Você encontra uma vaga bem perto da esquina. Até que distância do alinhamento da via transversal é proibido estacionar?",
+    "alternativas": [
+      "A menos de 3 metros.",
+      "A menos de 10 metros.",
+      "A menos de 2 metros.",
+      "A menos de 5 metros."
+    ],
+    "correta": 3,
+    "explicacao": "É proibido estacionar nas esquinas e a menos de 5 metros do bordo do alinhamento da via transversal: infração média, com remoção do veículo. O carro parado ali tira a visibilidade de quem chega ao cruzamento e atrapalha as conversões. Parar nesse trecho também é infração média.",
+    "base": "CTB, arts. 181, I, e 182, I",
+    "placa": null,
+    "dificuldade": 2
+  },
+  {
+    "id": "cir-051",
+    "modulo": "circulacao",
+    "tema": "parada-e-estacionamento",
+    "enunciado": "Um ponto de ônibus é marcado apenas por uma placa, sem pintura no chão. Em que trecho o estacionamento fica proibido?",
+    "alternativas": [
+      "De 5 metros antes até 5 metros depois do marco do ponto.",
+      "Apenas no trecho exatamente em frente à placa.",
+      "De 15 metros antes até 15 metros depois do marco do ponto.",
+      "De 10 metros antes até 10 metros depois do marco do ponto."
+    ],
+    "correta": 3,
+    "explicacao": "É proibido estacionar onde houver sinalização horizontal delimitadora de ponto de embarque ou desembarque de passageiros de transporte coletivo. Na falta dessa sinalização, a proibição vale no intervalo entre 10 metros antes e 10 metros depois do marco do ponto. É infração média, com remoção do veículo.",
+    "base": "CTB, art. 181, XIII",
+    "placa": null,
+    "dificuldade": 3
+  },
+  {
+    "id": "cir-052",
+    "modulo": "circulacao",
+    "tema": "parada-e-estacionamento",
+    "enunciado": "Um carro é estacionado a 70 centímetros do meio-fio. Qual é a infração?",
+    "alternativas": [
+      "Grave, com remoção do veículo.",
+      "Média, sem remoção do veículo.",
+      "Nenhuma: a tolerância é de 1 metro.",
+      "Leve, com remoção do veículo."
+    ],
+    "correta": 3,
+    "explicacao": "O veículo deve ficar junto à guia da calçada. Estacionar afastado da guia de 50 centímetros a 1 metro é infração leve; a mais de 1 metro, é infração grave. Nos dois casos cabe a remoção do veículo.",
+    "base": "CTB, arts. 48 e 181, II e III",
+    "placa": null,
+    "dificuldade": 3
+  },
+  {
+    "id": "cir-053",
+    "modulo": "circulacao",
+    "tema": "parada-e-estacionamento",
+    "enunciado": "Em uma rodovia, um motorista estaciona no acostamento para fazer um lanche, sem que haja nenhuma emergência. Essa conduta é:",
+    "alternativas": [
+      "permitida, pois o acostamento serve para descanso.",
+      "infração gravíssima, com multa multiplicada por três.",
+      "infração leve, com remoção do veículo.",
+      "infração grave, sem remoção do veículo."
+    ],
+    "correta": 2,
+    "explicacao": "O acostamento é destinado à parada ou ao estacionamento de veículos em caso de emergência e à circulação de pedestres e bicicletas quando não houver local próprio. Estacionar nos acostamentos, salvo motivo de força maior, é infração leve, com remoção do veículo. A multa multiplicada por três é a de quem transita pelo acostamento.",
+    "base": "CTB, arts. 181, VII, e 193, e Anexo I (acostamento)",
+    "placa": null,
+    "dificuldade": 2
+  },
+  {
+    "id": "cir-054",
+    "modulo": "circulacao",
+    "tema": "parada-e-estacionamento",
+    "enunciado": "Você está imobilizado em um congestionamento, com o motor ligado, esperando a fila andar. Para o CTB, essa situação é:",
+    "alternativas": [
+      "parada.",
+      "interrupção de marcha.",
+      "estacionamento.",
+      "operação de carga e descarga."
+    ],
+    "correta": 1,
+    "explicacao": "Interrupção de marcha é a imobilização do veículo para atender circunstância momentânea do trânsito, como o semáforo fechado ou o congestionamento. Parada é a imobilização pelo tempo estritamente necessário para embarque ou desembarque de passageiros, e estacionamento é a imobilização por tempo superior a esse.",
+    "base": "CTB, Anexo I (interrupção de marcha, parada e estacionamento)",
+    "placa": null,
+    "dificuldade": 2
+  },
+  {
+    "id": "cir-055",
+    "modulo": "circulacao",
+    "tema": "luzes-e-buzina",
+    "enunciado": "À noite, em uma estrada sem iluminação, você usa o farol alto e vê um veículo se aproximar no sentido contrário. O que fazer?",
+    "alternativas": [
+      "Baixar o farol até cruzar com ele.",
+      "Manter o farol alto, pois a via não é iluminada.",
+      "Piscar o farol alto seguidamente até ele baixar o dele.",
+      "Desligar os faróis e usar só a lanterna."
+    ],
+    "correta": 0,
+    "explicacao": "Nas vias não iluminadas, o condutor deve usar luz alta, exceto ao cruzar com outro veículo ou ao segui-lo, para não ofuscar o outro condutor. Transitar com o facho de luz alta de forma a perturbar a visão de outro condutor é infração grave, com retenção do veículo para regularização.",
+    "base": "CTB, arts. 40, II, e 223",
+    "placa": null,
+    "dificuldade": 1
+  },
+  {
+    "id": "cir-056",
+    "modulo": "circulacao",
+    "tema": "luzes-e-buzina",
+    "enunciado": "Em uma avenida com iluminação pública e sem outros veículos por perto, um motorista circula à noite com o farol alto ligado. Que infração ele comete?",
+    "alternativas": [
+      "Média.",
+      "Grave.",
+      "Leve.",
+      "Nenhuma, já que não há ninguém para ofuscar."
+    ],
+    "correta": 2,
+    "explicacao": "Fazer uso do facho de luz alta dos faróis em vias providas de iluminação pública é infração leve (3 pontos, R$ 88,38), mesmo sem ninguém por perto. A luz alta é para vias não iluminadas. Se o farol alto perturbar a visão de outro condutor, a infração passa a ser grave.",
+    "base": "CTB, arts. 40, II, 223 e 224",
+    "placa": null,
+    "dificuldade": 2
+  },
+  {
+    "id": "cir-057",
+    "modulo": "circulacao",
+    "tema": "luzes-e-buzina",
+    "enunciado": "Em que situação o CTB permite piscar o farol, alternando luz baixa e alta por um curto período?",
+    "alternativas": [
+      "Para indicar que vai ultrapassar ou para alertar quem vem no sentido contrário sobre um risco.",
+      "Para agradecer ou cumprimentar outro condutor que deu passagem.",
+      "Para avisar os outros motoristas de que há fiscalização adiante.",
+      "Para pedir a preferência de passagem ao chegar a um cruzamento."
+    ],
+    "correta": 0,
+    "explicacao": "A troca de luz baixa e alta, de forma intermitente e por curto período, só pode ser usada para indicar a intenção de ultrapassar o veículo que segue à frente ou para indicar a existência de risco à segurança para os veículos que circulam no sentido contrário. Fora das situações previstas, o uso intermitente das luzes é infração média.",
+    "base": "CTB, arts. 40, III, e 251, II",
+    "placa": null,
+    "dificuldade": 2
+  },
+  {
+    "id": "cir-058",
+    "modulo": "circulacao",
+    "tema": "luzes-e-buzina",
+    "enunciado": "Em que situações o CTB determina o uso do pisca-alerta?",
+    "alternativas": [
+      "Sempre que chover forte, com o veículo em movimento.",
+      "Ao parar em fila dupla por pouco tempo.",
+      "Ao circular devagar à procura de uma vaga.",
+      "Em imobilizações ou situações de emergência, ou quando a regulamentação da via determinar."
+    ],
+    "correta": 3,
+    "explicacao": "O pisca-alerta deve ser usado em imobilizações ou situações de emergência e quando a regulamentação da via assim determinar. Ele indica que o veículo está imobilizado ou em emergência; não é licença para parar em local proibido. Usá-lo fora dessas situações é infração média.",
+    "base": "CTB, arts. 40, V, e 251, I, e Anexo I (pisca-alerta)",
+    "placa": null,
+    "dificuldade": 1
+  },
+  {
+    "id": "cir-059",
+    "modulo": "circulacao",
+    "tema": "luzes-e-buzina",
+    "enunciado": "Um motociclista circula de dia, com sol, e com o farol apagado. Isso é permitido?",
+    "alternativas": [
+      "Sim. De dia, o farol só é exigido em túneis e sob chuva.",
+      "Sim, desde que a luz de freio esteja funcionando.",
+      "Não. Motocicletas devem usar farol baixo de dia e de noite; é infração média.",
+      "Não. É infração gravíssima, com suspensão do direito de dirigir."
+    ],
+    "correta": 2,
+    "explicacao": "As motocicletas, as motonetas e os ciclomotores devem usar farol de luz baixa durante o dia e à noite, o que ajuda os outros condutores a perceberem a moto. Deixar de manter a luz baixa acesa de dia, no caso desses veículos, é infração média (4 pontos, R$ 130,16).",
+    "base": "CTB, arts. 40, § 1º, e 250, I, d",
+    "placa": null,
+    "dificuldade": 2
+  },
+  {
+    "id": "cir-060",
+    "modulo": "circulacao",
+    "tema": "luzes-e-buzina",
+    "enunciado": "Seu carro não tem luzes de rodagem diurna (DRL). Durante o dia, com tempo bom, em que tipo de via você precisa manter os faróis acesos?",
+    "alternativas": [
+      "Em todas as rodovias, de pista simples ou dupla.",
+      "Em rodovias de pista simples situadas fora dos perímetros urbanos.",
+      "Em qualquer via, urbana ou rural.",
+      "Apenas nas vias de trânsito rápido."
+    ],
+    "correta": 1,
+    "explicacao": "Os veículos que não dispõem de luzes de rodagem diurna devem manter os faróis acesos, mesmo durante o dia, nas rodovias de pista simples situadas fora dos perímetros urbanos. Descumprir a regra é infração média. Em túneis e sob chuva, neblina ou cerração, o farol baixo é obrigatório de dia em qualquer via.",
+    "base": "CTB, arts. 40, I, b, e § 2º, e 250, I, e",
+    "placa": null,
+    "dificuldade": 3
+  },
+  {
+    "id": "cir-061",
+    "modulo": "circulacao",
+    "tema": "luzes-e-buzina",
+    "enunciado": "Logo depois do pôr do sol, você dirige por uma avenida bem iluminada. É obrigatório acender os faróis?",
+    "alternativas": [
+      "Não: em via iluminada basta a luz de posição (lanterna).",
+      "Sim, o farol baixo: ele é obrigatório à noite, mesmo em via iluminada.",
+      "Sim, o farol alto, para ser visto de longe.",
+      "Não: o farol só é obrigatório em rodovias."
+    ],
+    "correta": 1,
+    "explicacao": "O condutor deve manter os faróis acesos, com luz baixa, à noite, e para o CTB noite é o período entre o pôr do sol e o nascer do sol. A iluminação pública não dispensa o farol baixo; ela apenas torna irregular o uso do farol alto. Deixar de manter a luz baixa acesa à noite, com o veículo em movimento, é infração média.",
+    "base": "CTB, arts. 40, I, a, e 250, I, a, e Anexo I (noite)",
+    "placa": null,
+    "dificuldade": 2
+  },
+  {
+    "id": "cir-062",
+    "modulo": "circulacao",
+    "tema": "pedestres-ciclistas-e-motociclistas",
+    "enunciado": "Um ciclista desce da bicicleta e atravessa a rua pela faixa de pedestres, empurrando-a. Para o CTB, nessa situação ele é equiparado a:",
+    "alternativas": [
+      "um condutor de veículo, que deve esperar os carros passarem.",
+      "um veículo não motorizado, sem direito de usar a faixa.",
+      "um condutor de ciclomotor.",
+      "um pedestre, em direitos e deveres."
+    ],
+    "correta": 3,
+    "explicacao": "O ciclista desmontado empurrando a bicicleta equipara-se ao pedestre em direitos e deveres. Na faixa de pedestres, portanto, ele tem a mesma prioridade de passagem. Montado na bicicleta, ele é condutor de veículo e segue as regras de circulação.",
+    "base": "CTB, art. 68, § 1º",
+    "placa": null,
+    "dificuldade": 1
+  },
+  {
+    "id": "cir-063",
+    "modulo": "circulacao",
+    "tema": "pedestres-ciclistas-e-motociclistas",
+    "enunciado": "Em uma rodovia sem acostamento, como o pedestre deve caminhar pela pista?",
+    "alternativas": [
+      "Pelos bordos, em fila única, no mesmo sentido dos veículos.",
+      "Pelo centro da pista, para ser visto dos dois lados.",
+      "Em grupos lado a lado, para ficar mais visível.",
+      "Pelos bordos, em fila única, no sentido contrário ao dos veículos."
+    ],
+    "correta": 3,
+    "explicacao": "Nas vias rurais, quando não houver acostamento ou não for possível usá-lo, o pedestre circula pela pista com prioridade sobre os veículos, pelos bordos, em fila única e em sentido contrário ao deslocamento dos veículos, o que permite ver quem vem de frente. A exceção são os locais proibidos pela sinalização e as situações em que a segurança ficar comprometida.",
+    "base": "CTB, art. 68, § 3º",
+    "placa": null,
+    "dificuldade": 2
+  },
+  {
+    "id": "cir-064",
+    "modulo": "circulacao",
+    "tema": "pedestres-ciclistas-e-motociclistas",
+    "enunciado": "Em uma rua sem ciclovia, ciclofaixa ou acostamento, por onde a bicicleta deve circular?",
+    "alternativas": [
+      "Pelos bordos da pista, na contramão, para ver os carros de frente.",
+      "Pela calçada, junto com os pedestres.",
+      "Pelo meio da faixa da esquerda.",
+      "Pelos bordos da pista, no mesmo sentido dos veículos."
+    ],
+    "correta": 3,
+    "explicacao": "Quando não houver ciclovia, ciclofaixa ou acostamento, a bicicleta circula nos bordos da pista de rolamento, no mesmo sentido de circulação regulamentado para a via, com preferência sobre os veículos automotores. Andar na contramão é erro comum: a regra do sentido contrário vale para o pedestre em via rural, não para a bicicleta. No passeio, só onde for autorizado e sinalizado.",
+    "base": "CTB, arts. 58 e 59",
+    "placa": null,
+    "dificuldade": 1
+  },
+  {
+    "id": "cir-065",
+    "modulo": "circulacao",
+    "tema": "pedestres-ciclistas-e-motociclistas",
+    "enunciado": "Há uma faixa de pedestres a 30 metros do ponto em que uma pessoa quer atravessar a rua. O que o CTB determina?",
+    "alternativas": [
+      "Ela deve usar a faixa, pois há uma a até 50 metros de distância.",
+      "Ela pode atravessar onde está, pois a faixa só é obrigatória a até 10 metros.",
+      "Ela pode atravessar onde está, desde que o faça correndo.",
+      "Ela só precisa usar a faixa se houver semáforo de pedestres."
+    ],
+    "correta": 0,
+    "explicacao": "Para cruzar a pista, o pedestre deve usar as faixas ou passagens a ele destinadas sempre que existirem a uma distância de até 50 metros. Onde não houver faixa ou passagem, a travessia deve ser feita em sentido perpendicular ao eixo da via, depois de avaliar a visibilidade, a distância e a velocidade dos veículos.",
+    "base": "CTB, art. 69, caput e I",
+    "placa": null,
+    "dificuldade": 2
+  },
+  {
+    "id": "cir-066",
+    "modulo": "circulacao",
+    "tema": "pedestres-ciclistas-e-motociclistas",
+    "enunciado": "O semáforo abre para os veículos, mas um idoso ainda está no meio da faixa de pedestres. O que o condutor deve fazer?",
+    "alternativas": [
+      "Aguardar o pedestre concluir a travessia.",
+      "Avançar devagar e buzinar para apressá-lo.",
+      "Seguir, pois a luz verde garante a preferência do veículo.",
+      "Contornar o pedestre pela faixa ao lado."
+    ],
+    "correta": 0,
+    "explicacao": "Nos locais com semáforo, o pedestre que não concluiu a travessia tem preferência, mesmo que o sinal mude e libere a passagem dos veículos. Deixar de dar preferência ao pedestre que não haja concluído a travessia, ainda que o sinal esteja verde para o veículo, é infração gravíssima.",
+    "base": "CTB, arts. 70, parágrafo único, e 214, II",
+    "placa": null,
+    "dificuldade": 2
+  },
+  {
+    "id": "cir-067",
+    "modulo": "circulacao",
+    "tema": "pedestres-ciclistas-e-motociclistas",
+    "enunciado": "Qual é a idade mínima para uma criança ser transportada na garupa de uma motocicleta?",
+    "alternativas": [
+      "7 anos, com capacete de tamanho adequado.",
+      "12 anos, em qualquer circunstância.",
+      "10 anos, desde que tenha condições de cuidar da própria segurança.",
+      "Não há idade mínima, bastando o uso do capacete."
+    ],
+    "correta": 2,
+    "explicacao": "Transportar em motocicleta, motoneta ou ciclomotor criança menor de 10 anos, ou que não tenha, nas circunstâncias, condições de cuidar da própria segurança, é infração gravíssima, com multa e suspensão do direito de dirigir, além da retenção do veículo e do recolhimento do documento de habilitação. O limite de 10 anos foi fixado pela Lei nº 14.071/2020.",
+    "base": "CTB, art. 244, V",
+    "placa": null,
+    "dificuldade": 2
+  },
+  {
+    "id": "cir-068",
+    "modulo": "circulacao",
+    "tema": "pedestres-ciclistas-e-motociclistas",
+    "enunciado": "Um motociclista usa capacete, mas o capacete não tem viseira e ele pilota sem óculos de proteção. O que o CTB prevê?",
+    "alternativas": [
+      "Infração média, com retenção do veículo até a regularização.",
+      "Infração gravíssima, com suspensão do direito de dirigir.",
+      "Nenhuma infração, pois o capacete é o único item obrigatório.",
+      "Infração leve, sem medida administrativa."
+    ],
+    "correta": 0,
+    "explicacao": "O motociclista só pode circular usando capacete de segurança com viseira ou óculos protetores. Conduzir com capacete sem viseira ou óculos de proteção é infração média, com retenção do veículo até a regularização. A infração gravíssima com suspensão do direito de dirigir é a de pilotar sem capacete.",
+    "base": "CTB, arts. 54, I, e 244, I e X",
+    "placa": null,
+    "dificuldade": 3
   }
 ]
