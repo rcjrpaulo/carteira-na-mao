@@ -16,6 +16,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     permissions:
       contents: read
     steps:
@@ -25,7 +26,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: 22
+          node-version-file: .nvmrc
           cache: npm
       # Instala exatamente o que está no package-lock.json, sem rodar scripts de instalação.
       # As dependências são só de desenvolvimento e nenhuma baixa navegador.
@@ -33,6 +34,10 @@ jobs:
         run: npm ci --ignore-scripts
       - name: Auditoria de dependências
         run: npm audit --audit-level=high
+      - name: Lint
+        run: npm run lint
+      - name: Formatação
+        run: npm run format:check
       - name: Validar conteúdo
         run: npm run validar
       - name: Testes e cobertura mínima
@@ -50,6 +55,7 @@ jobs:
   deploy:
     needs: build
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     permissions:
       pages: write
       id-token: write

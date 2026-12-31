@@ -878,3 +878,19 @@ test('SVG: atributo com aspas simples e declaração solta são convertidos; tag
   );
   assert.ok(problemasDoSvg(svg).includes('atributo style'));
 });
+
+test('todo fluxo do GitHub Actions: só leitura por padrão, actions fixadas, tempo limite e sem credencial guardada', () => {
+  const pasta = join(RAIZ, '.github', 'workflows');
+  const fluxos = readdirSync(pasta);
+  assert.ok(fluxos.includes('ci.yml') && fluxos.includes('deploy.yml'));
+  for (const nome of fluxos) {
+    const fluxo = readFileSync(join(pasta, nome), 'utf8');
+    assert.match(fluxo, /^permissions:\n {2}contents: read\n/m, nome);
+    assert.ok(!/pull_request_target|workflow_run/.test(fluxo), nome);
+    for (const [, uso] of fluxo.matchAll(/uses:\s*(\S+)/g))
+      assert.match(uso, /^actions\/[a-z-]+@[0-9a-f]{40}$/, `${nome}: ${uso}`);
+    const contar = trecho => fluxo.split(trecho).length - 1;
+    assert.equal(contar('timeout-minutes:'), contar('runs-on:'), `${nome}: todo job tem tempo limite`);
+    assert.equal(contar('persist-credentials: false'), contar('actions/checkout@'), nome);
+  }
+});
