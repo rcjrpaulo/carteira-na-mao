@@ -136,7 +136,9 @@ try {
   igual(new Set(s1.ids).size, prova.questoes, 'simulado tem 30 questões diferentes');
   for (const [m, qtd] of Object.entries(prova.distribuicao)) igual(s1.ids.filter((id) => questao(id).modulo === m).length, qtd, `distribuição do módulo ${m}`);
   confere(s1.embaralhadas >= 20, `alternativas embaralhadas na tela (${s1.embaralhadas} de 30 fora da ordem original)`);
-  igual(await texto('.relogio').then((t) => /^\d{1,2}:\d{2}$/.test(t)), true, 'relógio no formato mm:ss');
+  // O teste pode terminar as questões antes do primeiro segundo, com o relógio ainda em 1:00:00.
+  const relogio = await texto('.relogio');
+  confere(/^(1:00:00|5\d:\d{2})$/.test(relogio), `relógio conta a partir de 60 minutos (veio ${relogio})`);
   confere(/28 respondidas/.test(await texto('.barra-prova')), 'barra mostra 28 respondidas');
   igual((await pagina.$$('.mapa button.respondida')).length, 28, 'mapa marca 28 respondidas');
   await pagina.click('#proxima'); // na última questão, o botão vira "Finalizar simulado"
