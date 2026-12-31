@@ -57,6 +57,8 @@ falta para dominar uma questão está em `registrarResposta`, não em `erradas.m
   sem `from`** sem mudar também `escreverCodigo` em `build.mjs`.
 - A versão é o hash de `src/`, `conteudo/` e da configuração. Até um comentário muda o `?v=` de todas as páginas; ao
   comparar dois `dist/`, troque a versão por um valor fixo antes.
+- Não use a versão como semente de sorteio nem em dado gravado: ela muda a cada publicação. O simulado para imprimir usa
+  uma semente fixa (`SEMENTE_DAS_PROVAS`, em `imprimir.mjs`) para o link de uma prova impressa continuar valendo.
 - Sem empacotador, cada `import` é uma requisição, e o navegador só descobre a próxima ao ler a anterior. Por isso a
   página declara todos os módulos com `modulepreload` (`lib/modulos.mjs` calcula a lista). Mesmo assim, prefira poucos
   módulos com papel claro a muitos arquivos pequenos.

@@ -6,6 +6,10 @@ import { carregarBanco } from './comum.mjs';
 import { el, limpar, erroDeCarga, parametros, u } from './dom.mjs';
 import { LETRAS } from './cartao-questao.mjs';
 
+// Parte fixa da semente. Não pode depender da versão do site: qualquer mudança no código trocaria as provas, e quem
+// reabrisse o link de uma prova já impressa veria outro gabarito. O valor é o da versão que estava no ar em 31/12/2026.
+const SEMENTE_DAS_PROVAS = 'e15df806a0';
+
 const raiz = document.getElementById('app-imprimir');
 
 function controles(numero, trocar) {
@@ -125,7 +129,7 @@ function gabaritoComentado(questoes, ordens, numero) {
 }
 
 function montar(banco, numero) {
-  const rng = criarRng(`imprimir:${banco.versao}:${numero}`);
+  const rng = criarRng(`imprimir:${SEMENTE_DAS_PROVAS}:${numero}`);
   const questoes = sortearSimulado(banco.questoes, banco.prova.distribuicao, rng);
   const ordens = questoes.map(q => ordemAlternativas(q, rng));
   const trocar = n => {

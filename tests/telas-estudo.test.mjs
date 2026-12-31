@@ -364,6 +364,14 @@ test('imprimir: o mesmo número gera a mesma prova, com gabarito coerente', asyn
   assert.equal(b.chamadas.impressoes, 1);
 });
 
+test('imprimir: publicar uma versão nova do site não troca a prova de quem já imprimiu', async () => {
+  const provaCom = async versao => {
+    const tela = await abrir('/simulado-para-imprimir/', { busca: '?n=1234', dados: { ...banco, versao } });
+    return tela.texto('#folha');
+  };
+  assert.equal(await provaCom('versao-nova'), await provaCom('versao-antiga'));
+});
+
 test('imprimir: trocar o número atualiza a folha e a URL; número inválido vira 1', async () => {
   const tela = await abrir('/simulado-para-imprimir/', { busca: '?n=42' });
   tela.$('#numero-simulado').value = '7';
