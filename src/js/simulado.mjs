@@ -7,21 +7,13 @@ import {
   registrarSimulado,
   formatarTempo,
   percentual,
-  normalizarSimulado,
 } from './nucleo.mjs';
-import {
-  carregarBanco,
-  lerEstado,
-  gravarEstado,
-  lerJson,
-  gravarJson,
-  removerChave,
-  el,
-  limpar,
-  cartaoQuestao,
-  erroDeCarga,
-  u,
-} from './comum.mjs';
+import { normalizarSimulado } from './dados-externos.mjs';
+import { carregarBanco } from './comum.mjs';
+import { lerEstado, gravarEstado, lerJson, gravarJson, removerChave } from './armazenamento.mjs';
+import { el, limpar, erroDeCarga } from './dom.mjs';
+import { cartaoQuestao } from './cartao-questao.mjs';
+import { mostrarResultado } from './simulado-resultado.mjs';
 
 const CHAVE = 'cnm:simulado';
 const raiz = document.getElementById('app-simulado');
@@ -123,24 +115,10 @@ function comecar(tempoDobro) {
   telaProva();
 }
 
-function telaProva() {
-  clearInterval(relogio);
-  const total = sim.ids.length;
-  const mostrador = el('span', { class: 'relogio', role: 'timer', 'aria-label': 'Tempo restante' });
-  const contagem = el('span', {});
-  const linha = el('span', {});
-  const barra = el(
-    'div',
-    { class: 'barra-prova' },
-    contagem,
-    mostrador,
-    el('div', { class: 'progresso-linha' }, linha)
-  );
-  const palco = el('div', {});
+/** Botões numerados para pular de questão em questão. Devolve { raiz, atualizar }. */
+function criarMapa(irPara) {
   const mapa = el('ol', { class: 'mapa', 'aria-label': 'Ir para a questão' });
-  const confirmacao = el('div', { class: 'painel', hidden: true, id: 'confirmar-fim' });
-
-  const botoesMapa = sim.ids.map((id, i) => {
+  const botoes = sim.ids.map((id, i) => {
     const b = el('button', {
       type: 'button',
       text: String(i + 1),
@@ -150,18 +128,138 @@ function telaProva() {
     mapa.append(el('li', {}, b));
     return b;
   });
-
-  function atualizarMapa() {
-    const respondidas = Object.keys(sim.respostas).length;
-    contagem.textContent = `Questão ${sim.atual + 1} de ${total} · ${respondidas} respondidas`;
-    linha.style.width = `${percentual(respondidas, total)}%`;
-    botoesMapa.forEach((b, i) => {
+  function atualizar() {
+    botoes.forEach((b, i) => {
       const feita = sim.ids[i] in sim.respostas;
       b.classList.toggle('respondida', feita);
       b.setAttribute('aria-label', `Questão ${i + 1}${feita ? ', respondida' : ', em branco'}`);
       if (i === sim.atual) b.setAttribute('aria-current', 'true');
       else b.removeAttribute('aria-current');
     });
+  }
+  return { raiz: mapa, atualizar };
+}
+
+/** Barra fixa com a posição, o relógio e a linha de progresso. Devolve { raiz, atualizar, tique }. */
+function criarBarra(total) {
+  const mostrador = el('span', { class: 'relogio', role: 'timer', 'aria-label': 'Tempo restante' });
+  const contagem = el('span', {});
+  const linha = el('span', {});
+  return {
+    raiz: el('div', { class: 'barra-prova' }, contagem, mostrador, el('div', { class: 'progresso-linha' }, linha)),
+    atualizar() {
+      const respondidas = Object.keys(sim.respostas).length;
+      contagem.textContent = `Questão ${sim.atual + 1} de ${total} · ${respondidas} respondidas`;
+      linha.style.width = `${percentual(respondidas, total)}%`;
+    },
+    tique() {
+      const resta = Math.round((sim.fim - Date.now()) / 1000);
+      mostrador.textContent = formatarTempo(resta);
+      mostrador.classList.toggle('acabando', resta <= 300);
+      if (resta <= 0) finalizar(true);
+    },
+  };
+}
+
+function botoesDeNavegacao(ultima, irPara, pedirFim) {
+  return el(
+    'div',
+    { class: 'navegacao-prova' },
+    el('button', {
+      class: 'botao botao-leve',
+      type: 'button',
+      id: 'anterior',
+      text: 'Anterior',
+      disabled: sim.atual === 0,
+      onClick: () => irPara(sim.atual - 1, true),
+    }),
+    !ultima
+      ? el('button', {
+          class: 'botao',
+          type: 'button',
+          id: 'proxima',
+          text: 'Próxima',
+          onClick: () => irPara(sim.atual + 1, true),
+        })
+      : el('button', {
+          class: 'botao',
+          type: 'button',
+          id: 'proxima',
+          text: 'Finalizar simulado',
+          onClick: pedirFim,
+        })
+  );
+}
+
+function painelDoMapa(mapa, pedirFim) {
+  return el(
+    'div',
+    { class: 'painel' },
+    el('h2', { text: 'Mapa das questões' }),
+    el('p', {
+      class: 'suave',
+      text: 'As questões já respondidas ficam preenchidas. Toque em um número para ir até ela.',
+    }),
+    mapa.raiz,
+    el(
+      'p',
+      { class: 'acoes' },
+      el('button', {
+        class: 'botao botao-leve',
+        type: 'button',
+        id: 'finalizar',
+        text: 'Finalizar simulado',
+        onClick: pedirFim,
+      })
+    )
+  );
+}
+
+/** Preenche e mostra o "Finalizar o simulado?". */
+function mostrarConfirmacao(confirmacao, emBranco) {
+  limpar(confirmacao).append(
+    el('h2', { text: 'Finalizar o simulado?' }),
+    el('p', {
+      text: emBranco
+        ? `Você deixou ${emBranco} ${emBranco === 1 ? 'questão' : 'questões'} em branco. Questão em branco conta como erro.`
+        : 'Você respondeu todas as questões.',
+    }),
+    el(
+      'p',
+      { class: 'acoes' },
+      el('button', {
+        class: 'botao',
+        type: 'button',
+        id: 'confirmar-finalizar',
+        text: 'Finalizar e ver o resultado',
+        onClick: finalizar,
+      }),
+      el('button', {
+        class: 'botao botao-leve',
+        type: 'button',
+        text: 'Voltar para as questões',
+        onClick: () => {
+          confirmacao.hidden = true;
+        },
+      })
+    )
+  );
+  confirmacao.hidden = false;
+  confirmacao.scrollIntoView({ block: 'center' });
+  confirmacao.querySelector('button').focus();
+}
+
+function telaProva() {
+  clearInterval(relogio);
+  const total = sim.ids.length;
+  const barra = criarBarra(total);
+  const mapa = criarMapa(irPara);
+  const palco = el('div', {});
+  const confirmacao = el('div', { class: 'painel', hidden: true, id: 'confirmar-fim' });
+
+  function atualizar() {
+    barra.atualizar();
+    mapa.atualizar();
   }
 
   function irPara(indice, focar) {
@@ -177,116 +275,25 @@ function telaProva() {
       aoMarcar: original => {
         sim.respostas[q.id] = original;
         salvar();
-        atualizarMapa();
+        atualizar();
       },
     });
     // No simulado não se mostra assunto nem dificuldade, como na prova.
     cartao.raiz.querySelector('.questao-meta').textContent = `Questão ${sim.atual + 1} de ${total}`;
-    limpar(palco).append(
-      cartao.raiz,
-      el(
-        'div',
-        { class: 'navegacao-prova' },
-        el('button', {
-          class: 'botao botao-leve',
-          type: 'button',
-          id: 'anterior',
-          text: 'Anterior',
-          disabled: sim.atual === 0,
-          onClick: () => irPara(sim.atual - 1, true),
-        }),
-        sim.atual < total - 1
-          ? el('button', {
-              class: 'botao',
-              type: 'button',
-              id: 'proxima',
-              text: 'Próxima',
-              onClick: () => irPara(sim.atual + 1, true),
-            })
-          : el('button', {
-              class: 'botao',
-              type: 'button',
-              id: 'proxima',
-              text: 'Finalizar simulado',
-              onClick: pedirFim,
-            })
-      )
-    );
+    limpar(palco).append(cartao.raiz, botoesDeNavegacao(sim.atual === total - 1, irPara, pedirFim));
     confirmacao.hidden = true;
-    atualizarMapa();
+    atualizar();
     if (focar) cartao.raiz.querySelector('.enunciado').focus({ preventScroll: false });
   }
 
   function pedirFim() {
-    const emBranco = total - Object.keys(sim.respostas).length;
-    limpar(confirmacao).append(
-      el('h2', { text: 'Finalizar o simulado?' }),
-      el('p', {
-        text: emBranco
-          ? `Você deixou ${emBranco} ${emBranco === 1 ? 'questão' : 'questões'} em branco. Questão em branco conta como erro.`
-          : 'Você respondeu todas as questões.',
-      }),
-      el(
-        'p',
-        { class: 'acoes' },
-        el('button', {
-          class: 'botao',
-          type: 'button',
-          id: 'confirmar-finalizar',
-          text: 'Finalizar e ver o resultado',
-          onClick: finalizar,
-        }),
-        el('button', {
-          class: 'botao botao-leve',
-          type: 'button',
-          text: 'Voltar para as questões',
-          onClick: () => {
-            confirmacao.hidden = true;
-          },
-        })
-      )
-    );
-    confirmacao.hidden = false;
-    confirmacao.scrollIntoView({ block: 'center' });
-    confirmacao.querySelector('button').focus();
+    mostrarConfirmacao(confirmacao, total - Object.keys(sim.respostas).length);
   }
 
-  function tique() {
-    const resta = Math.round((sim.fim - Date.now()) / 1000);
-    mostrador.textContent = formatarTempo(resta);
-    mostrador.classList.toggle('acabando', resta <= 300);
-    if (resta <= 0) finalizar(true);
-  }
-
-  limpar(raiz).append(
-    barra,
-    palco,
-    confirmacao,
-    el(
-      'div',
-      { class: 'painel' },
-      el('h2', { text: 'Mapa das questões' }),
-      el('p', {
-        class: 'suave',
-        text: 'As questões já respondidas ficam preenchidas. Toque em um número para ir até ela.',
-      }),
-      mapa,
-      el(
-        'p',
-        { class: 'acoes' },
-        el('button', {
-          class: 'botao botao-leve',
-          type: 'button',
-          id: 'finalizar',
-          text: 'Finalizar simulado',
-          onClick: pedirFim,
-        })
-      )
-    )
-  );
+  limpar(raiz).append(barra.raiz, palco, confirmacao, painelDoMapa(mapa, pedirFim));
   irPara(sim.atual, false);
-  tique();
-  relogio = setInterval(tique, 1000);
+  barra.tique();
+  relogio = setInterval(barra.tique, 1000);
 }
 
 function finalizar(porTempo = false) {
@@ -300,143 +307,11 @@ function finalizar(porTempo = false) {
   estado = registrarSimulado(estado, resultado, segundos, agora);
   gravarEstado(estado);
   removerChave(CHAVE);
-  telaResultado(questoes, resultado, segundos, porTempo === true);
-}
-
-function telaResultado(questoes, resultado, segundos, porTempo) {
-  const respostas = sim.respostas;
-  const ordens = sim.ordens;
-  const nomeModulo = id => banco.modulos.find(m => m.id === id)?.nome || id;
-  const lista = el('div', { id: 'revisao-lista' });
-  let filtro = 'todas';
-
-  function desenharRevisao() {
-    limpar(lista);
-    questoes.forEach((q, i) => {
-      const acertou = respostas[q.id] === q.correta;
-      if (filtro === 'erradas' && acertou) return;
-      const cartao = cartaoQuestao(q, {
-        banco,
-        ordem: ordens[q.id],
-        marcada: respostas[q.id] ?? null,
-        numero: i + 1,
-        total: questoes.length,
-      });
-      cartao.revelar(respostas[q.id] ?? null);
-      lista.append(cartao.raiz);
-    });
-    if (!lista.children.length) lista.append(el('p', { text: 'Nenhuma questão errada. Parabéns.' }));
-  }
-  const botaoTodas = el('button', {
-    class: 'botao botao-leve',
-    type: 'button',
-    'aria-pressed': 'true',
-    text: `Todas (${questoes.length})`,
-    onClick: () => trocar('todas'),
+  const dados = { banco, sim, questoes, resultado, segundos, porTempo: porTempo === true };
+  mostrarResultado(raiz, dados, () => {
+    telaInicial();
+    raiz.scrollIntoView();
   });
-  const botaoErradas = el('button', {
-    class: 'botao botao-leve',
-    type: 'button',
-    'aria-pressed': 'false',
-    id: 'filtro-erradas',
-    text: `Só as que errei (${resultado.erradas.length})`,
-    onClick: () => trocar('erradas'),
-  });
-  function trocar(novo) {
-    filtro = novo;
-    botaoTodas.setAttribute('aria-pressed', String(novo === 'todas'));
-    botaoErradas.setAttribute('aria-pressed', String(novo === 'erradas'));
-    desenharRevisao();
-  }
-
-  const linhas = Object.entries(resultado.porModulo).map(([id, m]) =>
-    el(
-      'tr',
-      {},
-      el('td', { text: nomeModulo(id) }),
-      el('td', { text: `${m.acertos} de ${m.total}` }),
-      el('td', { text: `${percentual(m.acertos, m.total)}%` })
-    )
-  );
-  const titulo = el('h2', { tabindex: '-1', class: 'so-leitor', text: 'Resultado do simulado' });
-  limpar(raiz).append(
-    el(
-      'section',
-      {
-        class: `questao resultado ${resultado.aprovado ? 'aprovado' : 'reprovado'}`,
-        id: 'resultado',
-        dataset: { acertos: String(resultado.acertos), aprovado: resultado.aprovado ? 'sim' : 'nao' },
-      },
-      titulo,
-      porTempo
-        ? el('p', { class: 'aviso', text: 'O tempo acabou. O simulado foi encerrado com o que você tinha respondido.' })
-        : null,
-      el('p', { class: 'resultado-selo', id: 'resultado-selo', text: resultado.aprovado ? 'Aprovado' : 'Reprovado' }),
-      el(
-        'p',
-        { class: 'resultado-nota' },
-        el('strong', { id: 'resultado-acertos', text: String(resultado.acertos) }),
-        ` de ${resultado.total} acertos`
-      ),
-      el('p', {
-        text: `Mínimo para passar: ${resultado.acertosMinimos}. Tempo usado: ${formatarTempo(segundos)}. Em branco: ${resultado.emBranco}.`,
-      }),
-      el('p', {
-        class: 'suave',
-        text: resultado.aprovado
-          ? 'Este resultado vale para este simulado. A prova oficial usa outras questões.'
-          : 'Reprovar no treino é melhor do que reprovar na prova. Revise as erradas abaixo e tente de novo.',
-      }),
-      el(
-        'div',
-        { class: 'tabela-rolagem' },
-        el(
-          'table',
-          {},
-          el(
-            'thead',
-            {},
-            el(
-              'tr',
-              {},
-              el('th', { scope: 'col', text: 'Assunto' }),
-              el('th', { scope: 'col', text: 'Acertos' }),
-              el('th', { scope: 'col', text: '%' })
-            )
-          ),
-          el('tbody', {}, linhas)
-        )
-      ),
-      el(
-        'p',
-        { class: 'acoes' },
-        el('button', {
-          class: 'botao',
-          type: 'button',
-          id: 'novo-simulado',
-          text: 'Fazer outro simulado',
-          onClick: () => {
-            telaInicial();
-            raiz.scrollIntoView();
-          },
-        }),
-        resultado.erradas.length
-          ? el('a', { class: 'botao botao-leve', href: u('/minhas-erradas/'), text: 'Treinar minhas erradas' })
-          : null,
-        el('a', { class: 'botao botao-leve', href: u('/progresso/'), text: 'Ver meu progresso' })
-      )
-    ),
-    el(
-      'section',
-      { id: 'revisao' },
-      el('h2', { text: 'Revisão questão a questão' }),
-      el('div', { class: 'filtros' }, botaoTodas, botaoErradas),
-      lista
-    )
-  );
-  desenharRevisao();
-  raiz.scrollIntoView();
-  titulo.focus();
 }
 
 carregarBanco()

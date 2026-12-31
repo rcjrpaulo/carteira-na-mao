@@ -194,7 +194,7 @@ test('descartar apaga o simulado em andamento', async t => {
   assert.equal(tela.$('#continuar-simulado'), null);
 });
 
-test('simulado guardado adulterado é descartado, sem levar HTML para a tela', async t => {
+test('simulado guardado adulterado é descartado, sem levar HTML para a tela', async () => {
   for (const ruim of [
     salvoValido({ ids: ['<img src=x onerror=alert(1)>'] }),
     salvoValido({ fim: AGORA - 1 }),

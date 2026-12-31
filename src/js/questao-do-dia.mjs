@@ -1,6 +1,9 @@
 // Questão do dia: a mesma para todo mundo, escolhida pela data (fuso de Brasília).
-import { questaoDoDia, dataBrasilISO, normalizarQuestaoDoDia } from './nucleo.mjs';
-import { carregarBanco, el, limpar, erroDeCarga, lerJson, gravarJson, u } from './comum.mjs';
+import { questaoDoDia, dataBrasilISO } from './nucleo.mjs';
+import { normalizarQuestaoDoDia } from './dados-externos.mjs';
+import { carregarBanco } from './comum.mjs';
+import { lerJson, gravarJson } from './armazenamento.mjs';
+import { el, limpar, erroDeCarga, u } from './dom.mjs';
 import { questaoPratica } from './pratica.mjs';
 
 const CHAVE = 'cnm:qdd';

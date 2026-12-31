@@ -1,6 +1,8 @@
 // Questão com correção na hora (treino, minhas erradas, questão do dia, página da questão).
 import { registrarResposta } from './nucleo.mjs';
-import { cartaoQuestao, el, lerEstado, gravarEstado } from './comum.mjs';
+import { lerEstado, gravarEstado } from './armazenamento.mjs';
+import { el } from './dom.mjs';
+import { cartaoQuestao } from './cartao-questao.mjs';
 
 /**
  * opcoes: { banco, numero, total, slugPlaca, comLink, respostaSalva, aoResponder(acertou, estado, marcada), proximo: { rotulo, acao } }

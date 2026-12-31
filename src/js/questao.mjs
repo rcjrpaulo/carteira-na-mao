@@ -1,5 +1,5 @@
 // Página de uma questão: troca a lista estática por uma versão interativa, com as alternativas embaralhadas.
-import { el } from './comum.mjs';
+import { el } from './dom.mjs';
 import { questaoPratica } from './pratica.mjs';
 
 const bloco = document.getElementById('questao-interativa');

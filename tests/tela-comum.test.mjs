@@ -238,7 +238,7 @@ test('copiar a chave Pix: confirma, explica se o navegador recusar e ignora alvo
 test('el: texto entra como texto e atributo perigoso é recusado', async t => {
   const aviso = t.mock.method(console, 'warn', () => {});
   const tela = await abrir('/');
-  const { el } = await tela.importar('comum');
+  const { el } = await tela.importar('dom');
   const no = el(
     'a',
     { href: 'javascript:alert(1)', onclick: 'alert(1)', style: 'x', title: '<b>', hidden: true, id: null },
@@ -255,7 +255,7 @@ test('el: texto entra como texto e atributo perigoso é recusado', async t => {
 
 test('cartão de questão funciona sem banco, sem placa conhecida e sem quem ouça a marcação', async () => {
   const tela = await abrir('/');
-  const { cartaoQuestao } = await tela.importar('comum');
+  const { cartaoQuestao } = await tela.importar('cartao-questao');
   const q = banco.questoes.find(x => x.placa);
   const cartao = cartaoQuestao(q, { numero: 2 });
   assert.equal(cartao.raiz.querySelector('.questao-meta').textContent.startsWith('Questão 2 · '), true);
@@ -270,6 +270,6 @@ test('cartão de questão funciona sem banco, sem placa conhecida e sem quem ou�
 
 test('página sem basePath (domínio próprio) monta endereços a partir da raiz', async () => {
   const tela = await abrir('/', { html: htmlDe('/').replace(/data-base="[^"]*"/, 'data-base=""') });
-  const { u } = await tela.importar('comum');
+  const { u } = await tela.importar('dom');
   assert.equal(u('/treino/'), '/treino/');
 });

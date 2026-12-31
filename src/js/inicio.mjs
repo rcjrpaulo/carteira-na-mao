@@ -1,6 +1,7 @@
 // Página inicial: mostra o que a pessoa pode retomar, se houver algo guardado no navegador.
 import { erradasDevidas } from './nucleo.mjs';
-import { lerEstado, lerJson, el, u } from './comum.mjs';
+import { lerEstado, lerJson } from './armazenamento.mjs';
+import { el, u } from './dom.mjs';
 
 const caixa = document.getElementById('retomar');
 if (caixa) {

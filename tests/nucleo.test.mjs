@@ -1,6 +1,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import * as n from '../src/js/nucleo.mjs';
+import * as nucleo from '../src/js/nucleo.mjs';
+import * as dadosExternos from '../src/js/dados-externos.mjs';
+
+const n = { ...nucleo, ...dadosExternos };
 
 const MODULOS = ['a', 'b', 'c'];
 function banco(porModulo = 10) {
@@ -147,7 +150,7 @@ test('normalizarEstado devolve estado válido para qualquer entrada', () => {
 
 test('registrarResposta: errar coloca na caixa, três acertos seguidos tiram', () => {
   const t0 = 1_800_000_000_000;
-  let e = n.estadoInicial();
+  const e = n.estadoInicial();
   const congelado = JSON.stringify(e);
   let e1 = n.registrarResposta(e, 'aaa-001', false, t0);
   assert.equal(JSON.stringify(e), congelado, 'não deve alterar o estado recebido');

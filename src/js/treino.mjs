@@ -1,6 +1,9 @@
 // Treino por assunto, com correção e explicação logo depois de cada resposta.
-import { ordenarParaTreino, percentual, inteiroEntre } from './nucleo.mjs';
-import { carregarBanco, lerEstado, el, limpar, erroDeCarga, parametros, u } from './comum.mjs';
+import { ordenarParaTreino, percentual } from './nucleo.mjs';
+import { inteiroEntre } from './dados-externos.mjs';
+import { carregarBanco } from './comum.mjs';
+import { lerEstado } from './armazenamento.mjs';
+import { el, limpar, erroDeCarga, parametros, u } from './dom.mjs';
 import { questaoPratica } from './pratica.mjs';
 
 const raiz = document.getElementById('app-treino');
@@ -50,6 +53,49 @@ function telaEscolha() {
   );
 }
 
+function telaResumo(placar, total, repetir) {
+  limpar(raiz).append(
+    el(
+      'div',
+      { class: 'painel', id: 'resumo-treino' },
+      el('h2', { tabindex: '-1', text: 'Rodada concluída' }),
+      el(
+        'p',
+        { class: 'resultado-nota' },
+        el('strong', { text: String(placar.certas) }),
+        ` de ${total} acertos (${percentual(placar.certas, total)}%)`
+      ),
+      placar.erradas.length
+        ? el(
+            'div',
+            {},
+            el('p', { text: 'Você errou estas questões. Elas foram para Minhas erradas:' }),
+            el(
+              'ul',
+              {},
+              placar.erradas.map(q => el('li', {}, el('a', { href: u(`/questoes/${q.id}/`), text: q.enunciado })))
+            )
+          )
+        : el('p', { text: 'Nenhum erro nesta rodada.' }),
+      el(
+        'p',
+        { class: 'acoes' },
+        el('button', {
+          class: 'botao',
+          type: 'button',
+          text: 'Mais uma rodada',
+          onClick: repetir,
+        }),
+        placar.erradas.length
+          ? el('a', { class: 'botao botao-leve', href: u('/minhas-erradas/'), text: 'Revisar minhas erradas' })
+          : null,
+        el('a', { class: 'botao botao-leve', href: u('/treino/'), text: 'Outro assunto' })
+      )
+    )
+  );
+  raiz.querySelector('h2').focus();
+}
+
 function comecar(moduloId, temaId, quantidade) {
   const modulo = banco.modulos.find(m => m.id === moduloId);
   const tema = modulo?.temas.find(t => t.id === temaId);
@@ -82,7 +128,8 @@ function comecar(moduloId, temaId, quantidade) {
         rotulo: ultima ? 'Ver o resumo' : 'Próxima questão',
         acao: () => {
           indice++;
-          ultima ? resumo() : mostrar();
+          if (ultima) telaResumo(placar, questoes.length, () => comecar(moduloId, temaId, quantidade));
+          else mostrar();
         },
       },
     });
@@ -94,48 +141,6 @@ function comecar(moduloId, temaId, quantidade) {
     cartao.querySelector('.enunciado').focus();
   }
 
-  function resumo() {
-    limpar(raiz).append(
-      el(
-        'div',
-        { class: 'painel', id: 'resumo-treino' },
-        el('h2', { tabindex: '-1', text: 'Rodada concluída' }),
-        el(
-          'p',
-          { class: 'resultado-nota' },
-          el('strong', { text: String(placar.certas) }),
-          ` de ${questoes.length} acertos (${percentual(placar.certas, questoes.length)}%)`
-        ),
-        placar.erradas.length
-          ? el(
-              'div',
-              {},
-              el('p', { text: 'Você errou estas questões. Elas foram para Minhas erradas:' }),
-              el(
-                'ul',
-                {},
-                placar.erradas.map(q => el('li', {}, el('a', { href: u(`/questoes/${q.id}/`), text: q.enunciado })))
-              )
-            )
-          : el('p', { text: 'Nenhum erro nesta rodada.' }),
-        el(
-          'p',
-          { class: 'acoes' },
-          el('button', {
-            class: 'botao',
-            type: 'button',
-            text: 'Mais uma rodada',
-            onClick: () => comecar(moduloId, temaId, quantidade),
-          }),
-          placar.erradas.length
-            ? el('a', { class: 'botao botao-leve', href: u('/minhas-erradas/'), text: 'Revisar minhas erradas' })
-            : null,
-          el('a', { class: 'botao botao-leve', href: u('/treino/'), text: 'Outro assunto' })
-        )
-      )
-    );
-    raiz.querySelector('h2').focus();
-  }
   mostrar();
 }
 

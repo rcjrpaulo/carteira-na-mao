@@ -5,7 +5,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
-import * as n from '../src/js/nucleo.mjs';
+import * as nucleo from '../src/js/nucleo.mjs';
+import * as dadosExternos from '../src/js/dados-externos.mjs';
 import { inline, renderizarBlocos, blocos, esc } from '../scripts/lib/markdown.mjs';
 import { limparSvg, problemasDoSvg, erroDeEstrutura } from '../scripts/lib/svg.mjs';
 import {
@@ -22,6 +23,8 @@ import { carregarConteudo, RAIZ } from '../scripts/lib/conteudo.mjs';
 import { criarSite } from '../scripts/lib/layout.mjs';
 import { gerarPaginas, pagina404 } from '../scripts/lib/paginas.mjs';
 import { lerHeaders } from '../scripts/servir.mjs';
+
+const n = { ...nucleo, ...dadosExternos };
 
 const XSS = [
   '<img src=x onerror=alert(1)>',
@@ -765,11 +768,11 @@ test('código do navegador: sem innerHTML, eval, document.write nem carga de scr
   ];
   for (const nome of readdirSync(pasta)) {
     const codigo = readFileSync(join(pasta, nome), 'utf8')
-      .replace(/\/\/.*$/gm, '')
+      .replace(/(?<!:)\/\/.*$/gm, '')
       .replace(/\/\*[\s\S]*?\*\//g, '');
     for (const re of proibido) assert.ok(!re.test(codigo), `${nome} usa ${re}`);
     const urls = [...codigo.matchAll(/https?:\/\/[^\s'"`)]+/g)].map(m => m[0]);
-    if (nome !== 'comum.mjs') assert.deepEqual(urls, [], `${nome} não pode citar endereço externo`);
+    if (nome !== 'privacidade.mjs') assert.deepEqual(urls, [], `${nome} não pode citar endereço externo`);
     else
       for (const url of urls)
         assert.ok(
@@ -779,14 +782,15 @@ test('código do navegador: sem innerHTML, eval, document.write nem carga de scr
           url
         );
   }
-  const comum = readFileSync(join(pasta, 'comum.mjs'), 'utf8');
+  const privacidade = readFileSync(join(pasta, 'privacidade.mjs'), 'utf8');
   assert.equal(
-    (comum.match(/carregarScript\(/g) || []).length,
+    (privacidade.match(/carregarScript\(/g) || []).length,
     3,
     'carregarScript: a definição e as duas chamadas, ambas dentro de aplicarConsentimento'
   );
   assert.ok(
-    comum.indexOf("gtag('consent', 'default'") < comum.indexOf('carregarScript(`https://www.googletagmanager.com'),
+    privacidade.indexOf("gtag('consent', 'default'") <
+      privacidade.indexOf('carregarScript(`https://www.googletagmanager.com'),
     'o padrão negado vem antes de qualquer script do Google'
   );
 });
@@ -829,7 +833,7 @@ test('repositório: sem segredo, e-mail pessoal ou caminho da máquina; dependê
 test('GitHub Actions: permissões mínimas, actions fixadas por commit, sem gatilho perigoso; dependabot semanal', () => {
   const fluxo = readFileSync(join(RAIZ, '.github', 'workflows', 'deploy.yml'), 'utf8');
   assert.ok(!/pull_request_target|workflow_run|issue_comment/.test(fluxo));
-  assert.ok(/^permissions:\n  contents: read\n/m.test(fluxo), 'padrão do fluxo: só leitura');
+  assert.ok(/^permissions:\n {2}contents: read\n/m.test(fluxo), 'padrão do fluxo: só leitura');
   assert.equal((fluxo.match(/pages: write/g) || []).length, 1, 'pages: write só no job de deploy');
   assert.equal((fluxo.match(/id-token: write/g) || []).length, 1, 'id-token: write só no job de deploy');
   assert.ok(fluxo.indexOf('pages: write') > fluxo.indexOf('  deploy:'), 'a permissão de escrita fica no job de deploy');

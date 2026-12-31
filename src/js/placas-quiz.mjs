@@ -1,6 +1,8 @@
 // Quiz de placas: mostra o desenho, a pessoa escolhe o nome.
 import { opcoesQuizPlaca, sortearPlacasQuiz, percentual } from './nucleo.mjs';
-import { carregarBanco, lerEstado, gravarEstado, el, limpar, erroDeCarga, u } from './comum.mjs';
+import { carregarBanco } from './comum.mjs';
+import { lerEstado, gravarEstado } from './armazenamento.mjs';
+import { el, limpar, erroDeCarga, u } from './dom.mjs';
 
 const RODADA = 10;
 const raiz = document.getElementById('app-placas');
@@ -38,6 +40,68 @@ function inicio() {
   );
 }
 
+function registrarNoHistorico(acertou) {
+  const estado = lerEstado();
+  estado.placas = { r: estado.placas.r + 1, a: estado.placas.a + (acertou ? 1 : 0) };
+  gravarEstado(estado);
+}
+
+/** Trava os botões e destaca a placa certa e a escolhida por engano. */
+function corrigirBotoes(botoes, placa, escolhida) {
+  botoes.forEach(b => {
+    b.disabled = true;
+    if (b.dataset.codigo === placa.codigo) b.classList.add('certa');
+    else if (b.dataset.codigo === escolhida.codigo) b.classList.add('errada');
+  });
+}
+
+const imagemDaPlaca = placa =>
+  el(
+    'div',
+    { class: 'quiz-placa' },
+    el('img', {
+      src: u(`/assets/placas/${placa.slug}.svg`),
+      alt: 'Placa de trânsito a identificar',
+      width: '176',
+      height: '176',
+    })
+  );
+
+function telaFinal(placas, certas, erradas) {
+  limpar(raiz).append(
+    el(
+      'div',
+      { class: 'painel', id: 'quiz-fim' },
+      el('h2', { tabindex: '-1', text: 'Rodada concluída' }),
+      el(
+        'p',
+        { class: 'resultado-nota' },
+        el('strong', { id: 'quiz-acertos', text: String(certas) }),
+        ` de ${placas.length} placas`
+      ),
+      erradas.length
+        ? el(
+            'div',
+            {},
+            el('p', { text: 'Vale rever estas:' }),
+            el(
+              'ul',
+              {},
+              erradas.map(p => el('li', {}, el('a', { href: u(`/placas/${p.slug}/`), text: `${p.codigo}, ${p.nome}` })))
+            )
+          )
+        : el('p', { text: 'Você reconheceu todas.' }),
+      el(
+        'p',
+        { class: 'acoes' },
+        el('button', { class: 'botao', type: 'button', text: 'Jogar de novo', onClick: rodada }),
+        el('a', { class: 'botao botao-leve', href: u('/placas/'), text: 'Ver o catálogo' })
+      )
+    )
+  );
+  raiz.querySelector('h2').focus();
+}
+
 function rodada() {
   const placas = sortearPlacasQuiz(banco.placas, RODADA);
   const candidatas = banco.placas.filter(p => !p.exemplo);
@@ -56,14 +120,8 @@ function rodada() {
       const acertou = escolhida.codigo === placa.codigo;
       if (acertou) certas++;
       else erradas.push(placa);
-      const estado = lerEstado();
-      estado.placas = { r: estado.placas.r + 1, a: estado.placas.a + (acertou ? 1 : 0) };
-      gravarEstado(estado);
-      botoes.forEach(b => {
-        b.disabled = true;
-        if (b.dataset.codigo === placa.codigo) b.classList.add('certa');
-        else if (b.dataset.codigo === escolhida.codigo) b.classList.add('errada');
-      });
+      registrarNoHistorico(acertou);
+      corrigirBotoes(botoes, placa, escolhida);
       const ultima = indice === placas.length - 1;
       const seguir = el('button', {
         class: 'botao',
@@ -72,7 +130,7 @@ function rodada() {
         text: ultima ? 'Ver o resultado' : 'Próxima placa',
         onClick: () => {
           indice++;
-          ultima ? fim() : mostrar();
+          ultima ? telaFinal(placas, certas, erradas) : mostrar();
         },
       });
       retorno.append(
@@ -101,16 +159,7 @@ function rodada() {
           text: `Placa ${indice + 1} de ${placas.length} · ${certas} ${certas === 1 ? 'acerto' : 'acertos'}`,
         }),
         el('h2', { class: 'enunciado', tabindex: '-1', text: 'Qual é o nome desta placa?' }),
-        el(
-          'div',
-          { class: 'quiz-placa' },
-          el('img', {
-            src: u(`/assets/placas/${placa.slug}.svg`),
-            alt: 'Placa de trânsito a identificar',
-            width: '176',
-            height: '176',
-          })
-        ),
+        imagemDaPlaca(placa),
         el('div', { class: 'quiz-opcoes' }, botoes),
         retorno
       )
@@ -118,42 +167,6 @@ function rodada() {
     raiz.querySelector('.enunciado').focus();
   }
 
-  function fim() {
-    limpar(raiz).append(
-      el(
-        'div',
-        { class: 'painel', id: 'quiz-fim' },
-        el('h2', { tabindex: '-1', text: 'Rodada concluída' }),
-        el(
-          'p',
-          { class: 'resultado-nota' },
-          el('strong', { id: 'quiz-acertos', text: String(certas) }),
-          ` de ${placas.length} placas`
-        ),
-        erradas.length
-          ? el(
-              'div',
-              {},
-              el('p', { text: 'Vale rever estas:' }),
-              el(
-                'ul',
-                {},
-                erradas.map(p =>
-                  el('li', {}, el('a', { href: u(`/placas/${p.slug}/`), text: `${p.codigo}, ${p.nome}` }))
-                )
-              )
-            )
-          : el('p', { text: 'Você reconheceu todas.' }),
-        el(
-          'p',
-          { class: 'acoes' },
-          el('button', { class: 'botao', type: 'button', text: 'Jogar de novo', onClick: rodada }),
-          el('a', { class: 'botao botao-leve', href: u('/placas/'), text: 'Ver o catálogo' })
-        )
-      )
-    );
-    raiz.querySelector('h2').focus();
-  }
   mostrar();
 }
 
