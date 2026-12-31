@@ -60,55 +60,50 @@ export function dadosDoBanco(c, versao) {
   };
 }
 
-/** Gera o site em `dist`, apagando o que havia lá. Lança BuildInterrompido se algo não confere. */
-export function construir({ dist: DIST, conteudo: c = carregarConteudo(), pastaStatic = join(RAIZ, 'static') }) {
-  const inicio = Date.now();
-  // 0. Configuração e dados que viram links: nada fora do formato esperado entra no site.
-  const vConfig = validarConfig(c.config);
+/** Configuração e dados que viram links: nada fora do formato esperado entra no site. */
+function conferirConfiguracao(c) {
+  const { erros, avisos } = validarConfig(c.config);
   const errosDados = [];
   for (const e of c.estados) if (!urlHttps(e.url)) errosDados.push(`estados.json [${e.uf}]: "url" deve ser https.`);
   for (const [codigo, l] of Object.entries(c.licencas))
     if (!/^https:\/\/commons\.wikimedia\.org\/wiki\/File:/.test(l.pagina || ''))
       errosDados.push(`LICENCAS.json [${codigo}]: "pagina" deve ser uma página de arquivo do Wikimedia Commons.`);
-  if (vConfig.erros.length || errosDados.length) {
-    throw new BuildInterrompido([...vConfig.erros, ...errosDados], 'Build interrompido: corrija a configuração.');
+  if (erros.length || errosDados.length) {
+    throw new BuildInterrompido([...erros, ...errosDados], 'Build interrompido: corrija a configuração.');
   }
+  return avisos;
+}
 
-  // 1. Validação: o build não publica banco com erro.
+/** O build não publica banco nem guia com erro. Devolve os avisos. */
+function conferirConteudo(c) {
   const banco = validarBanco({
     bancos: c.bancos,
     modulos: c.modulos,
     prova: c.prova,
     codigosPlacas: new Set(c.placas.map(p => p.codigo)),
   });
-  const vGuias = validarGuias(c.guias);
-  const erros = [...banco.erros, ...vGuias.erros];
+  const guias = validarGuias(c.guias);
+  const erros = [...banco.erros, ...guias.erros];
   if (erros.length) {
     throw new BuildInterrompido(
       erros,
       `Build interrompido: ${erros.length} erro(s) de conteúdo. Rode "npm run validar".`
     );
   }
+  return [...banco.avisos, ...guias.avisos];
+}
 
-  // 2. Versão dos arquivos (para o navegador não usar cache velho).
+/** Versão dos arquivos (para o navegador não usar cache velho): muda com o código, o conteúdo ou a configuração. */
+function calcularVersao(config) {
   const hash = createHash('sha1');
   for (const arquivo of [...listar(join(RAIZ, 'src')), ...listar(join(RAIZ, 'conteudo'))].sort())
     hash.update(readFileSync(arquivo));
-  hash.update(JSON.stringify(c.config));
-  const versao = hash.digest('hex').slice(0, 10);
+  hash.update(JSON.stringify(config));
+  return hash.digest('hex').slice(0, 10);
+}
 
-  const site = criarSite(c.config, versao, c.prova.conferidoEm);
-  const escrever = (relativo, dados) => {
-    const destino = join(DIST, relativo);
-    mkdirSync(dirname(destino), { recursive: true });
-    writeFileSync(destino, dados);
-  };
-
-  rmSync(DIST, { recursive: true, force: true });
-  mkdirSync(DIST, { recursive: true });
-
-  // 3. Páginas.
-  const { paginas, guias } = gerarPaginas(c, site);
+/** Escreve as páginas, recusando caminho, título ou descrição repetidos. Devolve os caminhos. */
+function escreverPaginas(paginas, site, escrever) {
   const titulos = new Map();
   const descricoes = new Map();
   const caminhos = new Set();
@@ -124,15 +119,10 @@ export function construir({ dist: DIST, conteudo: c = carregarConteudo(), pastaS
     if (!p.descricao || p.descricao.length < 50) throw new Error(`Descrição curta demais em ${p.caminho}`);
     escrever(join(p.caminho, 'index.html'), site.pagina(p));
   }
-  // Links internos dos guias precisam existir.
-  const vLinks = validarGuias(c.guias, caminhos);
-  if (vLinks.erros.length) throw new BuildInterrompido(vLinks.erros);
-  escrever('404.html', site.pagina(pagina404(site)));
+  return caminhos;
+}
 
-  // 4. Dados para os aplicativos do navegador.
-  escrever('dados/banco.json', JSON.stringify(dadosDoBanco(c, versao)));
-
-  // 5. Placas em SVG.
+function escreverPlacas(c, escrever) {
   for (const p of c.placas) {
     const svg =
       p.origem === 'codigo'
@@ -145,8 +135,10 @@ export function construir({ dist: DIST, conteudo: c = carregarConteudo(), pastaS
       );
     escrever(`assets/placas/${p.slug}.svg`, svg);
   }
+}
 
-  // 6. CSS e JS. Os módulos .mjs viram .js, com a versão nos imports.
+/** CSS e JS. Os módulos .mjs viram .js, com a versão nos imports. */
+function escreverCodigo(versao, escrever) {
   escrever('assets/css/site.css', readFileSync(join(RAIZ, 'src', 'css', 'site.css'), 'utf8'));
   for (const nome of readdirSync(join(RAIZ, 'src', 'js')).filter(f => f.endsWith('.mjs'))) {
     const codigo = readFileSync(join(RAIZ, 'src', 'js', nome), 'utf8').replace(
@@ -155,13 +147,15 @@ export function construir({ dist: DIST, conteudo: c = carregarConteudo(), pastaS
     );
     escrever(`assets/js/${nome.replace(/\.mjs$/, '.js')}`, codigo);
   }
+}
 
-  // 7. Arquivos estáticos (favicon, imagem de compartilhamento, ícones).
+/** Favicon, imagem de compartilhamento e ícones. */
+function copiarEstaticos(pastaStatic, dist) {
   if (existsSync(pastaStatic))
     for (const arquivo of listar(pastaStatic)) {
       const rel = arquivo.slice(pastaStatic.length + 1);
-      mkdirSync(dirname(join(DIST, rel)), { recursive: true });
-      copyFileSync(arquivo, join(DIST, rel));
+      mkdirSync(dirname(join(dist, rel)), { recursive: true });
+      copyFileSync(arquivo, join(dist, rel));
     }
   for (const obrigatorio of [
     'og.png',
@@ -171,35 +165,31 @@ export function construir({ dist: DIST, conteudo: c = carregarConteudo(), pastaS
     'icone-192.png',
     'icone-512.png',
   ]) {
-    if (!existsSync(join(DIST, obrigatorio)))
+    if (!existsSync(join(dist, obrigatorio)))
       console.warn(`AVISO  falta static/${obrigatorio} (rode "npm run og" para gerar as imagens).`);
   }
+}
 
-  // 8. Manifest, robots e sitemap.
-  escrever(
-    'manifest.webmanifest',
-    JSON.stringify(
-      {
-        name: c.config.nome,
-        short_name: c.config.nome,
-        description: 'Simulados e estudo para a prova teórica da CNH.',
-        lang: 'pt-BR',
-        start_url: site.u('/'),
-        scope: site.u('/'),
-        display: 'standalone',
-        background_color: '#f6f4ee',
-        theme_color: '#1f2a37',
-        icons: [
-          { src: site.u('/icone-192.png'), sizes: '192x192', type: 'image/png' },
-          { src: site.u('/icone-512.png'), sizes: '512x512', type: 'image/png' },
-          { src: site.u('/favicon.svg'), sizes: 'any', type: 'image/svg+xml' },
-        ],
-      },
-      null,
-      2
-    )
-  );
-  escrever('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${site.abs('/sitemap.xml')}\n`);
+function manifesto(site) {
+  return {
+    name: site.config.nome,
+    short_name: site.config.nome,
+    description: 'Simulados e estudo para a prova teórica da CNH.',
+    lang: 'pt-BR',
+    start_url: site.u('/'),
+    scope: site.u('/'),
+    display: 'standalone',
+    background_color: '#f6f4ee',
+    theme_color: '#1f2a37',
+    icons: [
+      { src: site.u('/icone-192.png'), sizes: '192x192', type: 'image/png' },
+      { src: site.u('/icone-512.png'), sizes: '512x512', type: 'image/png' },
+      { src: site.u('/favicon.svg'), sizes: 'any', type: 'image/svg+xml' },
+    ],
+  };
+}
+
+function sitemap(paginas, guias, site) {
   const dataDe = new Map(guias.map(g => [`/guias/${g.slug}/`, g.dados.atualizado]));
   const prioridade = caminho =>
     caminho === '/'
@@ -209,34 +199,68 @@ export function construir({ dist: DIST, conteudo: c = carregarConteudo(), pastaS
         : caminho.startsWith('/guias/')
           ? '0.8'
           : '0.6';
-  escrever(
-    'sitemap.xml',
-    `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${paginas
-      .filter(p => !p.noindex)
-      .map(
-        p =>
-          `<url><loc>${site.abs(p.caminho)}</loc><lastmod>${dataDe.get(p.caminho) || c.prova.conferidoEm}</lastmod><priority>${prioridade(p.caminho)}</priority></url>`
-      )
-      .join('\n')}\n</urlset>\n`
-  );
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${paginas
+    .filter(p => !p.noindex)
+    .map(
+      p =>
+        `<url><loc>${site.abs(p.caminho)}</loc><lastmod>${dataDe.get(p.caminho) || site.conferidoEm}</lastmod><priority>${prioridade(p.caminho)}</priority></url>`
+    )
+    .join('\n')}\n</urlset>\n`;
+}
+
+function mostrarAvisosDeConfiguracao(avisos) {
+  if (avisos.length) {
+    const linha = '!'.repeat(78);
+    console.warn(`\n${linha}`);
+    for (const a of avisos) console.warn(`ATENÇÃO  ${a}`);
+    console.warn(`${linha}\n`);
+  }
+}
+
+/** Gera o site em `dist`, apagando o que havia lá. Lança BuildInterrompido se algo não confere. */
+export function construir({ dist, conteudo: c = carregarConteudo(), pastaStatic = join(RAIZ, 'static') }) {
+  const inicio = Date.now();
+  const avisosDeConfig = conferirConfiguracao(c);
+  const avisosDeConteudo = conferirConteudo(c);
+  const versao = calcularVersao(c.config);
+  const site = criarSite(c.config, versao, c.prova.conferidoEm);
+  const escrever = (relativo, dados) => {
+    const destino = join(dist, relativo);
+    mkdirSync(dirname(destino), { recursive: true });
+    writeFileSync(destino, dados);
+  };
+
+  rmSync(dist, { recursive: true, force: true });
+  mkdirSync(dist, { recursive: true });
+
+  const { paginas, guias } = gerarPaginas(c, site);
+  const caminhos = escreverPaginas(paginas, site, escrever);
+  // Links internos dos guias precisam existir.
+  const links = validarGuias(c.guias, caminhos);
+  if (links.erros.length) throw new BuildInterrompido(links.erros);
+  escrever('404.html', site.pagina(pagina404(site)));
+
+  escrever('dados/banco.json', JSON.stringify(dadosDoBanco(c, versao)));
+  escreverPlacas(c, escrever);
+  escreverCodigo(versao, escrever);
+  copiarEstaticos(pastaStatic, dist);
+
+  escrever('manifest.webmanifest', JSON.stringify(manifesto(site), null, 2));
+  escrever('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${site.abs('/sitemap.xml')}\n`);
+  escrever('sitemap.xml', sitemap(paginas, guias, site));
   escrever('.nojekyll', '');
 
-  // 9. Segurança: cabeçalhos para hospedagens que leem _headers e security.txt.
+  // Segurança: cabeçalhos para hospedagens que leem _headers e security.txt.
   escrever('_headers', arquivoHeaders(c.config));
   const seguranca = securityTxt(c.config);
   if (seguranca) escrever('.well-known/security.txt', seguranca);
 
-  const total = listar(DIST).filter(f => f.endsWith('.html')).length;
+  const total = listar(dist).filter(f => f.endsWith('.html')).length;
   console.log(
     `Build pronto em ${Date.now() - inicio} ms: ${total} páginas HTML, ${c.questoes.length} questões, ${c.placas.length} placas, ${guias.length} guias. Versão ${versao}.`
   );
-  for (const a of [...banco.avisos, ...vGuias.avisos]) console.log(`AVISO  ${a}`);
-  if (vConfig.avisos.length) {
-    const linha = '!'.repeat(78);
-    console.warn(`\n${linha}`);
-    for (const a of vConfig.avisos) console.warn(`ATENÇÃO  ${a}`);
-    console.warn(`${linha}\n`);
-  }
+  for (const a of avisosDeConteudo) console.log(`AVISO  ${a}`);
+  mostrarAvisosDeConfiguracao(avisosDeConfig);
 }
 
 if (chamadoDireto(import.meta.url)) {
