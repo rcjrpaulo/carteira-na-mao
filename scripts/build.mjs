@@ -127,7 +127,7 @@ export function construir({ dist: DIST, conteudo: c = carregarConteudo(), pastaS
   // Links internos dos guias precisam existir.
   const vLinks = validarGuias(c.guias, caminhos);
   if (vLinks.erros.length) throw new BuildInterrompido(vLinks.erros);
-  escrever('404.html', site.pagina(pagina404(site, c.config)));
+  escrever('404.html', site.pagina(pagina404(site)));
 
   // 4. Dados para os aplicativos do navegador.
   escrever('dados/banco.json', JSON.stringify(dadosDoBanco(c, versao)));
