@@ -140,6 +140,8 @@ test('normalizarSimulado: só aceita simulado coerente com o banco', () => {
   assert.equal(ruim({ ids: Array.from({ length: 5000 }, () => 'sin-001') }), null);
   assert.equal(ruim({ fim: agora - 1 }), null, 'tempo esgotado');
   assert.equal(ruim({ fim: agora + 9e12 }), null, 'prazo maior que o limite: relógio adulterado');
+  assert.equal(ruim({ fim: agora + 3600001 }), null, 'um milissegundo além do limite já não vale');
+  assert.ok(ruim({ fim: agora + 3600000 }), 'exatamente no limite vale');
   assert.equal(ruim({ fim: '9999999999999' }), null);
   assert.equal(ruim({ limite: 1e9 }), null);
   for (const lixo of [null, 'x', [], 42]) assert.equal(n.normalizarSimulado(lixo, banco, agora), null);
@@ -529,6 +531,8 @@ test('validarConfig: recusa valores que virariam código, link perigoso ou CSP a
   erro({ emailContato: 'nao-e-email' }, 'emailContato');
   erro({ emailContato: 'a@b.c\nBcc: x@y.z' }, 'emailContato');
   erro({ emailContato: '' }, 'é obrigatório preencher "emailContato"');
+  erro({ emailContato: '', ga4Id: '' }, 'é obrigatório preencher "emailContato"');
+  erro({ emailContato: '', adsenseClient: '' }, 'é obrigatório preencher "emailContato"');
   erro({ pixChave: '<script>alert(1)</script>' }, 'pixChave');
   erro({ nome: '<b>x</b>' }, 'nome');
   erro({ nome: 42 }, 'nome');

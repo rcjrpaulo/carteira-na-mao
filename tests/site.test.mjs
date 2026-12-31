@@ -5,7 +5,7 @@ import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { carregarConteudo, RAIZ } from '../scripts/lib/conteudo.mjs';
 import { validarBanco, validarGuias } from '../scripts/lib/validacao.mjs';
-import { criarSite, reais, dataExtenso, dataCurta } from '../scripts/lib/layout.mjs';
+import { criarSite, esc, reais, dataExtenso, dataCurta } from '../scripts/lib/layout.mjs';
 import { gerarPaginas, pagina404 } from '../scripts/lib/paginas.mjs';
 import { sortearSimulado, criarRng, corrigir } from '../src/js/nucleo.mjs';
 import { listarPlacas, desenharPlaca, marcasViarias } from '../src/placas.mjs';
@@ -323,4 +323,17 @@ test('guia sem perguntas nem fontes, e guia com fonte sem link, geram página co
 
 test('desenharPlaca devolve null para código sem desenho', () => {
   assert.equal(desenharPlaca('X-999', 'Inventada'), null);
+});
+
+test('tabela de infrações: quem já suspende direto não soma pontos, e a multa leva o multiplicador', () => {
+  const { conteudo } = padrao.paginas.find(p => p.caminho === '/tabelas/infracoes-e-pontos/');
+  const linhaDe = conduta => conteudo.split('<tr>').find(l => l.startsWith(`<td>${esc(conduta)}</td>`));
+  const daNatureza = x => c.tabelas.naturezas.find(n => n.natureza === x.natureza);
+  assert.ok(c.tabelas.infracoes.some(x => x.semPontos) && c.tabelas.infracoes.some(x => !x.semPontos));
+  for (const x of c.tabelas.infracoes) {
+    const linha = linhaDe(x.conduta);
+    assert.equal(linha.includes('não soma pontos'), Boolean(x.semPontos), x.conduta);
+    if (!x.semPontos) assert.ok(linha.includes(`<td>${daNatureza(x).pontos}</td>`), x.conduta);
+    assert.ok(linha.includes(reais(daNatureza(x).valor * x.fator)), x.conduta);
+  }
 });
