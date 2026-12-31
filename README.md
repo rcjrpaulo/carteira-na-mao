@@ -1,5 +1,7 @@
 # Carteira na Mão
 
+**Acesse o site: [rcjrpaulo.github.io/carteira-na-mao](https://rcjrpaulo.github.io/carteira-na-mao/)**
+
 Site de simulados e estudo para a prova teórica da CNH (Detran). Gratuito, sem cadastro, 100% estático.
 Material de estudo independente, sem vínculo com Detran, Senatran ou Contran. As questões são originais.
 
@@ -11,6 +13,16 @@ O que o site tem:
 - catálogo de placas em SVG e quiz de placas;
 - questão do dia, painel de progresso e simulado para imprimir com gabarito comentado;
 - páginas para busca: uma por questão, por assunto, por tema, por placa, três tabelas, 12 guias e 27 estados.
+
+## Exemplos
+
+Toque em um print para abrir a página no site.
+
+[![Página inicial](docs/prints/inicio.png)](https://rcjrpaulo.github.io/carteira-na-mao/)
+
+| [Simulado cronometrado](https://rcjrpaulo.github.io/carteira-na-mao/simulado/) | [Questão de placa](https://rcjrpaulo.github.io/carteira-na-mao/questoes/sin-001/) | [Estudo por assunto](https://rcjrpaulo.github.io/carteira-na-mao/assuntos/sinalizacao/) |
+| :---: | :---: | :---: |
+| <a href="https://rcjrpaulo.github.io/carteira-na-mao/simulado/"><img src="docs/prints/simulado.png" alt="Simulado cronometrado" height="360"></a> | <a href="https://rcjrpaulo.github.io/carteira-na-mao/questoes/sin-001/"><img src="docs/prints/questao.png" alt="Questão de placa" height="360"></a> | <a href="https://rcjrpaulo.github.io/carteira-na-mao/assuntos/sinalizacao/"><img src="docs/prints/assunto.png" alt="Estudo por assunto" height="360"></a> |
 
 ## Como rodar
 
