@@ -73,6 +73,17 @@ function celulas(linha) {
     .map(c => c.trim());
 }
 
+/** Monta um bloco com as linhas seguidas do mesmo tipo (parágrafo, lista, tabela ou aviso). */
+function agrupar(tipo, linhas) {
+  if (tipo === 'ul') return { tipo, itens: linhas.map(l => l.replace(/^-\s+/, '').trim()) };
+  if (tipo === 'ol') return { tipo, itens: linhas.map(l => l.replace(/^\d+\.\s+/, '').trim()) };
+  if (tipo === 'aviso') return { tipo, texto: linhas.map(l => l.replace(/^>\s?/, '').trim()).join(' ') };
+  if (tipo === 'p') return { tipo, texto: linhas.map(l => l.trim()).join(' ') };
+  const brutas = linhas.map(celulas);
+  const temSeparador = brutas.length > 1 && brutas[1].every(c => /^:?-{2,}:?$/.test(c));
+  return { tipo, cabecalho: temSeparador ? brutas[0] : null, linhas: temSeparador ? brutas.slice(2) : brutas };
+}
+
 /**
  * Converte o corpo em blocos: { tipo, ... }.
  * Um título h2 seguido de número ("## 1. Fulano") continua sendo título.
@@ -82,43 +93,15 @@ export function blocos(corpo) {
   const saida = [];
   let i = 0;
   while (i < linhas.length) {
-    const linha = linhas[i];
-    const tipo = tipoDaLinha(linha);
-    if (tipo === 'vazio') {
-      i++;
-    } else if (tipo === 'h2' || tipo === 'h3') {
-      saida.push({ tipo, texto: linha.replace(/^#+\s+/, '').trim() });
-      i++;
-    } else if (tipo === 'ul' || tipo === 'ol') {
-      const itens = [];
-      while (i < linhas.length && tipoDaLinha(linhas[i]) === tipo) {
-        itens.push(linhas[i].replace(tipo === 'ul' ? /^-\s+/ : /^\d+\.\s+/, '').trim());
-        i++;
-      }
-      saida.push({ tipo, itens });
-    } else if (tipo === 'tabela') {
-      const brutas = [];
-      while (i < linhas.length && tipoDaLinha(linhas[i]) === 'tabela') {
-        brutas.push(celulas(linhas[i]));
-        i++;
-      }
-      const temSeparador = brutas.length > 1 && brutas[1].every(c => /^:?-{2,}:?$/.test(c));
-      saida.push({ tipo, cabecalho: temSeparador ? brutas[0] : null, linhas: temSeparador ? brutas.slice(2) : brutas });
-    } else if (tipo === 'aviso') {
-      const partes = [];
-      while (i < linhas.length && tipoDaLinha(linhas[i]) === 'aviso') {
-        partes.push(linhas[i].replace(/^>\s?/, '').trim());
-        i++;
-      }
-      saida.push({ tipo, texto: partes.join(' ') });
-    } else {
-      const partes = [];
-      while (i < linhas.length && tipoDaLinha(linhas[i]) === 'p') {
-        partes.push(linhas[i].trim());
-        i++;
-      }
-      saida.push({ tipo: 'p', texto: partes.join(' ') });
+    const inicio = i;
+    const tipo = tipoDaLinha(linhas[i++]);
+    if (tipo === 'vazio') continue;
+    if (tipo === 'h2' || tipo === 'h3') {
+      saida.push({ tipo, texto: linhas[inicio].replace(/^#+\s+/, '').trim() });
+      continue;
     }
+    while (i < linhas.length && tipoDaLinha(linhas[i]) === tipo) i++;
+    saida.push(agrupar(tipo, linhas.slice(inicio, i)));
   }
   return saida;
 }

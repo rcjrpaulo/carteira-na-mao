@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { validarBanco, validarGuias, normalizar } from '../scripts/lib/validacao.mjs';
+import { validarBanco, validarGuias } from '../scripts/lib/validacao.mjs';
+import { normalizar } from '../scripts/lib/validacao-questao.mjs';
 
 const MODULOS = [{ id: 'teste', prefixo: 'tes', nome: 'Teste', temas: [{ id: 'tema-um', nome: 'Tema um' }] }];
 const PROVA = { questoes: 4, acertos: 3, alternativas: 4, distribuicao: { teste: 4 } };

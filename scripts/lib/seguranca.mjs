@@ -6,6 +6,7 @@ export const ADSENSE = /^ca-pub-\d{10,20}$/;
 export const GA4 = /^G-[A-Z0-9]{4,20}$/;
 const CAMPOS = ['nome', 'baseUrl', 'basePath', 'emailContato', 'adsenseClient', 'ga4Id', 'afiliados', 'pixChave'];
 const texto = v => typeof v === 'string';
+// eslint-disable-next-line no-control-regex -- recusar caractere de controle é o objetivo
 const semControle = v => !/[\u0000-\u001f\u007f<>]/.test(v);
 
 /** URL https válida, sem usuário/senha. Usada para links de afiliado e para o baseUrl. */
@@ -19,29 +20,9 @@ export function urlHttps(valor) {
   }
 }
 
-/** Confere o site.config.json. Erro interrompe o build; aviso aparece em destaque. */
-export function validarConfig(config) {
+/** Nome e endereço do site. */
+function errosDeEndereco({ nome = '', baseUrl = '', basePath = '' }) {
   const erros = [];
-  const avisos = [];
-  if (!config || typeof config !== 'object' || Array.isArray(config))
-    return { erros: ['site.config.json deve ser um objeto'], avisos };
-  for (const chave of Object.keys(config))
-    if (!CAMPOS.includes(chave)) avisos.push(`site.config.json: campo desconhecido "${chave}" (ignorado).`);
-  for (const campo of ['nome', 'baseUrl', 'basePath', 'emailContato', 'adsenseClient', 'ga4Id', 'pixChave']) {
-    if (config[campo] !== undefined && !texto(config[campo]))
-      erros.push(`site.config.json: "${campo}" deve ser texto.`);
-  }
-  if (erros.length) return { erros, avisos };
-  const {
-    nome = '',
-    baseUrl = '',
-    basePath = '',
-    emailContato = '',
-    adsenseClient = '',
-    ga4Id = '',
-    pixChave = '',
-    afiliados = {},
-  } = config;
   if (!nome.trim() || nome.length > 60 || !semControle(nome))
     erros.push('site.config.json: "nome" é obrigatório (até 60 caracteres, sem < ou >).');
   if (!urlHttps(baseUrl) || baseUrl.endsWith('/') || /[?#]/.test(baseUrl))
@@ -56,35 +37,60 @@ export function validarConfig(config) {
     erros.push(
       `site.config.json: "basePath" ("${basePath}") deve ser igual ao caminho do "baseUrl" ("${new URL(baseUrl).pathname.replace(/\/$/, '')}").`
     );
+  return erros;
+}
+
+/** Contato, anúncios, estatísticas e Pix: vazios valem; preenchidos, só no formato exato. */
+function errosDeServicos({ emailContato = '', adsenseClient = '', ga4Id = '', pixChave = '' }) {
+  const erros = [];
   if (emailContato && !EMAIL.test(emailContato)) erros.push('site.config.json: "emailContato" não é um e-mail válido.');
   if (adsenseClient && !ADSENSE.test(adsenseClient))
     erros.push('site.config.json: "adsenseClient" deve ter o formato ca-pub-0000000000000000.');
   if (ga4Id && !GA4.test(ga4Id)) erros.push('site.config.json: "ga4Id" deve ter o formato G-XXXXXXXXXX.');
   if (pixChave && (pixChave.length > 200 || !semControle(pixChave)))
     erros.push('site.config.json: "pixChave" inválida (até 200 caracteres, sem < ou >).');
+  return erros;
+}
+
+function errosDoAfiliado(chave, a) {
+  if (!a || typeof a !== 'object')
+    return [`site.config.json: afiliado "${chave}" deve ser um objeto { rotulo, url, descricao }.`];
+  const erros = [];
+  if (!urlHttps(a.url))
+    erros.push(
+      `site.config.json: afiliado "${chave}": "url" deve começar com https:// (outros esquemas, como javascript:, são recusados).`
+    );
+  if (!texto(a.rotulo) || !a.rotulo.trim() || a.rotulo.length > 80)
+    erros.push(`site.config.json: afiliado "${chave}": "rotulo" é obrigatório (até 80 caracteres).`);
+  if (a.descricao !== undefined && (!texto(a.descricao) || a.descricao.length > 200))
+    erros.push(`site.config.json: afiliado "${chave}": "descricao" deve ser texto de até 200 caracteres.`);
+  return erros;
+}
+
+function errosDeAfiliados({ afiliados = {} }) {
   if (!afiliados || typeof afiliados !== 'object' || Array.isArray(afiliados))
-    erros.push('site.config.json: "afiliados" deve ser um objeto.');
-  else {
-    for (const [chave, a] of Object.entries(afiliados)) {
-      if (!a || typeof a !== 'object')
-        erros.push(`site.config.json: afiliado "${chave}" deve ser um objeto { rotulo, url, descricao }.`);
-      else {
-        if (!urlHttps(a.url))
-          erros.push(
-            `site.config.json: afiliado "${chave}": "url" deve começar com https:// (outros esquemas, como javascript:, são recusados).`
-          );
-        if (!texto(a.rotulo) || !a.rotulo.trim() || a.rotulo.length > 80)
-          erros.push(`site.config.json: afiliado "${chave}": "rotulo" é obrigatório (até 80 caracteres).`);
-        if (a.descricao !== undefined && (!texto(a.descricao) || a.descricao.length > 200))
-          erros.push(`site.config.json: afiliado "${chave}": "descricao" deve ser texto de até 200 caracteres.`);
-      }
-    }
-  }
-  if ((adsenseClient || ga4Id) && !emailContato)
+    return ['site.config.json: "afiliados" deve ser um objeto.'];
+  return Object.entries(afiliados).flatMap(([chave, a]) => errosDoAfiliado(chave, a));
+}
+
+/** Confere o site.config.json. Erro interrompe o build; aviso aparece em destaque. */
+export function validarConfig(config) {
+  if (!config || typeof config !== 'object' || Array.isArray(config))
+    return { erros: ['site.config.json deve ser um objeto'], avisos: [] };
+  const avisos = Object.keys(config)
+    .filter(chave => !CAMPOS.includes(chave))
+    .map(chave => `site.config.json: campo desconhecido "${chave}" (ignorado).`);
+  const naoTexto = CAMPOS.filter(
+    campo => campo !== 'afiliados' && config[campo] !== undefined && !texto(config[campo])
+  ).map(campo => `site.config.json: "${campo}" deve ser texto.`);
+  if (naoTexto.length) return { erros: naoTexto, avisos };
+
+  const erros = [...errosDeEndereco(config), ...errosDeServicos(config), ...errosDeAfiliados(config)];
+  if ((config.adsenseClient || config.ga4Id) && !config.emailContato)
     erros.push(
       'site.config.json: para ligar anúncios (adsenseClient) ou estatísticas (ga4Id) é obrigatório preencher "emailContato": a política de privacidade precisa informar o canal de contato do responsável pelos dados (LGPD, art. 9º e art. 41).'
     );
-  else if (!emailContato)
+  else if (!config.emailContato)
     avisos.push(
       '"emailContato" está vazio em site.config.json. A política de privacidade e a página de contato ficam sem canal de atendimento. PREENCHA ANTES DE LIGAR ANÚNCIOS OU ESTATÍSTICAS (o build recusa ligar sem ele).'
     );
