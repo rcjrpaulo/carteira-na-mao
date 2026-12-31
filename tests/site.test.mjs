@@ -337,3 +337,17 @@ test('tabela de infrações: quem já suspende direto não soma pontos, e a mult
     assert.ok(linha.includes(reais(daNatureza(x).valor * x.fator)), x.conduta);
   }
 });
+
+test('cada página pré-carrega todos os módulos que os seus scripts importam, uma vez cada', () => {
+  const simulado = padrao.html.get('/simulado/');
+  const pre = [...simulado.matchAll(/<link rel="modulepreload" href="[^"]*\/js\/([\w-]+)\.js\?v=/g)].map(m => m[1]);
+  assert.deepEqual(pre.sort(), [
+    'armazenamento',
+    'cartao-questao',
+    'dados-externos',
+    'dom',
+    'nucleo',
+    'privacidade',
+    'simulado-resultado',
+  ]);
+});

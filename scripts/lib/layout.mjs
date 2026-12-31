@@ -1,10 +1,13 @@
 // Moldura comum de todas as páginas: <head>, cabeçalho, rodapé e utilitários de URL.
-// Nada aqui lê arquivos.
 import { esc } from './markdown.mjs';
 import { cspMeta, ADSENSE, GA4 } from './seguranca.mjs';
+import { dependenciasDe } from './modulos.mjs';
 import { adSlot, blocoAfiliados, blocoApoio, consentimentoHtml, migalhasHtml, migalhasLd } from './blocos.mjs';
 
 export { esc };
+
+/** Módulos que a página carrega: o comum e os da tela. */
+const entradas = p => ['comum', ...(p.scripts || [])];
 
 const NAV = [
   ['/simulado/', 'Simulado'],
@@ -54,6 +57,9 @@ ${p.noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" 
 <meta name="twitter:description" content="${esc(p.descricao)}">
 <meta name="twitter:image" content="${abs('/og.png')}">
 <link rel="stylesheet" href="${ativo('css/site.css')}">
+${dependenciasDe(entradas(p))
+  .map(m => `<link rel="modulepreload" href="${ativo(`js/${m}.js`)}">`)
+  .join('\n')}
 ${lds.map(ld).join('\n')}
 </head>`;
 }
@@ -114,7 +120,6 @@ function rodape({ u, config, conferidoEm }) {
  */
 function pagina(site, p) {
   const { u, ativo, base, versao, temAds, temGa, config } = site;
-  const scripts = ['comum', ...(p.scripts || [])];
   return `<!DOCTYPE html>
 <html lang="pt-BR" data-base="${esc(base)}" data-banco="${u('/dados/banco.json')}?v=${versao}"${temAds ? ` data-ads="${esc(config.adsenseClient)}"` : ''}${temGa ? ` data-ga="${esc(config.ga4Id)}"` : ''}>
 ${cabeca(site, p)}
@@ -128,7 +133,9 @@ ${p.semAnuncio ? '' : adSlot(site, 'rodape-conteudo')}
 </main>
 ${rodape(site)}
 ${consentimentoHtml(site)}
-${scripts.map(s => `<script type="module" src="${ativo(`js/${s}.js`)}"></script>`).join('\n')}
+${entradas(p)
+  .map(s => `<script type="module" src="${ativo(`js/${s}.js`)}"></script>`)
+  .join('\n')}
 </body>
 </html>
 `;
