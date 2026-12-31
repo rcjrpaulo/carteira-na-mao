@@ -4,8 +4,13 @@ import * as n from '../src/js/nucleo.mjs';
 
 const MODULOS = ['a', 'b', 'c'];
 function banco(porModulo = 10) {
-  return MODULOS.flatMap((m) =>
-    Array.from({ length: porModulo }, (_, i) => ({ id: `${m.repeat(3)}-${String(i + 1).padStart(3, '0')}`, modulo: m, alternativas: ['w', 'x', 'y', 'z'], correta: i % 4 })),
+  return MODULOS.flatMap(m =>
+    Array.from({ length: porModulo }, (_, i) => ({
+      id: `${m.repeat(3)}-${String(i + 1).padStart(3, '0')}`,
+      modulo: m,
+      alternativas: ['w', 'x', 'y', 'z'],
+      correta: i % 4,
+    }))
   );
 }
 const PROVA = { questoes: 30, acertos: 20, minutos: 60, alternativas: 4 };
@@ -25,7 +30,7 @@ test('criarRng com a mesma semente repete a sequência e fica em [0, 1)', () => 
   const sc = Array.from({ length: 50 }, c);
   assert.deepEqual(sa, sb);
   assert.notDeepEqual(sa, sc);
-  assert.ok(sa.every((x) => x >= 0 && x < 1));
+  assert.ok(sa.every(x => x >= 0 && x < 1));
 });
 
 test('embaralhar devolve uma permutação e não altera a lista original', () => {
@@ -33,7 +38,10 @@ test('embaralhar devolve uma permutação e não altera a lista original', () =>
   const copia = original.slice();
   const saida = n.embaralhar(original, n.criarRng(7));
   assert.deepEqual(original, copia);
-  assert.deepEqual(saida.slice().sort((x, y) => x - y), original);
+  assert.deepEqual(
+    saida.slice().sort((x, y) => x - y),
+    original
+  );
   assert.notDeepEqual(saida, original);
 });
 
@@ -53,23 +61,23 @@ test('sortearSimulado respeita a distribuição por módulo e não repete quest�
   const dist = { a: 5, b: 3, c: 2 };
   const s = n.sortearSimulado(banco(), dist, n.criarRng(3));
   assert.equal(s.length, 10);
-  assert.equal(new Set(s.map((q) => q.id)).size, 10);
-  for (const [m, qtd] of Object.entries(dist)) assert.equal(s.filter((q) => q.modulo === m).length, qtd);
+  assert.equal(new Set(s.map(q => q.id)).size, 10);
+  for (const [m, qtd] of Object.entries(dist)) assert.equal(s.filter(q => q.modulo === m).length, qtd);
 });
 
 test('sortearSimulado completa com outros módulos quando falta questão em um deles', () => {
-  const qs = banco(10).filter((q) => q.modulo !== 'c' || q.id <= 'ccc-002');
+  const qs = banco(10).filter(q => q.modulo !== 'c' || q.id <= 'ccc-002');
   const s = n.sortearSimulado(qs, { a: 4, b: 4, c: 6 }, n.criarRng(9));
   assert.equal(s.length, 14);
-  assert.equal(new Set(s.map((q) => q.id)).size, 14);
-  assert.equal(s.filter((q) => q.modulo === 'c').length, 2);
+  assert.equal(new Set(s.map(q => q.id)).size, 14);
+  assert.equal(s.filter(q => q.modulo === 'c').length, 2);
 });
 
 test('sortearSimulado com sementes diferentes gera provas diferentes', () => {
   const dist = { a: 5, b: 5, c: 5 };
-  const s1 = n.sortearSimulado(banco(), dist, n.criarRng(1)).map((q) => q.id);
-  const s2 = n.sortearSimulado(banco(), dist, n.criarRng(2)).map((q) => q.id);
-  const s1b = n.sortearSimulado(banco(), dist, n.criarRng(1)).map((q) => q.id);
+  const s1 = n.sortearSimulado(banco(), dist, n.criarRng(1)).map(q => q.id);
+  const s2 = n.sortearSimulado(banco(), dist, n.criarRng(2)).map(q => q.id);
+  const s1b = n.sortearSimulado(banco(), dist, n.criarRng(1)).map(q => q.id);
   assert.deepEqual(s1, s1b);
   assert.notDeepEqual(s1, s2);
 });
@@ -77,8 +85,8 @@ test('sortearSimulado com sementes diferentes gera provas diferentes', () => {
 test('corrigir: 20 de 30 aprova, 19 reprova, em branco conta como erro', () => {
   const qs = banco(10);
   const respostas = {};
-  qs.slice(0, 20).forEach((q) => (respostas[q.id] = q.correta));
-  qs.slice(20, 25).forEach((q) => (respostas[q.id] = (q.correta + 1) % 4));
+  qs.slice(0, 20).forEach(q => (respostas[q.id] = q.correta));
+  qs.slice(20, 25).forEach(q => (respostas[q.id] = (q.correta + 1) % 4));
   const r = n.corrigir(qs, respostas, 20);
   assert.equal(r.acertos, 20);
   assert.equal(r.total, 30);
@@ -86,7 +94,11 @@ test('corrigir: 20 de 30 aprova, 19 reprova, em branco conta como erro', () => {
   assert.equal(r.aprovado, true);
   assert.equal(r.erradas.length, 10);
   assert.equal(r.certas.length, 20);
-  assert.deepEqual(r.porModulo, { a: { acertos: 10, total: 10 }, b: { acertos: 10, total: 10 }, c: { acertos: 0, total: 10 } });
+  assert.deepEqual(r.porModulo, {
+    a: { acertos: 10, total: 10 },
+    b: { acertos: 10, total: 10 },
+    c: { acertos: 0, total: 10 },
+  });
   delete respostas[qs[0].id];
   const r2 = n.corrigir(qs, respostas, 20);
   assert.equal(r2.acertos, 19);
@@ -120,7 +132,13 @@ test('normalizarEstado devolve estado válido para qualquer entrada', () => {
   assert.deepEqual(n.normalizarEstado(null), n.estadoInicial());
   assert.deepEqual(n.normalizarEstado('lixo'), n.estadoInicial());
   assert.deepEqual(n.normalizarEstado({ v: 99, q: { x: 1 } }), n.estadoInicial());
-  const ok = n.normalizarEstado({ v: 1, q: { 'aaa-001': { r: 1, a: 1 } }, erradas: null, simulados: 'x', placas: { r: 3, a: 2 } });
+  const ok = n.normalizarEstado({
+    v: 1,
+    q: { 'aaa-001': { r: 1, a: 1 } },
+    erradas: null,
+    simulados: 'x',
+    placas: { r: 3, a: 2 },
+  });
   assert.deepEqual(ok.erradas, {});
   assert.deepEqual(ok.simulados, []);
   assert.deepEqual(ok.placas, { r: 3, a: 2 });
@@ -195,7 +213,9 @@ test('desempenhoPorModulo soma respostas e ignora ids que saíram do banco', () 
 
 function estadoComSimulados(notas) {
   let e = n.estadoInicial();
-  notas.forEach((acertos, i) => (e = n.registrarSimulado(e, { acertos, total: 30, aprovado: acertos >= 20, porModulo: {} }, 600, i)));
+  notas.forEach(
+    (acertos, i) => (e = n.registrarSimulado(e, { acertos, total: 30, aprovado: acertos >= 20, porModulo: {} }, 600, i))
+  );
   return e;
 }
 
@@ -203,7 +223,12 @@ test('prontidao: sem dados com menos de 3 simulados completos', () => {
   const p = n.prontidao(estadoComSimulados([30, 30]), banco(), PROVA);
   assert.equal(p.nivel, 'sem-dados');
   assert.equal(p.faltam, 1);
-  const parcial = n.registrarSimulado(estadoComSimulados([30, 30]), { acertos: 10, total: 10, aprovado: true, porModulo: {} }, 1, 9);
+  const parcial = n.registrarSimulado(
+    estadoComSimulados([30, 30]),
+    { acertos: 10, total: 10, aprovado: true, porModulo: {} },
+    1,
+    9
+  );
   assert.equal(n.prontidao(parcial, banco(), PROVA).nivel, 'sem-dados', 'simulado incompleto não conta');
 });
 
@@ -220,7 +245,11 @@ test('prontidao: verde só com folga nos 3 últimos e sem assunto fraco', () => 
 test('prontidao: amarelo com média no mínimo, vermelho abaixo', () => {
   assert.equal(n.prontidao(estadoComSimulados([20, 20, 20]), banco(), PROVA).nivel, 'amarelo');
   assert.equal(n.prontidao(estadoComSimulados([19, 20, 20]), banco(), PROVA).nivel, 'vermelho');
-  assert.equal(n.prontidao(estadoComSimulados([30, 30, 30, 10, 12, 15]), banco(), PROVA).nivel, 'vermelho', 'vale só os 3 últimos');
+  assert.equal(
+    n.prontidao(estadoComSimulados([30, 30, 30, 10, 12, 15]), banco(), PROVA).nivel,
+    'vermelho',
+    'vale só os 3 últimos'
+  );
 });
 
 test('formatarTempo e percentual', () => {
@@ -248,18 +277,21 @@ test('opcoesQuizPlaca: 4 opções distintas, com a placa certa, preferindo o mes
   for (const placa of PLACAS.slice(0, 6)) {
     const ops = n.opcoesQuizPlaca(placa, PLACAS, rng);
     assert.equal(ops.length, 4);
-    assert.equal(new Set(ops.map((o) => o.nome)).size, 4);
-    assert.ok(ops.some((o) => o.codigo === placa.codigo));
+    assert.equal(new Set(ops.map(o => o.nome)).size, 4);
+    assert.ok(ops.some(o => o.codigo === placa.codigo));
   }
   const ops = n.opcoesQuizPlaca(PLACAS[0], PLACAS, rng);
-  assert.ok(ops.every((o) => o.tipo === 'regulamentacao'), 'havendo 3 do mesmo tipo, não mistura');
+  assert.ok(
+    ops.every(o => o.tipo === 'regulamentacao'),
+    'havendo 3 do mesmo tipo, não mistura'
+  );
 });
 
 test('sortearPlacasQuiz não inclui exemplos ilustrativos nem repete placa', () => {
   const s = n.sortearPlacasQuiz(PLACAS, 10, n.criarRng(2));
   assert.equal(s.length, 6);
-  assert.ok(s.every((p) => !p.exemplo));
-  assert.equal(new Set(s.map((p) => p.codigo)).size, 6);
+  assert.ok(s.every(p => !p.exemplo));
+  assert.equal(new Set(s.map(p => p.codigo)).size, 6);
 });
 
 test('ordenarParaTreino põe as nunca vistas na frente e depois as de pior aproveitamento', () => {
@@ -267,7 +299,7 @@ test('ordenarParaTreino põe as nunca vistas na frente e depois as de pior aprov
   let e = n.estadoInicial();
   e = n.registrarResposta(e, 'aaa-001', true, 1); // 100%
   e = n.registrarResposta(e, 'aaa-002', false, 2); // 0%
-  const ordem = n.ordenarParaTreino(qs, e, n.criarRng(4)).map((q) => q.id);
+  const ordem = n.ordenarParaTreino(qs, e, n.criarRng(4)).map(q => q.id);
   assert.deepEqual(ordem.slice(0, 2).sort(), ['bbb-001', 'bbb-002']);
   assert.deepEqual(ordem.slice(2), ['aaa-002', 'aaa-001']);
 });
@@ -283,7 +315,10 @@ test('erradasDevidas desempata pela ordem do id', () => {
 });
 
 test('dados guardados com pedaços faltando são completados com valores seguros', () => {
-  const e = n.normalizarEstado({ v: 1, simulados: [{ t: 1, acertos: 3, total: 30, porModulo: { a: 'x', b: { acertos: 1, total: 2 } } }] });
+  const e = n.normalizarEstado({
+    v: 1,
+    simulados: [{ t: 1, acertos: 3, total: 30, porModulo: { a: 'x', b: { acertos: 1, total: 2 } } }],
+  });
   assert.deepEqual(e.simulados[0].porModulo, { b: { acertos: 1, total: 2 } });
   const s = n.normalizarSimulado({ ids: ['aaa-001'], limite: 3600, fim: 2000 }, new Map([['aaa-001', 4]]), 1000);
   assert.deepEqual(s.ordens, { 'aaa-001': [0, 1, 2, 3] }, 'sem ordem guardada, usa a do arquivo');

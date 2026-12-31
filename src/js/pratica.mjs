@@ -7,15 +7,34 @@ import { cartaoQuestao, el, lerEstado, gravarEstado } from './comum.mjs';
  * Se respostaSalva (índice original) vier preenchida, a questão já aparece corrigida e nada é registrado de novo.
  */
 export function questaoPratica(q, opcoes = {}) {
-  const cartao = cartaoQuestao(q, { banco: opcoes.banco, numero: opcoes.numero, total: opcoes.total, slugPlaca: opcoes.slugPlaca, comLink: opcoes.comLink, marcada: opcoes.respostaSalva ?? null });
+  const cartao = cartaoQuestao(q, {
+    banco: opcoes.banco,
+    numero: opcoes.numero,
+    total: opcoes.total,
+    slugPlaca: opcoes.slugPlaca,
+    comLink: opcoes.comLink,
+    marcada: opcoes.respostaSalva ?? null,
+  });
   const acoes = el('div', { class: 'questao-acoes' });
-  const confirmar = el('button', { class: 'botao', type: 'button', text: 'Confirmar resposta', disabled: true, dataset: { acao: 'confirmar' } });
+  const confirmar = el('button', {
+    class: 'botao',
+    type: 'button',
+    text: 'Confirmar resposta',
+    disabled: true,
+    dataset: { acao: 'confirmar' },
+  });
   cartao.raiz.append(acoes);
 
   function mostrarProximo() {
     acoes.replaceChildren();
     if (opcoes.proximo) {
-      const botao = el('button', { class: 'botao', type: 'button', text: opcoes.proximo.rotulo, dataset: { acao: 'proxima' }, onClick: opcoes.proximo.acao });
+      const botao = el('button', {
+        class: 'botao',
+        type: 'button',
+        text: opcoes.proximo.rotulo,
+        dataset: { acao: 'proxima' },
+        onClick: opcoes.proximo.acao,
+      });
       acoes.append(botao);
     }
   }

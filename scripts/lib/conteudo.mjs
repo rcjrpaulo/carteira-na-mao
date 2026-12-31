@@ -34,15 +34,23 @@ export function carregarConteudo(raiz = RAIZ) {
   const tabelas = lerJson(raiz, 'conteudo', 'tabelas.json');
   const licencas = carregarLicencas(raiz);
   const placas = listarPlacas(licencas);
-  const arquivosQuestoes = readdirSync(join(raiz, 'conteudo', 'questoes')).filter((f) => f.endsWith('.json')).sort();
-  const bancos = arquivosQuestoes.map((arquivo) => ({ arquivo, questoes: lerJson(raiz, 'conteudo', 'questoes', arquivo) }));
+  const arquivosQuestoes = readdirSync(join(raiz, 'conteudo', 'questoes'))
+    .filter(f => f.endsWith('.json'))
+    .sort();
+  const bancos = arquivosQuestoes.map(arquivo => ({
+    arquivo,
+    questoes: lerJson(raiz, 'conteudo', 'questoes', arquivo),
+  }));
   const ordemModulos = new Map(modulos.map((m, i) => [m.id, i]));
   const questoes = bancos
-    .flatMap((b) => b.questoes)
+    .flatMap(b => b.questoes)
     .sort((a, b) => (ordemModulos.get(a.modulo) ?? 99) - (ordemModulos.get(b.modulo) ?? 99) || (a.id < b.id ? -1 : 1));
   const guias = readdirSync(join(raiz, 'conteudo', 'guias'))
-    .filter((f) => f.endsWith('.md'))
+    .filter(f => f.endsWith('.md'))
     .sort()
-    .map((arquivo) => ({ slug: arquivo.replace(/\.md$/, ''), texto: readFileSync(join(raiz, 'conteudo', 'guias', arquivo), 'utf8') }));
+    .map(arquivo => ({
+      slug: arquivo.replace(/\.md$/, ''),
+      texto: readFileSync(join(raiz, 'conteudo', 'guias', arquivo), 'utf8'),
+    }));
   return { config, prova, modulos, estados, tabelas, licencas, placas, bancos, questoes, guias };
 }

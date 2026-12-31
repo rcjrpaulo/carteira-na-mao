@@ -10,7 +10,7 @@ export function caminhoDoChrome() {
     '/usr/bin/chromium',
     '/usr/bin/chromium-browser',
   ].filter(Boolean);
-  const achado = candidatos.find((c) => existsSync(c));
+  const achado = candidatos.find(c => existsSync(c));
   if (!achado) throw new Error('Chrome não encontrado. Defina CHROME_PATH com o caminho do executável.');
   return achado;
 }

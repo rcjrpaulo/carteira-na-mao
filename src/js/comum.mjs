@@ -1,9 +1,16 @@
 // Código comum do navegador: armazenamento local, carga do banco, cartão de questão
 // e os blocos opcionais (consentimento, anúncios, botão de copiar).
-import { normalizarEstado, estadoInicial, embaralhar, atributoSeguro, normalizarConsentimento, sinaisDeConsentimento } from './nucleo.mjs';
+import {
+  normalizarEstado,
+  estadoInicial,
+  embaralhar,
+  atributoSeguro,
+  normalizarConsentimento,
+  sinaisDeConsentimento,
+} from './nucleo.mjs';
 
 export const BASE = document.documentElement.dataset.base || '';
-export const u = (caminho) => BASE + caminho;
+export const u = caminho => BASE + caminho;
 export const LETRAS = ['A', 'B', 'C', 'D', 'E'];
 export const DIFICULDADE = { 1: 'Fácil', 2: 'Média', 3: 'Difícil' };
 
@@ -50,7 +57,8 @@ function apagarCookiesDeTerceiros() {
     for (const par of document.cookie.split(';')) {
       const nome = par.split('=')[0].trim();
       if (!COOKIES_DE_TERCEIROS.test(nome)) continue;
-      for (const dominio of dominios) document.cookie = `${nome}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/${dominio ? `; domain=${dominio}` : ''}`;
+      for (const dominio of dominios)
+        document.cookie = `${nome}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/${dominio ? `; domain=${dominio}` : ''}`;
     }
   } catch {
     /* sem acesso a cookies: nada a apagar */
@@ -66,8 +74,8 @@ export function apagarTudo() {
     try {
       const armazenamento = window[area];
       Object.keys(armazenamento)
-        .filter((k) => k.startsWith(PREFIXO))
-        .forEach((k) => armazenamento.removeItem(k));
+        .filter(k => k.startsWith(PREFIXO))
+        .forEach(k => armazenamento.removeItem(k));
     } catch {
       /* nada a apagar */
     }
@@ -79,7 +87,7 @@ let promessaBanco;
 /** Carrega o banco de questões (uma vez por página). */
 export function carregarBanco() {
   if (!promessaBanco) {
-    promessaBanco = fetch(document.documentElement.dataset.banco).then((r) => {
+    promessaBanco = fetch(document.documentElement.dataset.banco).then(r => {
       if (!r.ok) throw new Error(`Falha ao carregar o banco (${r.status})`);
       return r.json();
     });
@@ -99,8 +107,10 @@ export function el(tag, attrs = {}, ...filhos) {
     if (chave === 'class') no.className = valor;
     else if (chave === 'text') no.textContent = valor;
     else if (chave === 'dataset') for (const [k, v] of Object.entries(valor)) no.dataset[k] = String(v);
-    else if (chave === 'estilo') for (const [prop, v] of Object.entries(valor)) no.style.setProperty(prop, String(v)); // CSSOM: permitido pela CSP, ao contrário do atributo style
-    else if (chave.startsWith('on') && typeof valor === 'function') no.addEventListener(chave.slice(2).toLowerCase(), valor);
+    else if (chave === 'estilo')
+      for (const [prop, v] of Object.entries(valor)) no.style.setProperty(prop, String(v)); // CSSOM: permitido pela CSP, ao contrário do atributo style
+    else if (chave.startsWith('on') && typeof valor === 'function')
+      no.addEventListener(chave.slice(2).toLowerCase(), valor);
     else if (!atributoSeguro(chave, valor, BASE)) console.warn(`Atributo recusado: ${chave}`);
     else if (valor === true) no.setAttribute(chave, '');
     else no.setAttribute(chave, String(valor));
@@ -119,7 +129,10 @@ export function limpar(no) {
 
 export function erroDeCarga(raiz, erro) {
   limpar(raiz).append(
-    el('p', { class: 'aviso', text: 'Não foi possível carregar as questões. Verifique a conexão e recarregue a página.' }),
+    el('p', {
+      class: 'aviso',
+      text: 'Não foi possível carregar as questões. Verifique a conexão e recarregue a página.',
+    })
   );
   console.error(erro);
 }
@@ -137,9 +150,9 @@ export function cartaoQuestao(q, opcoes = {}) {
   const { banco, numero, total, aoMarcar, comLink = true } = opcoes;
   const ordem = opcoes.ordem || embaralhar(q.alternativas.map((_, i) => i));
   const nome = `alt-${q.id}-${++contadorNomes}`;
-  const modulo = banco?.modulos.find((m) => m.id === q.modulo);
-  const tema = modulo?.temas.find((t) => t.id === q.tema);
-  const placa = q.placa ? banco?.placas.find((p) => p.codigo === q.placa) : null;
+  const modulo = banco?.modulos.find(m => m.id === q.modulo);
+  const tema = modulo?.temas.find(t => t.id === q.tema);
+  const placa = q.placa ? banco?.placas.find(p => p.codigo === q.placa) : null;
   const slugPlaca = placa ? placa.slug : opcoes.slugPlaca;
 
   const rotulos = ordem.map((original, posicao) => {
@@ -151,19 +164,47 @@ export function cartaoQuestao(q, opcoes = {}) {
       { class: 'alt', dataset: { original: String(original) } },
       entrada,
       el('span', { class: 'alt-letra', 'aria-hidden': 'true', text: LETRAS[posicao] }),
-      el('span', { class: 'alt-texto' }, el('span', { class: 'so-leitor', text: `Alternativa ${LETRAS[posicao]}: ` }), q.alternativas[original]),
+      el(
+        'span',
+        { class: 'alt-texto' },
+        el('span', { class: 'so-leitor', text: `Alternativa ${LETRAS[posicao]}: ` }),
+        q.alternativas[original]
+      )
     );
   });
   const gabarito = el('div', { class: 'gabarito', hidden: true });
-  const meta = [numero ? `Questão ${numero}${total ? ` de ${total}` : ''}` : null, modulo?.nome, tema?.nome, DIFICULDADE[q.dificuldade]].filter(Boolean).join(' · ');
+  const meta = [
+    numero ? `Questão ${numero}${total ? ` de ${total}` : ''}` : null,
+    modulo?.nome,
+    tema?.nome,
+    DIFICULDADE[q.dificuldade],
+  ]
+    .filter(Boolean)
+    .join(' · ');
   const raiz = el(
     'article',
     { class: 'questao', dataset: { id: q.id } },
     el('p', { class: 'questao-meta', text: meta }),
     el('h2', { class: 'enunciado', tabindex: '-1', text: q.enunciado }),
-    slugPlaca ? el('p', { class: 'questao-placa' }, el('img', { src: u(`/assets/placas/${slugPlaca}.svg`), alt: 'Imagem da placa citada na questão', width: '152', height: '152' })) : null,
-    el('fieldset', { class: 'alternativas' }, el('legend', { class: 'so-leitor', text: 'Escolha uma alternativa' }), rotulos),
-    gabarito,
+    slugPlaca
+      ? el(
+          'p',
+          { class: 'questao-placa' },
+          el('img', {
+            src: u(`/assets/placas/${slugPlaca}.svg`),
+            alt: 'Imagem da placa citada na questão',
+            width: '152',
+            height: '152',
+          })
+        )
+      : null,
+    el(
+      'fieldset',
+      { class: 'alternativas' },
+      el('legend', { class: 'so-leitor', text: 'Escolha uma alternativa' }),
+      rotulos
+    ),
+    gabarito
   );
 
   function marcada() {
@@ -181,7 +222,9 @@ export function cartaoQuestao(q, opcoes = {}) {
       const texto = rotulo.querySelector('.alt-texto');
       if (original === q.correta) {
         rotulo.classList.add('alt-certa');
-        texto.append(el('span', { class: 'alt-marca', text: resposta === original ? 'Correta · sua resposta' : 'Correta' }));
+        texto.append(
+          el('span', { class: 'alt-marca', text: resposta === original ? 'Correta · sua resposta' : 'Correta' })
+        );
       } else if (original === resposta) {
         rotulo.classList.add('alt-errada');
         texto.append(el('span', { class: 'alt-marca', text: 'Sua resposta' }));
@@ -189,11 +232,21 @@ export function cartaoQuestao(q, opcoes = {}) {
     }
     const posicaoCorreta = ordem.indexOf(q.correta);
     limpar(gabarito).append(
-      el('p', { class: `veredito ${acertou ? 'certo' : 'errado'}`, text: resposta === null ? 'Você deixou em branco.' : acertou ? 'Você acertou.' : 'Você errou.' }),
-      el('p', {}, el('strong', { text: 'Resposta correta: ' }), `${LETRAS[posicaoCorreta]}) ${q.alternativas[q.correta]}`),
+      el('p', {
+        class: `veredito ${acertou ? 'certo' : 'errado'}`,
+        text: resposta === null ? 'Você deixou em branco.' : acertou ? 'Você acertou.' : 'Você errou.',
+      }),
+      el(
+        'p',
+        {},
+        el('strong', { text: 'Resposta correta: ' }),
+        `${LETRAS[posicaoCorreta]}) ${q.alternativas[q.correta]}`
+      ),
       el('p', { text: q.explicacao }),
       el('p', { class: 'base-legal' }, el('strong', { text: 'Base legal: ' }), q.base),
-      comLink ? el('p', { class: 'suave' }, el('a', { href: u(`/questoes/${q.id}/`), text: `Página da questão ${q.id}` })) : null,
+      comLink
+        ? el('p', { class: 'suave' }, el('a', { href: u(`/questoes/${q.id}/`), text: `Página da questão ${q.id}` }))
+        : null
     );
     gabarito.hidden = false;
     return acertou;
@@ -215,7 +268,9 @@ export function dataCurta(ms) {
 // Regra: sem escolha explícita da pessoa, nenhum serviço de terceiros é carregado.
 // Os identificadores vêm do build (atributos data-ads e data-ga em <html>), nunca da URL.
 const TERCEIROS = {
-  ads: /^ca-pub-\d{10,20}$/.test(document.documentElement.dataset.ads || '') ? document.documentElement.dataset.ads : '',
+  ads: /^ca-pub-\d{10,20}$/.test(document.documentElement.dataset.ads || '')
+    ? document.documentElement.dataset.ads
+    : '',
   ga: /^G-[A-Z0-9]{4,20}$/.test(document.documentElement.dataset.ga || '') ? document.documentElement.dataset.ga : '',
 };
 const carregados = { ads: false, ga: false };
@@ -256,8 +311,11 @@ function aplicarConsentimento(escolha) {
     const vagas = document.querySelectorAll('.ad-slot');
     if (vagas.length) {
       carregados.ads = true;
-      carregarScript(`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${encodeURIComponent(TERCEIROS.ads)}`, { crossorigin: 'anonymous' });
-      vagas.forEach((vaga) => {
+      carregarScript(
+        `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${encodeURIComponent(TERCEIROS.ads)}`,
+        { crossorigin: 'anonymous' }
+      );
+      vagas.forEach(vaga => {
         vaga.classList.add('ativo');
         (window.adsbygoogle = window.adsbygoogle || []).push({});
       });
@@ -276,9 +334,15 @@ function iniciarConsentimento() {
   function descrever() {
     if (!estadoTexto) return;
     const atual = lerConsentimento();
-    const sn = (v) => (v ? 'aceito' : 'recusado');
+    const sn = v => (v ? 'aceito' : 'recusado');
     estadoTexto.textContent = atual
-      ? [TERCEIROS.ads ? `Anúncios: ${sn(atual.ads)}.` : '', TERCEIROS.ga ? `Estatísticas de visita: ${sn(atual.ga)}.` : '', `Escolha feita em ${dataCurta(atual.em)}.`].filter(Boolean).join(' ')
+      ? [
+          TERCEIROS.ads ? `Anúncios: ${sn(atual.ads)}.` : '',
+          TERCEIROS.ga ? `Estatísticas de visita: ${sn(atual.ga)}.` : '',
+          `Escolha feita em ${dataCurta(atual.em)}.`,
+        ]
+          .filter(Boolean)
+          .join(' ')
       : 'Você ainda não escolheu. Enquanto isso, nada de terceiros é carregado.';
   }
 
@@ -288,7 +352,10 @@ function iniciarConsentimento() {
     gravarJson(CHAVE_CONSENTIMENTO, escolha);
     caixa.hidden = true;
     descrever();
-    const revogou = (carregados.ads && !escolha.ads) || (carregados.ga && !escolha.ga) || (anterior && ((anterior.ads && !escolha.ads) || (anterior.ga && !escolha.ga)));
+    const revogou =
+      (carregados.ads && !escolha.ads) ||
+      (carregados.ga && !escolha.ga) ||
+      (anterior && ((anterior.ads && !escolha.ads) || (anterior.ga && !escolha.ga)));
     if (revogou) {
       // Revogação: avisa o Google, apaga os cookies e recarrega a página sem os scripts.
       if (window.dataLayer) gtag('consent', 'update', sinaisDeConsentimento(escolha));
@@ -314,8 +381,12 @@ function iniciarConsentimento() {
   caixa.querySelector('[data-consentir="tudo"]')?.addEventListener('click', () => decidir(true, true));
   caixa.querySelector('[data-consentir="nada"]')?.addEventListener('click', () => decidir(false, false));
   caixa.querySelector('[data-consentir="escolher"]')?.addEventListener('click', () => abrir(true));
-  caixa.querySelector('[data-consentir="salvar"]')?.addEventListener('click', () => decidir(marca.ads?.checked, marca.ga?.checked));
-  document.querySelectorAll('[data-abrir-preferencias]').forEach((botao) => botao.addEventListener('click', () => abrir(true)));
+  caixa
+    .querySelector('[data-consentir="salvar"]')
+    ?.addEventListener('click', () => decidir(marca.ads?.checked, marca.ga?.checked));
+  document
+    .querySelectorAll('[data-abrir-preferencias]')
+    .forEach(botao => botao.addEventListener('click', () => abrir(true)));
 
   descrever();
   const escolha = lerConsentimento();
@@ -325,25 +396,27 @@ function iniciarConsentimento() {
 
 /** Botões "Apagar meus dados deste aparelho" que já vêm no HTML (política de privacidade). */
 function iniciarApagar() {
-  document.querySelectorAll('[data-apagar-dados]').forEach((botao) =>
+  document.querySelectorAll('[data-apagar-dados]').forEach(botao =>
     botao.addEventListener('click', () => {
       const aviso = document.getElementById(botao.dataset.apagarDados);
       if (botao.dataset.confirmado !== 'sim') {
         botao.dataset.confirmado = 'sim';
         botao.textContent = 'Confirmar: apagar tudo deste aparelho';
-        if (aviso) aviso.textContent = 'Isso apaga seu progresso, suas erradas, o histórico de simulados e a sua escolha de privacidade. Não dá para desfazer.';
+        if (aviso)
+          aviso.textContent =
+            'Isso apaga seu progresso, suas erradas, o histórico de simulados e a sua escolha de privacidade. Não dá para desfazer.';
         return;
       }
       apagarTudo();
       botao.disabled = true;
       botao.textContent = 'Dados apagados';
       if (aviso) aviso.textContent = 'Pronto. Tudo o que o site tinha guardado neste aparelho foi apagado.';
-    }),
+    })
   );
 }
 
 function iniciarCopiar() {
-  document.querySelectorAll('[data-copiar]').forEach((botao) =>
+  document.querySelectorAll('[data-copiar]').forEach(botao =>
     botao.addEventListener('click', async () => {
       const alvo = document.querySelector(botao.dataset.copiar);
       if (!alvo) return;
@@ -353,7 +426,7 @@ function iniciarCopiar() {
       } catch {
         botao.textContent = 'Selecione e copie a chave';
       }
-    }),
+    })
   );
 }
 

@@ -22,10 +22,15 @@ function questao(i, extra = {}) {
   };
 }
 function validar(questoes, opcoes = {}) {
-  return validarBanco({ bancos: [{ arquivo: 'teste.json', questoes }], modulos: opcoes.modulos || MODULOS, prova: opcoes.prova || PROVA, codigosPlacas: PLACAS });
+  return validarBanco({
+    bancos: [{ arquivo: 'teste.json', questoes }],
+    modulos: opcoes.modulos || MODULOS,
+    prova: opcoes.prova || PROVA,
+    codigosPlacas: PLACAS,
+  });
 }
 const base = () => Array.from({ length: 12 }, (_, i) => questao(i + 1));
-const temErro = (r, trecho) => r.erros.some((e) => e.includes(trecho));
+const temErro = (r, trecho) => r.erros.some(e => e.includes(trecho));
 
 test('banco válido passa sem erros', () => {
   const r = validar(base());
@@ -64,7 +69,12 @@ test('detecta número errado de alternativas, alternativa vazia e duplicada', ()
 });
 
 test('proíbe alternativas que dependem da ordem das outras', () => {
-  for (const texto of ['Todas as alternativas anteriores.', 'Nenhuma das anteriores.', 'As alternativas A e B estão corretas.', 'Todas as respostas acima.']) {
+  for (const texto of [
+    'Todas as alternativas anteriores.',
+    'Nenhuma das anteriores.',
+    'As alternativas A e B estão corretas.',
+    'Todas as respostas acima.',
+  ]) {
     const qs = base();
     qs[0].alternativas[3] = texto;
     assert.ok(temErro(validar(qs), 'depende da ordem'), texto);
@@ -114,23 +124,25 @@ test('detecta enunciado repetido', () => {
 });
 
 test('reprova distribuição viciada da posição correta', () => {
-  const qs = base().map((q) => ({ ...q, correta: 0 }));
+  const qs = base().map(q => ({ ...q, correta: 0 }));
   const r = validar(qs);
   assert.ok(temErro(r, 'cai na posição 0 em 100%'));
   assert.ok(temErro(r, 'cai na posição 1 em 0%'));
-  const poucas = base().slice(0, 5).map((q) => ({ ...q, correta: 0 }));
+  const poucas = base()
+    .slice(0, 5)
+    .map(q => ({ ...q, correta: 0 }));
   assert.ok(!temErro(validar(poucas), 'cai na posição'), 'com menos de 12 questões a regra não se aplica');
 });
 
 test('avisa quando a correta é quase sempre a mais longa', () => {
-  const qs = base().map((q) => {
+  const qs = base().map(q => {
     const alternativas = q.alternativas.slice();
     alternativas[q.correta] += ' Esta alternativa é propositalmente muito mais longa do que as outras.';
     return { ...q, alternativas };
   });
   const r = validar(qs);
   assert.deepEqual(r.erros, []);
-  assert.ok(r.avisos.some((a) => a.includes('alternativa correta é a mais longa')));
+  assert.ok(r.avisos.some(a => a.includes('alternativa correta é a mais longa')));
 });
 
 test('confere se o banco cobre a distribuição do simulado', () => {
@@ -141,7 +153,12 @@ test('confere se o banco cobre a distribuição do simulado', () => {
 });
 
 test('arquivo sem módulo correspondente é erro', () => {
-  const r = validarBanco({ bancos: [{ arquivo: 'fantasma.json', questoes: [] }], modulos: MODULOS, prova: PROVA, codigosPlacas: PLACAS });
+  const r = validarBanco({
+    bancos: [{ arquivo: 'fantasma.json', questoes: [] }],
+    modulos: MODULOS,
+    prova: PROVA,
+    codigosPlacas: PLACAS,
+  });
   assert.ok(temErro(r, 'não existe módulo "fantasma"'));
 });
 
@@ -169,23 +186,26 @@ Resposta.
 test('validarGuias: aceita guia correto e aponta o que falta', () => {
   assert.deepEqual(validarGuias([{ slug: 'um-guia', texto: GUIA_OK }]).erros, []);
   const semFaq = GUIA_OK.replace('## Perguntas frequentes', '## Outra coisa');
-  assert.ok(validarGuias([{ slug: 'um-guia', texto: semFaq }]).erros.some((e) => e.includes('Perguntas frequentes')));
+  assert.ok(validarGuias([{ slug: 'um-guia', texto: semFaq }]).erros.some(e => e.includes('Perguntas frequentes')));
   const semData = GUIA_OK.replace('atualizado: 2026-12-30', 'atualizado: ontem');
-  assert.ok(validarGuias([{ slug: 'um-guia', texto: semData }]).erros.some((e) => e.includes('AAAA-MM-DD')));
+  assert.ok(validarGuias([{ slug: 'um-guia', texto: semData }]).erros.some(e => e.includes('AAAA-MM-DD')));
   const comHtml = GUIA_OK.replace('Texto com', '<div>Texto</div> com');
-  assert.ok(validarGuias([{ slug: 'um-guia', texto: comHtml }]).erros.some((e) => e.includes('HTML')));
-  assert.ok(validarGuias([{ slug: 'Um Guia', texto: GUIA_OK }]).erros.some((e) => e.includes('nome do arquivo')));
+  assert.ok(validarGuias([{ slug: 'um-guia', texto: comHtml }]).erros.some(e => e.includes('HTML')));
+  assert.ok(validarGuias([{ slug: 'Um Guia', texto: GUIA_OK }]).erros.some(e => e.includes('nome do arquivo')));
 });
 
 test('validarGuias: link interno precisa apontar para página existente', () => {
   const rotas = new Set(['/simulado/']);
   assert.deepEqual(validarGuias([{ slug: 'um-guia', texto: GUIA_OK }], rotas).erros, []);
   const quebrado = GUIA_OK.replace('(/simulado/)', '(/nao-existe/)');
-  assert.ok(validarGuias([{ slug: 'um-guia', texto: quebrado }], rotas).erros.some((e) => e.includes('/nao-existe/')));
+  assert.ok(validarGuias([{ slug: 'um-guia', texto: quebrado }], rotas).erros.some(e => e.includes('/nao-existe/')));
 });
 
 test('configuração de módulos: prefixo, temas e distribuição precisam conferir', () => {
-  const quebrado = [{ id: 'teste', nome: 'Teste' }, { id: 'extra', prefixo: 'ext', nome: 'Extra', temas: [{ id: 'a' }] }];
+  const quebrado = [
+    { id: 'teste', nome: 'Teste' },
+    { id: 'extra', prefixo: 'ext', nome: 'Extra', temas: [{ id: 'a' }] },
+  ];
   const r = validar(base(), { modulos: quebrado, prova: { ...PROVA, distribuicao: { teste: 3, fantasma: 1 } } });
   assert.ok(temErro(r, 'módulo "teste" precisa de prefixo com 3 letras'));
   assert.ok(temErro(r, 'módulo "teste" sem temas'));
@@ -211,11 +231,11 @@ test('espaço sobrando é erro; placa sem citação no enunciado é só aviso', 
   assert.ok(temErro(r, 'enunciado com espaço sobrando'));
   assert.ok(temErro(r, 'alternativa 2 com espaço sobrando'));
   assert.equal(r.erros.length, 2);
-  assert.ok(r.avisos.some((x) => x.includes('não fala em "placa"')));
+  assert.ok(r.avisos.some(x => x.includes('não fala em "placa"')));
 });
 
 test('validarGuias: cabeçalho incompleto, ordem não numérica e falta de fontes', () => {
-  const erros = (texto) => validarGuias([{ slug: 'um-guia', texto }]).erros.join('\n');
+  const erros = texto => validarGuias([{ slug: 'um-guia', texto }]).erros.join('\n');
   assert.match(erros(GUIA_OK.replace('resumo: Resumo.\n', '')), /falta "resumo" no cabeçalho/);
   assert.match(erros(GUIA_OK.replace('ordem: 1', 'ordem: primeiro')), /"ordem" deve ser um número/);
   assert.match(erros(GUIA_OK.replace('## Fontes', '## Links')), /falta a seção "## Fontes"/);

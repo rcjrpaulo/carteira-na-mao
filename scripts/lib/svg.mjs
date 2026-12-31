@@ -21,24 +21,55 @@ export const PERIGOS_SVG = [
 ];
 
 // Propriedades de estilo que têm atributo de apresentação equivalente em SVG.
-const APRESENTACAO = new Set(['fill', 'fill-opacity', 'fill-rule', 'stroke', 'stroke-width', 'stroke-linecap', 'stroke-linejoin', 'stroke-miterlimit', 'stroke-dasharray', 'stroke-dashoffset', 'stroke-opacity', 'opacity', 'display', 'visibility', 'overflow', 'clip-rule', 'color', 'stop-color', 'stop-opacity', 'font-family', 'font-size', 'font-weight', 'font-style', 'text-anchor']);
+const APRESENTACAO = new Set([
+  'fill',
+  'fill-opacity',
+  'fill-rule',
+  'stroke',
+  'stroke-width',
+  'stroke-linecap',
+  'stroke-linejoin',
+  'stroke-miterlimit',
+  'stroke-dasharray',
+  'stroke-dashoffset',
+  'stroke-opacity',
+  'opacity',
+  'display',
+  'visibility',
+  'overflow',
+  'clip-rule',
+  'color',
+  'stop-color',
+  'stop-opacity',
+  'font-family',
+  'font-size',
+  'font-weight',
+  'font-style',
+  'text-anchor',
+]);
 
 /** Troca style="a:b;c:d" por atributos a="b" c="d" (o estilo tem precedência sobre o atributo antigo). */
 function estilosParaAtributos(svg) {
-  return svg.replace(/<([A-Za-z][\w:.-]*)((?:\s+[\w:.-]+\s*=\s*(?:"[^"]*"|'[^']*'))+)\s*(\/?)>/g, (tag, nome, attrs, fecha) => {
-    if (!/\sstyle\s*=/.test(attrs)) return tag;
-    const pares = [...attrs.matchAll(/\s+([\w:.-]+)\s*=\s*(?:"([^"]*)"|'([^']*)')/g)].map((m) => [m[1], m[2] ?? m[3]]);
-    const estilo = pares.filter(([k]) => k === 'style').map(([, v]) => v).join(';');
-    const mapa = new Map(pares.filter(([k]) => k !== 'style'));
-    for (const declaracao of estilo.split(';')) {
-      const i = declaracao.indexOf(':');
-      if (i < 0) continue;
-      const prop = declaracao.slice(0, i).trim().toLowerCase();
-      const valor = declaracao.slice(i + 1).trim();
-      if (APRESENTACAO.has(prop) && valor && !/["<>]/.test(valor)) mapa.set(prop, valor);
+  return svg.replace(
+    /<([A-Za-z][\w:.-]*)((?:\s+[\w:.-]+\s*=\s*(?:"[^"]*"|'[^']*'))+)\s*(\/?)>/g,
+    (tag, nome, attrs, fecha) => {
+      if (!/\sstyle\s*=/.test(attrs)) return tag;
+      const pares = [...attrs.matchAll(/\s+([\w:.-]+)\s*=\s*(?:"([^"]*)"|'([^']*)')/g)].map(m => [m[1], m[2] ?? m[3]]);
+      const estilo = pares
+        .filter(([k]) => k === 'style')
+        .map(([, v]) => v)
+        .join(';');
+      const mapa = new Map(pares.filter(([k]) => k !== 'style'));
+      for (const declaracao of estilo.split(';')) {
+        const i = declaracao.indexOf(':');
+        if (i < 0) continue;
+        const prop = declaracao.slice(0, i).trim().toLowerCase();
+        const valor = declaracao.slice(i + 1).trim();
+        if (APRESENTACAO.has(prop) && valor && !/["<>]/.test(valor)) mapa.set(prop, valor);
+      }
+      return `<${nome}${[...mapa].map(([k, v]) => ` ${k}="${v.replace(/"/g, '&quot;')}"`).join('')}${fecha ? '/' : ''}>`;
     }
-    return `<${nome}${[...mapa].map(([k, v]) => ` ${k}="${v.replace(/"/g, '&quot;')}"`).join('')}${fecha ? '/' : ''}>`;
-  });
+  );
 }
 
 /**
@@ -50,13 +81,15 @@ export function erroDeEstrutura(svg) {
   const corpo = svg.replace(/^\s*<\?xml[^>]*\?>/, '');
   const TAG = /<(\/?)([A-Za-z][\w:.-]*)((?:\s+[\w:.-]+\s*=\s*(?:"[^"]*"|'[^']*'))*)\s*(\/?)>/g;
   if (/</.test(corpo.replace(TAG, ''))) return 'sobra "<" fora de uma tag';
-  const declarados = new Set([...corpo.matchAll(/\sxmlns:([\w.-]+)\s*=/g)].map((m) => m[1]));
+  const declarados = new Set([...corpo.matchAll(/\sxmlns:([\w.-]+)\s*=/g)].map(m => m[1]));
   declarados.add('xml').add('xmlns');
   const pilha = [];
   for (const m of corpo.matchAll(TAG)) {
     const [, fecha, nome, attrs, sozinha] = m;
-    const prefixos = [nome, ...[...attrs.matchAll(/\s([\w.-]+):[\w.-]+\s*=/g)].map((a) => `${a[1]}:x`)].filter((x) => x.includes(':')).map((x) => x.split(':')[0]);
-    const semNamespace = prefixos.find((x) => !declarados.has(x));
+    const prefixos = [nome, ...[...attrs.matchAll(/\s([\w.-]+):[\w.-]+\s*=/g)].map(a => `${a[1]}:x`)]
+      .filter(x => x.includes(':'))
+      .map(x => x.split(':')[0]);
+    const semNamespace = prefixos.find(x => !declarados.has(x));
     if (semNamespace) return `prefixo "${semNamespace}:" sem namespace declarado`;
     if (fecha) {
       if (pilha.pop() !== nome) return `fechamento inesperado de </${nome}>`;
@@ -84,7 +117,7 @@ export function limparSvg(texto) {
   let svg = texto
     .replace(/^\uFEFF/, '')
     .replace(/<!--[\s\S]*?-->/g, '')
-    .replace(/<!DOCTYPE[^>[]*(\[[\s\S]*?\])?>/gi, (doctype) => (/<!ENTITY/i.test(doctype) ? doctype : ''))
+    .replace(/<!DOCTYPE[^>[]*(\[[\s\S]*?\])?>/gi, doctype => (/<!ENTITY/i.test(doctype) ? doctype : ''))
     .replace(/<metadata\b[^>]*\/>/gi, '')
     .replace(/<metadata\b[\s\S]*?<\/metadata>/gi, '')
     // Elementos de editor (Inkscape/Sodipodi): primeiro os que se fecham sozinhos, depois os com conteúdo.

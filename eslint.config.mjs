@@ -26,7 +26,9 @@ export default [
   // Código que roda no navegador: sem as globais do Node, para um "process" esquecido virar erro.
   {
     files: ['src/js/**'],
-    languageOptions: { globals: { ...Object.fromEntries(Object.keys(globals.node).map(g => [g, 'off'])), ...globals.browser } },
+    languageOptions: {
+      globals: { ...Object.fromEntries(Object.keys(globals.node).map(g => [g, 'off'])), ...globals.browser },
+    },
     rules: { 'no-console': 'error' },
   },
   { files: ['tests/**'], rules: { 'max-lines': 'off', 'max-lines-per-function': 'off' } },

@@ -24,11 +24,18 @@ ul{list-style:none;display:flex;gap:16px;padding:0 80px 8px}
 li{background:#ffc400;color:#14181d;font-weight:800;font-size:27px;padding:10px 22px;border-radius:99px;white-space:nowrap}
 </style><div class="pista"></div><main>${marca}<div><h1>${config.nome}</h1><p>Simulado da prova teórica da CNH com respostas comentadas</p></div></main><ul><li>${prova.questoes} questões</li><li>${prova.acertos} acertos para passar</li><li>${prova.minutos} minutos</li><li>grátis, sem cadastro</li></ul><div class="pista"></div></html>`;
 
-const icone = (lado, margem) => `<!DOCTYPE html><html><meta charset="utf-8"><style>*{margin:0}body{width:${lado}px;height:${lado}px;background:#1f2a37;display:grid;place-items:center;overflow:hidden}svg{width:${lado - margem * 2}px;height:${lado - margem * 2}px}</style>${marca}</html>`;
-const favicon = (lado) => `<!DOCTYPE html><html><meta charset="utf-8"><style>*{margin:0}html,body{background:transparent}body{width:${lado}px;height:${lado}px;overflow:hidden}svg{width:${lado}px;height:${lado}px;display:block}</style>${marca}</html>`;
+const icone = (lado, margem) =>
+  `<!DOCTYPE html><html><meta charset="utf-8"><style>*{margin:0}body{width:${lado}px;height:${lado}px;background:#1f2a37;display:grid;place-items:center;overflow:hidden}svg{width:${lado - margem * 2}px;height:${lado - margem * 2}px}</style>${marca}</html>`;
+const favicon = lado =>
+  `<!DOCTYPE html><html><meta charset="utf-8"><style>*{margin:0}html,body{background:transparent}body{width:${lado}px;height:${lado}px;overflow:hidden}svg{width:${lado}px;height:${lado}px;display:block}</style>${marca}</html>`;
 
 const perfil = mkdtempSync(join(tmpdir(), 'cnm-og-'));
-const navegador = await puppeteer.launch({ executablePath: caminhoDoChrome(), headless: true, userDataDir: perfil, args: ['--disable-gpu', '--no-first-run'] });
+const navegador = await puppeteer.launch({
+  executablePath: caminhoDoChrome(),
+  headless: true,
+  userDataDir: perfil,
+  args: ['--disable-gpu', '--no-first-run'],
+});
 try {
   const pagina = await navegador.newPage();
   async function foto(html, largura, altura, opcoes = {}) {
@@ -37,7 +44,11 @@ try {
     return pagina.screenshot({ type: 'png', ...opcoes });
   }
   writeFileSync(join(RAIZ, 'static', 'og.png'), await foto(og, 1200, 630));
-  for (const lado of [180, 192, 512]) writeFileSync(join(RAIZ, 'static', `icone-${lado}.png`), await foto(icone(lado, Math.round(lado * 0.12)), lado, lado));
+  for (const lado of [180, 192, 512])
+    writeFileSync(
+      join(RAIZ, 'static', `icone-${lado}.png`),
+      await foto(icone(lado, Math.round(lado * 0.12)), lado, lado)
+    );
   const png32 = await foto(favicon(32), 32, 32, { omitBackground: true });
   // ICO com um único PNG de 32x32 dentro.
   const cabecalho = Buffer.alloc(22);

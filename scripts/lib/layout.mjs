@@ -16,10 +16,10 @@ export function criarSite(config, versao, conferidoEm = '') {
   const afiliados = Object.entries(config.afiliados || {}).filter(([, a]) => a && a.url && a.rotulo);
 
   /** URL relativa ao domínio, respeitando o basePath. Aceita "/caminho/", "/caminho/#ancora" e "/a/?x=1". */
-  const u = (caminho) => `${base}${caminho.startsWith('/') ? caminho : `/${caminho}`}`;
+  const u = caminho => `${base}${caminho.startsWith('/') ? caminho : `/${caminho}`}`;
   /** URL absoluta (canonical, sitemap, Open Graph). */
-  const abs = (caminho) => `${origem}${caminho.startsWith('/') ? caminho : `/${caminho}`}`;
-  const ativo = (arquivo) => `${u(`/assets/${arquivo}`)}?v=${versao}`;
+  const abs = caminho => `${origem}${caminho.startsWith('/') ? caminho : `/${caminho}`}`;
+  const ativo = arquivo => `${u(`/assets/${arquivo}`)}?v=${versao}`;
 
   const NAV = [
     ['/simulado/', 'Simulado'],
@@ -45,7 +45,10 @@ export function criarSite(config, versao, conferidoEm = '') {
   function blocoAfiliados() {
     if (!afiliados.length) return '';
     return `<aside class="afiliados" aria-labelledby="afiliados-titulo"><h2 id="afiliados-titulo">Indicações <span class="selo-afiliado">links de afiliado</span></h2><p>Os links abaixo são de afiliado: se você comprar por eles, o site pode receber uma comissão, sem custo extra para você.</p><ul>${afiliados
-      .map(([, a]) => `<li><a href="${esc(a.url)}" rel="sponsored nofollow noopener noreferrer" target="_blank">${esc(a.rotulo)}</a> <span class="selo-afiliado">link de afiliado</span>${a.descricao ? `<br><span class="suave">${esc(a.descricao)}</span>` : ''}</li>`)
+      .map(
+        ([, a]) =>
+          `<li><a href="${esc(a.url)}" rel="sponsored nofollow noopener noreferrer" target="_blank">${esc(a.rotulo)}</a> <span class="selo-afiliado">link de afiliado</span>${a.descricao ? `<br><span class="suave">${esc(a.descricao)}</span>` : ''}</li>`
+      )
       .join('')}</ul></aside>`;
   }
 
@@ -53,7 +56,11 @@ export function criarSite(config, versao, conferidoEm = '') {
     if (!migalhas || !migalhas.length) return '';
     const itens = [['/', 'Início'], ...migalhas];
     return `<nav class="migalhas" aria-label="Você está em"><ol>${itens
-      .map(([caminho, rotulo], i) => (i === itens.length - 1 ? `<li aria-current="page">${esc(rotulo)}</li>` : `<li><a href="${u(caminho)}">${esc(rotulo)}</a></li>`))
+      .map(([caminho, rotulo], i) =>
+        i === itens.length - 1
+          ? `<li aria-current="page">${esc(rotulo)}</li>`
+          : `<li><a href="${u(caminho)}">${esc(rotulo)}</a></li>`
+      )
       .join('')}</ol></nav>`;
   }
 
@@ -88,7 +95,7 @@ ${temGa ? '<label class="opcao-linha" for="consentir-ga"><input type="checkbox" 
 </div></div>`;
   }
 
-  const ld = (obj) => `<script type="application/ld+json">${JSON.stringify(obj).replace(/</g, '\\u003c')}</script>`;
+  const ld = obj => `<script type="application/ld+json">${JSON.stringify(obj).replace(/</g, '\\u003c')}</script>`;
 
   /**
    * Monta a página completa.
@@ -100,7 +107,9 @@ ${temGa ? '<label class="opcao-linha" for="consentir-ga"><input type="checkbox" 
     const lds = [...(p.jsonld || [])];
     if (p.migalhas && p.migalhas.length) lds.push(migalhasLd(p.migalhas, p.caminho));
     const scripts = ['comum', ...(p.scripts || [])];
-    const nav = NAV.map(([c, r]) => `<a href="${u(c)}"${p.caminho.startsWith(c) ? ' aria-current="page"' : ''}>${r}</a>`).join('');
+    const nav = NAV.map(
+      ([c, r]) => `<a href="${u(c)}"${p.caminho.startsWith(c) ? ' aria-current="page"' : ''}>${r}</a>`
+    ).join('');
     return `<!DOCTYPE html>
 <html lang="pt-BR" data-base="${esc(base)}" data-banco="${u('/dados/banco.json')}?v=${versao}"${temAds ? ` data-ads="${esc(config.adsenseClient)}"` : ''}${temGa ? ` data-ga="${esc(config.ga4Id)}"` : ''}>
 <head>
@@ -183,20 +192,53 @@ ${p.semAnuncio ? '' : adSlot('rodape-conteudo')}
 <p class="largura rodape-fim">Conteúdo conferido na legislação em vigor em ${conferidoEm ? dataCurta(conferidoEm) : 'data não informada'}. Regras de trânsito mudam: confirme sempre na fonte oficial citada em cada página.</p>
 </footer>
 ${consentimentoHtml()}
-${scripts.map((s) => `<script type="module" src="${ativo(`js/${s}.js`)}"></script>`).join('\n')}
+${scripts.map(s => `<script type="module" src="${ativo(`js/${s}.js`)}"></script>`).join('\n')}
 </body>
 </html>
 `;
   }
 
-  return { csp, u, abs, ativo, pagina, adSlot, blocoApoio, blocoAfiliados, ld, base, origem, temAds, temGa, precisaConsentimento, afiliados };
+  return {
+    csp,
+    u,
+    abs,
+    ativo,
+    pagina,
+    adSlot,
+    blocoApoio,
+    blocoAfiliados,
+    ld,
+    base,
+    origem,
+    temAds,
+    temGa,
+    precisaConsentimento,
+    afiliados,
+  };
 }
 
-export const reais = (v) => `R$ ${v.toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, '.')}`;
+export const reais = v =>
+  `R$ ${v
+    .toFixed(2)
+    .replace('.', ',')
+    .replace(/\B(?=(\d{3})+(?!\d))/g, '.')}`;
 
 export function dataExtenso(iso) {
   const [a, m, d] = iso.split('-').map(Number);
-  const meses = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
+  const meses = [
+    'janeiro',
+    'fevereiro',
+    'março',
+    'abril',
+    'maio',
+    'junho',
+    'julho',
+    'agosto',
+    'setembro',
+    'outubro',
+    'novembro',
+    'dezembro',
+  ];
   return `${d} de ${meses[m - 1]} de ${a}`;
 }
 

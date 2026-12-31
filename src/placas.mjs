@@ -10,7 +10,7 @@ const PRETO = '#141414';
 const BRANCO = '#ffffff';
 const FONTE = 'Arial, Helvetica, sans-serif';
 
-const n = (v) => Math.round(v * 100) / 100;
+const n = v => Math.round(v * 100) / 100;
 
 function svg(conteudo, titulo) {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="${titulo}"><title>${titulo}</title>${conteudo}</svg>`;
@@ -43,7 +43,7 @@ function seta(pontos, { larg = 9, ponta = 17, base = 26 } = {}) {
   return `<path d="${caminho}" fill="none" stroke="${PRETO}" stroke-width="${larg}" stroke-linejoin="miter"/><polygon points="${tri}" fill="${PRETO}"/>`;
 }
 
-const espelhar = (conteudo) => `<g transform="translate(120 0) scale(-1 1)">${conteudo}</g>`;
+const espelhar = conteudo => `<g transform="translate(120 0) scale(-1 1)">${conteudo}</g>`;
 
 function texto(t, x, y, tamanho, { peso = 700, cor = PRETO, espaco = 0 } = {}) {
   return `<text x="${x}" y="${y}" font-family="${FONTE}" font-size="${tamanho}" font-weight="${peso}" text-anchor="middle" fill="${cor}"${espaco ? ` letter-spacing="${espaco}"` : ''}>${t}</text>`;
@@ -73,7 +73,7 @@ function rotatoria() {
     // Circulação anti-horária (mão direita). Ângulos em graus, sentido da tela.
     const ini = -90 - k * 120 + 12;
     const fim = ini - 78;
-    const rad = (g) => (g * Math.PI) / 180;
+    const rad = g => (g * Math.PI) / 180;
     const p1 = [60 + r * Math.cos(rad(ini)), 60 + r * Math.sin(rad(ini))];
     const p2 = [60 + r * Math.cos(rad(fim)), 60 + r * Math.sin(rad(fim))];
     const tx = Math.sin(rad(fim));
@@ -92,16 +92,33 @@ function rotatoria() {
   return s;
 }
 
-const viraEsq = seta([[74, 92], [74, 56], [52, 56]]);
+const viraEsq = seta([
+  [74, 92],
+  [74, 56],
+  [52, 56],
+]);
 const retornoEsq = `<path d="M78 92V56a15 15 0 0 0-30 0v8" fill="none" stroke="${PRETO}" stroke-width="9"/><polygon points="48,82 35,64 61,64" fill="${PRETO}"/>`;
-const frenteOuEsq = seta([[70, 94], [70, 44]]) + seta([[70, 70], [50, 70]], { ponta: 15, base: 24 });
+const frenteOuEsq =
+  seta([
+    [70, 94],
+    [70, 44],
+  ]) +
+  seta(
+    [
+      [70, 70],
+      [50, 70],
+    ],
+    { ponta: 15, base: 24 }
+  );
 
 // --- desenhos por código ---
 const DESENHOS = {
   'R-1': () =>
     `<polygon points="37,5 83,5 115,37 115,83 83,115 37,115 5,83 5,37" fill="${BRANCO}"/><polygon points="39,10 81,10 110,39 110,81 81,110 39,110 10,81 10,39" fill="${VERM}"/>${texto('PARE', 60, 72, 33, { cor: BRANCO, espaco: 1 })}`,
-  'R-2': () => `<polygon points="6,12 114,12 60,110" fill="${VERM}"/><polygon points="29,25 91,25 60,82" fill="${BRANCO}"/>`,
-  'R-3': () => `<circle cx="60" cy="60" r="58" fill="${VERM}"/><rect x="20" y="50" width="80" height="20" fill="${BRANCO}"/>`,
+  'R-2': () =>
+    `<polygon points="6,12 114,12 60,110" fill="${VERM}"/><polygon points="29,25 91,25 60,82" fill="${BRANCO}"/>`,
+  'R-3': () =>
+    `<circle cx="60" cy="60" r="58" fill="${VERM}"/><rect x="20" y="50" width="80" height="20" fill="${BRANCO}"/>`,
   'R-4a': () => circular(viraEsq, { tarja: true }),
   'R-4b': () => circular(espelhar(viraEsq), { tarja: true }),
   'R-5a': () => circular(retornoEsq, { tarja: true }),
@@ -114,16 +131,50 @@ const DESENHOS = {
   'R-10': () => circular(carroLado, { tarja: true }),
   'R-12': () => circular(bicicleta, { tarja: true }),
   'R-14': () => circular(texto('10 t', 60, 73, 36)),
-  'R-15': () => circular(`<polygon points="60,36 49,20 71,20" fill="${PRETO}"/><polygon points="60,84 49,100 71,100" fill="${PRETO}"/>${texto('4,0 m', 60, 70, 27)}`),
-  'R-16': () => circular(`<polygon points="34,60 18,49 18,71" fill="${PRETO}"/><polygon points="86,60 102,49 102,71" fill="${PRETO}"/>${texto('3,0 m', 60, 69, 21)}`),
+  'R-15': () =>
+    circular(
+      `<polygon points="60,36 49,20 71,20" fill="${PRETO}"/><polygon points="60,84 49,100 71,100" fill="${PRETO}"/>${texto('4,0 m', 60, 70, 27)}`
+    ),
+  'R-16': () =>
+    circular(
+      `<polygon points="34,60 18,49 18,71" fill="${PRETO}"/><polygon points="86,60 102,49 102,71" fill="${PRETO}"/>${texto('3,0 m', 60, 69, 21)}`
+    ),
   'R-19': () => circular(texto('60', 60, 69, 46) + texto('km/h', 60, 89, 15)),
-  'R-24b': () => circular(seta([[36, 36], [70, 70]])),
+  'R-24b': () =>
+    circular(
+      seta([
+        [36, 36],
+        [70, 70],
+      ])
+    ),
   'R-25a': () => circular(viraEsq),
   'R-25b': () => circular(espelhar(viraEsq)),
   'R-25c': () => circular(frenteOuEsq),
   'R-25d': () => circular(espelhar(frenteOuEsq)),
-  'R-26': () => circular(seta([[60, 96], [60, 44]])),
-  'R-28': () => circular(seta([[43, 28], [43, 76]], { larg: 8, ponta: 15, base: 22 }) + seta([[77, 92], [77, 44]], { larg: 8, ponta: 15, base: 22 })),
+  'R-26': () =>
+    circular(
+      seta([
+        [60, 96],
+        [60, 44],
+      ])
+    ),
+  'R-28': () =>
+    circular(
+      seta(
+        [
+          [43, 28],
+          [43, 76],
+        ],
+        { larg: 8, ponta: 15, base: 22 }
+      ) +
+        seta(
+          [
+            [77, 92],
+            [77, 44],
+          ],
+          { larg: 8, ponta: 15, base: 22 }
+        )
+    ),
   'R-29': () => circular(pedestre, { tarja: true }),
   'R-32': () => circular(onibus),
   'R-33': () => circular(rotatoria()),
@@ -143,41 +194,216 @@ const DESENHOS = {
 
 /** [código, nome oficial, significado, o que fazer / confusão comum] */
 const REGULAMENTACAO = [
-  ['R-1', 'Parada obrigatória', 'Obriga o condutor a parar o veículo antes de entrar ou cruzar a via.', 'Pare por completo, mesmo sem ninguém vindo. Avançar a parada obrigatória é infração gravíssima (CTB, art. 208).'],
-  ['R-2', 'Dê a preferência', 'Obriga o condutor a dar preferência de passagem ao veículo que circula na via em que vai entrar ou que vai cruzar.', 'Reduza e só entre quando não atrapalhar quem já está na via. Não exige parada total se a via estiver livre.'],
-  ['R-3', 'Sentido proibido', 'Proíbe seguir em frente ou entrar na via ou na pista sinalizada.', 'É a placa que marca a contramão. Não confunda com a R-6c (proibido parar e estacionar).'],
-  ['R-4a', 'Proibido virar à esquerda', 'Proíbe a conversão à esquerda.', 'Siga em frente ou vire à direita, se permitido.'],
-  ['R-4b', 'Proibido virar à direita', 'Proíbe a conversão à direita.', 'Siga em frente ou vire à esquerda, se permitido.'],
-  ['R-5a', 'Proibido retornar à esquerda', 'Proíbe o retorno (inversão do sentido) pela esquerda.', 'Procure um local sinalizado para o retorno. Retornar em local proibido é infração gravíssima (CTB, art. 206).'],
-  ['R-5b', 'Proibido retornar à direita', 'Proíbe o retorno (inversão do sentido) pela direita.', 'Procure um local sinalizado para o retorno.'],
-  ['R-6a', 'Proibido estacionar', 'Proíbe o estacionamento. A parada rápida para embarque ou desembarque continua permitida.', 'Lembre a diferença: parar é só o tempo de embarcar ou desembarcar; estacionar é ficar mais do que isso (CTB, Anexo I).'],
-  ['R-6b', 'Estacionamento regulamentado', 'Permite estacionar, nas condições informadas na placa ou em placa complementar (horário, tempo máximo, tipo de veículo).', 'Leia a informação complementar. Estacionar fora das condições indicadas é infração.'],
-  ['R-6c', 'Proibido parar e estacionar', 'Proíbe a parada e o estacionamento, mesmo para embarque ou desembarque rápido.', 'Dois traços em X sobre o E: nem parar. Um traço só (R-6a): pode parar, não pode estacionar.'],
-  ['R-7', 'Proibido ultrapassar', 'Proíbe a ultrapassagem no trecho sinalizado.', 'Vale mesmo que a pintura do chão esteja apagada. A placa prevalece sobre as normas gerais (CTB, art. 89).'],
-  ['R-9', 'Proibido trânsito de caminhões', 'Proíbe a circulação de caminhões na via ou no trecho.', 'Costuma vir com placa complementar de horário ou de peso.'],
-  ['R-10', 'Proibido trânsito de veículos automotores', 'Proíbe a circulação de qualquer veículo automotor na via ou no trecho.', 'Comum em ruas de pedestres e áreas de lazer.'],
-  ['R-11', 'Proibido trânsito de veículos de tração animal', 'Proíbe a circulação de carroças e outros veículos puxados por animais na via ou no trecho.', 'A tarja vermelha sobre o desenho indica proibição.'],
-  ['R-12', 'Proibido trânsito de bicicletas', 'Proíbe a circulação de bicicletas na via ou no trecho.', 'Não confunda com a R-34, que tem a bicicleta sem tarja e reserva a via para elas.'],
-  ['R-14', 'Peso bruto total máximo permitido', 'Proíbe o trânsito de veículo cujo peso bruto total (veículo mais carga) passe do valor indicado.', 'O número da placa varia conforme a via; o desenho aqui usa 10 t como exemplo.'],
-  ['R-15', 'Altura máxima permitida', 'Proíbe o trânsito de veículo, com a carga, mais alto do que o valor indicado.', 'Aparece antes de viadutos, túneis e passarelas. O valor aqui (4,0 m) é exemplo.'],
-  ['R-16', 'Largura máxima permitida', 'Proíbe o trânsito de veículo, com a carga, mais largo do que o valor indicado.', 'Aparece antes de pontes estreitas e passagens apertadas. O valor aqui (3,0 m) é exemplo.'],
-  ['R-19', 'Velocidade máxima permitida', 'Fixa a velocidade máxima da via ou do trecho, em km/h.', 'A placa prevalece sobre os limites gerais do art. 61 do CTB. O valor aqui (60) é exemplo.'],
-  ['R-20', 'Proibido acionar buzina ou sinal sonoro', 'Proíbe o uso da buzina no local.', 'Comum perto de hospitais. Pelo CTB, a buzina também é proibida entre 22h e 6h (art. 227).'],
-  ['R-24b', 'Passagem obrigatória', 'Obriga o condutor a passar pelo lado indicado pela seta, por causa de um obstáculo na pista.', 'Fica em ilhas, canteiros e obstáculos. A seta mostra de que lado desviar.'],
-  ['R-25a', 'Vire à esquerda', 'Obriga a conversão à esquerda.', 'Placa de obrigação: a seta sem tarja mostra o único movimento permitido.'],
-  ['R-25b', 'Vire à direita', 'Obriga a conversão à direita.', 'Placa de obrigação: a seta sem tarja mostra o único movimento permitido.'],
-  ['R-25c', 'Siga em frente ou à esquerda', 'Permite apenas seguir em frente ou virar à esquerda.', 'Virar à direita fica proibido.'],
-  ['R-25d', 'Siga em frente ou à direita', 'Permite apenas seguir em frente ou virar à direita.', 'Virar à esquerda fica proibido.'],
-  ['R-26', 'Siga em frente', 'Obriga o condutor a seguir em frente; conversões ficam proibidas.', 'Seta sem tarja é obrigação; seta com tarja vermelha é proibição.'],
-  ['R-27', 'Ônibus, caminhões e veículos de grande porte, mantenham-se à direita', 'Obriga ônibus, caminhões e outros veículos de grande porte a circular pela faixa da direita.', 'Sem tarja: é uma placa de obrigação. A regra geral do art. 29, IV, do CTB já reserva a direita aos veículos mais lentos e de maior porte.'],
-  ['R-28', 'Duplo sentido de circulação', 'Informa que a via ou a pista passa a ter circulação nos dois sentidos.', 'Atenção redobrada ao sair de via de mão única: pode vir veículo no sentido contrário.'],
-  ['R-29', 'Proibido trânsito de pedestres', 'Proíbe a circulação de pedestres na via ou no trecho.', 'Vale para pedestres, não para veículos.'],
-  ['R-32', 'Circulação exclusiva de ônibus', 'Reserva a via, a pista ou a faixa para a circulação de ônibus.', 'Transitar em faixa exclusiva de transporte coletivo é infração gravíssima (CTB, art. 184, III).'],
-  ['R-33', 'Sentido de circulação na rotatória', 'Indica o sentido obrigatório de circulação na rotatória.', 'Em rotatória sem sinalização de preferência, quem já está circulando nela tem a preferência (CTB, art. 29, III, b).'],
-  ['R-34', 'Circulação exclusiva de bicicletas', 'Reserva a via, a pista ou a faixa para a circulação de bicicletas.', 'Transitar com veículo automotor em ciclovia ou ciclofaixa é infração gravíssima (CTB, art. 193).'],
-  ['R-35a', 'Ciclista, transite à esquerda', 'Determina que o ciclista circule pelo lado esquerdo da área sinalizada, compartilhada com pedestres.', 'Usada em calçadas e passeios compartilhados; há também a versão para a direita (R-35b).'],
-  ['R-37', 'Proibido trânsito de motocicletas, motonetas e ciclomotores', 'Proíbe a circulação de motocicletas, motonetas e ciclomotores na via ou no trecho.', 'Comum em vias expressas, túneis e corredores de ônibus.'],
-  ['R-40', 'Trânsito proibido a carros de mão', 'Proíbe a circulação de carros de mão na via ou no trecho.', 'Carro de mão é o veículo de propulsão humana usado para transportar pequenas cargas (CTB, Anexo I).'],
+  [
+    'R-1',
+    'Parada obrigatória',
+    'Obriga o condutor a parar o veículo antes de entrar ou cruzar a via.',
+    'Pare por completo, mesmo sem ninguém vindo. Avançar a parada obrigatória é infração gravíssima (CTB, art. 208).',
+  ],
+  [
+    'R-2',
+    'Dê a preferência',
+    'Obriga o condutor a dar preferência de passagem ao veículo que circula na via em que vai entrar ou que vai cruzar.',
+    'Reduza e só entre quando não atrapalhar quem já está na via. Não exige parada total se a via estiver livre.',
+  ],
+  [
+    'R-3',
+    'Sentido proibido',
+    'Proíbe seguir em frente ou entrar na via ou na pista sinalizada.',
+    'É a placa que marca a contramão. Não confunda com a R-6c (proibido parar e estacionar).',
+  ],
+  [
+    'R-4a',
+    'Proibido virar à esquerda',
+    'Proíbe a conversão à esquerda.',
+    'Siga em frente ou vire à direita, se permitido.',
+  ],
+  [
+    'R-4b',
+    'Proibido virar à direita',
+    'Proíbe a conversão à direita.',
+    'Siga em frente ou vire à esquerda, se permitido.',
+  ],
+  [
+    'R-5a',
+    'Proibido retornar à esquerda',
+    'Proíbe o retorno (inversão do sentido) pela esquerda.',
+    'Procure um local sinalizado para o retorno. Retornar em local proibido é infração gravíssima (CTB, art. 206).',
+  ],
+  [
+    'R-5b',
+    'Proibido retornar à direita',
+    'Proíbe o retorno (inversão do sentido) pela direita.',
+    'Procure um local sinalizado para o retorno.',
+  ],
+  [
+    'R-6a',
+    'Proibido estacionar',
+    'Proíbe o estacionamento. A parada rápida para embarque ou desembarque continua permitida.',
+    'Lembre a diferença: parar é só o tempo de embarcar ou desembarcar; estacionar é ficar mais do que isso (CTB, Anexo I).',
+  ],
+  [
+    'R-6b',
+    'Estacionamento regulamentado',
+    'Permite estacionar, nas condições informadas na placa ou em placa complementar (horário, tempo máximo, tipo de veículo).',
+    'Leia a informação complementar. Estacionar fora das condições indicadas é infração.',
+  ],
+  [
+    'R-6c',
+    'Proibido parar e estacionar',
+    'Proíbe a parada e o estacionamento, mesmo para embarque ou desembarque rápido.',
+    'Dois traços em X sobre o E: nem parar. Um traço só (R-6a): pode parar, não pode estacionar.',
+  ],
+  [
+    'R-7',
+    'Proibido ultrapassar',
+    'Proíbe a ultrapassagem no trecho sinalizado.',
+    'Vale mesmo que a pintura do chão esteja apagada. A placa prevalece sobre as normas gerais (CTB, art. 89).',
+  ],
+  [
+    'R-9',
+    'Proibido trânsito de caminhões',
+    'Proíbe a circulação de caminhões na via ou no trecho.',
+    'Costuma vir com placa complementar de horário ou de peso.',
+  ],
+  [
+    'R-10',
+    'Proibido trânsito de veículos automotores',
+    'Proíbe a circulação de qualquer veículo automotor na via ou no trecho.',
+    'Comum em ruas de pedestres e áreas de lazer.',
+  ],
+  [
+    'R-11',
+    'Proibido trânsito de veículos de tração animal',
+    'Proíbe a circulação de carroças e outros veículos puxados por animais na via ou no trecho.',
+    'A tarja vermelha sobre o desenho indica proibição.',
+  ],
+  [
+    'R-12',
+    'Proibido trânsito de bicicletas',
+    'Proíbe a circulação de bicicletas na via ou no trecho.',
+    'Não confunda com a R-34, que tem a bicicleta sem tarja e reserva a via para elas.',
+  ],
+  [
+    'R-14',
+    'Peso bruto total máximo permitido',
+    'Proíbe o trânsito de veículo cujo peso bruto total (veículo mais carga) passe do valor indicado.',
+    'O número da placa varia conforme a via; o desenho aqui usa 10 t como exemplo.',
+  ],
+  [
+    'R-15',
+    'Altura máxima permitida',
+    'Proíbe o trânsito de veículo, com a carga, mais alto do que o valor indicado.',
+    'Aparece antes de viadutos, túneis e passarelas. O valor aqui (4,0 m) é exemplo.',
+  ],
+  [
+    'R-16',
+    'Largura máxima permitida',
+    'Proíbe o trânsito de veículo, com a carga, mais largo do que o valor indicado.',
+    'Aparece antes de pontes estreitas e passagens apertadas. O valor aqui (3,0 m) é exemplo.',
+  ],
+  [
+    'R-19',
+    'Velocidade máxima permitida',
+    'Fixa a velocidade máxima da via ou do trecho, em km/h.',
+    'A placa prevalece sobre os limites gerais do art. 61 do CTB. O valor aqui (60) é exemplo.',
+  ],
+  [
+    'R-20',
+    'Proibido acionar buzina ou sinal sonoro',
+    'Proíbe o uso da buzina no local.',
+    'Comum perto de hospitais. Pelo CTB, a buzina também é proibida entre 22h e 6h (art. 227).',
+  ],
+  [
+    'R-24b',
+    'Passagem obrigatória',
+    'Obriga o condutor a passar pelo lado indicado pela seta, por causa de um obstáculo na pista.',
+    'Fica em ilhas, canteiros e obstáculos. A seta mostra de que lado desviar.',
+  ],
+  [
+    'R-25a',
+    'Vire à esquerda',
+    'Obriga a conversão à esquerda.',
+    'Placa de obrigação: a seta sem tarja mostra o único movimento permitido.',
+  ],
+  [
+    'R-25b',
+    'Vire à direita',
+    'Obriga a conversão à direita.',
+    'Placa de obrigação: a seta sem tarja mostra o único movimento permitido.',
+  ],
+  [
+    'R-25c',
+    'Siga em frente ou à esquerda',
+    'Permite apenas seguir em frente ou virar à esquerda.',
+    'Virar à direita fica proibido.',
+  ],
+  [
+    'R-25d',
+    'Siga em frente ou à direita',
+    'Permite apenas seguir em frente ou virar à direita.',
+    'Virar à esquerda fica proibido.',
+  ],
+  [
+    'R-26',
+    'Siga em frente',
+    'Obriga o condutor a seguir em frente; conversões ficam proibidas.',
+    'Seta sem tarja é obrigação; seta com tarja vermelha é proibição.',
+  ],
+  [
+    'R-27',
+    'Ônibus, caminhões e veículos de grande porte, mantenham-se à direita',
+    'Obriga ônibus, caminhões e outros veículos de grande porte a circular pela faixa da direita.',
+    'Sem tarja: é uma placa de obrigação. A regra geral do art. 29, IV, do CTB já reserva a direita aos veículos mais lentos e de maior porte.',
+  ],
+  [
+    'R-28',
+    'Duplo sentido de circulação',
+    'Informa que a via ou a pista passa a ter circulação nos dois sentidos.',
+    'Atenção redobrada ao sair de via de mão única: pode vir veículo no sentido contrário.',
+  ],
+  [
+    'R-29',
+    'Proibido trânsito de pedestres',
+    'Proíbe a circulação de pedestres na via ou no trecho.',
+    'Vale para pedestres, não para veículos.',
+  ],
+  [
+    'R-32',
+    'Circulação exclusiva de ônibus',
+    'Reserva a via, a pista ou a faixa para a circulação de ônibus.',
+    'Transitar em faixa exclusiva de transporte coletivo é infração gravíssima (CTB, art. 184, III).',
+  ],
+  [
+    'R-33',
+    'Sentido de circulação na rotatória',
+    'Indica o sentido obrigatório de circulação na rotatória.',
+    'Em rotatória sem sinalização de preferência, quem já está circulando nela tem a preferência (CTB, art. 29, III, b).',
+  ],
+  [
+    'R-34',
+    'Circulação exclusiva de bicicletas',
+    'Reserva a via, a pista ou a faixa para a circulação de bicicletas.',
+    'Transitar com veículo automotor em ciclovia ou ciclofaixa é infração gravíssima (CTB, art. 193).',
+  ],
+  [
+    'R-35a',
+    'Ciclista, transite à esquerda',
+    'Determina que o ciclista circule pelo lado esquerdo da área sinalizada, compartilhada com pedestres.',
+    'Usada em calçadas e passeios compartilhados; há também a versão para a direita (R-35b).',
+  ],
+  [
+    'R-37',
+    'Proibido trânsito de motocicletas, motonetas e ciclomotores',
+    'Proíbe a circulação de motocicletas, motonetas e ciclomotores na via ou no trecho.',
+    'Comum em vias expressas, túneis e corredores de ônibus.',
+  ],
+  [
+    'R-40',
+    'Trânsito proibido a carros de mão',
+    'Proíbe a circulação de carros de mão na via ou no trecho.',
+    'Carro de mão é o veículo de propulsão humana usado para transportar pequenas cargas (CTB, Anexo I).',
+  ],
 ];
 
 /** [código, nome oficial, o que há adiante] */
@@ -199,8 +425,16 @@ const ADVERTENCIA = [
   ['A-9', 'Bifurcação em Y', 'a divisão da via em duas (bifurcação em Y)'],
   ['A-10a', 'Entroncamento oblíquo à esquerda', 'uma via que entra em ângulo pela esquerda'],
   ['A-10b', 'Entroncamento oblíquo à direita', 'uma via que entra em ângulo pela direita'],
-  ['A-11a', 'Junções sucessivas contrárias, primeira à esquerda', 'duas vias laterais seguidas, a primeira à esquerda e a segunda à direita'],
-  ['A-11b', 'Junções sucessivas contrárias, primeira à direita', 'duas vias laterais seguidas, a primeira à direita e a segunda à esquerda'],
+  [
+    'A-11a',
+    'Junções sucessivas contrárias, primeira à esquerda',
+    'duas vias laterais seguidas, a primeira à esquerda e a segunda à direita',
+  ],
+  [
+    'A-11b',
+    'Junções sucessivas contrárias, primeira à direita',
+    'duas vias laterais seguidas, a primeira à direita e a segunda à esquerda',
+  ],
   ['A-12', 'Interseção em círculo', 'uma rotatória'],
   ['A-13a', 'Confluência à esquerda', 'uma pista que se junta à sua pela esquerda, no mesmo sentido'],
   ['A-13b', 'Confluência à direita', 'uma pista que se junta à sua pela direita, no mesmo sentido'],
@@ -228,8 +462,16 @@ const ADVERTENCIA = [
   ['A-29', 'Projeção de cascalho', 'um trecho em que os pneus podem lançar cascalho ou pedras'],
   ['A-30a', 'Trânsito de ciclistas', 'um trecho com circulação frequente de ciclistas'],
   ['A-30b', 'Passagem sinalizada de ciclistas', 'uma travessia sinalizada de ciclistas'],
-  ['A-30c', 'Trânsito compartilhado por ciclistas e pedestres', 'um trecho de uso compartilhado entre ciclistas e pedestres'],
-  ['A-31', 'Trânsito de tratores ou maquinaria agrícola', 'um trecho com circulação ou travessia de tratores e máquinas agrícolas'],
+  [
+    'A-30c',
+    'Trânsito compartilhado por ciclistas e pedestres',
+    'um trecho de uso compartilhado entre ciclistas e pedestres',
+  ],
+  [
+    'A-31',
+    'Trânsito de tratores ou maquinaria agrícola',
+    'um trecho com circulação ou travessia de tratores e máquinas agrícolas',
+  ],
   ['A-32a', 'Trânsito de pedestres', 'um trecho com circulação frequente de pedestres'],
   ['A-32b', 'Passagem sinalizada de pedestres', 'uma faixa de travessia de pedestres'],
   ['A-33a', 'Área escolar', 'uma área escolar, com crianças e jovens perto da via'],
@@ -243,7 +485,11 @@ const ADVERTENCIA = [
   ['A-40', 'Passagem de nível com barreira', 'um cruzamento com linha férrea com cancela'],
   ['A-41a', 'Cruz de Santo André', 'o local exato do cruzamento com a linha férrea'],
   ['A-42a', 'Início de pista dupla', 'o início de um trecho com pistas separadas por canteiro ou obstáculo'],
-  ['A-42b', 'Fim de pista dupla', 'o fim do trecho com pistas separadas; os dois sentidos voltam a dividir a mesma pista'],
+  [
+    'A-42b',
+    'Fim de pista dupla',
+    'o fim do trecho com pistas separadas; os dois sentidos voltam a dividir a mesma pista',
+  ],
   ['A-42c', 'Pista dividida', 'a divisão da pista em duas, no mesmo sentido, por um obstáculo'],
   ['A-43', 'Aeroporto', 'a proximidade de um aeroporto ou campo de pouso, com aeronaves em voo baixo'],
   ['A-44', 'Vento lateral', 'um trecho com rajadas fortes de vento lateral'],
@@ -254,28 +500,56 @@ const ADVERTENCIA = [
 ];
 
 const INDICACAO = [
-  ['IND-destino', 'Placa de orientação de destino (exemplo)', 'Placas de fundo verde com letras brancas indicam direção e distância de cidades, bairros e vias.', 'Não impõem obrigação: servem para orientar o caminho.'],
-  ['IND-servico', 'Placa de serviço auxiliar (exemplo)', 'Placas de fundo azul com quadro branco indicam serviços ao longo da via, como pronto-socorro, abastecimento, borracharia e restaurante.', 'O desenho dentro do quadro branco muda conforme o serviço.'],
-  ['IND-turistico', 'Placa de atrativo turístico (exemplo)', 'Placas de fundo marrom com letras brancas indicam atrativos turísticos e a direção para chegar a eles.', 'Seguem a mesma lógica das placas verdes de destino, com outra cor.'],
-  ['IND-educativa', 'Placa educativa (exemplo)', 'Placas de fundo branco com letras pretas trazem mensagens educativas sobre comportamento seguro no trânsito.', 'Não regulamentam nem advertem; reforçam boas práticas.'],
-  ['IND-rodovia', 'Placa de identificação de rodovia (exemplo)', 'Placas em forma de escudo identificam a rodovia em que você está (federal, estadual ou municipal).', 'O número aqui é só exemplo.'],
+  [
+    'IND-destino',
+    'Placa de orientação de destino (exemplo)',
+    'Placas de fundo verde com letras brancas indicam direção e distância de cidades, bairros e vias.',
+    'Não impõem obrigação: servem para orientar o caminho.',
+  ],
+  [
+    'IND-servico',
+    'Placa de serviço auxiliar (exemplo)',
+    'Placas de fundo azul com quadro branco indicam serviços ao longo da via, como pronto-socorro, abastecimento, borracharia e restaurante.',
+    'O desenho dentro do quadro branco muda conforme o serviço.',
+  ],
+  [
+    'IND-turistico',
+    'Placa de atrativo turístico (exemplo)',
+    'Placas de fundo marrom com letras brancas indicam atrativos turísticos e a direção para chegar a eles.',
+    'Seguem a mesma lógica das placas verdes de destino, com outra cor.',
+  ],
+  [
+    'IND-educativa',
+    'Placa educativa (exemplo)',
+    'Placas de fundo branco com letras pretas trazem mensagens educativas sobre comportamento seguro no trânsito.',
+    'Não regulamentam nem advertem; reforçam boas práticas.',
+  ],
+  [
+    'IND-rodovia',
+    'Placa de identificação de rodovia (exemplo)',
+    'Placas em forma de escudo identificam a rodovia em que você está (federal, estadual ou municipal).',
+    'O número aqui é só exemplo.',
+  ],
 ];
 
 const TIPOS = {
   regulamentacao: {
     nome: 'Regulamentação',
     plural: 'Placas de regulamentação',
-    resumo: 'Informam proibições, obrigações e restrições. Desobedecer é infração. Em geral são circulares, com fundo branco, orla vermelha e símbolo preto; as exceções de formato são a R-1 (octógono) e a R-2 (triângulo de ponta para baixo).',
+    resumo:
+      'Informam proibições, obrigações e restrições. Desobedecer é infração. Em geral são circulares, com fundo branco, orla vermelha e símbolo preto; as exceções de formato são a R-1 (octógono) e a R-2 (triângulo de ponta para baixo).',
   },
   advertencia: {
     nome: 'Advertência',
     plural: 'Placas de advertência',
-    resumo: 'Avisam sobre uma condição potencialmente perigosa adiante. Em geral são quadradas, com uma diagonal na vertical (losango), fundo amarelo e símbolo preto.',
+    resumo:
+      'Avisam sobre uma condição potencialmente perigosa adiante. Em geral são quadradas, com uma diagonal na vertical (losango), fundo amarelo e símbolo preto.',
   },
   indicacao: {
     nome: 'Indicação',
     plural: 'Placas de indicação',
-    resumo: 'Orientam o caminho, identificam vias e destinos e informam serviços. Não impõem obrigação. São retangulares, com cores que variam conforme a função.',
+    resumo:
+      'Orientam o caminho, identificam vias e destinos e informam serviços. Não impõem obrigação. São retangulares, com cores que variam conforme a função.',
   },
 };
 
@@ -301,7 +575,7 @@ export function listarPlacas(commons = {}) {
   for (const [codigo, nome, significado, dica] of INDICACAO) {
     lista.push({ codigo, nome, tipo: 'indicacao', significado, dica, origem: 'codigo', exemplo: true });
   }
-  return lista.map((p) => ({ ...p, slug: p.codigo.toLowerCase() }));
+  return lista.map(p => ({ ...p, slug: p.codigo.toLowerCase() }));
 }
 
 export function tiposDePlaca() {
@@ -325,32 +599,48 @@ export function marcasViarias() {
     {
       id: 'simples-continua-amarela',
       nome: 'Linha simples contínua amarela',
-      significado: 'Separa fluxos de sentidos opostos e proíbe a ultrapassagem e o deslocamento lateral para os dois sentidos.',
+      significado:
+        'Separa fluxos de sentidos opostos e proíbe a ultrapassagem e o deslocamento lateral para os dois sentidos.',
       svg: pista(`<rect x="0" y="52" width="200" height="6" fill="${AM}"/>`, 'Linha simples contínua amarela'),
     },
     {
       id: 'simples-seccionada-amarela',
       nome: 'Linha simples seccionada amarela',
-      significado: 'Separa fluxos de sentidos opostos e permite a ultrapassagem para os dois sentidos, quando houver segurança.',
-      svg: pista(`<path d="M6 55h36M62 55h36M118 55h36M174 55h26" stroke="${AM}" stroke-width="6"/>`, 'Linha simples seccionada amarela'),
+      significado:
+        'Separa fluxos de sentidos opostos e permite a ultrapassagem para os dois sentidos, quando houver segurança.',
+      svg: pista(
+        `<path d="M6 55h36M62 55h36M118 55h36M174 55h26" stroke="${AM}" stroke-width="6"/>`,
+        'Linha simples seccionada amarela'
+      ),
     },
     {
       id: 'dupla-continua-amarela',
       nome: 'Linha dupla contínua amarela',
-      significado: 'Separa fluxos de sentidos opostos e proíbe a ultrapassagem para os dois sentidos. Ultrapassar pela contramão sobre ela é infração gravíssima com multa multiplicada por cinco (CTB, art. 203, V).',
-      svg: pista(`<rect x="0" y="46" width="200" height="6" fill="${AM}"/><rect x="0" y="58" width="200" height="6" fill="${AM}"/>`, 'Linha dupla contínua amarela'),
+      significado:
+        'Separa fluxos de sentidos opostos e proíbe a ultrapassagem para os dois sentidos. Ultrapassar pela contramão sobre ela é infração gravíssima com multa multiplicada por cinco (CTB, art. 203, V).',
+      svg: pista(
+        `<rect x="0" y="46" width="200" height="6" fill="${AM}"/><rect x="0" y="58" width="200" height="6" fill="${AM}"/>`,
+        'Linha dupla contínua amarela'
+      ),
     },
     {
       id: 'dupla-continua-seccionada-amarela',
       nome: 'Linha dupla amarela, uma contínua e uma seccionada',
-      significado: 'Só pode ultrapassar quem tem a linha seccionada do seu lado. Para quem tem a linha contínua do seu lado, a ultrapassagem é proibida.',
-      svg: pista(`<rect x="0" y="46" width="200" height="6" fill="${AM}"/><path d="M6 61h36M62 61h36M118 61h36M174 61h26" stroke="${AM}" stroke-width="6"/>`, 'Linha dupla amarela contínua e seccionada'),
+      significado:
+        'Só pode ultrapassar quem tem a linha seccionada do seu lado. Para quem tem a linha contínua do seu lado, a ultrapassagem é proibida.',
+      svg: pista(
+        `<rect x="0" y="46" width="200" height="6" fill="${AM}"/><path d="M6 61h36M62 61h36M118 61h36M174 61h26" stroke="${AM}" stroke-width="6"/>`,
+        'Linha dupla amarela contínua e seccionada'
+      ),
     },
     {
       id: 'seccionada-branca',
       nome: 'Linha seccionada branca',
       significado: 'Separa faixas do mesmo sentido e permite a mudança de faixa.',
-      svg: pista(`<path d="M6 55h36M62 55h36M118 55h36M174 55h26" stroke="#fff" stroke-width="6"/>`, 'Linha seccionada branca'),
+      svg: pista(
+        `<path d="M6 55h36M62 55h36M118 55h36M174 55h26" stroke="#fff" stroke-width="6"/>`,
+        'Linha seccionada branca'
+      ),
     },
     {
       id: 'continua-branca',
@@ -361,10 +651,11 @@ export function marcasViarias() {
     {
       id: 'faixa-de-pedestres',
       nome: 'Faixa de travessia de pedestres e linha de retenção',
-      significado: 'A faixa zebrada marca onde o pedestre atravessa e tem prioridade. A linha de retenção, antes dela, mostra onde o veículo deve parar.',
+      significado:
+        'A faixa zebrada marca onde o pedestre atravessa e tem prioridade. A linha de retenção, antes dela, mostra onde o veículo deve parar.',
       svg: pista(
-        `<rect x="52" y="8" width="7" height="94" fill="#fff"/>${[0, 1, 2, 3, 4, 5].map((i) => `<rect x="82" y="${12 + i * 15.500}" width="62" height="9" fill="#fff"/>`).join('')}`,
-        'Faixa de pedestres com linha de retenção',
+        `<rect x="52" y="8" width="7" height="94" fill="#fff"/>${[0, 1, 2, 3, 4, 5].map(i => `<rect x="82" y="${12 + i * 15.5}" width="62" height="9" fill="#fff"/>`).join('')}`,
+        'Faixa de pedestres com linha de retenção'
       ),
     },
   ];

@@ -10,7 +10,7 @@ const escolha = (ads, ga, em = AGORA) => ({ v: 1, ads, ga, em });
 const ligada = (caminho, opcoes = {}) => abrir(caminho, { config: CONFIG_LIGADA, ...opcoes });
 const consentir = (tela, valor) => tela.$(`[data-consentir="${valor}"]`).click();
 /** Comandos enviados ao Google, na ordem: ['consent', 'default', {...}]. */
-const comandos = (tela) => (tela.window.dataLayer || []).map((a) => [...a]);
+const comandos = tela => (tela.window.dataLayer || []).map(a => [...a]);
 const GTAG = 'https://www.googletagmanager.com/gtag/js?id=G-TESTE12345';
 const ADSENSE = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-0000000000000000';
 
@@ -27,20 +27,27 @@ test('primeira visita: aviso aberto, caixas desmarcadas e nenhum serviço carreg
   assert.equal(tela.$('#consentimento').hidden, false);
   assert.equal(tela.$('#consentimento-opcoes').hidden, true);
   assert.equal(tela.$('#consentir-ads').checked || tela.$('#consentir-ga').checked, false);
-  assert.equal(tela.document.activeElement, tela.$('[data-consentir="nada"]'), 'o teclado já chega no aviso, em um botão visível');
+  assert.equal(
+    tela.document.activeElement,
+    tela.$('[data-consentir="nada"]'),
+    'o teclado já chega no aviso, em um botão visível'
+  );
   assert.ok(tela.texto('#preferencias-estado').startsWith('Você ainda não escolheu.'));
   assert.deepEqual(tela.deTerceiros(), []);
   assert.equal(tela.window.dataLayer, undefined);
   assert.equal(tela.window.adsbygoogle, undefined);
 });
 
-test('recusar guarda a escolha, fecha o aviso e continua sem terceiros', async (t) => {
+test('recusar guarda a escolha, fecha o aviso e continua sem terceiros', async t => {
   t.mock.timers.enable({ apis: ['Date'], now: AGORA });
   const tela = await ligada('/privacidade/');
   consentir(tela, 'nada');
   assert.equal(tela.$('#consentimento').hidden, true);
   assert.deepEqual(tela.guardado(CHAVE), escolha(false, false));
-  assert.equal(tela.texto('#preferencias-estado'), 'Anúncios: recusado. Estatísticas de visita: recusado. Escolha feita em 30/12/2026.');
+  assert.equal(
+    tela.texto('#preferencias-estado'),
+    'Anúncios: recusado. Estatísticas de visita: recusado. Escolha feita em 30/12/2026.'
+  );
   assert.deepEqual(tela.deTerceiros(), []);
   assert.equal(tela.chamadas.recargas, 0);
 });
@@ -50,9 +57,17 @@ test('aceitar tudo: padrão negado vai antes da permissão, e os scripts entram 
   consentir(tela, 'tudo');
   assert.deepEqual(tela.deTerceiros(), [GTAG, ADSENSE]);
   const [padrao, atualizacao] = comandos(tela);
-  assert.deepEqual(padrao, ['consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied' }]);
-  assert.deepEqual(atualizacao, ['consent', 'update', { ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted', analytics_storage: 'granted' }]);
-  assert.ok(tela.$$('.ad-slot').length > 0 && tela.$$('.ad-slot').every((v) => v.classList.contains('ativo')));
+  assert.deepEqual(padrao, [
+    'consent',
+    'default',
+    { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied' },
+  ]);
+  assert.deepEqual(atualizacao, [
+    'consent',
+    'update',
+    { ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted', analytics_storage: 'granted' },
+  ]);
+  assert.ok(tela.$$('.ad-slot').length > 0 && tela.$$('.ad-slot').every(v => v.classList.contains('ativo')));
   assert.equal(tela.window.adsbygoogle.length, tela.$$('.ad-slot').length);
   consentir(tela, 'tudo');
   assert.equal(tela.deTerceiros().length, 2, 'repetir a escolha não carrega de novo');
@@ -101,7 +116,11 @@ test('revogar o que não chegou a carregar nesta página também recarrega, sem 
 });
 
 test('escolha adulterada ou vencida não vale: pergunta de novo e nada carrega', async () => {
-  for (const ruim of [{ v: 1, ads: 'true', ga: 1, em: Date.now() }, escolha(true, true, Date.now() - 400 * 86_400_000), '{"v":1,']) {
+  for (const ruim of [
+    { v: 1, ads: 'true', ga: 1, em: Date.now() },
+    escolha(true, true, Date.now() - 400 * 86_400_000),
+    '{"v":1,',
+  ]) {
     const tela = await ligada('/', { guardado: { [CHAVE]: ruim } });
     assert.equal(tela.$('#consentimento').hidden, false);
     assert.deepEqual(tela.deTerceiros(), []);
@@ -129,10 +148,15 @@ test('só um serviço configurado: o aviso e o texto falam só dele', async () =
 
 test('identificador adulterado no HTML é ignorado; sem o aviso na página, nada carrega', async () => {
   const html = htmlDe('/', CONFIG_LIGADA);
-  const adulterado = html.replace(/data-ads="[^"]*"/, 'data-ads="ca-pub-1&quot;><script>"').replace(/data-ga="[^"]*"/, 'data-ga="//evil.example"');
+  const adulterado = html
+    .replace(/data-ads="[^"]*"/, 'data-ads="ca-pub-1&quot;><script>"')
+    .replace(/data-ga="[^"]*"/, 'data-ga="//evil.example"');
   const a = await abrir('/', { html: adulterado, guardado: { [CHAVE]: escolha(true, true, Date.now()) } });
   assert.deepEqual(a.deTerceiros(), []);
-  const semAviso = await abrir('/', { html: html.replace('id="consentimento"', 'id="x"'), guardado: { [CHAVE]: escolha(true, true, Date.now()) } });
+  const semAviso = await abrir('/', {
+    html: html.replace('id="consentimento"', 'id="x"'),
+    guardado: { [CHAVE]: escolha(true, true, Date.now()) },
+  });
   assert.deepEqual(semAviso.deTerceiros(), []);
 });
 
@@ -173,7 +197,16 @@ test('apagar dados pede confirmação e limpa só o que é do site', async () =>
 
 test('apagar dados sem o texto de aviso, sem armazenamento e sem cookies não dá erro', async () => {
   const html = htmlDe('/privacidade/').replace('id="apagar-aviso"', 'id="x"');
-  const tela = await abrir('/privacidade/', { html, semArmazenamento: true, antes: (w) => Object.defineProperty(w.document, 'cookie', { get() { throw new Error('bloqueado'); } }) });
+  const tela = await abrir('/privacidade/', {
+    html,
+    semArmazenamento: true,
+    antes: w =>
+      Object.defineProperty(w.document, 'cookie', {
+        get() {
+          throw new Error('bloqueado');
+        },
+      }),
+  });
   const botao = tela.$('[data-apagar-dados]');
   botao.click();
   botao.click();
@@ -188,7 +221,9 @@ test('copiar a chave Pix: confirma, explica se o navegador recusar e ignora alvo
   await respirar();
   assert.deepEqual(tela.chamadas.copiado, ['chave-de-teste']);
   assert.equal(botao.textContent, 'Chave copiada');
-  navigator.clipboard.writeText = async () => { throw new Error('negado'); };
+  navigator.clipboard.writeText = async () => {
+    throw new Error('negado');
+  };
   botao.click();
   await respirar();
   assert.equal(botao.textContent, 'Selecione e copie a chave');
@@ -200,11 +235,19 @@ test('copiar a chave Pix: confirma, explica se o navegador recusar e ignora alvo
 });
 
 // ------------------------------------------------------------------ blocos de montagem
-test('el: texto entra como texto e atributo perigoso é recusado', async (t) => {
+test('el: texto entra como texto e atributo perigoso é recusado', async t => {
   const aviso = t.mock.method(console, 'warn', () => {});
   const tela = await abrir('/');
   const { el } = await tela.importar('comum');
-  const no = el('a', { href: 'javascript:alert(1)', onclick: 'alert(1)', style: 'x', title: '<b>', hidden: true, id: null }, '<img src=x>', null, undefined, false, [0, [el('b', null, 'n')]]);
+  const no = el(
+    'a',
+    { href: 'javascript:alert(1)', onclick: 'alert(1)', style: 'x', title: '<b>', hidden: true, id: null },
+    '<img src=x>',
+    null,
+    undefined,
+    false,
+    [0, [el('b', null, 'n')]]
+  );
   assert.equal(no.outerHTML, '<a title="&lt;b&gt;" hidden="">&lt;img src=x&gt;0<b>n</b></a>');
   assert.equal(aviso.mock.callCount(), 3);
   assert.equal(el('a', { href: `${BASE}/treino/` }).getAttribute('href'), `${BASE}/treino/`);
@@ -213,7 +256,7 @@ test('el: texto entra como texto e atributo perigoso é recusado', async (t) => 
 test('cartão de questão funciona sem banco, sem placa conhecida e sem quem ouça a marcação', async () => {
   const tela = await abrir('/');
   const { cartaoQuestao } = await tela.importar('comum');
-  const q = banco.questoes.find((x) => x.placa);
+  const q = banco.questoes.find(x => x.placa);
   const cartao = cartaoQuestao(q, { numero: 2 });
   assert.equal(cartao.raiz.querySelector('.questao-meta').textContent.startsWith('Questão 2 · '), true);
   assert.equal(cartao.raiz.querySelector('img'), null);

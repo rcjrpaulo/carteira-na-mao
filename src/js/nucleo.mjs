@@ -48,7 +48,10 @@ export function embaralhar(lista, rng = Math.random) {
  * Devolve um vetor em que cada posição da tela guarda o índice original da alternativa.
  */
 export function ordemAlternativas(questao, rng = Math.random) {
-  return embaralhar(questao.alternativas.map((_, i) => i), rng);
+  return embaralhar(
+    questao.alternativas.map((_, i) => i),
+    rng
+  );
 }
 
 /**
@@ -61,14 +64,20 @@ export function sortearSimulado(questoes, distribuicao, rng = Math.random) {
   const escolhidas = [];
   const usadas = new Set();
   for (const [modulo, quantidade] of Object.entries(distribuicao)) {
-    const doModulo = embaralhar(questoes.filter((q) => q.modulo === modulo), rng);
+    const doModulo = embaralhar(
+      questoes.filter(q => q.modulo === modulo),
+      rng
+    );
     for (const q of doModulo.slice(0, quantidade)) {
       escolhidas.push(q);
       usadas.add(q.id);
     }
   }
   if (escolhidas.length < total) {
-    const resto = embaralhar(questoes.filter((q) => !usadas.has(q.id)), rng);
+    const resto = embaralhar(
+      questoes.filter(q => !usadas.has(q.id)),
+      rng
+    );
     for (const q of resto) {
       if (escolhidas.length >= total) break;
       escolhidas.push(q);
@@ -123,7 +132,7 @@ export function dataBrasilISO(data = new Date()) {
     month: '2-digit',
     day: '2-digit',
   }).formatToParts(data);
-  const p = Object.fromEntries(partes.map((x) => [x.type, x.value]));
+  const p = Object.fromEntries(partes.map(x => [x.type, x.value]));
   return `${p.year}-${p.month}-${p.day}`;
 }
 
@@ -152,21 +161,21 @@ const MAX_ITENS = 5000;
 const MAX_CONTAGEM = 1e6;
 const MAX_DATA_MS = 8.64e15; // maior data aceita pelo JavaScript
 
-const ehObjeto = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
+const ehObjeto = v => v !== null && typeof v === 'object' && !Array.isArray(v);
 /** Inteiro dentro da faixa; fora dela, ou não numérico, devolve o padrão. */
 export function inteiroEntre(valor, minimo, maximo, padrao) {
   const n = typeof valor === 'string' && /^-?\d{1,9}$/.test(valor.trim()) ? Number(valor) : valor;
   return Number.isInteger(n) && n >= minimo && n <= maximo ? n : padrao;
 }
-const contagem = (v) => (typeof v === 'number' ? inteiroEntre(v, 0, MAX_CONTAGEM, 0) : 0);
-const dataMs = (v) => (Number.isFinite(v) && v >= 0 && v <= MAX_DATA_MS ? Math.floor(v) : 0);
+const contagem = v => (typeof v === 'number' ? inteiroEntre(v, 0, MAX_CONTAGEM, 0) : 0);
+const dataMs = v => (Number.isFinite(v) && v >= 0 && v <= MAX_DATA_MS ? Math.floor(v) : 0);
 /** Pares [chave, valor] próprios do objeto cujas chaves casam com o padrão (ignora __proto__ e afins). */
 function entradasValidas(obj, padrao) {
   if (!ehObjeto(obj)) return [];
   return Object.keys(obj)
-    .filter((k) => padrao.test(k))
+    .filter(k => padrao.test(k))
     .slice(0, MAX_ITENS)
-    .map((k) => [k, obj[k]]);
+    .map(k => [k, obj[k]]);
 }
 
 /** Aceita qualquer coisa lida do localStorage e devolve um estado válido. */
@@ -180,7 +189,11 @@ export function normalizarEstado(bruto) {
   }
   for (const [id, item] of entradasValidas(bruto.erradas, ID_QUESTAO)) {
     if (!ehObjeto(item)) continue;
-    base.erradas[id] = { s: inteiroEntre(item.s, 0, ACERTOS_PARA_DOMINAR - 1, 0), d: dataMs(item.d), e: Math.max(1, contagem(item.e)) };
+    base.erradas[id] = {
+      s: inteiroEntre(item.s, 0, ACERTOS_PARA_DOMINAR - 1, 0),
+      d: dataMs(item.d),
+      e: Math.max(1, contagem(item.e)),
+    };
   }
   if (Array.isArray(bruto.simulados)) {
     for (const s of bruto.simulados.slice(-MAX_HISTORICO)) {
@@ -193,7 +206,14 @@ export function normalizarEstado(bruto) {
         const t = inteiroEntre(v.total, 0, 200, 0);
         porModulo[m] = { acertos: inteiroEntre(v.acertos, 0, t, 0), total: t };
       }
-      base.simulados.push({ t: dataMs(s.t), acertos: inteiroEntre(s.acertos, 0, total, 0), total, aprovado: s.aprovado === true, seg: inteiroEntre(s.seg, 0, 86400, 0), porModulo });
+      base.simulados.push({
+        t: dataMs(s.t),
+        acertos: inteiroEntre(s.acertos, 0, total, 0),
+        total,
+        aprovado: s.aprovado === true,
+        seg: inteiroEntre(s.seg, 0, 86400, 0),
+        porModulo,
+      });
     }
   }
   if (ehObjeto(bruto.placas)) {
@@ -211,7 +231,7 @@ export function normalizarSimulado(bruto, alternativasPorId, agora = Date.now())
   if (!ehObjeto(bruto) || !Array.isArray(bruto.ids)) return null;
   const ids = bruto.ids;
   if (!ids.length || ids.length > 200 || new Set(ids).size !== ids.length) return null;
-  if (!ids.every((id) => typeof id === 'string' && ID_QUESTAO.test(id) && alternativasPorId.has(id))) return null;
+  if (!ids.every(id => typeof id === 'string' && ID_QUESTAO.test(id) && alternativasPorId.has(id))) return null;
   const limite = inteiroEntre(bruto.limite, 60, 6 * 3600, 0);
   if (!limite || !Number.isFinite(bruto.fim) || bruto.fim <= agora || bruto.fim > agora + limite * 1000) return null;
   const ordens = {};
@@ -219,7 +239,11 @@ export function normalizarSimulado(bruto, alternativasPorId, agora = Date.now())
   for (const id of ids) {
     const n = alternativasPorId.get(id);
     const ordem = ehObjeto(bruto.ordens) && Object.hasOwn(bruto.ordens, id) ? bruto.ordens[id] : null;
-    const permutacao = Array.isArray(ordem) && ordem.length === n && ordem.every((x) => Number.isInteger(x) && x >= 0 && x < n) && new Set(ordem).size === n;
+    const permutacao =
+      Array.isArray(ordem) &&
+      ordem.length === n &&
+      ordem.every(x => Number.isInteger(x) && x >= 0 && x < n) &&
+      new Set(ordem).size === n;
     ordens[id] = permutacao ? ordem.slice() : Array.from({ length: n }, (_, i) => i);
     if (ehObjeto(bruto.respostas) && Object.hasOwn(bruto.respostas, id)) {
       const marcada = inteiroEntre(bruto.respostas[id], 0, n - 1, null);
@@ -227,8 +251,19 @@ export function normalizarSimulado(bruto, alternativasPorId, agora = Date.now())
     }
   }
   const fim = Math.floor(bruto.fim);
-  const inicio = Number.isFinite(bruto.inicio) && bruto.inicio <= agora && bruto.inicio >= fim - limite * 1000 - 1000 ? Math.floor(bruto.inicio) : fim - limite * 1000;
-  return { ids: ids.slice(), ordens, respostas, inicio, fim, limite, atual: inteiroEntre(bruto.atual, 0, ids.length - 1, 0) };
+  const inicio =
+    Number.isFinite(bruto.inicio) && bruto.inicio <= agora && bruto.inicio >= fim - limite * 1000 - 1000
+      ? Math.floor(bruto.inicio)
+      : fim - limite * 1000;
+  return {
+    ids: ids.slice(),
+    ordens,
+    respostas,
+    inicio,
+    fim,
+    limite,
+    atual: inteiroEntre(bruto.atual, 0, ids.length - 1, 0),
+  };
 }
 
 /** Resposta guardada da questão do dia: { data, id, marcada } ou null. */
@@ -246,14 +281,24 @@ export function normalizarQuestaoDoDia(bruto) {
 export function normalizarConsentimento(bruto, agora = Date.now()) {
   if (!ehObjeto(bruto) || bruto.v !== 1 || typeof bruto.ads !== 'boolean' || typeof bruto.ga !== 'boolean') return null;
   // A escolha vale por 12 meses; depois disso (ou com data impossível) o site pergunta de novo.
-  if (!Number.isFinite(bruto.em) || bruto.em > agora + DIA_MS || agora - bruto.em > VALIDADE_CONSENTIMENTO_DIAS * DIA_MS) return null;
+  if (
+    !Number.isFinite(bruto.em) ||
+    bruto.em > agora + DIA_MS ||
+    agora - bruto.em > VALIDADE_CONSENTIMENTO_DIAS * DIA_MS
+  )
+    return null;
   return { v: 1, ads: bruto.ads, ga: bruto.ga, em: Math.floor(bruto.em) };
 }
 
 /** Sinais do Consent Mode v2 do Google para uma escolha (sem escolha: tudo negado). */
 export function sinaisDeConsentimento(escolha) {
   const ads = escolha?.ads === true ? 'granted' : 'denied';
-  return { ad_storage: ads, ad_user_data: ads, ad_personalization: ads, analytics_storage: escolha?.ga === true ? 'granted' : 'denied' };
+  return {
+    ad_storage: ads,
+    ad_user_data: ads,
+    ad_personalization: ads,
+    analytics_storage: escolha?.ga === true ? 'granted' : 'denied',
+  };
 }
 
 /**
@@ -267,7 +312,29 @@ export function urlInternaSegura(valor, base = '') {
   return !valor.slice(base.length).startsWith('//');
 }
 
-const ATRIBUTOS_PERMITIDOS = new Set(['id', 'type', 'name', 'value', 'for', 'role', 'tabindex', 'min', 'max', 'alt', 'width', 'height', 'scope', 'title', 'lang', 'hidden', 'disabled', 'checked', 'open', 'href', 'src']);
+const ATRIBUTOS_PERMITIDOS = new Set([
+  'id',
+  'type',
+  'name',
+  'value',
+  'for',
+  'role',
+  'tabindex',
+  'min',
+  'max',
+  'alt',
+  'width',
+  'height',
+  'scope',
+  'title',
+  'lang',
+  'hidden',
+  'disabled',
+  'checked',
+  'open',
+  'href',
+  'src',
+]);
 /** Diz se o código do navegador pode gravar este atributo em um elemento criado por ele. */
 export function atributoSeguro(nome, valor, base = '') {
   const n = String(nome).toLowerCase();
@@ -312,7 +379,7 @@ export function erradasDevidas(estado, agora = Date.now()) {
 
 /** Próxima data (ms) em que alguma errada fica disponível; null se a caixa está vazia. */
 export function proximaRevisao(estado) {
-  const datas = Object.values(estado.erradas).map((i) => i.d);
+  const datas = Object.values(estado.erradas).map(i => i.d);
   return datas.length ? Math.min(...datas) : null;
 }
 
@@ -331,7 +398,7 @@ export function registrarSimulado(estado, resultado, segundos, agora = Date.now(
 
 /** Acertos por módulo, somando tudo o que a pessoa já respondeu no site. */
 export function desempenhoPorModulo(estado, questoes) {
-  const moduloDe = new Map(questoes.map((q) => [q.id, q.modulo]));
+  const moduloDe = new Map(questoes.map(q => [q.id, q.modulo]));
   const saida = {};
   for (const [id, s] of Object.entries(estado.q)) {
     const modulo = moduloDe.get(id);
@@ -353,7 +420,7 @@ export function desempenhoPorModulo(estado, questoes) {
  * - vermelho: média dos 3 últimos abaixo do mínimo.
  */
 export function prontidao(estado, questoes, prova) {
-  const completos = estado.simulados.filter((s) => s.total === prova.questoes);
+  const completos = estado.simulados.filter(s => s.total === prova.questoes);
   const ultimos = completos.slice(-3);
   const modulos = desempenhoPorModulo(estado, questoes);
   const fracos = Object.entries(modulos)
@@ -366,7 +433,7 @@ export function prontidao(estado, questoes, prova) {
   const media = ultimos.reduce((s, x) => s + x.acertos, 0) / ultimos.length;
   const folga = prova.acertos + 4;
   let nivel;
-  if (ultimos.every((s) => s.acertos >= folga) && fracos.length === 0) nivel = 'verde';
+  if (ultimos.every(s => s.acertos >= folga) && fracos.length === 0) nivel = 'verde';
   else if (media >= prova.acertos) nivel = 'amarelo';
   else nivel = 'vermelho';
   return { nivel, faltam: 0, fracos, media, ultimos };
@@ -392,8 +459,10 @@ export function percentual(parte, todo) {
  * a placa certa e 3 distratores, de preferência do mesmo tipo.
  */
 export function opcoesQuizPlaca(placa, todas, rng = Math.random) {
-  const outrasMesmoTipo = todas.filter((p) => p.codigo !== placa.codigo && p.tipo === placa.tipo && p.nome !== placa.nome);
-  const outras = todas.filter((p) => p.codigo !== placa.codigo && p.tipo !== placa.tipo && p.nome !== placa.nome);
+  const outrasMesmoTipo = todas.filter(
+    p => p.codigo !== placa.codigo && p.tipo === placa.tipo && p.nome !== placa.nome
+  );
+  const outras = todas.filter(p => p.codigo !== placa.codigo && p.tipo !== placa.tipo && p.nome !== placa.nome);
   const distratores = [...embaralhar(outrasMesmoTipo, rng), ...embaralhar(outras, rng)].slice(0, 3);
   return embaralhar([placa, ...distratores], rng);
 }
@@ -403,7 +472,7 @@ export function opcoesQuizPlaca(placa, todas, rng = Math.random) {
  * Entre questões na mesma situação, a ordem é sorteada.
  */
 export function ordenarParaTreino(questoes, estado, rng = Math.random) {
-  const nota = (q) => {
+  const nota = q => {
     const s = estado.q[q.id];
     return s && s.r ? 1 + s.a / s.r : 0;
   };
@@ -412,5 +481,8 @@ export function ordenarParaTreino(questoes, estado, rng = Math.random) {
 
 /** Sorteia as placas de uma rodada do quiz (sem os exemplos ilustrativos). */
 export function sortearPlacasQuiz(placas, quantidade, rng = Math.random) {
-  return embaralhar(placas.filter((p) => !p.exemplo), rng).slice(0, quantidade);
+  return embaralhar(
+    placas.filter(p => !p.exemplo),
+    rng
+  ).slice(0, quantidade);
 }

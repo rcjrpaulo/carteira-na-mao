@@ -8,7 +8,13 @@
   },
   "all": true,
   "include": ["src/**/*.mjs", "scripts/**/*.mjs"],
-  "exclude": ["scripts/e2e.mjs", "scripts/servir.mjs", "scripts/gerar-og.mjs", "scripts/lib/chrome.mjs", "scripts/importar-placas.mjs"],
+  "exclude": [
+    "scripts/e2e.mjs",
+    "scripts/servir.mjs",
+    "scripts/gerar-og.mjs",
+    "scripts/lib/chrome.mjs",
+    "scripts/importar-placas.mjs"
+  ],
   "reporter": ["text"],
   "lines": 99,
   "statements": 99,

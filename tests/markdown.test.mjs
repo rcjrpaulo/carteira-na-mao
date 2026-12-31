@@ -1,6 +1,14 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { separarFrontMatter, blocos, renderizarBlocos, inline, lerGuia, slugificar, esc } from '../scripts/lib/markdown.mjs';
+import {
+  separarFrontMatter,
+  blocos,
+  renderizarBlocos,
+  inline,
+  lerGuia,
+  slugificar,
+  esc,
+} from '../scripts/lib/markdown.mjs';
 
 const GUIA = `---
 titulo: Como tirar a CNH hoje: passo a passo
@@ -48,18 +56,27 @@ test('front matter: divide só no primeiro ": "', () => {
 
 test('blocos: título numerado continua sendo título; listas, tabela e aviso são reconhecidos', () => {
   const b = blocos(separarFrontMatter(GUIA).corpo);
-  assert.deepEqual(b.map((x) => x.tipo), ['p', 'h2', 'p', 'ul', 'tabela', 'aviso', 'ol', 'h2', 'h3', 'p', 'h3', 'p', 'h2', 'ul']);
+  assert.deepEqual(
+    b.map(x => x.tipo),
+    ['p', 'h2', 'p', 'ul', 'tabela', 'aviso', 'ol', 'h2', 'h3', 'p', 'h3', 'p', 'h2', 'ul']
+  );
   assert.equal(b[1].texto, '1. Primeiro passo');
   assert.deepEqual(b[4].cabecalho, ['Coluna A', 'Coluna B']);
-  assert.deepEqual(b[4].linhas, [['a1', 'b1'], ['a2', 'b2']]);
+  assert.deepEqual(b[4].linhas, [
+    ['a1', 'b1'],
+    ['a2', 'b2'],
+  ]);
   assert.deepEqual(b[6].itens, ['primeiro', 'segundo']);
 });
 
 test('inline: escapa HTML, aplica basePath em link interno e marca link externo', () => {
-  const link = (u) => `/base${u}`;
+  const link = u => `/base${u}`;
   assert.equal(inline('a <b> & "c"', link), 'a &lt;b&gt; &amp; &quot;c&quot;');
   assert.equal(inline('[x](/simulado/)', link), '<a href="/base/simulado/">x</a>');
-  assert.equal(inline('[x](https://gov.br/a)', link), '<a href="https://gov.br/a" rel="noopener noreferrer external">x</a>');
+  assert.equal(
+    inline('[x](https://gov.br/a)', link),
+    '<a href="https://gov.br/a" rel="noopener noreferrer external">x</a>'
+  );
   assert.equal(inline('**forte**'), '<strong>forte</strong>');
 });
 
@@ -70,7 +87,7 @@ test('renderizarBlocos gera ids únicos nos títulos', () => {
 });
 
 test('lerGuia separa corpo, perguntas frequentes e fontes', () => {
-  const g = lerGuia(GUIA, (u) => `/base${u}`);
+  const g = lerGuia(GUIA, u => `/base${u}`);
   assert.equal(g.faq.length, 2);
   assert.equal(g.faq[0].pergunta, 'Quanto custa?');
   assert.equal(g.faq[0].texto, 'Depende do estado.');
@@ -91,7 +108,10 @@ test('slugificar e esc', () => {
 });
 
 test('front matter ignora linha sem ": " e texto sem cabeçalho volta inteiro', () => {
-  assert.deepEqual(separarFrontMatter('---\ntitulo: A\nlinha solta\n---\ncorpo'), { dados: { titulo: 'A' }, corpo: 'corpo' });
+  assert.deepEqual(separarFrontMatter('---\ntitulo: A\nlinha solta\n---\ncorpo'), {
+    dados: { titulo: 'A' },
+    corpo: 'corpo',
+  });
   assert.deepEqual(separarFrontMatter('só texto'), { dados: {}, corpo: 'só texto' });
 });
 
@@ -105,7 +125,9 @@ test('h3 no corpo, título sem letras e tabela sem cabeçalho', () => {
 });
 
 test('lerGuia: fontes antes das perguntas, resposta em lista e texto solto entre as fontes', () => {
-  const g = lerGuia('Abertura.\n\n## Fontes\nConsultadas hoje.\n- [Lei](https://www.gov.br/lei) art. 1º\n\n## Perguntas frequentes\nTexto antes da primeira pergunta.\n### Quais?\n- um\n- dois\n\n> aviso');
+  const g = lerGuia(
+    'Abertura.\n\n## Fontes\nConsultadas hoje.\n- [Lei](https://www.gov.br/lei) art. 1º\n\n## Perguntas frequentes\nTexto antes da primeira pergunta.\n### Quais?\n- um\n- dois\n\n> aviso'
+  );
   assert.deepEqual(g.fontes, [{ rotulo: 'Lei', url: 'https://www.gov.br/lei', resto: 'art. 1º' }]);
   assert.equal(g.faq.length, 1);
   assert.equal(g.faq[0].texto, 'um dois ');

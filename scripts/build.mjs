@@ -1,5 +1,14 @@
 // npm run build: gera o site estático em dist/.
-import { mkdirSync, writeFileSync, readFileSync, rmSync, readdirSync, existsSync, copyFileSync, statSync } from 'node:fs';
+import {
+  mkdirSync,
+  writeFileSync,
+  readFileSync,
+  rmSync,
+  readdirSync,
+  existsSync,
+  copyFileSync,
+  statSync,
+} from 'node:fs';
 import { join, dirname } from 'node:path';
 import { createHash } from 'node:crypto';
 import { carregarConteudo, pastaDoSite, RAIZ } from './lib/conteudo.mjs';
@@ -21,7 +30,7 @@ export class BuildInterrompido extends Error {
 }
 
 function listar(dir) {
-  return readdirSync(dir).flatMap((nome) => {
+  return readdirSync(dir).flatMap(nome => {
     const caminho = join(dir, nome);
     return statSync(caminho).isDirectory() ? listar(caminho) : [caminho];
   });
@@ -31,10 +40,23 @@ function listar(dir) {
 export function dadosDoBanco(c, versao) {
   return {
     versao,
-    prova: { questoes: c.prova.questoes, acertos: c.prova.acertos, minutos: c.prova.minutos, alternativas: c.prova.alternativas, distribuicao: c.prova.distribuicao },
-    modulos: c.modulos.map((m) => ({ id: m.id, nome: m.nome, temas: m.temas.map((t) => ({ id: t.id, nome: t.nome })) })),
+    prova: {
+      questoes: c.prova.questoes,
+      acertos: c.prova.acertos,
+      minutos: c.prova.minutos,
+      alternativas: c.prova.alternativas,
+      distribuicao: c.prova.distribuicao,
+    },
+    modulos: c.modulos.map(m => ({ id: m.id, nome: m.nome, temas: m.temas.map(t => ({ id: t.id, nome: t.nome })) })),
     questoes: c.questoes,
-    placas: c.placas.map((p) => ({ codigo: p.codigo, slug: p.slug, nome: p.nome, tipo: p.tipo, significado: p.significado, exemplo: Boolean(p.exemplo) })),
+    placas: c.placas.map(p => ({
+      codigo: p.codigo,
+      slug: p.slug,
+      nome: p.nome,
+      tipo: p.tipo,
+      significado: p.significado,
+      exemplo: Boolean(p.exemplo),
+    })),
   };
 }
 
@@ -45,22 +67,33 @@ export function construir({ dist: DIST, conteudo: c = carregarConteudo(), pastaS
   const vConfig = validarConfig(c.config);
   const errosDados = [];
   for (const e of c.estados) if (!urlHttps(e.url)) errosDados.push(`estados.json [${e.uf}]: "url" deve ser https.`);
-  for (const [codigo, l] of Object.entries(c.licencas)) if (!/^https:\/\/commons\.wikimedia\.org\/wiki\/File:/.test(l.pagina || '')) errosDados.push(`LICENCAS.json [${codigo}]: "pagina" deve ser uma página de arquivo do Wikimedia Commons.`);
+  for (const [codigo, l] of Object.entries(c.licencas))
+    if (!/^https:\/\/commons\.wikimedia\.org\/wiki\/File:/.test(l.pagina || ''))
+      errosDados.push(`LICENCAS.json [${codigo}]: "pagina" deve ser uma página de arquivo do Wikimedia Commons.`);
   if (vConfig.erros.length || errosDados.length) {
     throw new BuildInterrompido([...vConfig.erros, ...errosDados], 'Build interrompido: corrija a configuração.');
   }
 
   // 1. Validação: o build não publica banco com erro.
-  const banco = validarBanco({ bancos: c.bancos, modulos: c.modulos, prova: c.prova, codigosPlacas: new Set(c.placas.map((p) => p.codigo)) });
+  const banco = validarBanco({
+    bancos: c.bancos,
+    modulos: c.modulos,
+    prova: c.prova,
+    codigosPlacas: new Set(c.placas.map(p => p.codigo)),
+  });
   const vGuias = validarGuias(c.guias);
   const erros = [...banco.erros, ...vGuias.erros];
   if (erros.length) {
-    throw new BuildInterrompido(erros, `Build interrompido: ${erros.length} erro(s) de conteúdo. Rode "npm run validar".`);
+    throw new BuildInterrompido(
+      erros,
+      `Build interrompido: ${erros.length} erro(s) de conteúdo. Rode "npm run validar".`
+    );
   }
 
   // 2. Versão dos arquivos (para o navegador não usar cache velho).
   const hash = createHash('sha1');
-  for (const arquivo of [...listar(join(RAIZ, 'src')), ...listar(join(RAIZ, 'conteudo'))].sort()) hash.update(readFileSync(arquivo));
+  for (const arquivo of [...listar(join(RAIZ, 'src')), ...listar(join(RAIZ, 'conteudo'))].sort())
+    hash.update(readFileSync(arquivo));
   hash.update(JSON.stringify(c.config));
   const versao = hash.digest('hex').slice(0, 10);
 
@@ -82,9 +115,11 @@ export function construir({ dist: DIST, conteudo: c = carregarConteudo(), pastaS
   for (const p of paginas) {
     if (caminhos.has(p.caminho)) throw new Error(`Caminho repetido: ${p.caminho}`);
     caminhos.add(p.caminho);
-    if (titulos.has(p.titulo)) throw new Error(`Título repetido em ${p.caminho} e ${titulos.get(p.titulo)}: "${p.titulo}"`);
+    if (titulos.has(p.titulo))
+      throw new Error(`Título repetido em ${p.caminho} e ${titulos.get(p.titulo)}: "${p.titulo}"`);
     titulos.set(p.titulo, p.caminho);
-    if (descricoes.has(p.descricao)) throw new Error(`Descrição repetida em ${p.caminho} e ${descricoes.get(p.descricao)}`);
+    if (descricoes.has(p.descricao))
+      throw new Error(`Descrição repetida em ${p.caminho} e ${descricoes.get(p.descricao)}`);
     descricoes.set(p.descricao, p.caminho);
     if (!p.descricao || p.descricao.length < 50) throw new Error(`Descrição curta demais em ${p.caminho}`);
     escrever(join(p.caminho, 'index.html'), site.pagina(p));
@@ -99,27 +134,45 @@ export function construir({ dist: DIST, conteudo: c = carregarConteudo(), pastaS
 
   // 5. Placas em SVG.
   for (const p of c.placas) {
-    const svg = p.origem === 'codigo' ? desenharPlaca(p.codigo, p.nome) : readFileSync(join(RAIZ, 'conteudo', 'placas', 'commons', c.licencas[p.codigo].arquivo), 'utf8');
+    const svg =
+      p.origem === 'codigo'
+        ? desenharPlaca(p.codigo, p.nome)
+        : readFileSync(join(RAIZ, 'conteudo', 'placas', 'commons', c.licencas[p.codigo].arquivo), 'utf8');
     const problemas = problemasDoSvg(svg);
-    if (problemas.length) throw new Error(`Placa ${p.codigo}: SVG com conteúdo não permitido (${problemas.join(', ')}). Reimporte com scripts/importar-placas.mjs.`);
+    if (problemas.length)
+      throw new Error(
+        `Placa ${p.codigo}: SVG com conteúdo não permitido (${problemas.join(', ')}). Reimporte com scripts/importar-placas.mjs.`
+      );
     escrever(`assets/placas/${p.slug}.svg`, svg);
   }
 
   // 6. CSS e JS. Os módulos .mjs viram .js, com a versão nos imports.
   escrever('assets/css/site.css', readFileSync(join(RAIZ, 'src', 'css', 'site.css'), 'utf8'));
-  for (const nome of readdirSync(join(RAIZ, 'src', 'js')).filter((f) => f.endsWith('.mjs'))) {
-    const codigo = readFileSync(join(RAIZ, 'src', 'js', nome), 'utf8').replace(/(from\s+['"]\.\/[\w-]+)\.mjs(['"])/g, `$1.js?v=${versao}$2`);
+  for (const nome of readdirSync(join(RAIZ, 'src', 'js')).filter(f => f.endsWith('.mjs'))) {
+    const codigo = readFileSync(join(RAIZ, 'src', 'js', nome), 'utf8').replace(
+      /(from\s+['"]\.\/[\w-]+)\.mjs(['"])/g,
+      `$1.js?v=${versao}$2`
+    );
     escrever(`assets/js/${nome.replace(/\.mjs$/, '.js')}`, codigo);
   }
 
   // 7. Arquivos estáticos (favicon, imagem de compartilhamento, ícones).
-  if (existsSync(pastaStatic)) for (const arquivo of listar(pastaStatic)) {
-    const rel = arquivo.slice(pastaStatic.length + 1);
-    mkdirSync(dirname(join(DIST, rel)), { recursive: true });
-    copyFileSync(arquivo, join(DIST, rel));
-  }
-  for (const obrigatorio of ['og.png', 'favicon.svg', 'favicon.ico', 'icone-180.png', 'icone-192.png', 'icone-512.png']) {
-    if (!existsSync(join(DIST, obrigatorio))) console.warn(`AVISO  falta static/${obrigatorio} (rode "npm run og" para gerar as imagens).`);
+  if (existsSync(pastaStatic))
+    for (const arquivo of listar(pastaStatic)) {
+      const rel = arquivo.slice(pastaStatic.length + 1);
+      mkdirSync(dirname(join(DIST, rel)), { recursive: true });
+      copyFileSync(arquivo, join(DIST, rel));
+    }
+  for (const obrigatorio of [
+    'og.png',
+    'favicon.svg',
+    'favicon.ico',
+    'icone-180.png',
+    'icone-192.png',
+    'icone-512.png',
+  ]) {
+    if (!existsSync(join(DIST, obrigatorio)))
+      console.warn(`AVISO  falta static/${obrigatorio} (rode "npm run og" para gerar as imagens).`);
   }
 
   // 8. Manifest, robots e sitemap.
@@ -143,18 +196,28 @@ export function construir({ dist: DIST, conteudo: c = carregarConteudo(), pastaS
         ],
       },
       null,
-      2,
-    ),
+      2
+    )
   );
   escrever('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${site.abs('/sitemap.xml')}\n`);
-  const dataDe = new Map(guias.map((g) => [`/guias/${g.slug}/`, g.dados.atualizado]));
-  const prioridade = (caminho) => (caminho === '/' ? '1.0' : /^\/(simulado|treino|placas|guias|questoes|assuntos)\/$/.test(caminho) ? '0.9' : caminho.startsWith('/guias/') ? '0.8' : '0.6');
+  const dataDe = new Map(guias.map(g => [`/guias/${g.slug}/`, g.dados.atualizado]));
+  const prioridade = caminho =>
+    caminho === '/'
+      ? '1.0'
+      : /^\/(simulado|treino|placas|guias|questoes|assuntos)\/$/.test(caminho)
+        ? '0.9'
+        : caminho.startsWith('/guias/')
+          ? '0.8'
+          : '0.6';
   escrever(
     'sitemap.xml',
     `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${paginas
-      .filter((p) => !p.noindex)
-      .map((p) => `<url><loc>${site.abs(p.caminho)}</loc><lastmod>${dataDe.get(p.caminho) || c.prova.conferidoEm}</lastmod><priority>${prioridade(p.caminho)}</priority></url>`)
-      .join('\n')}\n</urlset>\n`,
+      .filter(p => !p.noindex)
+      .map(
+        p =>
+          `<url><loc>${site.abs(p.caminho)}</loc><lastmod>${dataDe.get(p.caminho) || c.prova.conferidoEm}</lastmod><priority>${prioridade(p.caminho)}</priority></url>`
+      )
+      .join('\n')}\n</urlset>\n`
   );
   escrever('.nojekyll', '');
 
@@ -163,8 +226,10 @@ export function construir({ dist: DIST, conteudo: c = carregarConteudo(), pastaS
   const seguranca = securityTxt(c.config);
   if (seguranca) escrever('.well-known/security.txt', seguranca);
 
-  const total = listar(DIST).filter((f) => f.endsWith('.html')).length;
-  console.log(`Build pronto em ${Date.now() - inicio} ms: ${total} páginas HTML, ${c.questoes.length} questões, ${c.placas.length} placas, ${guias.length} guias. Versão ${versao}.`);
+  const total = listar(DIST).filter(f => f.endsWith('.html')).length;
+  console.log(
+    `Build pronto em ${Date.now() - inicio} ms: ${total} páginas HTML, ${c.questoes.length} questões, ${c.placas.length} placas, ${guias.length} guias. Versão ${versao}.`
+  );
   for (const a of [...banco.avisos, ...vGuias.avisos]) console.log(`AVISO  ${a}`);
   if (vConfig.avisos.length) {
     const linha = '!'.repeat(78);

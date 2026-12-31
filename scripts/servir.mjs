@@ -8,7 +8,18 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join, extname, resolve, sep } from 'node:path';
 import { RAIZ, carregarConfig } from './lib/conteudo.mjs';
 
-const TIPOS = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.json': 'application/json; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.ico': 'image/x-icon', '.xml': 'application/xml; charset=utf-8', '.txt': 'text/plain; charset=utf-8', '.webmanifest': 'application/manifest+json; charset=utf-8' };
+const TIPOS = {
+  '.html': 'text/html; charset=utf-8',
+  '.css': 'text/css; charset=utf-8',
+  '.js': 'text/javascript; charset=utf-8',
+  '.json': 'application/json; charset=utf-8',
+  '.svg': 'image/svg+xml',
+  '.png': 'image/png',
+  '.ico': 'image/x-icon',
+  '.xml': 'application/xml; charset=utf-8',
+  '.txt': 'text/plain; charset=utf-8',
+  '.webmanifest': 'application/manifest+json; charset=utf-8',
+};
 
 /** Lê o bloco "/*" de um arquivo _headers. HSTS fica de fora: não faz sentido em http://localhost. */
 export function lerHeaders(texto) {
@@ -32,7 +43,11 @@ export function criarServidor(opcoes = {}) {
   return createServer(async (req, res) => {
     const enviar = async (arquivo, status = 200) => {
       const dados = await readFile(arquivo);
-      res.writeHead(status, { ...seguranca, 'content-type': TIPOS[extname(arquivo)] || 'application/octet-stream', 'cache-control': 'no-store' });
+      res.writeHead(status, {
+        ...seguranca,
+        'content-type': TIPOS[extname(arquivo)] || 'application/octet-stream',
+        'cache-control': 'no-store',
+      });
       res.end(dados);
     };
     try {
@@ -74,5 +89,7 @@ export function criarServidor(opcoes = {}) {
 if (import.meta.url === `file://${process.argv[1]}`) {
   const porta = Number(process.argv[2] || process.env.PORTA || 8102);
   const base = (carregarConfig().basePath || '').replace(/\/$/, '');
-  criarServidor().listen(porta, '127.0.0.1', () => console.log(`Servindo dist/ em http://localhost:${porta}${base}/ (PID ${process.pid})`));
+  criarServidor().listen(porta, '127.0.0.1', () =>
+    console.log(`Servindo dist/ em http://localhost:${porta}${base}/ (PID ${process.pid})`)
+  );
 }

@@ -4,11 +4,7 @@
 // Links internos começam com "/" e recebem o basePath pela função `link`.
 
 export function esc(texto) {
-  return String(texto)
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;');
+  return String(texto).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
 
 /** Separa o front matter (chave: valor) do corpo. */
@@ -34,7 +30,7 @@ export function slugificar(texto) {
 }
 
 /** Formatação dentro da linha. */
-export function inline(texto, link = (u) => u) {
+export function inline(texto, link = u => u) {
   let s = esc(texto);
   s = s.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, rotulo, url) => {
     // Só entram links https e links internos ("/caminho/" ou "#ancora"). Qualquer outro
@@ -69,7 +65,12 @@ function tipoDaLinha(linha) {
 }
 
 function celulas(linha) {
-  return linha.trim().replace(/^\|/, '').replace(/\|$/, '').split('|').map((c) => c.trim());
+  return linha
+    .trim()
+    .replace(/^\|/, '')
+    .replace(/\|$/, '')
+    .split('|')
+    .map(c => c.trim());
 }
 
 /**
@@ -101,7 +102,7 @@ export function blocos(corpo) {
         brutas.push(celulas(linhas[i]));
         i++;
       }
-      const temSeparador = brutas.length > 1 && brutas[1].every((c) => /^:?-{2,}:?$/.test(c));
+      const temSeparador = brutas.length > 1 && brutas[1].every(c => /^:?-{2,}:?$/.test(c));
       saida.push({ tipo, cabecalho: temSeparador ? brutas[0] : null, linhas: temSeparador ? brutas.slice(2) : brutas });
     } else if (tipo === 'aviso') {
       const partes = [];
@@ -122,28 +123,30 @@ export function blocos(corpo) {
   return saida;
 }
 
-export function renderizarBlocos(lista, link = (u) => u) {
+export function renderizarBlocos(lista, link = u => u) {
   const usados = new Map();
-  const idUnico = (texto) => {
+  const idUnico = texto => {
     const base = slugificar(texto) || 'secao';
     const n = usados.get(base) || 0;
     usados.set(base, n + 1);
     return n ? `${base}-${n + 1}` : base;
   };
   return lista
-    .map((b) => {
+    .map(b => {
       switch (b.tipo) {
         case 'h2':
           return `<h2 id="${idUnico(b.texto)}">${inline(b.texto, link)}</h2>`;
         case 'h3':
           return `<h3 id="${idUnico(b.texto)}">${inline(b.texto, link)}</h3>`;
         case 'ul':
-          return `<ul>${b.itens.map((t) => `<li>${inline(t, link)}</li>`).join('')}</ul>`;
+          return `<ul>${b.itens.map(t => `<li>${inline(t, link)}</li>`).join('')}</ul>`;
         case 'ol':
-          return `<ol>${b.itens.map((t) => `<li>${inline(t, link)}</li>`).join('')}</ol>`;
+          return `<ol>${b.itens.map(t => `<li>${inline(t, link)}</li>`).join('')}</ol>`;
         case 'tabela': {
-          const cab = b.cabecalho ? `<thead><tr>${b.cabecalho.map((c) => `<th scope="col">${inline(c, link)}</th>`).join('')}</tr></thead>` : '';
-          const corpo = b.linhas.map((l) => `<tr>${l.map((c) => `<td>${inline(c, link)}</td>`).join('')}</tr>`).join('');
+          const cab = b.cabecalho
+            ? `<thead><tr>${b.cabecalho.map(c => `<th scope="col">${inline(c, link)}</th>`).join('')}</tr></thead>`
+            : '';
+          const corpo = b.linhas.map(l => `<tr>${l.map(c => `<td>${inline(c, link)}</td>`).join('')}</tr>`).join('');
           return `<div class="tabela-rolagem" tabindex="0" role="region" aria-label="Tabela"><table>${cab}<tbody>${corpo}</tbody></table></div>`;
         }
         case 'aviso':
@@ -159,12 +162,12 @@ export function renderizarBlocos(lista, link = (u) => u) {
  * Lê um guia: devolve dados, html do corpo (sem FAQ nem fontes), a lista de perguntas
  * frequentes, as fontes e o sumário (títulos h2).
  */
-export function lerGuia(texto, link = (u) => u) {
+export function lerGuia(texto, link = u => u) {
   const { dados, corpo } = separarFrontMatter(texto);
   const todos = blocos(corpo);
-  const iFaq = todos.findIndex((b) => b.tipo === 'h2' && /^perguntas frequentes$/i.test(b.texto));
-  const iFontes = todos.findIndex((b) => b.tipo === 'h2' && /^fontes$/i.test(b.texto));
-  const fimCorpo = Math.min(...[iFaq, iFontes, todos.length].filter((x) => x >= 0));
+  const iFaq = todos.findIndex(b => b.tipo === 'h2' && /^perguntas frequentes$/i.test(b.texto));
+  const iFontes = todos.findIndex(b => b.tipo === 'h2' && /^fontes$/i.test(b.texto));
+  const fimCorpo = Math.min(...[iFaq, iFontes, todos.length].filter(x => x >= 0));
   const principais = todos.slice(0, fimCorpo);
   const faq = [];
   if (iFaq >= 0) {
@@ -193,11 +196,15 @@ export function lerGuia(texto, link = (u) => u) {
   return {
     dados,
     html: renderizarBlocos(principais, link),
-    sumario: principais.filter((b) => b.tipo === 'h2').map((b) => ({ texto: textoPuro(b.texto), id: slugificar(textoPuro(b.texto)) })),
-    faq: faq.map((f) => ({
+    sumario: principais
+      .filter(b => b.tipo === 'h2')
+      .map(b => ({ texto: textoPuro(b.texto), id: slugificar(textoPuro(b.texto)) })),
+    faq: faq.map(f => ({
       pergunta: f.pergunta,
       html: renderizarBlocos(f.blocos, link),
-      texto: f.blocos.map((b) => (b.tipo === 'p' ? textoPuro(b.texto) : (b.itens || []).map(textoPuro).join(' '))).join(' '),
+      texto: f.blocos
+        .map(b => (b.tipo === 'p' ? textoPuro(b.texto) : (b.itens || []).map(textoPuro).join(' ')))
+        .join(' '),
     })),
     fontes,
     palavras: corpo.split(/\s+/).filter(Boolean).length,

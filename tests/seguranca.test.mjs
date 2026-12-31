@@ -8,20 +8,45 @@ import { join } from 'node:path';
 import * as n from '../src/js/nucleo.mjs';
 import { inline, renderizarBlocos, blocos, esc } from '../scripts/lib/markdown.mjs';
 import { limparSvg, problemasDoSvg, erroDeEstrutura } from '../scripts/lib/svg.mjs';
-import { validarConfig, cspMeta, cspCabecalho, diretivasCsp, arquivoHeaders, securityTxt, urlHttps } from '../scripts/lib/seguranca.mjs';
+import {
+  validarConfig,
+  cspMeta,
+  cspCabecalho,
+  diretivasCsp,
+  arquivoHeaders,
+  securityTxt,
+  urlHttps,
+} from '../scripts/lib/seguranca.mjs';
 import { validarBanco, validarGuias } from '../scripts/lib/validacao.mjs';
 import { carregarConteudo, RAIZ } from '../scripts/lib/conteudo.mjs';
 import { criarSite } from '../scripts/lib/layout.mjs';
 import { gerarPaginas, pagina404 } from '../scripts/lib/paginas.mjs';
 import { lerHeaders } from '../scripts/servir.mjs';
 
-const XSS = ['<img src=x onerror=alert(1)>', '"><script>alert(1)</script>', "';alert(1);//", '</script><script>alert(1)</script>', 'javascript:alert(1)', '<svg/onload=alert(1)>'];
+const XSS = [
+  '<img src=x onerror=alert(1)>',
+  '"><script>alert(1)</script>',
+  "';alert(1);//",
+  '</script><script>alert(1)</script>',
+  'javascript:alert(1)',
+  '<svg/onload=alert(1)>',
+];
 const c = carregarConteudo();
-const CONFIG_LIGADA = { ...c.config, adsenseClient: 'ca-pub-0000000000000000', ga4Id: 'G-TESTE12345', emailContato: 'contato@exemplo.com.br', pixChave: 'chave-de-teste', afiliados: { livro: { rotulo: 'Livro', url: 'https://exemplo.com.br/livro' } } };
+const CONFIG_LIGADA = {
+  ...c.config,
+  adsenseClient: 'ca-pub-0000000000000000',
+  ga4Id: 'G-TESTE12345',
+  emailContato: 'contato@exemplo.com.br',
+  pixChave: 'chave-de-teste',
+  afiliados: { livro: { rotulo: 'Livro', url: 'https://exemplo.com.br/livro' } },
+};
 const paginasDe = (config, conteudo = c) => {
   const site = criarSite(config, 'teste', c.prova.conferidoEm);
   const { paginas } = gerarPaginas({ ...conteudo, config }, site);
-  return new Map([...paginas.map((p) => [p.caminho, site.pagina(p)]), ['/404.html', site.pagina(pagina404(site, config))]]);
+  return new Map([
+    ...paginas.map(p => [p.caminho, site.pagina(p)]),
+    ['/404.html', site.pagina(pagina404(site, config))],
+  ]);
 };
 const padrao = paginasDe(c.config);
 const ligado = paginasDe(CONFIG_LIGADA);
@@ -41,7 +66,14 @@ test('normalizarEstado: descarta __proto__, chaves com HTML e valores fora do fo
   assert.deepEqual(Object.keys(e.erradas), ['sin-002']);
   assert.deepEqual(e.erradas['sin-002'], { s: 0, d: 0, e: 1 });
   assert.equal(e.simulados.length, 2);
-  assert.deepEqual(e.simulados[0], { t: 0, acertos: 0, total: 30, aprovado: false, seg: 0, porModulo: { sinalizacao: { acertos: 0, total: 6 } } });
+  assert.deepEqual(e.simulados[0], {
+    t: 0,
+    acertos: 0,
+    total: 30,
+    aprovado: false,
+    seg: 0,
+    porModulo: { sinalizacao: { acertos: 0, total: 6 } },
+  });
   assert.equal(e.simulados[1].acertos, 25);
   assert.deepEqual(e.placas, { r: 0, a: 0 });
   // Nenhum texto malicioso sobrevive em nenhum lugar do estado.
@@ -49,11 +81,25 @@ test('normalizarEstado: descarta __proto__, chaves com HTML e valores fora do fo
 });
 
 test('normalizarEstado: limita o volume e aceita só a versão conhecida', () => {
-  const q = Object.fromEntries(Array.from({ length: 20000 }, (_, i) => [`abc-${String(i).padStart(5, '0')}`, { r: 1, a: 1, u: 1 }]));
-  const e = n.normalizarEstado({ v: 1, q, simulados: Array.from({ length: 5000 }, () => ({ t: 1, acertos: 1, total: 30, aprovado: true, seg: 1, porModulo: {} })) });
+  const q = Object.fromEntries(
+    Array.from({ length: 20000 }, (_, i) => [`abc-${String(i).padStart(5, '0')}`, { r: 1, a: 1, u: 1 }])
+  );
+  const e = n.normalizarEstado({
+    v: 1,
+    q,
+    simulados: Array.from({ length: 5000 }, () => ({
+      t: 1,
+      acertos: 1,
+      total: 30,
+      aprovado: true,
+      seg: 1,
+      porModulo: {},
+    })),
+  });
   assert.ok(Object.keys(e.q).length <= 5000);
   assert.ok(e.simulados.length <= n.MAX_HISTORICO);
-  for (const lixo of [null, undefined, 0, 'x', [], [1], { v: 2 }, { v: '1' }, XSS[0]]) assert.deepEqual(n.normalizarEstado(lixo), n.estadoInicial());
+  for (const lixo of [null, undefined, 0, 'x', [], [1], { v: 2 }, { v: '1' }, XSS[0]])
+    assert.deepEqual(n.normalizarEstado(lixo), n.estadoInicial());
 });
 
 test('registrarResposta ignora id fora do formato (não grava chave arbitrária no estado)', () => {
@@ -65,11 +111,23 @@ test('registrarResposta ignora id fora do formato (não grava chave arbitrária 
 });
 
 test('normalizarSimulado: só aceita simulado coerente com o banco', () => {
-  const banco = new Map([['sin-001', 4], ['sin-002', 4], ['inf-001', 4]]);
+  const banco = new Map([
+    ['sin-001', 4],
+    ['sin-002', 4],
+    ['inf-001', 4],
+  ]);
   const agora = 1_800_000_000_000;
-  const bom = { ids: ['sin-001', 'inf-001'], ordens: { 'sin-001': [3, 1, 0, 2], 'inf-001': [0, 1, 2, 3] }, respostas: { 'sin-001': 2 }, inicio: agora - 60000, fim: agora + 3540000, limite: 3600, atual: 1 };
+  const bom = {
+    ids: ['sin-001', 'inf-001'],
+    ordens: { 'sin-001': [3, 1, 0, 2], 'inf-001': [0, 1, 2, 3] },
+    respostas: { 'sin-001': 2 },
+    inicio: agora - 60000,
+    fim: agora + 3540000,
+    limite: 3600,
+    atual: 1,
+  };
   assert.deepEqual(n.normalizarSimulado(bom, banco, agora), bom);
-  const ruim = (mudanca) => n.normalizarSimulado({ ...bom, ...mudanca }, banco, agora);
+  const ruim = mudanca => n.normalizarSimulado({ ...bom, ...mudanca }, banco, agora);
   assert.equal(ruim({ ids: ['sin-001', 'xxx-999'] }), null, 'id que não existe no banco');
   assert.equal(ruim({ ids: ['sin-001', 'sin-001'] }), null, 'id repetido');
   assert.equal(ruim({ ids: [XSS[0]] }), null);
@@ -83,7 +141,12 @@ test('normalizarSimulado: só aceita simulado coerente com o banco', () => {
   assert.equal(ruim({ limite: 1e9 }), null);
   for (const lixo of [null, 'x', [], 42]) assert.equal(n.normalizarSimulado(lixo, banco, agora), null);
   // Partes inválidas são corrigidas, não usadas como vieram.
-  const s = ruim({ ordens: JSON.parse('{"__proto__":[0,1,2,3],"sin-001":[0,0,0,0],"inf-001":"<b>"}'), respostas: JSON.parse('{"__proto__":1,"sin-001":7,"inf-001":"1","sin-002":1,"<img>":0}'), atual: 99, inicio: 'x' });
+  const s = ruim({
+    ordens: JSON.parse('{"__proto__":[0,1,2,3],"sin-001":[0,0,0,0],"inf-001":"<b>"}'),
+    respostas: JSON.parse('{"__proto__":1,"sin-001":7,"inf-001":"1","sin-002":1,"<img>":0}'),
+    atual: 99,
+    inicio: 'x',
+  });
   assert.deepEqual(s.ordens, { 'sin-001': [0, 1, 2, 3], 'inf-001': [0, 1, 2, 3] });
   assert.deepEqual(s.respostas, { 'inf-001': 1 });
   assert.equal(s.atual, 0);
@@ -92,21 +155,81 @@ test('normalizarSimulado: só aceita simulado coerente com o banco', () => {
 });
 
 test('normalizarQuestaoDoDia e inteiroEntre recusam o que não é exatamente o esperado', () => {
-  assert.deepEqual(n.normalizarQuestaoDoDia({ data: '2026-12-30', id: 'sin-001', marcada: 2 }), { data: '2026-12-30', id: 'sin-001', marcada: 2 });
-  for (const lixo of [null, 'x', { data: XSS[0], id: 'sin-001', marcada: 1 }, { data: '2026-12-30', id: XSS[0], marcada: 1 }, { data: '2026-12-30', id: 'sin-001', marcada: 'x' }, { data: '2026-12-30', id: 'sin-001', marcada: 1.5 }, { data: '2026-12-30', id: 'sin-001', marcada: -1 }]) {
+  assert.deepEqual(n.normalizarQuestaoDoDia({ data: '2026-12-30', id: 'sin-001', marcada: 2 }), {
+    data: '2026-12-30',
+    id: 'sin-001',
+    marcada: 2,
+  });
+  for (const lixo of [
+    null,
+    'x',
+    { data: XSS[0], id: 'sin-001', marcada: 1 },
+    { data: '2026-12-30', id: XSS[0], marcada: 1 },
+    { data: '2026-12-30', id: 'sin-001', marcada: 'x' },
+    { data: '2026-12-30', id: 'sin-001', marcada: 1.5 },
+    { data: '2026-12-30', id: 'sin-001', marcada: -1 },
+  ]) {
     assert.equal(n.normalizarQuestaoDoDia(lixo), null);
   }
   assert.equal(n.inteiroEntre('10', 0, 500, 7), 10);
   assert.equal(n.inteiroEntre(' 20 ', 0, 500, 7), 20);
-  for (const lixo of ['1e3', '0x10', '10.5', '-1', '501', '99999999999999999999', '', 'abc', XSS[0], null, undefined, NaN, Infinity, {}, [], true]) assert.equal(n.inteiroEntre(lixo, 0, 500, 7), 7, String(lixo));
+  for (const lixo of [
+    '1e3',
+    '0x10',
+    '10.5',
+    '-1',
+    '501',
+    '99999999999999999999',
+    '',
+    'abc',
+    XSS[0],
+    null,
+    undefined,
+    NaN,
+    Infinity,
+    {},
+    [],
+    true,
+  ])
+    assert.equal(n.inteiroEntre(lixo, 0, 500, 7), 7, String(lixo));
 });
 
 // ------------------------------------------------------------------ URLs e atributos
 test('urlInternaSegura: só endereço interno do site; javascript:, data:, // e afins são recusados', () => {
   const base = '/carteira-na-mao';
-  for (const ok of ['/carteira-na-mao/', '/carteira-na-mao/questoes/sin-001/', '/carteira-na-mao/treino/?m=sinalizacao&n=10', '/carteira-na-mao/assets/placas/r-1.svg']) assert.equal(n.urlInternaSegura(ok, base), true, ok);
+  for (const ok of [
+    '/carteira-na-mao/',
+    '/carteira-na-mao/questoes/sin-001/',
+    '/carteira-na-mao/treino/?m=sinalizacao&n=10',
+    '/carteira-na-mao/assets/placas/r-1.svg',
+  ])
+    assert.equal(n.urlInternaSegura(ok, base), true, ok);
   assert.equal(n.urlInternaSegura('/simulado/', ''), true);
-  const ruins = ['javascript:alert(1)', 'JaVaScRiPt:alert(1)', ' javascript:alert(1)', '\tjavascript:alert(1)', 'java\nscript:alert(1)', 'data:text/html,<script>alert(1)</script>', 'vbscript:msgbox(1)', '//evil.example/x', '/\\evil.example', 'https://evil.example/', 'http://evil.example/', '/outro-site/', '/carteira-na-mao', '/carteira-na-mao//evil.example', '/carteira-na-mao/\\evil', '/carteira-na-mao/a b', '', null, undefined, 42, {}, ['/carteira-na-mao/'], `/carteira-na-mao/${'a'.repeat(3000)}`];
+  const ruins = [
+    'javascript:alert(1)',
+    'JaVaScRiPt:alert(1)',
+    ' javascript:alert(1)',
+    '\tjavascript:alert(1)',
+    'java\nscript:alert(1)',
+    'data:text/html,<script>alert(1)</script>',
+    'vbscript:msgbox(1)',
+    '//evil.example/x',
+    '/\\evil.example',
+    'https://evil.example/',
+    'http://evil.example/',
+    '/outro-site/',
+    '/carteira-na-mao',
+    '/carteira-na-mao//evil.example',
+    '/carteira-na-mao/\\evil',
+    '/carteira-na-mao/a b',
+    '',
+    null,
+    undefined,
+    42,
+    {},
+    ['/carteira-na-mao/'],
+    `/carteira-na-mao/${'a'.repeat(3000)}`,
+  ];
   for (const ruim of ruins) assert.equal(n.urlInternaSegura(ruim, base), false, String(ruim));
   assert.equal(n.urlInternaSegura('//evil.example', ''), false);
   assert.equal(n.urlInternaSegura('/\\evil.example', ''), false);
@@ -114,37 +237,97 @@ test('urlInternaSegura: só endereço interno do site; javascript:, data:, // e 
 
 test('atributoSeguro: lista fechada de atributos; nada de eventos, style, srcdoc ou formaction', () => {
   const base = '/carteira-na-mao';
-  for (const nome of ['onclick', 'onerror', 'ONLOAD', 'style', 'srcdoc', 'formaction', 'action', 'xlink:href', 'data', 'innerHTML', 'is', 'nonce']) assert.equal(n.atributoSeguro(nome, 'alert(1)', base), false, nome);
+  for (const nome of [
+    'onclick',
+    'onerror',
+    'ONLOAD',
+    'style',
+    'srcdoc',
+    'formaction',
+    'action',
+    'xlink:href',
+    'data',
+    'innerHTML',
+    'is',
+    'nonce',
+  ])
+    assert.equal(n.atributoSeguro(nome, 'alert(1)', base), false, nome);
   assert.equal(n.atributoSeguro('href', 'javascript:alert(1)', base), false);
   assert.equal(n.atributoSeguro('src', 'https://evil.example/x.js', base), false);
   assert.equal(n.atributoSeguro('HREF', 'javascript:alert(1)', base), false);
   assert.equal(n.atributoSeguro('href', '/carteira-na-mao/treino/', base), true);
-  for (const nome of ['id', 'type', 'aria-label', 'aria-pressed', 'tabindex', 'alt', 'role']) assert.equal(n.atributoSeguro(nome, XSS[0], base), true, `${nome} é texto inerte`);
+  for (const nome of ['id', 'type', 'aria-label', 'aria-pressed', 'tabindex', 'alt', 'role'])
+    assert.equal(n.atributoSeguro(nome, XSS[0], base), true, `${nome} é texto inerte`);
 });
 
 // ------------------------------------------------------------------ consentimento
 test('consentimento: sem escolha explícita e válida, tudo negado', () => {
   const agora = 1_800_000_000_000;
-  assert.deepEqual(n.sinaisDeConsentimento(null), { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied' });
-  assert.deepEqual(n.sinaisDeConsentimento({ ads: 'true', ga: 1 }), n.sinaisDeConsentimento(null), 'só o booleano true concede');
-  assert.deepEqual(n.sinaisDeConsentimento({ ads: true, ga: false }), { ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted', analytics_storage: 'denied' });
+  assert.deepEqual(n.sinaisDeConsentimento(null), {
+    ad_storage: 'denied',
+    ad_user_data: 'denied',
+    ad_personalization: 'denied',
+    analytics_storage: 'denied',
+  });
+  assert.deepEqual(
+    n.sinaisDeConsentimento({ ads: 'true', ga: 1 }),
+    n.sinaisDeConsentimento(null),
+    'só o booleano true concede'
+  );
+  assert.deepEqual(n.sinaisDeConsentimento({ ads: true, ga: false }), {
+    ad_storage: 'granted',
+    ad_user_data: 'granted',
+    ad_personalization: 'granted',
+    analytics_storage: 'denied',
+  });
   assert.deepEqual(n.sinaisDeConsentimento({ ads: false, ga: true }).analytics_storage, 'granted');
-  assert.deepEqual(n.normalizarConsentimento({ v: 1, ads: true, ga: false, em: agora - 1000 }, agora), { v: 1, ads: true, ga: false, em: agora - 1000 });
-  const invalidos = ['sim', 'nao', true, 1, null, [], { v: 1, ads: 'true', ga: 'true', em: agora }, { v: 1, ads: 1, ga: 0, em: agora }, { v: 2, ads: true, ga: true, em: agora }, { v: 1, ads: true, em: agora }, { v: 1, ads: true, ga: true }, { v: 1, ads: true, ga: true, em: 'ontem' }, { v: 1, ads: true, ga: true, em: agora + 10 * n.DIA_MS }, { v: 1, ads: true, ga: true, em: agora - 366 * n.DIA_MS }];
+  assert.deepEqual(n.normalizarConsentimento({ v: 1, ads: true, ga: false, em: agora - 1000 }, agora), {
+    v: 1,
+    ads: true,
+    ga: false,
+    em: agora - 1000,
+  });
+  const invalidos = [
+    'sim',
+    'nao',
+    true,
+    1,
+    null,
+    [],
+    { v: 1, ads: 'true', ga: 'true', em: agora },
+    { v: 1, ads: 1, ga: 0, em: agora },
+    { v: 2, ads: true, ga: true, em: agora },
+    { v: 1, ads: true, em: agora },
+    { v: 1, ads: true, ga: true },
+    { v: 1, ads: true, ga: true, em: 'ontem' },
+    { v: 1, ads: true, ga: true, em: agora + 10 * n.DIA_MS },
+    { v: 1, ads: true, ga: true, em: agora - 366 * n.DIA_MS },
+  ];
   for (const lixo of invalidos) assert.equal(n.normalizarConsentimento(lixo, agora), null, JSON.stringify(lixo));
 });
 
 test('página com AdSense e GA4: nenhum script do Google no HTML, caixas desmarcadas, recusar tão fácil quanto aceitar', () => {
   for (const [caminho, html] of ligado) {
     assert.ok(!/<script[^>]+src="https?:/.test(html), `${caminho}: script externo no HTML`);
-    assert.ok(!/googletagmanager|googlesyndication\.com\/pagead\/js/.test(html.replace(/<meta http-equiv="Content-Security-Policy"[^>]*>/, '')), `${caminho}: endereço de script do Google fora da CSP`);
+    assert.ok(
+      !/googletagmanager|googlesyndication\.com\/pagead\/js/.test(
+        html.replace(/<meta http-equiv="Content-Security-Policy"[^>]*>/, '')
+      ),
+      `${caminho}: endereço de script do Google fora da CSP`
+    );
     assert.ok(!/<input[^>]*\schecked/.test(html), `${caminho}: caixa pré-marcada`);
     const aviso = /<div class="consentimento"[\s\S]*?<\/div><\/div>/.exec(html)?.[0] || '';
     assert.ok(aviso.includes(' hidden '), `${caminho}: o aviso nasce escondido e só o JavaScript mostra`);
     assert.ok(aviso.includes('<button type="button" class="botao" data-consentir="tudo">Aceitar tudo</button>'));
-    assert.ok(aviso.includes('<button type="button" class="botao" data-consentir="nada">Recusar tudo</button>'), 'recusar tem o mesmo destaque de aceitar');
+    assert.ok(
+      aviso.includes('<button type="button" class="botao" data-consentir="nada">Recusar tudo</button>'),
+      'recusar tem o mesmo destaque de aceitar'
+    );
     assert.ok(aviso.includes('id="consentir-ads"') && aviso.includes('id="consentir-ga"'), 'opções separadas');
-    assert.ok(html.includes('/privacidade/#preferencias">Preferências de privacidade</a>'), `${caminho}: link permanente no rodapé`);
+    assert.ok(
+      html.includes('/privacidade/#preferencias">Preferências de privacidade</a>'),
+      `${caminho}: link permanente no rodapé`
+    );
   }
   const politica = ligado.get('/privacidade/');
   assert.ok(politica.includes('data-abrir-preferencias') && politica.includes('id="preferencias"'));
@@ -152,7 +335,23 @@ test('página com AdSense e GA4: nenhum script do Google no HTML, caixas desmarc
 
 test('política de privacidade cobre os itens da LGPD, com e sem terceiros', () => {
   for (const html of [padrao.get('/privacidade/'), ligado.get('/privacidade/')]) {
-    for (const trecho of ['controladora', 'Lei nº 13.709/2018', 'Base legal', 'Por quanto tempo', 'art. 18', 'revogar o consentimento', 'portabilidade', 'Autoridade Nacional de Proteção de Dados', 'gov.br/anpd', 'Apagar meus dados deste aparelho', 'data-apagar-dados', 'Crianças e adolescentes', 'GitHub Pages', 'Estados Unidos', 'id="preferencias"']) {
+    for (const trecho of [
+      'controladora',
+      'Lei nº 13.709/2018',
+      'Base legal',
+      'Por quanto tempo',
+      'art. 18',
+      'revogar o consentimento',
+      'portabilidade',
+      'Autoridade Nacional de Proteção de Dados',
+      'gov.br/anpd',
+      'Apagar meus dados deste aparelho',
+      'data-apagar-dados',
+      'Crianças e adolescentes',
+      'GitHub Pages',
+      'Estados Unidos',
+      'id="preferencias"',
+    ]) {
       assert.ok(html.includes(trecho), `falta "${trecho}"`);
     }
   }
@@ -160,13 +359,29 @@ test('política de privacidade cobre os itens da LGPD, com e sem terceiros', () 
   assert.ok(padrao.get('/privacidade/').includes('ainda não foi publicado'), 'sem e-mail, a política avisa');
   assert.ok(!padrao.get('/privacidade/').includes('Google AdSense'));
   const comTerceiros = ligado.get('/privacidade/');
-  assert.ok(comTerceiros.includes('Google AdSense') && comTerceiros.includes('Google Analytics 4') && comTerceiros.includes('art. 7º, I') && comTerceiros.includes('mailto:contato@exemplo.com.br'));
+  assert.ok(
+    comTerceiros.includes('Google AdSense') &&
+      comTerceiros.includes('Google Analytics 4') &&
+      comTerceiros.includes('art. 7º, I') &&
+      comTerceiros.includes('mailto:contato@exemplo.com.br')
+  );
 });
 
 // ------------------------------------------------------------------ CSP e cabeçalhos
 test('CSP padrão: só o próprio site, sem unsafe-inline, sem unsafe-eval, sem domínio de terceiros', () => {
   const csp = cspMeta(c.config);
-  for (const d of ["default-src 'self'", "script-src 'self'", "style-src 'self'", "object-src 'none'", "base-uri 'self'", "form-action 'self'", "frame-src 'none'", "connect-src 'self'", "img-src 'self'"]) assert.ok(csp.split('; ').includes(d), `falta ${d}`);
+  for (const d of [
+    "default-src 'self'",
+    "script-src 'self'",
+    "style-src 'self'",
+    "object-src 'none'",
+    "base-uri 'self'",
+    "form-action 'self'",
+    "frame-src 'none'",
+    "connect-src 'self'",
+    "img-src 'self'",
+  ])
+    assert.ok(csp.split('; ').includes(d), `falta ${d}`);
   assert.ok(!/unsafe-inline|unsafe-eval|https?:|data:|\*/.test(csp), csp);
   assert.ok(!csp.includes('frame-ancestors'), 'frame-ancestors não funciona em <meta>');
   assert.ok(cspCabecalho(c.config).endsWith("frame-ancestors 'none'"));
@@ -175,15 +390,15 @@ test('CSP padrão: só o próprio site, sem unsafe-inline, sem unsafe-eval, sem 
 test('CSP com AdSense/GA4: domínios do Google entram só com o serviço configurado, e script nunca ganha unsafe-inline/eval', () => {
   const soGa = diretivasCsp({ ga4Id: 'G-TESTE12345' });
   assert.ok(soGa['script-src'].includes('https://*.googletagmanager.com'));
-  assert.ok(!soGa['script-src'].some((x) => x.includes('googlesyndication')));
+  assert.ok(!soGa['script-src'].some(x => x.includes('googlesyndication')));
   assert.deepEqual(soGa['style-src'], ["'self'"]);
   assert.deepEqual(soGa['frame-src'], ["'none'"]);
   const soAds = diretivasCsp({ adsenseClient: 'ca-pub-0000000000000000' });
   assert.ok(soAds['script-src'].includes('https://pagead2.googlesyndication.com'));
-  assert.ok(!soAds['script-src'].some((x) => x.includes('googletagmanager')));
+  assert.ok(!soAds['script-src'].some(x => x.includes('googletagmanager')));
   for (const config of [{}, { ga4Id: 'G-TESTE12345' }, { adsenseClient: 'ca-pub-0000000000000000' }, CONFIG_LIGADA]) {
     const d = diretivasCsp(config);
-    assert.ok(!d['script-src'].some((x) => /unsafe|\*$|^https:$|^data:|^blob:/.test(x)), JSON.stringify(d['script-src']));
+    assert.ok(!d['script-src'].some(x => /unsafe|\*$|^https:$|^data:|^blob:/.test(x)), JSON.stringify(d['script-src']));
     assert.deepEqual(d['object-src'], ["'none'"]);
     assert.deepEqual(d['base-uri'], ["'self'"]);
   }
@@ -196,23 +411,38 @@ test('CSP com AdSense/GA4: domínios do Google entram só com o serviço configu
 });
 
 test('todas as páginas: CSP por <meta> antes de qualquer recurso, referrer, e nada embutido que a CSP teria de liberar', () => {
-  for (const [conjunto, config] of [[padrao, c.config], [ligado, CONFIG_LIGADA]]) {
+  for (const [conjunto, config] of [
+    [padrao, c.config],
+    [ligado, CONFIG_LIGADA],
+  ]) {
     const csp = cspMeta(config);
     for (const [caminho, html] of conjunto) {
       const posCsp = html.indexOf('<meta http-equiv="Content-Security-Policy"');
-      assert.ok(posCsp > 0 && html.includes(`<meta http-equiv="Content-Security-Policy" content="${esc(csp)}">`), `${caminho}: sem a CSP esperada`);
+      assert.ok(
+        posCsp > 0 && html.includes(`<meta http-equiv="Content-Security-Policy" content="${esc(csp)}">`),
+        `${caminho}: sem a CSP esperada`
+      );
       for (const recurso of ['<link ', '<script', '<img', '<style']) {
         const pos = html.indexOf(recurso);
         assert.ok(pos === -1 || pos > posCsp, `${caminho}: ${recurso} antes da CSP`);
       }
-      assert.ok(html.includes('<meta name="referrer" content="strict-origin-when-cross-origin">'), `${caminho}: sem referrer`);
+      assert.ok(
+        html.includes('<meta name="referrer" content="strict-origin-when-cross-origin">'),
+        `${caminho}: sem referrer`
+      );
       for (const m of html.matchAll(/<script\b([^>]*)>/g)) {
-        assert.ok(/type="application\/(ld\+)?json"/.test(m[1]) || /type="module" src="\/[^"]+"/.test(m[1]), `${caminho}: script embutido executável (${m[0]})`);
+        assert.ok(
+          /type="application\/(ld\+)?json"/.test(m[1]) || /type="module" src="\/[^"]+"/.test(m[1]),
+          `${caminho}: script embutido executável (${m[0]})`
+        );
       }
       assert.ok(!/<style[\s>]/.test(html), `${caminho}: <style> embutido`);
       assert.ok(!/<[a-z][^>]*\sstyle="/i.test(html), `${caminho}: atributo style`);
       assert.ok(!/<[a-z][^>]*\son[a-z]+\s*=/i.test(html), `${caminho}: atributo de evento`);
-      assert.ok(!/(?:href|src|action)="\s*(?:javascript|data|vbscript):/i.test(html), `${caminho}: esquema perigoso em link`);
+      assert.ok(
+        !/(?:href|src|action)="\s*(?:javascript|data|vbscript):/i.test(html),
+        `${caminho}: esquema perigoso em link`
+      );
       assert.ok(!/<(?:iframe|object|embed|base|form)\b/i.test(html), `${caminho}: elemento não esperado`);
       for (const m of html.matchAll(/<(?:link|img|script|source|video|audio)\b[^>]*\s(?:href|src)="(https?:[^"]+)"/g)) {
         assert.ok(/<link rel="canonical"/.test(m[0]), `${caminho}: recurso de outro domínio (${m[1]})`);
@@ -231,7 +461,10 @@ test('todo link externo usa https e rel="noopener noreferrer"', () => {
         externos++;
         assert.ok(href.startsWith('https://'), `${caminho}: link que não é https (${href})`);
         const rel = /\srel="([^"]*)"/.exec(m[1])?.[1] ?? '';
-        assert.ok(rel.includes('noopener') && rel.includes('noreferrer'), `${caminho}: link externo sem noopener noreferrer (${href})`);
+        assert.ok(
+          rel.includes('noopener') && rel.includes('noreferrer'),
+          `${caminho}: link externo sem noopener noreferrer (${href})`
+        );
       }
     }
   }
@@ -252,21 +485,28 @@ test('arquivo _headers e security.txt', () => {
   const sec = securityTxt(CONFIG_LIGADA, agora);
   assert.ok(sec.startsWith('Contact: mailto:contato@exemplo.com.br\n'));
   assert.ok(sec.includes('Expires: 2027-12-30T12:00:00Z'));
-  assert.equal(securityTxt({ ...CONFIG_LIGADA, emailContato: 'a@b\nContact: https://evil.example' }, agora), null, 'e-mail com quebra de linha não vira cabeçalho');
+  assert.equal(
+    securityTxt({ ...CONFIG_LIGADA, emailContato: 'a@b\nContact: https://evil.example' }, agora),
+    null,
+    'e-mail com quebra de linha não vira cabeçalho'
+  );
 });
 
 // ------------------------------------------------------------------ configuração
 test('validarConfig: a configuração padrão passa, com aviso de e-mail vazio', () => {
   const r = validarConfig(c.config);
   assert.deepEqual(r.erros, []);
-  assert.ok(r.avisos.some((a) => a.includes('emailContato')));
+  assert.ok(r.avisos.some(a => a.includes('emailContato')));
   assert.deepEqual(validarConfig(CONFIG_LIGADA), { erros: [], avisos: [] });
 });
 
 test('validarConfig: recusa valores que virariam código, link perigoso ou CSP aberta', () => {
   const erro = (mudanca, trecho) => {
     const r = validarConfig({ ...CONFIG_LIGADA, ...mudanca });
-    assert.ok(r.erros.some((e) => e.includes(trecho)), `${JSON.stringify(mudanca)} deveria dar erro com "${trecho}": ${JSON.stringify(r.erros)}`);
+    assert.ok(
+      r.erros.some(e => e.includes(trecho)),
+      `${JSON.stringify(mudanca)} deveria dar erro com "${trecho}": ${JSON.stringify(r.erros)}`
+    );
   };
   erro({ afiliados: { x: { rotulo: 'X', url: 'javascript:alert(1)' } } }, 'https://');
   erro({ afiliados: { x: { rotulo: 'X', url: 'data:text/html,<script>alert(1)</script>' } } }, 'https://');
@@ -297,50 +537,128 @@ test('validarConfig: recusa valores que virariam código, link perigoso ou CSP a
 // ------------------------------------------------------------------ conteúdo importado
 test('markdown dos guias: HTML é escapado e só entram links https ou internos', () => {
   for (const payload of XSS) {
-    const html = renderizarBlocos(blocos(`Texto ${payload} fim.\n\n## Título ${payload}\n\n- item ${payload}`), (u) => `/base${u}`);
+    const html = renderizarBlocos(
+      blocos(`Texto ${payload} fim.\n\n## Título ${payload}\n\n- item ${payload}`),
+      u => `/base${u}`
+    );
     assert.ok(!/<(script|img|svg)\b/i.test(html), `${payload} -> ${html}`);
     assert.ok(!/\son[a-z]+=/i.test(html.replace(/&[a-z]+;/g, '')) || !/<[^>]*\son[a-z]+=/i.test(html), payload);
   }
-  const link = (u) => `/base${u}`;
-  for (const url of ['javascript:alert(1)', 'JAVASCRIPT:alert(1)', 'data:text/html;base64,PHNjcmlwdD4=', 'vbscript:x', '//evil.example/x', 'http://exemplo.com.br/', 'ftp://exemplo.com.br/', 'mailto:x@y.z', 'relativo/sem/barra']) {
+  const link = u => `/base${u}`;
+  for (const url of [
+    'javascript:alert(1)',
+    'JAVASCRIPT:alert(1)',
+    'data:text/html;base64,PHNjcmlwdD4=',
+    'vbscript:x',
+    '//evil.example/x',
+    'http://exemplo.com.br/',
+    'ftp://exemplo.com.br/',
+    'mailto:x@y.z',
+    'relativo/sem/barra',
+  ]) {
     assert.ok(!inline(`[clique](${url})`, link).includes('<a '), `${url} não pode virar link`);
   }
-  assert.equal(inline('[ok](https://www.gov.br/x)', link), '<a href="https://www.gov.br/x" rel="noopener noreferrer external">ok</a>');
+  assert.equal(
+    inline('[ok](https://www.gov.br/x)', link),
+    '<a href="https://www.gov.br/x" rel="noopener noreferrer external">ok</a>'
+  );
   assert.equal(inline('[ok](/simulado/)', link), '<a href="/base/simulado/">ok</a>');
   const escapado = inline('[<img src=x onerror=alert(1)>](https://exemplo.com.br/"onmouseover="alert(1))', link);
   assert.ok(!/<img/.test(escapado) && !/<a[^>]*\sonmouseover=/.test(escapado), escapado);
-  const guia = (corpo) => `---\ntitulo: T\ndescricao: ${'d'.repeat(100)}\nresumo: R\natualizado: 2026-12-30\nordem: 1\n---\n${corpo}\n\n## Perguntas frequentes\n### P?\nR.\n\n## Fontes\n- [F](https://www.gov.br/)\n`;
+  const guia = corpo =>
+    `---\ntitulo: T\ndescricao: ${'d'.repeat(100)}\nresumo: R\natualizado: 2026-12-30\nordem: 1\n---\n${corpo}\n\n## Perguntas frequentes\n### P?\nR.\n\n## Fontes\n- [F](https://www.gov.br/)\n`;
   assert.deepEqual(validarGuias([{ slug: 'g', texto: guia('Texto.') }]).erros, []);
-  assert.ok(validarGuias([{ slug: 'g', texto: guia('[x](javascript:alert(1))') }]).erros.some((e) => e.includes('link não permitido')));
-  assert.ok(validarGuias([{ slug: 'g', texto: guia('[x](http://exemplo.com.br)') }]).erros.some((e) => e.includes('link não permitido')));
-  assert.ok(validarGuias([{ slug: 'g', texto: guia('<script>alert(1)</script>') }]).erros.some((e) => e.includes('HTML')));
+  assert.ok(
+    validarGuias([{ slug: 'g', texto: guia('[x](javascript:alert(1))') }]).erros.some(e =>
+      e.includes('link não permitido')
+    )
+  );
+  assert.ok(
+    validarGuias([{ slug: 'g', texto: guia('[x](http://exemplo.com.br)') }]).erros.some(e =>
+      e.includes('link não permitido')
+    )
+  );
+  assert.ok(
+    validarGuias([{ slug: 'g', texto: guia('<script>alert(1)</script>') }]).erros.some(e => e.includes('HTML'))
+  );
 });
 
 test('validador do banco recusa questão com HTML, script ou caractere invisível', () => {
   const modulos = [{ id: 'teste', prefixo: 'tes', nome: 'Teste', temas: [{ id: 't', nome: 'T' }] }];
   const prova = { questoes: 1, acertos: 1, alternativas: 4, distribuicao: { teste: 1 } };
-  const q = (extra) => ({ id: 'tes-001', modulo: 'teste', tema: 't', enunciado: 'Qual é a resposta correta desta questão?', alternativas: ['Primeira opção.', 'Segunda opção.', 'Terceira opção.', 'Quarta opção.'], correta: 0, explicacao: 'Explicação comprida o bastante para passar na regra de tamanho mínimo do validador.', base: 'CTB, art. 1º', placa: null, dificuldade: 1, ...extra });
-  const erros = (extra) => validarBanco({ bancos: [{ arquivo: 'teste.json', questoes: [q(extra)] }], modulos, prova, codigosPlacas: new Set() }).erros;
+  const q = extra => ({
+    id: 'tes-001',
+    modulo: 'teste',
+    tema: 't',
+    enunciado: 'Qual é a resposta correta desta questão?',
+    alternativas: ['Primeira opção.', 'Segunda opção.', 'Terceira opção.', 'Quarta opção.'],
+    correta: 0,
+    explicacao: 'Explicação comprida o bastante para passar na regra de tamanho mínimo do validador.',
+    base: 'CTB, art. 1º',
+    placa: null,
+    dificuldade: 1,
+    ...extra,
+  });
+  const erros = extra =>
+    validarBanco({
+      bancos: [{ arquivo: 'teste.json', questoes: [q(extra)] }],
+      modulos,
+      prova,
+      codigosPlacas: new Set(),
+    }).erros;
   assert.deepEqual(erros({}), []);
-  for (const payload of XSS.filter((p) => /[<]|javascript:/.test(p))) {
-    assert.ok(erros({ enunciado: `Qual é a resposta ${payload} correta?` }).some((e) => e.includes('não use HTML')), payload);
-    assert.ok(erros({ explicacao: `${'x'.repeat(70)} ${payload}` }).some((e) => e.includes('não use HTML')), payload);
-    assert.ok(erros({ alternativas: ['Primeira opção.', `Segunda ${payload}`, 'Terceira opção.', 'Quarta opção.'] }).some((e) => e.includes('não use HTML')), payload);
-    assert.ok(erros({ base: `CTB, art. 1º ${payload}` }).some((e) => e.includes('não use HTML')), payload);
+  for (const payload of XSS.filter(p => /[<]|javascript:/.test(p))) {
+    assert.ok(
+      erros({ enunciado: `Qual é a resposta ${payload} correta?` }).some(e => e.includes('não use HTML')),
+      payload
+    );
+    assert.ok(
+      erros({ explicacao: `${'x'.repeat(70)} ${payload}` }).some(e => e.includes('não use HTML')),
+      payload
+    );
+    assert.ok(
+      erros({ alternativas: ['Primeira opção.', `Segunda ${payload}`, 'Terceira opção.', 'Quarta opção.'] }).some(e =>
+        e.includes('não use HTML')
+      ),
+      payload
+    );
+    assert.ok(
+      erros({ base: `CTB, art. 1º ${payload}` }).some(e => e.includes('não use HTML')),
+      payload
+    );
   }
-  assert.ok(erros({ enunciado: 'Qual é a resposta\u202e correta desta questão?' }).some((e) => e.includes('caractere de controle')));
-  assert.ok(erros({ explicacao: 'x'.repeat(5000) }).some((e) => e.includes('máximo')));
+  assert.ok(
+    erros({ enunciado: 'Qual é a resposta\u202e correta desta questão?' }).some(e =>
+      e.includes('caractere de controle')
+    )
+  );
+  assert.ok(erros({ explicacao: 'x'.repeat(5000) }).some(e => e.includes('máximo')));
   assert.ok(erros({ id: '__proto__' }).length > 0);
-  assert.deepEqual(erros({ enunciado: 'A velocidade de 80 km/h é > 60 km/h e 40 < 60: qual vale na via arterial?' }), [], 'os sinais < e > soltos continuam permitidos');
+  assert.deepEqual(
+    erros({ enunciado: 'A velocidade de 80 km/h é > 60 km/h e 40 < 60: qual vale na via arterial?' }),
+    [],
+    'os sinais < e > soltos continuam permitidos'
+  );
 });
 
 test('mesmo que uma questão maliciosa chegasse ao build, as páginas a exibem como texto', () => {
-  const ruim = { ...c.questoes[0], id: 'sin-999', enunciado: 'Pergunta <img src=x onerror=alert(1)> com "aspas" e </script><script>alert(2)</script>?', alternativas: ['<svg/onload=alert(3)>', '"><script>alert(4)</script>', 'javascript:alert(5)', "';alert(6);//"], explicacao: '</script><script>alert(7)</script> <b>negrito</b> e mais texto para completar.', base: 'CTB <i>art. 1º</i>' };
+  const ruim = {
+    ...c.questoes[0],
+    id: 'sin-999',
+    enunciado: 'Pergunta <img src=x onerror=alert(1)> com "aspas" e </script><script>alert(2)</script>?',
+    alternativas: ['<svg/onload=alert(3)>', '"><script>alert(4)</script>', 'javascript:alert(5)', "';alert(6);//"],
+    explicacao: '</script><script>alert(7)</script> <b>negrito</b> e mais texto para completar.',
+    base: 'CTB <i>art. 1º</i>',
+  };
   const paginas = paginasDe(c.config, { ...c, questoes: [...c.questoes, ruim] });
   const html = paginas.get('/questoes/sin-999/');
   assert.ok(html, 'a página da questão foi gerada');
   assert.ok(!/<img src=x|<svg\/onload|<b>negrito|<i>art/.test(html), 'nenhuma tag do conteúdo chegou ao HTML');
-  assert.equal((html.match(/<script\b/g) || []).length, (padrao.get(`/questoes/${c.questoes[0].id}/`).match(/<script\b/g) || []).length, 'o conteúdo não criou nenhum <script> a mais');
+  assert.equal(
+    (html.match(/<script\b/g) || []).length,
+    (padrao.get(`/questoes/${c.questoes[0].id}/`).match(/<script\b/g) || []).length,
+    'o conteúdo não criou nenhum <script> a mais'
+  );
   assert.ok(html.includes('&lt;img src=x onerror=alert(1)&gt;'));
   for (const m of html.matchAll(/<script type="application\/(?:ld\+)?json"[^>]*>([\s\S]*?)<\/script>/g)) {
     assert.ok(!m[1].includes('<'), 'JSON embutido não contém "<" (não dá para fechar a tag script por dentro)');
@@ -375,11 +693,13 @@ test('limparSvg recusa conteúdo ativo ou externo', () => {
     null,
     `<svg xmlns="http://www.w3.org/2000/svg">${'<rect/>'.repeat(80000)}</svg>`,
   ];
-  for (const ruim of ruins) assert.throws(() => limparSvg(ruim), /não permitido|SVG ausente/, String(ruim).slice(0, 90));
+  for (const ruim of ruins)
+    assert.throws(() => limparSvg(ruim), /não permitido|SVG ausente/, String(ruim).slice(0, 90));
 });
 
 test('limparSvg limpa metadados e troca estilo embutido por atributos', () => {
-  const sujo = '<?xml version="1.0"?>\n<!-- comentário <script>alert(1)</script> -->\n<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">\n<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 10 10"><metadata><x>y</x></metadata><path inkscape:label="a" fill="#000" style="fill:#ffd700;stroke:none;-inkscape-font-specification:x" d="M0 0h10"/><g id="g1"><use xlink:href="#g1"/></g></svg>';
+  const sujo =
+    '<?xml version="1.0"?>\n<!-- comentário <script>alert(1)</script> -->\n<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">\n<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 10 10"><metadata><x>y</x></metadata><path inkscape:label="a" fill="#000" style="fill:#ffd700;stroke:none;-inkscape-font-specification:x" d="M0 0h10"/><g id="g1"><use xlink:href="#g1"/></g></svg>';
   const limpo = limparSvg(sujo);
   assert.ok(!/<!--|DOCTYPE|metadata|inkscape|style=/.test(limpo), limpo);
   assert.ok(limpo.includes('<path fill="#ffd700" d="M0 0h10" stroke="none"/>'), limpo);
@@ -389,20 +709,30 @@ test('limparSvg limpa metadados e troca estilo embutido por atributos', () => {
 
 test('erroDeEstrutura acusa XML que o navegador não conseguiria desenhar', () => {
   assert.equal(erroDeEstrutura('<svg xmlns="http://www.w3.org/2000/svg"><g><path d="M0 0"/></g></svg>'), '');
-  assert.match(erroDeEstrutura('<svg xmlns="http://www.w3.org/2000/svg"><g><path d="M0 0"/></svg>'), /fechamento inesperado/);
-  assert.match(erroDeEstrutura('<svg xmlns="http://www.w3.org/2000/svg"><g></g></sodipodi:namedview></svg>'), /prefixo|fechamento/);
+  assert.match(
+    erroDeEstrutura('<svg xmlns="http://www.w3.org/2000/svg"><g><path d="M0 0"/></svg>'),
+    /fechamento inesperado/
+  );
+  assert.match(
+    erroDeEstrutura('<svg xmlns="http://www.w3.org/2000/svg"><g></g></sodipodi:namedview></svg>'),
+    /prefixo|fechamento/
+  );
   assert.match(erroDeEstrutura('<svg xmlns="http://www.w3.org/2000/svg"><g>'), /não foi fechada/);
-  assert.match(erroDeEstrutura('<svg xmlns="http://www.w3.org/2000/svg"><use xlink:href="#a"/></svg>'), /prefixo "xlink:"/);
+  assert.match(
+    erroDeEstrutura('<svg xmlns="http://www.w3.org/2000/svg"><use xlink:href="#a"/></svg>'),
+    /prefixo "xlink:"/
+  );
   assert.match(erroDeEstrutura('<svg xmlns="http://www.w3.org/2000/svg"><path d="M0 0" < /></svg>'), /sobra/);
   // Arquivo de editor (Inkscape) com namedview que tem filhos: a limpeza tira o bloco inteiro.
-  const inkscape = '<svg xmlns="http://www.w3.org/2000/svg" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" sodipodi:docname="x.svg"><sodipodi:namedview id="base"><inkscape:grid type="xygrid" id="g1"/></sodipodi:namedview><path sodipodi:nodetypes="cc" inkscape:r_cx="true" d="M0 0h1"/></svg>';
+  const inkscape =
+    '<svg xmlns="http://www.w3.org/2000/svg" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" sodipodi:docname="x.svg"><sodipodi:namedview id="base"><inkscape:grid type="xygrid" id="g1"/></sodipodi:namedview><path sodipodi:nodetypes="cc" inkscape:r_cx="true" d="M0 0h1"/></svg>';
   const limpo = limparSvg(inkscape);
   assert.equal(limpo, '<svg xmlns="http://www.w3.org/2000/svg"><path d="M0 0h1"/></svg>');
 });
 
 test('todas as placas publicadas (Commons e desenhadas por código) estão limpas', () => {
   const pasta = join(RAIZ, 'conteudo', 'placas', 'commons');
-  const arquivos = readdirSync(pasta).filter((f) => f.endsWith('.svg'));
+  const arquivos = readdirSync(pasta).filter(f => f.endsWith('.svg'));
   assert.ok(arquivos.length > 0);
   for (const f of arquivos) assert.deepEqual(problemasDoSvg(readFileSync(join(pasta, f), 'utf8')), [], f);
   assert.deepEqual(problemasDoSvg(readFileSync(join(RAIZ, 'static', 'favicon.svg'), 'utf8')), []);
@@ -410,25 +740,67 @@ test('todas as placas publicadas (Commons e desenhadas por código) estão limpa
 
 // ------------------------------------------------------------------ código do navegador e repositório
 const ignorar = new Set(['node_modules', 'dist', '.git', 'coverage']);
-const andar = (dir) => readdirSync(dir).flatMap((nome) => (ignorar.has(nome) ? [] : statSync(join(dir, nome)).isDirectory() ? andar(join(dir, nome)) : [join(dir, nome)]));
+const andar = dir =>
+  readdirSync(dir).flatMap(nome =>
+    ignorar.has(nome) ? [] : statSync(join(dir, nome)).isDirectory() ? andar(join(dir, nome)) : [join(dir, nome)]
+  );
 
 test('código do navegador: sem innerHTML, eval, document.write nem carga de script fora do consentimento', () => {
   const pasta = join(RAIZ, 'src', 'js');
-  const proibido = [/\.innerHTML\b/, /\.outerHTML\b/, /insertAdjacentHTML/, /document\.write/, /\beval\s*\(/, /new\s+Function\b/, /setTimeout\s*\(\s*['"`]/, /setInterval\s*\(\s*['"`]/, /\.setAttribute\(\s*['"]on/, /location\s*(?:\.href)?\s*=\s*[^=]/, /location\.(?:assign|replace)\(/, /window\.open\(/, /createContextualFragment|DOMParser|srcdoc/, /postMessage/];
+  const proibido = [
+    /\.innerHTML\b/,
+    /\.outerHTML\b/,
+    /insertAdjacentHTML/,
+    /document\.write/,
+    /\beval\s*\(/,
+    /new\s+Function\b/,
+    /setTimeout\s*\(\s*['"`]/,
+    /setInterval\s*\(\s*['"`]/,
+    /\.setAttribute\(\s*['"]on/,
+    /location\s*(?:\.href)?\s*=\s*[^=]/,
+    /location\.(?:assign|replace)\(/,
+    /window\.open\(/,
+    /createContextualFragment|DOMParser|srcdoc/,
+    /postMessage/,
+  ];
   for (const nome of readdirSync(pasta)) {
-    const codigo = readFileSync(join(pasta, nome), 'utf8').replace(/\/\/.*$/gm, '').replace(/\/\*[\s\S]*?\*\//g, '');
+    const codigo = readFileSync(join(pasta, nome), 'utf8')
+      .replace(/\/\/.*$/gm, '')
+      .replace(/\/\*[\s\S]*?\*\//g, '');
     for (const re of proibido) assert.ok(!re.test(codigo), `${nome} usa ${re}`);
-    const urls = [...codigo.matchAll(/https?:\/\/[^\s'"`)]+/g)].map((m) => m[0]);
+    const urls = [...codigo.matchAll(/https?:\/\/[^\s'"`)]+/g)].map(m => m[0]);
     if (nome !== 'comum.mjs') assert.deepEqual(urls, [], `${nome} não pode citar endereço externo`);
-    else for (const url of urls) assert.ok(/^https:\/\/(www\.googletagmanager\.com\/gtag\/js|pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js)/.test(url), url);
+    else
+      for (const url of urls)
+        assert.ok(
+          /^https:\/\/(www\.googletagmanager\.com\/gtag\/js|pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js)/.test(
+            url
+          ),
+          url
+        );
   }
   const comum = readFileSync(join(pasta, 'comum.mjs'), 'utf8');
-  assert.equal((comum.match(/carregarScript\(/g) || []).length, 3, 'carregarScript: a definição e as duas chamadas, ambas dentro de aplicarConsentimento');
-  assert.ok(comum.indexOf("gtag('consent', 'default'") < comum.indexOf('carregarScript(`https://www.googletagmanager.com'), 'o padrão negado vem antes de qualquer script do Google');
+  assert.equal(
+    (comum.match(/carregarScript\(/g) || []).length,
+    3,
+    'carregarScript: a definição e as duas chamadas, ambas dentro de aplicarConsentimento'
+  );
+  assert.ok(
+    comum.indexOf("gtag('consent', 'default'") < comum.indexOf('carregarScript(`https://www.googletagmanager.com'),
+    'o padrão negado vem antes de qualquer script do Google'
+  );
 });
 
 test('repositório: sem segredo, e-mail pessoal ou caminho da máquina; dependências mínimas', () => {
-  const suspeitos = [new RegExp('/U' + 'sers/'), new RegExp('/ho' + 'me/[a-z]'), new RegExp('[A-Za-z0-9._-]+@(g' + 'mail|hot' + 'mail|out' + 'look|ya' + 'hoo)\\.'), new RegExp('-----BEGIN [A-Z ]*PRIV' + 'ATE KEY'), new RegExp('gh[pousr]_[A-Za-z0-9]{30,}'), new RegExp('AK' + 'IA[0-9A-Z]{16}'), new RegExp('(?:api[_-]?key|secret|passw(?:or)?d|token)\\s*[:=]\\s*[\'"][A-Za-z0-9/+_-]{16,}[\'"]', 'i')];
+  const suspeitos = [
+    new RegExp('/U' + 'sers/'),
+    new RegExp('/ho' + 'me/[a-z]'),
+    new RegExp('[A-Za-z0-9._-]+@(g' + 'mail|hot' + 'mail|out' + 'look|ya' + 'hoo)\\.'),
+    new RegExp('-----BEGIN [A-Z ]*PRIV' + 'ATE KEY'),
+    new RegExp('gh[pousr]_[A-Za-z0-9]{30,}'),
+    new RegExp('AK' + 'IA[0-9A-Z]{16}'),
+    new RegExp('(?:api[_-]?key|secret|passw(?:or)?d|token)\\s*[:=]\\s*[\'"][A-Za-z0-9/+_-]{16,}[\'"]', 'i'),
+  ];
   for (const arquivo of andar(RAIZ)) {
     if (/\.(png|ico)$/.test(arquivo)) continue;
     const texto = readFileSync(arquivo, 'utf8');
@@ -437,7 +809,18 @@ test('repositório: sem segredo, e-mail pessoal ou caminho da máquina; dependê
   assert.ok(!existsSync(join(RAIZ, '.env')));
   const pacote = JSON.parse(readFileSync(join(RAIZ, 'package.json'), 'utf8'));
   assert.deepEqual(Object.keys(pacote.dependencies || {}), [], 'o site não tem dependência de execução');
-  assert.deepEqual(Object.keys(pacote.devDependencies || {}), ['@eslint/js', 'c8', 'eslint', 'eslint-config-prettier', 'globals', 'husky', 'jsdom', 'lint-staged', 'prettier', 'puppeteer-core']);
+  assert.deepEqual(Object.keys(pacote.devDependencies || {}), [
+    '@eslint/js',
+    'c8',
+    'eslint',
+    'eslint-config-prettier',
+    'globals',
+    'husky',
+    'jsdom',
+    'lint-staged',
+    'prettier',
+    'puppeteer-core',
+  ]);
   assert.ok(existsSync(join(RAIZ, 'package-lock.json')), 'lockfile presente');
   const ignorados = readFileSync(join(RAIZ, '.gitignore'), 'utf8');
   assert.ok(ignorados.includes('node_modules') && ignorados.includes('dist') && ignorados.includes('.env'));
@@ -450,10 +833,14 @@ test('GitHub Actions: permissões mínimas, actions fixadas por commit, sem gati
   assert.equal((fluxo.match(/pages: write/g) || []).length, 1, 'pages: write só no job de deploy');
   assert.equal((fluxo.match(/id-token: write/g) || []).length, 1, 'id-token: write só no job de deploy');
   assert.ok(fluxo.indexOf('pages: write') > fluxo.indexOf('  deploy:'), 'a permissão de escrita fica no job de deploy');
-  const usos = [...fluxo.matchAll(/uses:\s*(\S+)/g)].map((m) => m[1]);
+  const usos = [...fluxo.matchAll(/uses:\s*(\S+)/g)].map(m => m[1]);
   assert.ok(usos.length >= 5);
-  for (const uso of usos) assert.match(uso, /^actions\/[a-z-]+@[0-9a-f]{40}$/, `${uso}: use action oficial fixada pelo commit`);
-  assert.ok(!/\$\{\{\s*(github\.event|github\.head_ref|inputs)\b/.test(fluxo), 'nada de entrada não confiável interpolada');
+  for (const uso of usos)
+    assert.match(uso, /^actions\/[a-z-]+@[0-9a-f]{40}$/, `${uso}: use action oficial fixada pelo commit`);
+  assert.ok(
+    !/\$\{\{\s*(github\.event|github\.head_ref|inputs)\b/.test(fluxo),
+    'nada de entrada não confiável interpolada'
+  );
   assert.ok(fluxo.includes('npm ci') && fluxo.includes('npm audit'));
   const bot = readFileSync(join(RAIZ, '.github', 'dependabot.yml'), 'utf8');
   assert.ok(bot.includes('package-ecosystem: npm') && bot.includes('package-ecosystem: github-actions'));
@@ -461,8 +848,17 @@ test('GitHub Actions: permissões mínimas, actions fixadas por commit, sem gati
 });
 
 test('validarConfig: campo desconhecido só avisa; afiliado malformado é recusado; URL quebrada não passa', () => {
-  const { erros, avisos } = validarConfig({ ...c.config, inventado: 1, afiliados: { a: null, b: { rotulo: 'B', url: 'https://exemplo.com.br/', descricao: 'x'.repeat(201) }, c: { rotulo: 'C', url: 'https://exemplo.com.br/', descricao: 5 }, d: { rotulo: 'D', url: 'https://exemplo.com.br/', descricao: 'ok' } } });
-  assert.ok(avisos.some((a) => a.includes('campo desconhecido "inventado"')));
+  const { erros, avisos } = validarConfig({
+    ...c.config,
+    inventado: 1,
+    afiliados: {
+      a: null,
+      b: { rotulo: 'B', url: 'https://exemplo.com.br/', descricao: 'x'.repeat(201) },
+      c: { rotulo: 'C', url: 'https://exemplo.com.br/', descricao: 5 },
+      d: { rotulo: 'D', url: 'https://exemplo.com.br/', descricao: 'ok' },
+    },
+  });
+  assert.ok(avisos.some(a => a.includes('campo desconhecido "inventado"')));
   assert.equal(erros.length, 3);
   assert.match(erros[0], /afiliado "a" deve ser um objeto/);
   for (const i of [1, 2]) assert.match(erros[i], /"descricao" deve ser texto de até 200/);
@@ -472,6 +868,9 @@ test('validarConfig: campo desconhecido só avisa; afiliado malformado é recusa
 
 test('SVG: atributo com aspas simples e declaração solta são convertidos; tag que se fecha continua fechada', () => {
   const svg = `<svg xmlns='http://www.w3.org/2000/svg'><g style="fill:#fff; solta ;stroke:#000"><path style='fill:red' d='M0 0'/></g></svg>`;
-  assert.equal(limparSvg(svg), `<svg xmlns='http://www.w3.org/2000/svg'><g fill="#fff" stroke="#000"><path d="M0 0" fill="red"/></g></svg>`);
+  assert.equal(
+    limparSvg(svg),
+    `<svg xmlns='http://www.w3.org/2000/svg'><g fill="#fff" stroke="#000"><path d="M0 0" fill="red"/></g></svg>`
+  );
   assert.ok(problemasDoSvg(svg).includes('atributo style'));
 });

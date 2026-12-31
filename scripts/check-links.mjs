@@ -13,13 +13,18 @@ import { chamadoDireto } from './lib/cli.mjs';
 export function conferir(DIST, config) {
   const base = (config.basePath || '').replace(/\/$/, '');
   const origem = (config.baseUrl || '').replace(/\/$/, '');
-  const listar = (dir) => readdirSync(dir).flatMap((n) => (statSync(join(dir, n)).isDirectory() ? listar(join(dir, n)) : [join(dir, n)]));
+  const listar = dir =>
+    readdirSync(dir).flatMap(n => (statSync(join(dir, n)).isDirectory() ? listar(join(dir, n)) : [join(dir, n)]));
   const arquivos = listar(DIST);
-  const htmls = arquivos.filter((f) => f.endsWith('.html'));
+  const htmls = arquivos.filter(f => f.endsWith('.html'));
   const problemas = [];
   const idsPorArquivo = new Map();
-  const idsDe = (arquivo) => {
-    if (!idsPorArquivo.has(arquivo)) idsPorArquivo.set(arquivo, new Set([...readFileSync(arquivo, 'utf8').matchAll(/\sid="([^"]+)"/g)].map((m) => m[1])));
+  const idsDe = arquivo => {
+    if (!idsPorArquivo.has(arquivo))
+      idsPorArquivo.set(
+        arquivo,
+        new Set([...readFileSync(arquivo, 'utf8').matchAll(/\sid="([^"]+)"/g)].map(m => m[1]))
+      );
     return idsPorArquivo.get(arquivo);
   };
 
@@ -37,7 +42,7 @@ export function conferir(DIST, config) {
   for (const arquivo of htmls) {
     const html = readFileSync(arquivo, 'utf8');
     const rel = arquivo.slice(DIST.length);
-    const erro = (msg) => problemas.push(`${rel}: ${msg}`);
+    const erro = msg => problemas.push(`${rel}: ${msg}`);
 
     if (!html.includes('<html lang="pt-BR"')) erro('sem lang="pt-BR"');
     const titulo = /<title>([^<]+)<\/title>/.exec(html)?.[1];
@@ -55,9 +60,14 @@ export function conferir(DIST, config) {
       }
     }
     // Segurança: CSP em toda página, nenhum script/estilo embutido, links externos com noopener noreferrer.
-    if (!html.includes('<meta http-equiv="Content-Security-Policy" content="default-src &#39;self&#39;') && !html.includes(`<meta http-equiv="Content-Security-Policy" content="default-src 'self'`)) erro('sem Content-Security-Policy');
+    if (
+      !html.includes('<meta http-equiv="Content-Security-Policy" content="default-src &#39;self&#39;') &&
+      !html.includes(`<meta http-equiv="Content-Security-Policy" content="default-src 'self'`)
+    )
+      erro('sem Content-Security-Policy');
     if (!html.includes('<meta name="referrer" content="strict-origin-when-cross-origin">')) erro('sem meta referrer');
-    for (const m of html.matchAll(/<script\b([^>]*)>/g)) if (!/type="application\/(ld\+)?json"/.test(m[1]) && !/type="module" src="/.test(m[1])) erro('script embutido');
+    for (const m of html.matchAll(/<script\b([^>]*)>/g))
+      if (!/type="application\/(ld\+)?json"/.test(m[1]) && !/type="module" src="/.test(m[1])) erro('script embutido');
     if (/<style[\s>]/.test(html) || /<[a-z][^>]*\sstyle="/i.test(html)) erro('estilo embutido');
     if (/<[a-z][^>]*\son[a-z]+\s*=/i.test(html)) erro('atributo de evento embutido');
     for (const m of html.matchAll(/<a\b([^>]*)>/g)) {
@@ -65,7 +75,8 @@ export function conferir(DIST, config) {
       if (!/^https?:/.test(href) || href.startsWith(`${origem}/`)) continue;
       const rel = /\srel="([^"]*)"/.exec(m[1])?.[1] ?? '';
       if (!href.startsWith('https://')) erro(`link externo sem https: ${href}`);
-      if (!rel.includes('noopener') || !rel.includes('noreferrer')) erro(`link externo sem rel="noopener noreferrer": ${href}`);
+      if (!rel.includes('noopener') || !rel.includes('noreferrer'))
+        erro(`link externo sem rel="noopener noreferrer": ${href}`);
     }
     for (const m of html.matchAll(/<(?:script|link|img|iframe)\b[^>]*\s(?:src|href)="(https?:\/\/[^"]+)"/g)) {
       if (/<link rel="canonical"/.test(m[0])) continue;
@@ -102,24 +113,35 @@ export function conferir(DIST, config) {
 
   // Sitemap, robots e manifest.
   const sitemap = existsSync(join(DIST, 'sitemap.xml')) ? readFileSync(join(DIST, 'sitemap.xml'), 'utf8') : '';
-  const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+  const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
   if (!locs.length) problemas.push('sitemap.xml vazio ou ausente');
   for (const loc of locs) {
     if (!loc.startsWith(`${origem}/`)) problemas.push(`sitemap: URL fora do baseUrl: ${loc}`);
     else if (!resolver(loc.slice(origem.length))) problemas.push(`sitemap: página inexistente: ${loc}`);
   }
-  const indexaveis = htmls.filter((f) => !f.endsWith('404.html')).length;
+  const indexaveis = htmls.filter(f => !f.endsWith('404.html')).length;
   if (locs.length !== indexaveis) problemas.push(`sitemap tem ${locs.length} URLs, mas há ${indexaveis} páginas`);
-  for (const obrigatorio of ['_headers', 'robots.txt', 'manifest.webmanifest', '404.html', 'favicon.svg', 'favicon.ico', 'og.png', 'dados/banco.json', 'assets/css/site.css']) {
+  for (const obrigatorio of [
+    '_headers',
+    'robots.txt',
+    'manifest.webmanifest',
+    '404.html',
+    'favicon.svg',
+    'favicon.ico',
+    'og.png',
+    'dados/banco.json',
+    'assets/css/site.css',
+  ]) {
     if (!existsSync(join(DIST, obrigatorio))) problemas.push(`falta ${obrigatorio}`);
   }
   if (existsSync(join(DIST, 'manifest.webmanifest'))) {
     const manifest = JSON.parse(readFileSync(join(DIST, 'manifest.webmanifest'), 'utf8'));
     if (manifest.start_url !== `${base}/`) problemas.push('manifest: start_url não respeita o basePath');
-    for (const icone of manifest.icons || []) if (!resolver(icone.src.slice(base.length))) problemas.push(`manifest: ícone inexistente ${icone.src}`);
+    for (const icone of manifest.icons || [])
+      if (!resolver(icone.src.slice(base.length))) problemas.push(`manifest: ícone inexistente ${icone.src}`);
   }
   // Módulos JavaScript: os imports relativos precisam existir.
-  for (const js of arquivos.filter((f) => f.endsWith('.js'))) {
+  for (const js of arquivos.filter(f => f.endsWith('.js'))) {
     for (const m of readFileSync(js, 'utf8').matchAll(/from\s+['"](\.\/[^'"?]+)(?:\?[^'"]*)?['"]/g)) {
       if (!existsSync(join(js, '..', m[1]))) problemas.push(`${js.slice(DIST.length)}: import inexistente ${m[1]}`);
     }
@@ -135,12 +157,16 @@ if (chamadoDireto(import.meta.url)) {
   }
   const r = conferir(dist, carregarConfig());
   const { problemas } = r;
-  console.log(`Páginas: ${r.paginas}. Links e arquivos internos conferidos: ${r.links}. Links externos (não visitados): ${r.externos}. URLs no sitemap: ${r.urlsNoSitemap}.`);
+  console.log(
+    `Páginas: ${r.paginas}. Links e arquivos internos conferidos: ${r.links}. Links externos (não visitados): ${r.externos}. URLs no sitemap: ${r.urlsNoSitemap}.`
+  );
   if (problemas.length) {
     for (const p of problemas.slice(0, 80)) console.error(`PROBLEMA ${p}`);
     if (problemas.length > 80) console.error(`... e mais ${problemas.length - 80}.`);
     console.error(`\n${problemas.length} problema(s).`);
     process.exit(1);
   }
-  console.log('Nenhum link quebrado, nenhum problema de SEO básico, CSP e links externos conferidos em todas as páginas.');
+  console.log(
+    'Nenhum link quebrado, nenhum problema de SEO básico, CSP e links externos conferidos em todas as páginas.'
+  );
 }

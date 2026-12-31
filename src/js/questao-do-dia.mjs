@@ -7,11 +7,12 @@ const CHAVE = 'cnm:qdd';
 const raiz = document.getElementById('app-qdd');
 
 carregarBanco()
-  .then((banco) => {
+  .then(banco => {
     const hoje = dataBrasilISO();
     const q = questaoDoDia(banco.questoes, hoje);
     const salvo = normalizarQuestaoDoDia(lerJson(CHAVE));
-    const jaRespondeu = Boolean(salvo) && salvo.data === hoje && salvo.id === q.id && salvo.marcada < q.alternativas.length;
+    const jaRespondeu =
+      Boolean(salvo) && salvo.data === hoje && salvo.id === q.id && salvo.marcada < q.alternativas.length;
     const [ano, mes, dia] = hoje.split('-');
     const cartao = questaoPratica(q, {
       banco,
@@ -22,7 +23,11 @@ carregarBanco()
       el('p', { class: 'sobretitulo', id: 'qdd-data', dataset: { id: q.id }, text: `Questão de ${dia}/${mes}/${ano}` }),
       cartao,
       jaRespondeu ? el('p', { class: 'aviso', text: 'Você já respondeu a questão de hoje. Amanhã tem outra.' }) : null,
-      el('p', { class: 'acoes' }, el('a', { class: 'botao botao-leve', href: u(`/treino/?m=${q.modulo}`), text: 'Treinar mais deste assunto' })),
+      el(
+        'p',
+        { class: 'acoes' },
+        el('a', { class: 'botao botao-leve', href: u(`/treino/?m=${q.modulo}`), text: 'Treinar mais deste assunto' })
+      )
     );
   })
-  .catch((erro) => erroDeCarga(raiz, erro));
+  .catch(erro => erroDeCarga(raiz, erro));

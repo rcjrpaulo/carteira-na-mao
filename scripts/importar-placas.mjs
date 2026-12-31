@@ -64,12 +64,13 @@ for (const [nomeCommons, m] of Object.entries(meta)) {
     atribuicaoObrigatoria: String(m.atribuicaoObrigatoria) === 'true',
     sha1Original: sha1,
     consultadoEm: registro.arquivos[codigo]?.consultadoEm || hoje,
-    alteracoes: 'Remoção de comentários e metadados de editor; estilos embutidos convertidos em atributos; desenho inalterado.',
+    alteracoes:
+      'Remoção de comentários e metadados de editor; estilos embutidos convertidos em atributos; desenho inalterado.',
   };
   importados++;
 }
 const ordenado = Object.fromEntries(
-  Object.entries(registro.arquivos).sort(([a], [b]) => a.localeCompare(b, 'pt-BR', { numeric: true })),
+  Object.entries(registro.arquivos).sort(([a], [b]) => a.localeCompare(b, 'pt-BR', { numeric: true }))
 );
 writeFileSync(caminhoLicencas, JSON.stringify({ nota: registro.nota, arquivos: ordenado }, null, 2) + '\n');
 console.log(`Importados agora: ${importados}. Total registrado: ${Object.keys(ordenado).length}.`);

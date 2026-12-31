@@ -9,16 +9,21 @@ export function validar(c) {
     bancos: c.bancos,
     modulos: c.modulos,
     prova: c.prova,
-    codigosPlacas: new Set(c.placas.map((p) => p.codigo)),
+    codigosPlacas: new Set(c.placas.map(p => p.codigo)),
   });
   const guias = validarGuias(c.guias);
   const erros = [...banco.erros, ...guias.erros];
   const avisos = [...banco.avisos, ...guias.avisos];
 
   console.log(`Questões: ${banco.resumo.total}`);
-  for (const m of c.modulos) console.log(`  ${m.id.padEnd(20)} ${String(banco.resumo.porModulo[m.id] || 0).padStart(4)}  (simulado usa ${c.prova.distribuicao[m.id]})`);
+  for (const m of c.modulos)
+    console.log(
+      `  ${m.id.padEnd(20)} ${String(banco.resumo.porModulo[m.id] || 0).padStart(4)}  (simulado usa ${c.prova.distribuicao[m.id]})`
+    );
   const t = banco.resumo.posicoes.reduce((s, n) => s + n, 0) || 1;
-  console.log(`Posição da correta: ${banco.resumo.posicoes.map((n, i) => `${i}: ${n} (${Math.round((n / t) * 100)}%)`).join('  ')}`);
+  console.log(
+    `Posição da correta: ${banco.resumo.posicoes.map((n, i) => `${i}: ${n} (${Math.round((n / t) * 100)}%)`).join('  ')}`
+  );
   console.log(`Guias: ${c.guias.length}  Placas no catálogo: ${c.placas.length}`);
   for (const a of avisos) console.log(`AVISO  ${a}`);
   for (const e of erros) console.error(`ERRO   ${e}`);

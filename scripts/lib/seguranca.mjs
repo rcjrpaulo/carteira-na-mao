@@ -5,8 +5,8 @@ const EMAIL = /^[A-Za-z0-9._%+-]{1,64}@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+$/;
 export const ADSENSE = /^ca-pub-\d{10,20}$/;
 export const GA4 = /^G-[A-Z0-9]{4,20}$/;
 const CAMPOS = ['nome', 'baseUrl', 'basePath', 'emailContato', 'adsenseClient', 'ga4Id', 'afiliados', 'pixChave'];
-const texto = (v) => typeof v === 'string';
-const semControle = (v) => !/[\u0000-\u001f\u007f<>]/.test(v);
+const texto = v => typeof v === 'string';
+const semControle = v => !/[\u0000-\u001f\u007f<>]/.test(v);
 
 /** URL https válida, sem usuário/senha. Usada para links de afiliado e para o baseUrl. */
 export function urlHttps(valor) {
@@ -23,34 +23,71 @@ export function urlHttps(valor) {
 export function validarConfig(config) {
   const erros = [];
   const avisos = [];
-  if (!config || typeof config !== 'object' || Array.isArray(config)) return { erros: ['site.config.json deve ser um objeto'], avisos };
-  for (const chave of Object.keys(config)) if (!CAMPOS.includes(chave)) avisos.push(`site.config.json: campo desconhecido "${chave}" (ignorado).`);
+  if (!config || typeof config !== 'object' || Array.isArray(config))
+    return { erros: ['site.config.json deve ser um objeto'], avisos };
+  for (const chave of Object.keys(config))
+    if (!CAMPOS.includes(chave)) avisos.push(`site.config.json: campo desconhecido "${chave}" (ignorado).`);
   for (const campo of ['nome', 'baseUrl', 'basePath', 'emailContato', 'adsenseClient', 'ga4Id', 'pixChave']) {
-    if (config[campo] !== undefined && !texto(config[campo])) erros.push(`site.config.json: "${campo}" deve ser texto.`);
+    if (config[campo] !== undefined && !texto(config[campo]))
+      erros.push(`site.config.json: "${campo}" deve ser texto.`);
   }
   if (erros.length) return { erros, avisos };
-  const { nome = '', baseUrl = '', basePath = '', emailContato = '', adsenseClient = '', ga4Id = '', pixChave = '', afiliados = {} } = config;
-  if (!nome.trim() || nome.length > 60 || !semControle(nome)) erros.push('site.config.json: "nome" é obrigatório (até 60 caracteres, sem < ou >).');
-  if (!urlHttps(baseUrl) || baseUrl.endsWith('/') || /[?#]/.test(baseUrl)) erros.push('site.config.json: "baseUrl" deve ser um endereço https completo, sem barra no fim (ex.: https://usuario.github.io/repositorio).');
-  if (basePath !== '' && !/^(?:\/[A-Za-z0-9._~-]+)+$/.test(basePath)) erros.push('site.config.json: "basePath" deve ser vazio ou começar com "/" e não terminar com "/" (ex.: /repositorio).');
-  else if (urlHttps(baseUrl) && new URL(baseUrl).pathname.replace(/\/$/, '') !== basePath) erros.push(`site.config.json: "basePath" ("${basePath}") deve ser igual ao caminho do "baseUrl" ("${new URL(baseUrl).pathname.replace(/\/$/, '')}").`);
+  const {
+    nome = '',
+    baseUrl = '',
+    basePath = '',
+    emailContato = '',
+    adsenseClient = '',
+    ga4Id = '',
+    pixChave = '',
+    afiliados = {},
+  } = config;
+  if (!nome.trim() || nome.length > 60 || !semControle(nome))
+    erros.push('site.config.json: "nome" é obrigatório (até 60 caracteres, sem < ou >).');
+  if (!urlHttps(baseUrl) || baseUrl.endsWith('/') || /[?#]/.test(baseUrl))
+    erros.push(
+      'site.config.json: "baseUrl" deve ser um endereço https completo, sem barra no fim (ex.: https://usuario.github.io/repositorio).'
+    );
+  if (basePath !== '' && !/^(?:\/[A-Za-z0-9._~-]+)+$/.test(basePath))
+    erros.push(
+      'site.config.json: "basePath" deve ser vazio ou começar com "/" e não terminar com "/" (ex.: /repositorio).'
+    );
+  else if (urlHttps(baseUrl) && new URL(baseUrl).pathname.replace(/\/$/, '') !== basePath)
+    erros.push(
+      `site.config.json: "basePath" ("${basePath}") deve ser igual ao caminho do "baseUrl" ("${new URL(baseUrl).pathname.replace(/\/$/, '')}").`
+    );
   if (emailContato && !EMAIL.test(emailContato)) erros.push('site.config.json: "emailContato" não é um e-mail válido.');
-  if (adsenseClient && !ADSENSE.test(adsenseClient)) erros.push('site.config.json: "adsenseClient" deve ter o formato ca-pub-0000000000000000.');
+  if (adsenseClient && !ADSENSE.test(adsenseClient))
+    erros.push('site.config.json: "adsenseClient" deve ter o formato ca-pub-0000000000000000.');
   if (ga4Id && !GA4.test(ga4Id)) erros.push('site.config.json: "ga4Id" deve ter o formato G-XXXXXXXXXX.');
-  if (pixChave && (pixChave.length > 200 || !semControle(pixChave))) erros.push('site.config.json: "pixChave" inválida (até 200 caracteres, sem < ou >).');
-  if (!afiliados || typeof afiliados !== 'object' || Array.isArray(afiliados)) erros.push('site.config.json: "afiliados" deve ser um objeto.');
+  if (pixChave && (pixChave.length > 200 || !semControle(pixChave)))
+    erros.push('site.config.json: "pixChave" inválida (até 200 caracteres, sem < ou >).');
+  if (!afiliados || typeof afiliados !== 'object' || Array.isArray(afiliados))
+    erros.push('site.config.json: "afiliados" deve ser um objeto.');
   else {
     for (const [chave, a] of Object.entries(afiliados)) {
-      if (!a || typeof a !== 'object') erros.push(`site.config.json: afiliado "${chave}" deve ser um objeto { rotulo, url, descricao }.`);
+      if (!a || typeof a !== 'object')
+        erros.push(`site.config.json: afiliado "${chave}" deve ser um objeto { rotulo, url, descricao }.`);
       else {
-        if (!urlHttps(a.url)) erros.push(`site.config.json: afiliado "${chave}": "url" deve começar com https:// (outros esquemas, como javascript:, são recusados).`);
-        if (!texto(a.rotulo) || !a.rotulo.trim() || a.rotulo.length > 80) erros.push(`site.config.json: afiliado "${chave}": "rotulo" é obrigatório (até 80 caracteres).`);
-        if (a.descricao !== undefined && (!texto(a.descricao) || a.descricao.length > 200)) erros.push(`site.config.json: afiliado "${chave}": "descricao" deve ser texto de até 200 caracteres.`);
+        if (!urlHttps(a.url))
+          erros.push(
+            `site.config.json: afiliado "${chave}": "url" deve começar com https:// (outros esquemas, como javascript:, são recusados).`
+          );
+        if (!texto(a.rotulo) || !a.rotulo.trim() || a.rotulo.length > 80)
+          erros.push(`site.config.json: afiliado "${chave}": "rotulo" é obrigatório (até 80 caracteres).`);
+        if (a.descricao !== undefined && (!texto(a.descricao) || a.descricao.length > 200))
+          erros.push(`site.config.json: afiliado "${chave}": "descricao" deve ser texto de até 200 caracteres.`);
       }
     }
   }
-  if ((adsenseClient || ga4Id) && !emailContato) erros.push('site.config.json: para ligar anúncios (adsenseClient) ou estatísticas (ga4Id) é obrigatório preencher "emailContato": a política de privacidade precisa informar o canal de contato do responsável pelos dados (LGPD, art. 9º e art. 41).');
-  else if (!emailContato) avisos.push('"emailContato" está vazio em site.config.json. A política de privacidade e a página de contato ficam sem canal de atendimento. PREENCHA ANTES DE LIGAR ANÚNCIOS OU ESTATÍSTICAS (o build recusa ligar sem ele).');
+  if ((adsenseClient || ga4Id) && !emailContato)
+    erros.push(
+      'site.config.json: para ligar anúncios (adsenseClient) ou estatísticas (ga4Id) é obrigatório preencher "emailContato": a política de privacidade precisa informar o canal de contato do responsável pelos dados (LGPD, art. 9º e art. 41).'
+    );
+  else if (!emailContato)
+    avisos.push(
+      '"emailContato" está vazio em site.config.json. A política de privacidade e a página de contato ficam sem canal de atendimento. PREENCHA ANTES DE LIGAR ANÚNCIOS OU ESTATÍSTICAS (o build recusa ligar sem ele).'
+    );
   return { erros, avisos };
 }
 
@@ -79,20 +116,44 @@ export function diretivasCsp(config = {}) {
   if (ga) {
     d['script-src'].push('https://*.googletagmanager.com');
     d['img-src'].push('https://*.google-analytics.com', 'https://*.googletagmanager.com');
-    d['connect-src'].push('https://*.google-analytics.com', 'https://*.analytics.google.com', 'https://*.googletagmanager.com');
+    d['connect-src'].push(
+      'https://*.google-analytics.com',
+      'https://*.analytics.google.com',
+      'https://*.googletagmanager.com'
+    );
   }
   if (ads) {
-    d['script-src'].push('https://pagead2.googlesyndication.com', 'https://*.googlesyndication.com', 'https://*.doubleclick.net', 'https://*.adtrafficquality.google', 'https://www.googletagservices.com');
+    d['script-src'].push(
+      'https://pagead2.googlesyndication.com',
+      'https://*.googlesyndication.com',
+      'https://*.doubleclick.net',
+      'https://*.adtrafficquality.google',
+      'https://www.googletagservices.com'
+    );
     // Os anúncios trazem imagens de vários domínios e estilos embutidos próprios.
     d['img-src'] = ["'self'", 'data:', 'https:'];
     d['style-src'].push("'unsafe-inline'");
-    d['connect-src'].push('https://*.googlesyndication.com', 'https://*.doubleclick.net', 'https://*.adtrafficquality.google', 'https://*.google.com');
-    d['frame-src'] = ['https://googleads.g.doubleclick.net', 'https://*.googlesyndication.com', 'https://*.doubleclick.net', 'https://*.adtrafficquality.google', 'https://www.google.com'];
+    d['connect-src'].push(
+      'https://*.googlesyndication.com',
+      'https://*.doubleclick.net',
+      'https://*.adtrafficquality.google',
+      'https://*.google.com'
+    );
+    d['frame-src'] = [
+      'https://googleads.g.doubleclick.net',
+      'https://*.googlesyndication.com',
+      'https://*.doubleclick.net',
+      'https://*.adtrafficquality.google',
+      'https://www.google.com',
+    ];
   }
   return d;
 }
 
-const juntar = (d) => Object.entries(d).map(([k, v]) => `${k} ${[...new Set(v)].join(' ')}`).join('; ');
+const juntar = d =>
+  Object.entries(d)
+    .map(([k, v]) => `${k} ${[...new Set(v)].join(' ')}`)
+    .join('; ');
 
 /** CSP para a tag <meta http-equiv> (frame-ancestors não vale em meta, por isso fica só no cabeçalho). */
 export function cspMeta(config) {
@@ -111,7 +172,10 @@ export function cabecalhosDeSeguranca(config) {
     ['X-Content-Type-Options', 'nosniff'],
     ['X-Frame-Options', 'DENY'],
     ['Referrer-Policy', 'strict-origin-when-cross-origin'],
-    ['Permissions-Policy', 'accelerometer=(), bluetooth=(), camera=(), display-capture=(), geolocation=(), gyroscope=(), hid=(), magnetometer=(), microphone=(), midi=(), payment=(), serial=(), usb=(), xr-spatial-tracking=()'],
+    [
+      'Permissions-Policy',
+      'accelerometer=(), bluetooth=(), camera=(), display-capture=(), geolocation=(), gyroscope=(), hid=(), magnetometer=(), microphone=(), midi=(), payment=(), serial=(), usb=(), xr-spatial-tracking=()',
+    ],
     ['Strict-Transport-Security', 'max-age=31536000; includeSubDomains'],
     ['Cross-Origin-Opener-Policy', 'same-origin'],
   ];
@@ -119,7 +183,9 @@ export function cabecalhosDeSeguranca(config) {
 
 /** Arquivo _headers (Cloudflare Pages e Netlify). O GitHub Pages ignora este arquivo. */
 export function arquivoHeaders(config) {
-  return `# Cabeçalhos de segurança. Valem no Cloudflare Pages e no Netlify.\n# O GitHub Pages não lê este arquivo: lá, a proteção vem das tags <meta> de cada página.\n/*\n${cabecalhosDeSeguranca(config)
+  return `# Cabeçalhos de segurança. Valem no Cloudflare Pages e no Netlify.\n# O GitHub Pages não lê este arquivo: lá, a proteção vem das tags <meta> de cada página.\n/*\n${cabecalhosDeSeguranca(
+    config
+  )
     .map(([k, v]) => `  ${k}: ${v}`)
     .join('\n')}\n`;
 }
