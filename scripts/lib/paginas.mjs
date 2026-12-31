@@ -565,7 +565,8 @@ ${tabela('Limite de pontos para suspensão', ['Situação nos últimos 12 meses'
 <p>Base: CTB, art. 261. Algumas infrações suspendem o direito de dirigir sozinhas, sem depender da soma de pontos (álcool, racha e excesso de velocidade acima de 50%, por exemplo). Veja o guia de <a href="${u('/guias/pontos-e-suspensao/')}">pontos e suspensão</a>.</p>
 ${adSlot('tabela')}
 <h2>Infrações mais cobradas</h2>
-${tabela('Infrações, natureza, pontos e valor', ['Conduta', 'CTB, art.', 'Natureza', 'Pontos', 'Multa', 'Outras consequências'], tabelas.infracoes.map((x) => [esc(x.conduta), esc(x.artigo), x.natureza, String(pontosDe[x.natureza]), `${reais(valorDe[x.natureza] * x.fator)}${x.fator > 1 ? ` <span class="suave">(${x.fator} vezes)</span>` : ''}`, esc(x.extra) || '-']))}
+${tabela('Infrações, natureza, pontos e valor', ['Conduta', 'CTB, art.', 'Natureza', 'Pontos', 'Multa', 'Outras consequências'], tabelas.infracoes.map((x) => [esc(x.conduta), esc(x.artigo), x.natureza, x.semPontos ? 'não soma pontos <span class="suave">(art. 259, § 4º, III)</span>' : String(pontosDe[x.natureza]), `${reais(valorDe[x.natureza] * x.fator)}${x.fator > 1 ? ` <span class="suave">(${x.fator} vezes)</span>` : ''}`, esc(x.extra) || '-']))}
+<p>As infrações que já são punidas com a suspensão do direito de dirigir (álcool, recusa ao teste, racha, excesso de velocidade acima de 50% e outras) não somam pontos na habilitação: a suspensão é aplicada diretamente (CTB, art. 259, § 4º, III).</p>
 <p class="aviso">Aviso: esta tabela é um resumo para estudo. Não traz todas as infrações do CTB nem todos os detalhes de cada artigo. Para um caso concreto, leia o artigo na fonte.</p>
 <p>Fonte: ${fonteCtb}. Treine o assunto em <a href="${u('/treino/?m=infracoes')}">infrações, penalidades e habilitação</a>.</p>`,
   });
