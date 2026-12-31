@@ -271,3 +271,21 @@ test('ordenarParaTreino põe as nunca vistas na frente e depois as de pior aprov
   assert.deepEqual(ordem.slice(0, 2).sort(), ['bbb-001', 'bbb-002']);
   assert.deepEqual(ordem.slice(2), ['aaa-002', 'aaa-001']);
 });
+
+test('questaoDoDia: banco vazio devolve null; id repetido não muda a escolha', () => {
+  assert.equal(n.questaoDoDia([], '2026-12-30'), null);
+  assert.equal(n.questaoDoDia([{ id: 'aaa-001' }, { id: 'aaa-001' }], '2026-12-30').id, 'aaa-001');
+});
+
+test('erradasDevidas desempata pela ordem do id', () => {
+  const erradas = { 'ccc-001': { s: 0, d: 5, e: 1 }, 'aaa-001': { s: 0, d: 5, e: 1 }, 'bbb-001': { s: 0, d: 5, e: 1 } };
+  assert.deepEqual(n.erradasDevidas({ erradas }, 10), ['aaa-001', 'bbb-001', 'ccc-001']);
+});
+
+test('dados guardados com pedaços faltando são completados com valores seguros', () => {
+  const e = n.normalizarEstado({ v: 1, simulados: [{ t: 1, acertos: 3, total: 30, porModulo: { a: 'x', b: { acertos: 1, total: 2 } } }] });
+  assert.deepEqual(e.simulados[0].porModulo, { b: { acertos: 1, total: 2 } });
+  const s = n.normalizarSimulado({ ids: ['aaa-001'], limite: 3600, fim: 2000 }, new Map([['aaa-001', 4]]), 1000);
+  assert.deepEqual(s.ordens, { 'aaa-001': [0, 1, 2, 3] }, 'sem ordem guardada, usa a do arquivo');
+  assert.deepEqual(s.respostas, {});
+});

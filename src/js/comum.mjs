@@ -306,7 +306,9 @@ function iniciarConsentimento() {
     if (marca.ga) marca.ga.checked = Boolean(atual?.ga);
     if (detalhes) detalhes.hidden = !comOpcoes;
     caixa.hidden = false;
-    (comOpcoes ? detalhes?.querySelector('input') : caixa.querySelector('button'))?.focus();
+    // O primeiro botão do HTML é o "Salvar", escondido com as opções: focar nele não faz nada.
+    // O foco vai para "Recusar", para um Enter sem querer nunca virar aceite.
+    (comOpcoes ? detalhes?.querySelector('input') : caixa.querySelector('[data-consentir="nada"]'))?.focus();
   }
 
   caixa.querySelector('[data-consentir="tudo"]')?.addEventListener('click', () => decidir(true, true));

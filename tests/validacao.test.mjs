@@ -183,3 +183,40 @@ test('validarGuias: link interno precisa apontar para página existente', () => 
   const quebrado = GUIA_OK.replace('(/simulado/)', '(/nao-existe/)');
   assert.ok(validarGuias([{ slug: 'um-guia', texto: quebrado }], rotas).erros.some((e) => e.includes('/nao-existe/')));
 });
+
+test('configuração de módulos: prefixo, temas e distribuição precisam conferir', () => {
+  const quebrado = [{ id: 'teste', nome: 'Teste' }, { id: 'extra', prefixo: 'ext', nome: 'Extra', temas: [{ id: 'a' }] }];
+  const r = validar(base(), { modulos: quebrado, prova: { ...PROVA, distribuicao: { teste: 3, fantasma: 1 } } });
+  assert.ok(temErro(r, 'módulo "teste" precisa de prefixo com 3 letras'));
+  assert.ok(temErro(r, 'módulo "teste" sem temas'));
+  assert.ok(temErro(r, 'falta o módulo "extra" na distribuição'));
+  assert.ok(temErro(r, 'módulo desconhecido na distribuição: "fantasma"'));
+});
+
+test('arquivo que não é lista e item que não é questão são apontados sem derrubar o validador', () => {
+  assert.ok(temErro(validar({ id: 'x' }), 'deve ser uma lista de questões'));
+  const lista = [null, 'texto', [], questao(4, { alternativas: 'A, B' }), ...base().slice(4)];
+  const r = validar(lista);
+  assert.ok(temErro(r, 'teste.json [posição 0]: a questão deve ser um objeto'));
+  assert.ok(temErro(r, 'teste.json [posição 2]: a questão deve ser um objeto'));
+  assert.ok(temErro(r, 'teste.json [tes-004]: deve ter exatamente 4 alternativas'));
+});
+
+test('espaço sobrando é erro; placa sem citação no enunciado é só aviso', () => {
+  const a = base();
+  a[0].enunciado = ` ${a[0].enunciado}`;
+  a[1].alternativas[2] += ' ';
+  a[2].placa = 'R-1';
+  const r = validar(a);
+  assert.ok(temErro(r, 'enunciado com espaço sobrando'));
+  assert.ok(temErro(r, 'alternativa 2 com espaço sobrando'));
+  assert.equal(r.erros.length, 2);
+  assert.ok(r.avisos.some((x) => x.includes('não fala em "placa"')));
+});
+
+test('validarGuias: cabeçalho incompleto, ordem não numérica e falta de fontes', () => {
+  const erros = (texto) => validarGuias([{ slug: 'um-guia', texto }]).erros.join('\n');
+  assert.match(erros(GUIA_OK.replace('resumo: Resumo.\n', '')), /falta "resumo" no cabeçalho/);
+  assert.match(erros(GUIA_OK.replace('ordem: 1', 'ordem: primeiro')), /"ordem" deve ser um número/);
+  assert.match(erros(GUIA_OK.replace('## Fontes', '## Links')), /falta a seção "## Fontes"/);
+});

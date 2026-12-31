@@ -409,7 +409,7 @@ test('todas as placas publicadas (Commons e desenhadas por código) estão limpa
 });
 
 // ------------------------------------------------------------------ código do navegador e repositório
-const ignorar = new Set(['node_modules', 'dist', '.git']);
+const ignorar = new Set(['node_modules', 'dist', '.git', 'coverage']);
 const andar = (dir) => readdirSync(dir).flatMap((nome) => (ignorar.has(nome) ? [] : statSync(join(dir, nome)).isDirectory() ? andar(join(dir, nome)) : [join(dir, nome)]));
 
 test('código do navegador: sem innerHTML, eval, document.write nem carga de script fora do consentimento', () => {
@@ -437,7 +437,7 @@ test('repositório: sem segredo, e-mail pessoal ou caminho da máquina; dependê
   assert.ok(!existsSync(join(RAIZ, '.env')));
   const pacote = JSON.parse(readFileSync(join(RAIZ, 'package.json'), 'utf8'));
   assert.deepEqual(Object.keys(pacote.dependencies || {}), [], 'o site não tem dependência de execução');
-  assert.deepEqual(Object.keys(pacote.devDependencies || {}), ['puppeteer-core']);
+  assert.deepEqual(Object.keys(pacote.devDependencies || {}), ['c8', 'jsdom', 'puppeteer-core']);
   assert.ok(existsSync(join(RAIZ, 'package-lock.json')), 'lockfile presente');
   const ignorados = readFileSync(join(RAIZ, '.gitignore'), 'utf8');
   assert.ok(ignorados.includes('node_modules') && ignorados.includes('dist') && ignorados.includes('.env'));
@@ -458,4 +458,20 @@ test('GitHub Actions: permissões mínimas, actions fixadas por commit, sem gati
   const bot = readFileSync(join(RAIZ, '.github', 'dependabot.yml'), 'utf8');
   assert.ok(bot.includes('package-ecosystem: npm') && bot.includes('package-ecosystem: github-actions'));
   assert.equal((bot.match(/interval: weekly/g) || []).length, 2);
+});
+
+test('validarConfig: campo desconhecido só avisa; afiliado malformado é recusado; URL quebrada não passa', () => {
+  const { erros, avisos } = validarConfig({ ...c.config, inventado: 1, afiliados: { a: null, b: { rotulo: 'B', url: 'https://exemplo.com.br/', descricao: 'x'.repeat(201) }, c: { rotulo: 'C', url: 'https://exemplo.com.br/', descricao: 5 }, d: { rotulo: 'D', url: 'https://exemplo.com.br/', descricao: 'ok' } } });
+  assert.ok(avisos.some((a) => a.includes('campo desconhecido "inventado"')));
+  assert.equal(erros.length, 3);
+  assert.match(erros[0], /afiliado "a" deve ser um objeto/);
+  for (const i of [1, 2]) assert.match(erros[i], /"descricao" deve ser texto de até 200/);
+  assert.equal(urlHttps('https://['), false);
+  assert.ok(securityTxt({ emailContato: 'contato@exemplo.com.br' }).includes('Canonical: /.well-known/security.txt'));
+});
+
+test('SVG: atributo com aspas simples e declaração solta são convertidos; tag que se fecha continua fechada', () => {
+  const svg = `<svg xmlns='http://www.w3.org/2000/svg'><g style="fill:#fff; solta ;stroke:#000"><path style='fill:red' d='M0 0'/></g></svg>`;
+  assert.equal(limparSvg(svg), `<svg xmlns='http://www.w3.org/2000/svg'><g fill="#fff" stroke="#000"><path d="M0 0" fill="red"/></g></svg>`);
+  assert.ok(problemasDoSvg(svg).includes('atributo style'));
 });

@@ -26,13 +26,14 @@ Toque em um print para abrir a página no site.
 
 ## Como rodar
 
-Requer Node 22. O site não tem dependência de execução. A única dependência de desenvolvimento é o
-`puppeteer-core`, usado só nos testes de navegador e para gerar as imagens (usa o Chrome já instalado).
+Requer Node 22. O site não tem dependência de execução. As de desenvolvimento são o `puppeteer-core`
+(testes de navegador e imagens, com o Chrome já instalado), o `jsdom` (testes das telas) e o `c8` (cobertura).
 
 ```
 npm ci --ignore-scripts
 npm run validar   # confere o banco de questões e os guias
 npm test          # testes de lógica, de geração de páginas e de segurança
+npm run coverage  # os mesmos testes, com cobertura mínima de 99% (linhas, funções e ramos)
 npm run build     # gera o site em dist/
 npm run check     # links, SEO básico e segurança das páginas geradas
 npm run servir    # http://localhost:8102/carteira-na-mao/ (só na própria máquina)
@@ -41,7 +42,7 @@ npm run og        # refaz og.png, ícones e favicon.ico em static/
 ```
 
 Variáveis: `PORTA` (porta do `servir` e do `e2e`), `CHROME_PATH` (caminho do Chrome, se não for o padrão),
-`CNM_CONFIG` e `CNM_DIST` (outro arquivo de configuração e outra pasta de saída, usados pelo `e2e`).
+`CNM_CONFIG` e `CNM_DIST` (outro arquivo de configuração e outra pasta de saída, usados pelo `e2e` e pelos testes).
 
 ## Como publicar
 
@@ -111,7 +112,7 @@ Se migrar para Cloudflare Pages ou Netlify, o arquivo `dist/_headers` já leva o
 - **Valores de multa** ficam em `conteudo/tabelas.json` (art. 258 do CTB). Um teste trava os valores atuais,
   para ninguém mudar sem querer.
 - **Links dos Detrans** ficam em `conteudo/estados.json`. Vale conferir de tempos em tempos.
-- **Dependências:** o Dependabot abre PRs semanais para o `puppeteer-core` e para as actions.
+- **Dependências:** o Dependabot abre PRs semanais para as dependências de desenvolvimento e para as actions.
 
 ## Formato do conteúdo
 

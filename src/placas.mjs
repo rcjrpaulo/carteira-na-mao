@@ -27,7 +27,7 @@ function circular(simbolo, { tarja = false, xis = false } = {}) {
 function seta(pontos, { larg = 9, ponta = 17, base = 26 } = {}) {
   const [x1, y1] = pontos[pontos.length - 2];
   const [x2, y2] = pontos[pontos.length - 1];
-  const d = Math.hypot(x2 - x1, y2 - y1) || 1;
+  const d = Math.hypot(x2 - x1, y2 - y1);
   const ux = (x2 - x1) / d;
   const uy = (y2 - y1) / d;
   const px = -uy;

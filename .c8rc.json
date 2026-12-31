@@ -1,0 +1,17 @@
+{
+  "_foraDaMedicao": {
+    "scripts/e2e.mjs": "é o próprio teste de ponta a ponta, precisa do Chrome",
+    "scripts/servir.mjs": "servidor local de desenvolvimento, não vai para o site",
+    "scripts/gerar-og.mjs": "gera imagens no Chrome, rodado à mão",
+    "scripts/lib/chrome.mjs": "só localiza o Chrome da máquina para os dois acima",
+    "scripts/importar-placas.mjs": "importador rodado à mão; a limpeza de SVG que ele usa é medida em scripts/lib/svg.mjs"
+  },
+  "all": true,
+  "include": ["src/**/*.mjs", "scripts/**/*.mjs"],
+  "exclude": ["scripts/e2e.mjs", "scripts/servir.mjs", "scripts/gerar-og.mjs", "scripts/lib/chrome.mjs", "scripts/importar-placas.mjs"],
+  "reporter": ["text"],
+  "lines": 99,
+  "statements": 99,
+  "functions": 99,
+  "branches": 99
+}

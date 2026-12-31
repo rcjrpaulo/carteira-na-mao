@@ -89,3 +89,27 @@ test('slugificar e esc', () => {
   assert.equal(slugificar('Permissão para Dirigir (PPD)'), 'permissao-para-dirigir-ppd');
   assert.equal(esc('<a href="x">'), '&lt;a href=&quot;x&quot;&gt;');
 });
+
+test('front matter ignora linha sem ": " e texto sem cabeçalho volta inteiro', () => {
+  assert.deepEqual(separarFrontMatter('---\ntitulo: A\nlinha solta\n---\ncorpo'), { dados: { titulo: 'A' }, corpo: 'corpo' });
+  assert.deepEqual(separarFrontMatter('só texto'), { dados: {}, corpo: 'só texto' });
+});
+
+test('h3 no corpo, título sem letras e tabela sem cabeçalho', () => {
+  const html = renderizarBlocos(blocos('### Subtítulo [aqui](/x/)\n## !!!\n| a | b |\n| c | d |'));
+  assert.ok(html.includes('<h3 id="subtitulo-aqui-x">Subtítulo <a href="/x/">aqui</a></h3>'));
+  assert.ok(html.includes('<h2 id="secao">!!!</h2>'));
+  assert.ok(!html.includes('<thead>'));
+  assert.equal((html.match(/<tr>/g) || []).length, 2);
+  assert.equal(inline('[ok](/y/)'), '<a href="/y/">ok</a>');
+});
+
+test('lerGuia: fontes antes das perguntas, resposta em lista e texto solto entre as fontes', () => {
+  const g = lerGuia('Abertura.\n\n## Fontes\nConsultadas hoje.\n- [Lei](https://www.gov.br/lei) art. 1º\n\n## Perguntas frequentes\nTexto antes da primeira pergunta.\n### Quais?\n- um\n- dois\n\n> aviso');
+  assert.deepEqual(g.fontes, [{ rotulo: 'Lei', url: 'https://www.gov.br/lei', resto: 'art. 1º' }]);
+  assert.equal(g.faq.length, 1);
+  assert.equal(g.faq[0].texto, 'um dois ');
+  assert.ok(g.faq[0].html.includes('<li>dois</li>'));
+  assert.equal(g.html, '<p>Abertura.</p>');
+  assert.equal(lerGuia('## Perguntas frequentes\n### A?\nB.').faq[0].texto, 'B.', 'guia sem fontes');
+});

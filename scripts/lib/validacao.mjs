@@ -68,7 +68,7 @@ export function validarBanco({ bancos, modulos, prova, codigosPlacas }) {
       erros.push(`${arquivo}: o arquivo deve ser uma lista de questões.`);
       continue;
     }
-    const temas = new Set(modulo.temas.map((t) => t.id));
+    const temas = new Set((modulo.temas || []).map((t) => t.id));
     const posicoes = new Array(prova.alternativas).fill(0);
     let corretaMaisLonga = 0;
     porModulo[idModulo] = questoes.length;

@@ -18,7 +18,6 @@ export function questaoPratica(q, opcoes = {}) {
       const botao = el('button', { class: 'botao', type: 'button', text: opcoes.proximo.rotulo, dataset: { acao: 'proxima' }, onClick: opcoes.proximo.acao });
       acoes.append(botao);
     }
-    if (opcoes.extras) acoes.append(...opcoes.extras());
   }
 
   if (Number.isInteger(opcoes.respostaSalva)) {

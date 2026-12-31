@@ -58,7 +58,7 @@ export function criarSite(config, versao, conferidoEm = '') {
   }
 
   function migalhasLd(migalhas, caminho) {
-    const itens = [['/', 'Início'], ...(migalhas || [])];
+    const itens = [['/', 'Início'], ...migalhas];
     return {
       '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',

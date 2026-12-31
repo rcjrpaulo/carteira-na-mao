@@ -28,15 +28,15 @@ jobs:
           node-version: 22
           cache: npm
       # Instala exatamente o que está no package-lock.json, sem rodar scripts de instalação.
-      # A única dependência (puppeteer-core) é de desenvolvimento e não baixa navegador.
+      # As dependências são só de desenvolvimento e nenhuma baixa navegador.
       - name: Instalar dependências
         run: npm ci --ignore-scripts
       - name: Auditoria de dependências
         run: npm audit --audit-level=high
       - name: Validar conteúdo
         run: npm run validar
-      - name: Testes
-        run: npm test
+      - name: Testes e cobertura mínima
+        run: npm run coverage
       - name: Build
         run: npm run build
       - name: Conferir links e segurança das páginas

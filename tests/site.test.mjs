@@ -179,3 +179,55 @@ test('nenhuma página promete aprovação nem usa selo ou contador falso', () =>
   const proibido = [/garantimos/i, /aprovação garantida/i, /\d+\s*(mil)?\s*(alunos|usuários|aprovados)/i, /site oficial do detran<\/h1>/i, /últimas vagas/i, /só hoje/i];
   for (const [caminho, html] of padrao.html) for (const re of proibido) assert.ok(!re.test(html), `${caminho} casa com ${re}`);
 });
+
+test('criarSite: funciona com configuração mínima e caminho sem barra inicial', () => {
+  const site = criarSite({ nome: 'Teste' }, 'v1');
+  assert.equal(site.u('treino/'), '/treino/');
+  assert.equal(site.abs('treino/'), '/treino/');
+  assert.deepEqual(site.afiliados, []);
+  const html = site.pagina({ caminho: '/', titulo: 'T', descricao: 'D', conteudo: '<h1>T</h1>' });
+  assert.ok(html.includes('em vigor em data não informada.'));
+  assert.ok(!html.includes('BreadcrumbList'));
+});
+
+test('banco pequeno: singular correto e aviso em tema ainda sem questão', () => {
+  const [m] = c.modulos;
+  const q = c.questoes.find((x) => x.modulo === m.id);
+  const outroTema = m.temas.find((x) => x.id !== q.tema);
+  const site = criarSite(c.config, 'teste', c.prova.conferidoEm);
+  const paginas = new Map(gerarPaginas({ ...c, questoes: [q, ...c.questoes.filter((x) => x.modulo !== m.id)] }, site).paginas.map((p) => [p.caminho, p]));
+  assert.ok(paginas.get(`/assuntos/${m.id}/`).conteudo.includes('<span class="cartao-rodape">1 questão</span>'));
+  assert.ok(paginas.get(`/assuntos/${m.id}/${q.tema}/`).descricao.length > 0);
+  assert.ok(paginas.get(`/assuntos/${m.id}/${outroTema.id}/`).conteudo.includes('Ainda não há questões deste tema no banco.'));
+});
+
+test('sem placas do Wikimedia Commons, os créditos falam só dos desenhos próprios', () => {
+  const site = criarSite(c.config, 'teste', c.prova.conferidoEm);
+  const placas = listarPlacas({});
+  const codigos = new Set(placas.map((p) => p.codigo));
+  const questoes = c.questoes.filter((q) => !q.placa || codigos.has(q.placa));
+  const { paginas } = gerarPaginas({ ...c, placas, licencas: {}, questoes }, site);
+  const de = (caminho) => paginas.find((p) => p.caminho === caminho).conteudo;
+  assert.ok(de('/placas/').includes('Os desenhos foram feitos pela equipe do site.'));
+  assert.ok(!de('/placas/creditos/').includes('<table>'));
+});
+
+test('guia sem perguntas nem fontes, e guia com fonte sem link, geram página coerente', () => {
+  const site = criarSite(c.config, 'teste', c.prova.conferidoEm);
+  const cabecalho = '---\ntitulo: Guia de teste\ndescricao: Descrição.\nresumo: Resumo.\natualizado: 2026-12-30\nordem: 1\n---\n';
+  const guias = [
+    { slug: 'curto', texto: `${cabecalho}Só um parágrafo.` },
+    { slug: 'com-sumario', texto: `${cabecalho}## A\nx\n## B\nx\n## C\nx\n\n## Fontes\n- Lei sem link\n- [Lei](https://www.gov.br/) art. 2º` },
+  ];
+  const { paginas } = gerarPaginas({ ...c, guias }, site);
+  const curto = paginas.find((p) => p.caminho === '/guias/curto/');
+  assert.ok(!curto.conteudo.includes('id="perguntas-frequentes"') && !curto.conteudo.includes('id="fontes"') && !curto.conteudo.includes('class="sumario"'));
+  assert.ok(!curto.jsonld.some((x) => x['@type'] === 'FAQPage'));
+  const longo = paginas.find((p) => p.caminho === '/guias/com-sumario/').conteudo;
+  assert.ok(longo.includes('<li><a href="#c">C</a></li></ol>'), 'sumário sem perguntas frequentes');
+  assert.ok(longo.includes('<li>Lei sem link</li>') && longo.includes('>Lei</a> art. 2º</li>'));
+});
+
+test('desenharPlaca devolve null para código sem desenho', () => {
+  assert.equal(desenharPlaca('X-999', 'Inventada'), null);
+});
