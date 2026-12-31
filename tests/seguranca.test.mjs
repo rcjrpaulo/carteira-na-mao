@@ -437,7 +437,7 @@ test('repositório: sem segredo, e-mail pessoal ou caminho da máquina; dependê
   assert.ok(!existsSync(join(RAIZ, '.env')));
   const pacote = JSON.parse(readFileSync(join(RAIZ, 'package.json'), 'utf8'));
   assert.deepEqual(Object.keys(pacote.dependencies || {}), [], 'o site não tem dependência de execução');
-  assert.deepEqual(Object.keys(pacote.devDependencies || {}), ['c8', 'jsdom', 'puppeteer-core']);
+  assert.deepEqual(Object.keys(pacote.devDependencies || {}), ['@eslint/js', 'c8', 'eslint', 'eslint-config-prettier', 'globals', 'husky', 'jsdom', 'lint-staged', 'prettier', 'puppeteer-core']);
   assert.ok(existsSync(join(RAIZ, 'package-lock.json')), 'lockfile presente');
   const ignorados = readFileSync(join(RAIZ, '.gitignore'), 'utf8');
   assert.ok(ignorados.includes('node_modules') && ignorados.includes('dist') && ignorados.includes('.env'));

@@ -1,0 +1,10 @@
+# Conteúdo editorial e arquivos gerados: o formatador não mexe.
+conteudo/
+docs/
+static/
+dist/
+coverage/
+package-lock.json
+*.md
+*.html
+*.svg

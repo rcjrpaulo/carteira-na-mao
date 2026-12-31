@@ -15,11 +15,22 @@
     "check": "node scripts/check-links.mjs",
     "servir": "node scripts/servir.mjs",
     "e2e": "node scripts/e2e.mjs",
-    "og": "node scripts/gerar-og.mjs"
+    "og": "node scripts/gerar-og.mjs",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
   },
   "devDependencies": {
+    "@eslint/js": "10.0.1",
     "c8": "12.0.0",
+    "eslint": "10.17.0",
+    "eslint-config-prettier": "10.3.0",
+    "globals": "17.15.1",
+    "husky": "9.1.7",
     "jsdom": "31.3.0",
+    "lint-staged": "17.7.1",
+    "prettier": "3.10.3",
     "puppeteer-core": "26.3.0"
   },
   "overrides": {
