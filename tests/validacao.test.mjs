@@ -241,3 +241,11 @@ test('validarGuias: cabeçalho incompleto, ordem não numérica e falta de fonte
   assert.match(erros(GUIA_OK.replace('ordem: 1', 'ordem: primeiro')), /"ordem" deve ser um número/);
   assert.match(erros(GUIA_OK.replace('## Fontes', '## Links')), /falta a seção "## Fontes"/);
 });
+
+test('questão com placa e sem enunciado em texto aponta o enunciado, sem derrubar o validador', () => {
+  const qs = base();
+  qs[0] = questao(1, { enunciado: 5, placa: 'R-1' });
+  const r = validar(qs);
+  assert.ok(temErro(r, 'enunciado ausente ou curto demais'));
+  assert.ok(!r.avisos.some(a => a.includes('não fala em "placa"')));
+});
