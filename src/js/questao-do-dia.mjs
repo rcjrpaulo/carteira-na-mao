@@ -3,7 +3,7 @@ import { questaoDoDia, dataBrasilISO } from './nucleo.mjs';
 import { normalizarQuestaoDoDia } from './dados-externos.mjs';
 import { carregarBanco } from './comum.mjs';
 import { lerJson, gravarJson } from './armazenamento.mjs';
-import { el, limpar, erroDeCarga, u } from './dom.mjs';
+import { el, erroDeCarga, u, preencher } from './dom.mjs';
 import { questaoPratica } from './pratica.mjs';
 
 const CHAVE = 'cnm:qdd';
@@ -22,7 +22,8 @@ carregarBanco()
       respostaSalva: jaRespondeu ? salvo.marcada : null,
       aoResponder: (acertou, estado, marcada) => gravarJson(CHAVE, { data: hoje, id: q.id, marcada }),
     });
-    limpar(raiz).append(
+    preencher(
+      raiz,
       el('p', { class: 'sobretitulo', id: 'qdd-data', dataset: { id: q.id }, text: `Questão de ${dia}/${mes}/${ano}` }),
       cartao,
       jaRespondeu ? el('p', { class: 'aviso', text: 'Você já respondeu a questão de hoje. Amanhã tem outra.' }) : null,

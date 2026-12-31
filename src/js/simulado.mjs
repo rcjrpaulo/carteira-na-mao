@@ -11,7 +11,7 @@ import {
 import { normalizarSimulado } from './dados-externos.mjs';
 import { carregarBanco } from './comum.mjs';
 import { lerEstado, gravarEstado, lerJson, gravarJson, removerChave } from './armazenamento.mjs';
-import { el, limpar, erroDeCarga } from './dom.mjs';
+import { el, erroDeCarga, preencher } from './dom.mjs';
 import { cartaoQuestao } from './cartao-questao.mjs';
 import { mostrarResultado } from './simulado-resultado.mjs';
 
@@ -33,7 +33,8 @@ function telaInicial() {
   if (bruto && !valido) removerChave(CHAVE);
   const dobro = el('input', { type: 'checkbox', id: 'tempo-dobro' });
   const { prova } = banco;
-  limpar(raiz).append(
+  preencher(
+    raiz,
     valido
       ? el(
           'div',
@@ -217,7 +218,8 @@ function painelDoMapa(mapa, pedirFim) {
 
 /** Preenche e mostra o "Finalizar o simulado?". */
 function mostrarConfirmacao(confirmacao, emBranco) {
-  limpar(confirmacao).append(
+  preencher(
+    confirmacao,
     el('h2', { text: 'Finalizar o simulado?' }),
     el('p', {
       text: emBranco
@@ -280,7 +282,7 @@ function telaProva() {
     });
     // No simulado não se mostra assunto nem dificuldade, como na prova.
     cartao.raiz.querySelector('.questao-meta').textContent = `Questão ${sim.atual + 1} de ${total}`;
-    limpar(palco).append(cartao.raiz, botoesDeNavegacao(sim.atual === total - 1, irPara, pedirFim));
+    preencher(palco, cartao.raiz, botoesDeNavegacao(sim.atual === total - 1, irPara, pedirFim));
     confirmacao.hidden = true;
     atualizar();
     if (focar) cartao.raiz.querySelector('.enunciado').focus({ preventScroll: false });
@@ -290,7 +292,7 @@ function telaProva() {
     mostrarConfirmacao(confirmacao, total - Object.keys(sim.respostas).length);
   }
 
-  limpar(raiz).append(barra.raiz, palco, confirmacao, painelDoMapa(mapa, pedirFim));
+  preencher(raiz, barra.raiz, palco, confirmacao, painelDoMapa(mapa, pedirFim));
   irPara(sim.atual, false);
   barra.tique();
   relogio = setInterval(barra.tique, 1000);

@@ -1,6 +1,6 @@
 // Resultado do simulado: nota, acertos por assunto e revisão questão a questão.
 import { formatarTempo, percentual } from './nucleo.mjs';
-import { el, limpar, u } from './dom.mjs';
+import { el, limpar, u, preencher } from './dom.mjs';
 import { cartaoQuestao } from './cartao-questao.mjs';
 
 function tabelaPorAssunto(porModulo, modulos) {
@@ -141,7 +141,8 @@ function painelDoResultado(banco, resultado, titulo, segundos, porTempo, aoRecom
 /** dados: { banco, sim, questoes, resultado, segundos, porTempo }; aoRecomecar: botão "Fazer outro simulado". */
 export function mostrarResultado(raiz, { banco, sim, questoes, resultado, segundos, porTempo }, aoRecomecar) {
   const titulo = el('h2', { tabindex: '-1', class: 'so-leitor', text: 'Resultado do simulado' });
-  limpar(raiz).append(
+  preencher(
+    raiz,
     painelDoResultado(banco, resultado, titulo, segundos, porTempo, aoRecomecar),
     secaoDeRevisao(banco, sim, questoes, resultado)
   );

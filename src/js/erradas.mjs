@@ -2,7 +2,7 @@
 import { erradasDevidas, proximaRevisao, ACERTOS_PARA_DOMINAR, dataCurta } from './nucleo.mjs';
 import { carregarBanco } from './comum.mjs';
 import { lerEstado } from './armazenamento.mjs';
-import { el, limpar, erroDeCarga, u } from './dom.mjs';
+import { el, limpar, erroDeCarga, u, preencher } from './dom.mjs';
 import { questaoPratica } from './pratica.mjs';
 
 const raiz = document.getElementById('app-erradas');
@@ -147,11 +147,12 @@ function sessao(ids) {
         },
       },
     });
-    limpar(raiz).append(el('p', { class: 'sobretitulo', text: 'Revisão das erradas' }), cartao, nota);
+    preencher(raiz, el('p', { class: 'sobretitulo', text: 'Revisão das erradas' }), cartao, nota);
     cartao.querySelector('.enunciado').focus();
   }
   function fim() {
-    limpar(raiz).append(
+    preencher(
+      raiz,
       el(
         'div',
         { class: 'painel', id: 'erradas-fim' },

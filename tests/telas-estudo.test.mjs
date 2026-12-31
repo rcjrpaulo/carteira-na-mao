@@ -171,6 +171,7 @@ test('questão do dia: segue a data de Brasília, guarda a resposta e não deixa
   const esperada = questaoDoDia(banco.questoes, '2026-12-30');
   const tela = await abrir('/questao-do-dia/');
   assert.equal(tela.texto('#qdd-data'), 'Questão de 30/12/2026');
+  assert.doesNotMatch(tela.document.querySelector('main').textContent, /null|undefined/);
   assert.equal(tela.$('#qdd-data').dataset.id, esperada.id);
   responder(tela, true);
   confirmar(tela);

@@ -44,6 +44,7 @@ const salvoValido = (mudancas = {}) => {
 test('tela inicial apresenta o formato da prova e carrega o banco uma vez só, do próprio site', async t => {
   const tela = await abrirSimulado(t);
   assert.equal(tela.texto('#app-simulado h2'), 'Pronto para começar?');
+  assert.doesNotMatch(tela.texto('#app-simulado'), /null|undefined|false/);
   assert.ok(
     tela
       .texto('#app-simulado')

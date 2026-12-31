@@ -3,7 +3,7 @@
 import { criarRng, sortearSimulado, ordemAlternativas } from './nucleo.mjs';
 import { inteiroEntre } from './dados-externos.mjs';
 import { carregarBanco } from './comum.mjs';
-import { el, limpar, erroDeCarga, parametros, u } from './dom.mjs';
+import { el, erroDeCarga, parametros, u, preencher } from './dom.mjs';
 import { LETRAS } from './cartao-questao.mjs';
 
 // Parte fixa da semente. Não pode depender da versão do site: qualquer mudança no código trocaria as provas, e quem
@@ -138,7 +138,8 @@ function montar(banco, numero) {
     montar(banco, novo);
   };
 
-  limpar(raiz).append(
+  preencher(
+    raiz,
     controles(numero, trocar),
     el(
       'div',

@@ -2,7 +2,7 @@
 import { opcoesQuizPlaca, sortearPlacasQuiz, percentual } from './nucleo.mjs';
 import { carregarBanco } from './comum.mjs';
 import { lerEstado, gravarEstado } from './armazenamento.mjs';
-import { el, limpar, erroDeCarga, u } from './dom.mjs';
+import { el, erroDeCarga, u, preencher } from './dom.mjs';
 
 const RODADA = 10;
 const raiz = document.getElementById('app-placas');
@@ -10,7 +10,8 @@ let banco;
 
 function inicio() {
   const estado = lerEstado();
-  limpar(raiz).append(
+  preencher(
+    raiz,
     el(
       'div',
       { class: 'painel' },
@@ -68,7 +69,8 @@ const imagemDaPlaca = placa =>
   );
 
 function telaFinal(placas, certas, erradas) {
-  limpar(raiz).append(
+  preencher(
+    raiz,
     el(
       'div',
       { class: 'painel', id: 'quiz-fim' },
@@ -150,7 +152,8 @@ function rodada() {
       retorno.hidden = false;
       retorno.querySelector('.veredito').focus();
     }
-    limpar(raiz).append(
+    preencher(
+      raiz,
       el(
         'div',
         { class: 'questao', dataset: { codigo: placa.codigo } },

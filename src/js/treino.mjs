@@ -3,7 +3,7 @@ import { ordenarParaTreino, percentual } from './nucleo.mjs';
 import { inteiroEntre } from './dados-externos.mjs';
 import { carregarBanco } from './comum.mjs';
 import { lerEstado } from './armazenamento.mjs';
-import { el, limpar, erroDeCarga, parametros, u } from './dom.mjs';
+import { el, erroDeCarga, parametros, u, preencher } from './dom.mjs';
 import { questaoPratica } from './pratica.mjs';
 
 const raiz = document.getElementById('app-treino');
@@ -37,7 +37,8 @@ function telaEscolha() {
       )
     );
   });
-  limpar(raiz).append(
+  preencher(
+    raiz,
     el(
       'div',
       { class: 'painel' },
@@ -54,7 +55,8 @@ function telaEscolha() {
 }
 
 function telaResumo(placar, total, repetir) {
-  limpar(raiz).append(
+  preencher(
+    raiz,
     el(
       'div',
       { class: 'painel', id: 'resumo-treino' },
@@ -103,7 +105,8 @@ function comecar(moduloId, temaId, quantidade) {
   questoes = ordenarParaTreino(questoes, lerEstado());
   if (quantidade > 0) questoes = questoes.slice(0, quantidade);
   if (!questoes.length) {
-    limpar(raiz).append(
+    preencher(
+      raiz,
       el('p', { class: 'aviso', text: 'Ainda não há questões para esta escolha.' }),
       el('p', {}, el('a', { class: 'botao', href: u('/treino/'), text: 'Escolher outro assunto' }))
     );
@@ -133,7 +136,8 @@ function comecar(moduloId, temaId, quantidade) {
         },
       },
     });
-    limpar(raiz).append(
+    preencher(
+      raiz,
       el('p', { class: 'sobretitulo', text: `Treino · ${titulo}` }),
       cartao,
       el('p', {}, el('a', { href: u('/treino/'), text: 'Trocar de assunto' }))

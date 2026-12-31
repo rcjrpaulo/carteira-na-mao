@@ -3,7 +3,7 @@ import { desempenhoPorModulo, prontidao, percentual, formatarTempo, erradasDevid
 import { carregarBanco } from './comum.mjs';
 import { lerEstado } from './armazenamento.mjs';
 import { apagarTudo } from './privacidade.mjs';
-import { el, limpar, erroDeCarga, u } from './dom.mjs';
+import { el, limpar, erroDeCarga, u, preencher } from './dom.mjs';
 
 const raiz = document.getElementById('app-progresso');
 
@@ -242,7 +242,8 @@ function painelDosDados(banco) {
     id: 'apagar-dados',
     text: 'Apagar meus dados deste aparelho',
     onClick: () => {
-      limpar(zona).append(
+      preencher(
+        zona,
         el('p', {
           class: 'aviso',
           text: 'Isso apaga respostas, histórico de simulados, a lista de erradas e a sua escolha de privacidade neste navegador. Não dá para desfazer.',
@@ -264,7 +265,7 @@ function painelDosDados(banco) {
             class: 'botao botao-leve',
             type: 'button',
             text: 'Cancelar',
-            onClick: () => limpar(zona).append(apagar),
+            onClick: () => preencher(zona, apagar),
           })
         )
       );

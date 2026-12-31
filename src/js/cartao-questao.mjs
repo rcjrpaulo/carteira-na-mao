@@ -1,6 +1,6 @@
 // Cartão de questão: enunciado, placa, alternativas e o gabarito comentado.
 import { embaralhar } from './nucleo.mjs';
-import { el, limpar, u } from './dom.mjs';
+import { el, u, preencher } from './dom.mjs';
 
 export const LETRAS = ['A', 'B', 'C', 'D', 'E'];
 const DIFICULDADE = { 1: 'Fácil', 2: 'Média', 3: 'Difícil' };
@@ -45,7 +45,8 @@ function corrigirAlternativa(rotulo, correta, resposta) {
 function comentar(gabarito, q, letraCorreta, resposta, comLink) {
   const acertou = resposta === q.correta;
   const veredito = resposta === null ? 'Você deixou em branco.' : acertou ? 'Você acertou.' : 'Você errou.';
-  limpar(gabarito).append(
+  preencher(
+    gabarito,
     el('p', { class: `veredito ${acertou ? 'certo' : 'errado'}`, text: veredito }),
     el('p', {}, el('strong', { text: 'Resposta correta: ' }), `${letraCorreta}) ${q.alternativas[q.correta]}`),
     el('p', { text: q.explicacao }),
