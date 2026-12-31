@@ -1,5 +1,7 @@
 # Carteira na Mão
 
+[![Publicação](https://github.com/rcjrpaulo/carteira-na-mao/actions/workflows/deploy.yml/badge.svg)](https://github.com/rcjrpaulo/carteira-na-mao/actions/workflows/deploy.yml)
+
 **Acesse o site: [rcjrpaulo.github.io/carteira-na-mao](https://rcjrpaulo.github.io/carteira-na-mao/)**
 
 Site de simulados e estudo para a prova teórica da CNH (Detran). Gratuito, sem cadastro, 100% estático.
@@ -24,10 +26,26 @@ Toque em um print para abrir a página no site.
 | :---: | :---: | :---: |
 | <a href="https://rcjrpaulo.github.io/carteira-na-mao/simulado/"><img src="docs/prints/simulado.png" alt="Simulado cronometrado" height="360"></a> | <a href="https://rcjrpaulo.github.io/carteira-na-mao/questoes/sin-001/"><img src="docs/prints/questao.png" alt="Questão de placa" height="360"></a> | <a href="https://rcjrpaulo.github.io/carteira-na-mao/assuntos/sinalizacao/"><img src="docs/prints/assunto.png" alt="Estudo por assunto" height="360"></a> |
 
+## Por dentro
+
+JavaScript puro com módulos ES, sem framework e sem dependência de execução. Um script em Node gera todas as páginas.
+
+- **Funciona sem JavaScript para ler:** questões, placas, tabelas e guias já saem prontos no HTML. O JavaScript cuida
+  do simulado, do treino e do progresso.
+- **Regras separadas da tela:** sorteio, correção e revisão espaçada são funções puras, testadas direto no Node.
+- **Conteúdo com validador:** o build não publica questão sem base legal, com resposta viciada em uma posição ou com
+  alternativa que dependa da ordem.
+- **Privacidade por padrão:** nenhuma requisição a terceiros, e um teste no navegador falha se alguma sair.
+- **Testes em três níveis:** `node:test`, telas em `jsdom` e Chrome de verdade, com cobertura mínima de 99% exigida para
+  publicar.
+
+As decisões e a divisão do código estão em [docs/agents/architecture.md](docs/agents/architecture.md).
+
 ## Como rodar
 
 Requer Node 22. O site não tem dependência de execução. As de desenvolvimento são o `puppeteer-core`
-(testes de navegador e imagens, com o Chrome já instalado), o `jsdom` (testes das telas) e o `c8` (cobertura).
+(testes de navegador e imagens, com o Chrome já instalado), o `jsdom` (testes das telas), o `c8` (cobertura) e as
+ferramentas de lint e formatação.
 
 ```
 npm ci --ignore-scripts
@@ -44,11 +62,23 @@ npm run og        # refaz og.png, ícones e favicon.ico em static/
 Variáveis: `PORTA` (porta do `servir` e do `e2e`), `CHROME_PATH` (caminho do Chrome, se não for o padrão),
 `CNM_CONFIG` e `CNM_DIST` (outro arquivo de configuração e outra pasta de saída, usados pelo `e2e` e pelos testes).
 
+## Desenvolvimento
+
+```
+npm run prepare        # liga os hooks do Git (o npm ci acima não roda scripts)
+npm run lint           # ESLint; "npm run lint:fix" corrige o que der
+npm run format         # Prettier; "npm run format:check" só confere
+```
+
+As mensagens de commit seguem o Conventional Commits. As regras do projeto, para pessoas e para agentes de código, estão
+no [AGENTS.md](AGENTS.md). Para o `git blame` pular a formatação automática:
+`git config blame.ignoreRevsFile .git-blame-ignore-revs`.
+
 ## Como publicar
 
 1. Crie o repositório `carteira-na-mao` no GitHub e envie a branch `main`.
 2. Em Settings > Pages, escolha "GitHub Actions" como fonte.
-3. O fluxo `.github/workflows/deploy.yml` roda auditoria, validação, testes, build e conferência de links,
+3. O fluxo `.github/workflows/deploy.yml` roda auditoria, lint, validação, testes, build e conferência de links,
    e publica `dist/`. Ele roda a cada push na `main` e também pode ser disparado à mão.
 
 Não há agendamento diário: a questão do dia é escolhida no navegador pela data, sem depender de build.
@@ -100,7 +130,7 @@ Se migrar para Cloudflare Pages ou Netlify, o arquivo `dist/_headers` já leva o
 - Toda página tem Content-Security-Policy por `<meta>` (`default-src 'self'`, sem script nem estilo
   embutido). Os domínios do Google só entram na política quando AdSense ou GA4 estão configurados.
 - O código do navegador não usa `innerHTML`: texto entra como texto. O que vem da URL e do localStorage é
-  validado em `src/js/nucleo.mjs` antes de ser usado.
+  validado em `src/js/dados-externos.mjs` antes de ser usado.
 - SVG de terceiros passa por `scripts/lib/svg.mjs`, que recusa script, eventos e referências externas.
 - Antes de cada commit, rode `npm test`: um dos testes procura segredo, e-mail pessoal e caminho de máquina
   nos arquivos do repositório.
@@ -178,12 +208,12 @@ O guia termina com `## Perguntas frequentes` (cada pergunta em `###`, resposta n
 
 ### Placas
 
-- Desenhadas por código em `src/placas.mjs` (regulamentação e exemplos de indicação).
+- Desenhadas por código em `src/placas/desenhos.mjs` (regulamentação e exemplos de indicação).
 - Importadas do Wikimedia Commons em `conteudo/placas/commons/`, com a licença de cada arquivo registrada
   em `conteudo/placas/LICENCAS.json`. Para importar mais:
   `node scripts/importar-placas.mjs <pasta com os .svg> <meta.json>` (formato do `meta.json` no cabeçalho
   do script). Só entram arquivos em domínio público, conferidos pelo sha1 e limpos.
-- Nome, significado e dica de cada placa ficam nas listas de `src/placas.mjs`.
+- Nome, significado e dica de cada placa ficam nas listas de `src/placas/catalogo.mjs`.
 
 ### Outros dados
 
@@ -197,7 +227,7 @@ O guia termina com `## Perguntas frequentes` (cada pergunta em `###`, resposta n
 conteudo/        questões, guias, placas, tabelas, estados
 src/js/          código do navegador (nucleo.mjs é a lógica pura, testada no Node)
 src/css/         estilo
-src/placas.mjs   catálogo e desenho das placas
+src/placas/      catálogo e desenho das placas
 scripts/         build, validador, conferência de links, servidor local, e2e
 static/          favicon, ícones e imagem de compartilhamento
 tests/           node --test
