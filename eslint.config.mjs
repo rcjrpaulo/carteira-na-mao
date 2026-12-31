@@ -18,7 +18,10 @@ export default defineConfig([
       'no-var': 'error',
       'prefer-const': 'error',
       eqeqeq: ['error', 'always', { null: 'ignore' }],
-      'no-unused-vars': ['error', { argsIgnorePattern: '^_', caughtErrorsIgnorePattern: '^_' }],
+      'no-unused-vars': [
+        'error',
+        { argsIgnorePattern: '^_', caughtErrorsIgnorePattern: '^_', ignoreRestSiblings: true },
+      ],
       'no-eval': 'error',
       'no-implied-eval': 'error',
       'no-new-func': 'error',
@@ -29,10 +32,11 @@ export default defineConfig([
     },
   },
   {
+    // O arquivo vai para o navegador como está: sintaxe mais nova que esta quebraria celular antigo.
     // Sem as globais do Node: um "process" esquecido no código do navegador vira erro.
     name: 'site/navegador',
     files: ['src/js/**'],
-    languageOptions: { globals: { ...semNode, ...globals.browser } },
+    languageOptions: { ecmaVersion: 2021, globals: { ...semNode, ...globals.browser } },
     rules: { 'no-console': 'error' },
   },
   {

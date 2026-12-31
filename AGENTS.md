@@ -70,6 +70,7 @@ npm run e2e               # navegador de verdade; precisa do build e da porta 81
 
 - Limites: 400 linhas por arquivo, 80 por função, complexidade 15. Testes e e2e ficam fora do limite de tamanho.
 - `eslint-disable` só na linha e com o motivo depois de `--`.
+- `src/js/` só aceita sintaxe até ES2021: o arquivo chega ao celular como foi escrito.
 - O Prettier não toca em `conteudo/`, `docs/`, `static/`, Markdown nem HTML.
 - `commit-msg` exige Conventional Commits; `pre-commit` passa ESLint e Prettier no que mudou; `pre-push` roda lint e cobertura.
 
