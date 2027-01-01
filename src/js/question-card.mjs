@@ -99,8 +99,8 @@ export function questionCard(q, options = {}) {
   );
 
   function chosen() {
-    const chosen = root.querySelector('input:checked');
-    return chosen ? Number(chosen.value) : null;
+    const checked = root.querySelector('input:checked');
+    return checked ? Number(checked.value) : null;
   }
 
   function reveal(answer = chosen()) {
