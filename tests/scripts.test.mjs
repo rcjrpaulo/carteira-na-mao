@@ -1,373 +1,376 @@
-// Scripts de linha de comando: build, conferência do site gerado e validador. O site é gerado uma
-// vez só, em uma pasta temporária; dist/ não é lido nem alterado.
+// Command-line scripts: build, check of the generated site and validator. The site is generated only
+// once, in a temporary folder; dist/ is neither read nor changed.
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { BuildInterrompido, construir, dadosDoBanco } from '../scripts/build.mjs';
-import { conferir } from '../scripts/check-links.mjs';
-import { validar } from '../scripts/validar.mjs';
-import { criarServidor } from '../scripts/servir.mjs';
-import { chamadoDireto } from '../scripts/lib/cli.mjs';
-import { carregarConteudo, carregarLicencas, pastaDoSite, RAIZ } from '../scripts/lib/conteudo.mjs';
+import { BuildAborted, buildSite, bankData } from '../scripts/build.mjs';
+import { checkSite } from '../scripts/check-links.mjs';
+import { validate } from '../scripts/validate.mjs';
+import { createSiteServer } from '../scripts/serve.mjs';
+import { calledDirectly } from '../scripts/lib/cli.mjs';
+import { loadContent, loadLicenses, siteFolder, ROOT } from '../scripts/lib/content.mjs';
 
-const c = carregarConteudo();
-let pasta;
+const c = loadContent();
+let folder;
 let dist;
-const nova = nome => join(pasta, nome);
-const rodar = (script, env = {}) => {
-  const r = spawnSync(process.execPath, [join(RAIZ, 'scripts', script)], {
+const newFolder = name => join(folder, name);
+const run = (script, env = {}) => {
+  const r = spawnSync(process.execPath, [join(ROOT, 'scripts', script)], {
     encoding: 'utf8',
     env: { ...process.env, ...env },
   });
-  return { codigo: r.status, saida: r.stdout, erro: r.stderr };
+  return { code: r.status, output: r.stdout, error: r.stderr };
 };
-const trocar = (lista, i, mudancas) => lista.map((x, j) => (j === i ? { ...x, ...mudancas } : x));
+const replaceAt = (list, i, changes) => list.map((x, j) => (j === i ? { ...x, ...changes } : x));
 
 before(() => {
-  pasta = mkdtempSync(join(tmpdir(), 'cnm-teste-'));
-  dist = nova('site');
+  folder = mkdtempSync(join(tmpdir(), 'cnm-test-'));
+  dist = newFolder('site');
 });
-after(() => rmSync(pasta, { recursive: true, force: true }));
+after(() => rmSync(folder, { recursive: true, force: true }));
 
-test('build pela linha de comando gera o site completo, sem deixar resto do build anterior', () => {
+test('build from the command line generates the whole site, leaving nothing from the previous build', () => {
   mkdirSync(dist);
-  writeFileSync(join(dist, 'velho.html'), 'x');
-  const r = rodar('build.mjs', { CNM_DIST: dist });
-  assert.equal(r.codigo, 0, r.erro);
-  assert.match(r.saida, /Build pronto em \d+ ms: \d+ páginas HTML/);
-  assert.match(r.erro, /ATENÇÃO {2}"emailContato" está vazio/);
-  assert.equal(existsSync(join(dist, 'velho.html')), false);
-  const dados = JSON.parse(readFileSync(join(dist, 'dados', 'banco.json'), 'utf8'));
-  assert.deepEqual(dados, JSON.parse(JSON.stringify(dadosDoBanco(c, dados.versao))));
+  writeFileSync(join(dist, 'old.html'), 'x');
+  const r = run('build.mjs', { CNM_DIST: dist });
+  assert.equal(r.code, 0, r.error);
+  assert.match(r.output, /Build finished in \d+ ms: \d+ HTML pages/);
+  assert.match(r.error, /ATTENTION {2}"contactEmail" is empty/);
+  assert.equal(existsSync(join(dist, 'old.html')), false);
+  const data = JSON.parse(readFileSync(join(dist, 'data', 'bank.json'), 'utf8'));
+  assert.deepEqual(data, JSON.parse(JSON.stringify(bankData(c, data.version))));
   assert.ok(
-    readFileSync(join(dist, 'assets', 'js', 'simulado.js'), 'utf8').includes(`from './comum.js?v=${dados.versao}'`),
-    'os módulos importam a versão certa'
+    readFileSync(join(dist, 'assets', 'js', 'mock-exam.js'), 'utf8').includes(`from './common.js?v=${data.version}'`),
+    'the modules import the right version'
   );
-  assert.equal(existsSync(join(dist, '.well-known')), false, 'sem e-mail não há security.txt');
+  assert.equal(existsSync(join(dist, '.well-known')), false, 'without an e-mail there is no security.txt');
 });
 
-test('check pela linha de comando aprova o site recém-gerado', () => {
-  const r = rodar('check-links.mjs', { CNM_DIST: dist });
-  assert.equal(r.codigo, 0, r.erro);
-  assert.match(r.saida, /Nenhum link quebrado/);
+test('check from the command line approves the site just generated', () => {
+  const r = run('check-links.mjs', { CNM_DIST: dist });
+  assert.equal(r.code, 0, r.error);
+  assert.match(r.output, /No broken link/);
 });
 
-test('check pela linha de comando sai com erro se não há site ou se há problema', () => {
-  const semSite = rodar('check-links.mjs', { CNM_DIST: nova('nao-existe') });
-  assert.equal(semSite.codigo, 1);
-  assert.match(semSite.erro, /Rode "npm run build" antes/);
-  const vazio = nova('vazio');
-  mkdirSync(vazio);
-  for (let i = 0; i < 12; i++) writeFileSync(join(vazio, `p${i}.html`), '<p>nada</p>');
-  const r = rodar('check-links.mjs', { CNM_DIST: vazio });
-  assert.equal(r.codigo, 1);
-  assert.equal(r.erro.match(/^PROBLEMA /gm).length, 80, 'mostra só os 80 primeiros');
-  assert.match(r.erro, /\.\.\. e mais \d+\./);
-  writeFileSync(join(vazio, 'so-um.txt'), '');
-  for (let i = 1; i < 12; i++) rmSync(join(vazio, `p${i}.html`));
-  const curto = rodar('check-links.mjs', { CNM_DIST: vazio });
-  assert.equal(curto.codigo, 1);
-  assert.doesNotMatch(curto.erro, /e mais/);
+test('check from the command line exits with an error if there is no site or if there is a problem', () => {
+  const noSite = run('check-links.mjs', { CNM_DIST: newFolder('does-not-exist') });
+  assert.equal(noSite.code, 1);
+  assert.match(noSite.error, /Run "npm run build" first/);
+  const almostEmpty = newFolder('almost-empty');
+  mkdirSync(almostEmpty);
+  for (let i = 0; i < 12; i++) writeFileSync(join(almostEmpty, `p${i}.html`), '<p>nothing</p>');
+  const r = run('check-links.mjs', { CNM_DIST: almostEmpty });
+  assert.equal(r.code, 1);
+  assert.equal(r.error.match(/^PROBLEM /gm).length, 80, 'shows only the first 80');
+  assert.match(r.error, /\.\.\. and \d+ more\./);
+  writeFileSync(join(almostEmpty, 'just-one.txt'), '');
+  for (let i = 1; i < 12; i++) rmSync(join(almostEmpty, `p${i}.html`));
+  const short = run('check-links.mjs', { CNM_DIST: almostEmpty });
+  assert.equal(short.code, 1);
+  assert.doesNotMatch(short.error, /and \d+ more/);
 });
 
-test('check aponta cada tipo de problema de uma página adulterada', () => {
-  const ruim = nova('ruim');
-  cpSync(dist, ruim, { recursive: true });
-  const editar = (arquivo, mudar) =>
-    writeFileSync(join(ruim, arquivo), mudar(readFileSync(join(ruim, arquivo), 'utf8')));
+test('check reports each kind of problem of a tampered page', () => {
+  const bad = newFolder('bad');
+  cpSync(dist, bad, { recursive: true });
+  const edit = (file, transform) => writeFileSync(join(bad, file), transform(readFileSync(join(bad, file), 'utf8')));
   const base = c.config.basePath;
-  const origem = c.config.baseUrl;
-  editar('sobre/index.html', () => '<html><body><style>a{}</style><p onclick="x()">oi</p></body></html>');
-  editar('termos/index.html', h =>
+  const origin = c.config.baseUrl;
+  edit('sobre/index.html', () => '<html><body><style>a{}</style><p onclick="x()">oi</p></body></html>');
+  edit('termos/index.html', h =>
     h
-      .replace('<h1>', '<script>alert(1)</script><script type="application/ld+json">{ruim</script><h1>')
+      .replace('<h1>', '<script>alert(1)</script><script type="application/ld+json">{bad</script><h1>')
       .replace(
         '</main>',
         [
-          '<a href="http://exemplo.com.br/">sem https</a>',
-          '<a>sem destino</a>',
-          '<a href="https://exemplo.com.br/" rel="noopener">sem noreferrer</a>',
+          '<a href="http://exemplo.com.br/">without https</a>',
+          '<a>without target</a>',
+          '<a href="https://exemplo.com.br/" rel="noopener">without noreferrer</a>',
           '<img src="https://exemplo.com.br/x.png">',
           '<a href="mailto:contato@exemplo.com.br" rel="noopener noreferrer">e-mail</a>',
-          '<a href="#nao-existe">âncora</a><a href="#">topo</a>',
-          '<a href="/outro-site/">fora</a>',
-          `<a href="${base}/nao-existe/">quebrado</a><a href="${base}/nao-existe.png">quebrado</a>`,
-          `<a href="${base}/privacidade/#nada">âncora de outra página</a>`,
-          `<a href="${origem}/sobre/">absoluto</a></main>`,
+          '<a href="#does-not-exist">anchor</a><a href="#">top</a>',
+          '<a href="/other-site/">outside</a>',
+          `<a href="${base}/does-not-exist/">broken</a><a href="${base}/does-not-exist.png">broken</a>`,
+          `<a href="${base}/privacidade/#nothing">anchor of another page</a>`,
+          `<a href="${origin}/sobre/">absolute</a></main>`,
         ].join('')
       )
   );
-  editar('contato/index.html', h =>
+  edit('contato/index.html', h =>
     h.replace(
       /<title>[^<]*<\/title>/,
       /<title>[^<]*<\/title>/.exec(readFileSync(join(dist, 'detran', 'index.html'), 'utf8'))[0]
     )
   );
-  editar('sitemap.xml', x =>
+  edit('sitemap.xml', x =>
     x.replace(
       '</urlset>',
-      `<url><loc>https://exemplo.com.br/</loc></url><url><loc>${origem}/sumiu/</loc></url></urlset>`
+      `<url><loc>https://exemplo.com.br/</loc></url><url><loc>${origin}/gone/</loc></url></urlset>`
     )
   );
-  editar('manifest.webmanifest', m =>
-    JSON.stringify({ ...JSON.parse(m), start_url: '/', icons: [{ src: `${base}/sumiu.png` }] })
+  edit('manifest.webmanifest', m =>
+    JSON.stringify({ ...JSON.parse(m), start_url: '/', icons: [{ src: `${base}/gone.png` }] })
   );
-  editar('assets/js/treino.js', j => `${j}\nimport { x } from './sumiu.js?v=1';`);
-  rmSync(join(ruim, 'og.png'));
-  const { problemas } = conferir(ruim, c.config);
-  for (const esperado of [
-    '/sobre/index.html: sem lang="pt-BR"',
-    '/sobre/index.html: sem <title>',
-    '/sobre/index.html: sem meta description',
-    '/sobre/index.html: sem canonical',
-    '/sobre/index.html: deve ter exatamente um <h1>',
-    '/sobre/index.html: sem Content-Security-Policy',
-    '/sobre/index.html: sem meta referrer',
-    '/sobre/index.html: estilo embutido',
-    '/sobre/index.html: atributo de evento embutido',
-    '/termos/index.html: script embutido',
-    '/termos/index.html: JSON-LD inválido',
-    '/termos/index.html: link externo sem https: http://exemplo.com.br/',
-    '/termos/index.html: link externo sem rel="noopener noreferrer": https://exemplo.com.br/',
-    '/termos/index.html: recurso carregado de outro domínio: https://exemplo.com.br/x.png',
-    '/termos/index.html: âncora inexistente #nao-existe',
-    '/termos/index.html: link interno fora do basePath: /outro-site/',
-    `/termos/index.html: link quebrado: ${base}/nao-existe/`,
-    `/termos/index.html: link quebrado: ${base}/nao-existe.png`,
-    `/termos/index.html: âncora inexistente em ${base}/privacidade/#nada`,
-    'sitemap: URL fora do baseUrl: https://exemplo.com.br/',
-    `sitemap: página inexistente: ${origem}/sumiu/`,
-    'falta og.png',
-    'manifest: start_url não respeita o basePath',
-    `manifest: ícone inexistente ${base}/sumiu.png`,
-    '/assets/js/treino.js: import inexistente ./sumiu.js',
+  edit('assets/js/practice.js', j => `${j}\nimport { x } from './gone.js?v=1';`);
+  rmSync(join(bad, 'og.png'));
+  const { problems } = checkSite(bad, c.config);
+  for (const expected of [
+    '/sobre/index.html: missing lang="pt-BR"',
+    '/sobre/index.html: missing <title>',
+    '/sobre/index.html: missing meta description',
+    '/sobre/index.html: missing canonical',
+    '/sobre/index.html: must have exactly one <h1>',
+    '/sobre/index.html: missing Content-Security-Policy',
+    '/sobre/index.html: missing meta referrer',
+    '/sobre/index.html: inline style',
+    '/sobre/index.html: inline event attribute',
+    '/termos/index.html: inline script',
+    '/termos/index.html: invalid JSON-LD',
+    '/termos/index.html: external link without https: http://exemplo.com.br/',
+    '/termos/index.html: external link without rel="noopener noreferrer": https://exemplo.com.br/',
+    '/termos/index.html: resource loaded from another domain: https://exemplo.com.br/x.png',
+    '/termos/index.html: missing anchor #does-not-exist',
+    '/termos/index.html: internal link outside the basePath: /other-site/',
+    `/termos/index.html: broken link: ${base}/does-not-exist/`,
+    `/termos/index.html: broken link: ${base}/does-not-exist.png`,
+    `/termos/index.html: missing anchor in ${base}/privacidade/#nothing`,
+    'sitemap: URL outside the baseUrl: https://exemplo.com.br/',
+    `sitemap: missing page: ${origin}/gone/`,
+    'missing og.png',
+    'manifest: start_url does not respect the basePath',
+    `manifest: missing icon ${base}/gone.png`,
+    '/assets/js/practice.js: missing import ./gone.js',
   ])
-    assert.ok(problemas.includes(esperado), `faltou: ${esperado}`);
-  assert.ok(problemas.some(p => p.includes('título repetido')));
-  assert.ok(problemas.some(p => /^sitemap tem \d+ URLs, mas há \d+ páginas$/.test(p)));
-  assert.ok(!problemas.some(p => p.includes(`${origem}/sobre/`)), 'link absoluto do próprio site é resolvido');
+    assert.ok(problems.includes(expected), `missing: ${expected}`);
+  assert.ok(problems.some(p => p.includes('repeated title')));
+  assert.ok(problems.some(p => /^sitemap has \d+ URLs, but there are \d+ pages$/.test(p)));
+  assert.ok(!problems.some(p => p.includes(`${origin}/sobre/`)), 'an absolute link to the site itself is resolved');
 });
 
-test('check em pasta quase vazia acusa os arquivos obrigatórios que faltam', () => {
-  const quase = nova('quase');
-  mkdirSync(quase);
-  writeFileSync(join(quase, 'manifest.webmanifest'), '{"start_url":"/"}');
-  const { problemas } = conferir(quase, {});
-  assert.ok(problemas.includes('sitemap.xml vazio ou ausente'));
-  assert.ok(problemas.includes('falta robots.txt'));
-  assert.ok(!problemas.some(p => p.startsWith('manifest:')));
+test('check on a nearly empty folder reports the required files that are missing', () => {
+  const nearlyEmpty = newFolder('nearly');
+  mkdirSync(nearlyEmpty);
+  writeFileSync(join(nearlyEmpty, 'manifest.webmanifest'), '{"start_url":"/"}');
+  const { problems } = checkSite(nearlyEmpty, {});
+  assert.ok(problems.includes('sitemap.xml empty or missing'));
+  assert.ok(problems.includes('missing robots.txt'));
+  assert.ok(!problems.some(p => p.startsWith('manifest:')));
 });
 
-test('build com anúncios, e-mail e domínio próprio: security.txt, _headers e links na raiz', t => {
+test('build with ads, e-mail and its own domain: security.txt, _headers and links at the root', t => {
   t.mock.method(console, 'log', () => {});
-  const aviso = t.mock.method(console, 'warn', () => {});
-  const destino = nova('ligado');
+  const notice = t.mock.method(console, 'warn', () => {});
+  const target = newFolder('enabled');
   const config = {
     ...c.config,
     baseUrl: 'https://www.exemplo.com.br',
     basePath: '',
-    emailContato: 'contato@exemplo.com.br',
+    contactEmail: 'contato@exemplo.com.br',
     adsenseClient: 'ca-pub-0000000000000000',
     ga4Id: 'G-TESTE12345',
   };
-  construir({ dist: destino, conteudo: { ...c, config }, pastaStatic: nova('sem-static') });
+  buildSite({ dist: target, content: { ...c, config }, staticFolder: newFolder('no-static') });
   assert.match(
-    readFileSync(join(destino, '.well-known', 'security.txt'), 'utf8'),
+    readFileSync(join(target, '.well-known', 'security.txt'), 'utf8'),
     /^Contact: mailto:contato@exemplo\.com\.br\n/
   );
-  assert.match(readFileSync(join(destino, '_headers'), 'utf8'), /googlesyndication/);
-  assert.equal(JSON.parse(readFileSync(join(destino, 'manifest.webmanifest'), 'utf8')).start_url, '/');
+  assert.match(readFileSync(join(target, '_headers'), 'utf8'), /googlesyndication/);
+  assert.equal(JSON.parse(readFileSync(join(target, 'manifest.webmanifest'), 'utf8')).start_url, '/');
   assert.ok(
-    aviso.mock.calls.some(x => /falta static\/og\.png/.test(x.arguments[0])),
-    'avisa que faltam as imagens'
+    notice.mock.calls.some(x => /missing static\/og\.png/.test(x.arguments[0])),
+    'warns that the images are missing'
   );
-  assert.ok(!aviso.mock.calls.some(x => /ATENÇÃO/.test(x.arguments[0])));
+  assert.ok(!notice.mock.calls.some(x => /ATTENTION/.test(x.arguments[0])));
 });
 
-test('build recusa configuração, endereço e licença fora do formato, antes de escrever', () => {
-  const destino = nova('recusado');
-  const licencas = { ...c.licencas, 'A-1': { pagina: 'javascript:alert(1)' }, 'A-2': {} };
+test('build refuses a configuration, address and licence outside the format, before writing', () => {
+  const target = newFolder('refused');
+  const licenses = { ...c.licenses, 'A-1': { page: 'javascript:alert(1)' }, 'A-2': {} };
   assert.throws(
     () =>
-      construir({
-        dist: destino,
-        conteudo: {
+      buildSite({
+        dist: target,
+        content: {
           ...c,
           config: { ...c.config, adsenseClient: '"><script>' },
-          estados: trocar(c.estados, 0, { url: 'http://exemplo.gov.br' }),
-          licencas,
+          states: replaceAt(c.states, 0, { url: 'http://exemplo.gov.br' }),
+          licenses,
         },
       }),
     e => {
-      assert.ok(e instanceof BuildInterrompido);
+      assert.ok(e instanceof BuildAborted);
       assert.match(
-        e.erros.join('\n'),
-        /adsenseClient[\s\S]*"url" deve ser https[\s\S]*LICENCAS\.json \[A-1\][\s\S]*LICENCAS\.json \[A-2\]/
+        e.errors.join('\n'),
+        /adsenseClient[\s\S]*"url" must be https[\s\S]*LICENSES\.json \[A-1\][\s\S]*LICENSES\.json \[A-2\]/
       );
       return true;
     }
   );
-  assert.equal(existsSync(destino), false);
+  assert.equal(existsSync(target), false);
 });
 
-test('build pela linha de comando com configuração inválida lista os erros e sai com 1', () => {
-  const config = nova('config.json');
+test('build from the command line with an invalid configuration lists the errors and exits with 1', () => {
+  const config = newFolder('config.json');
   writeFileSync(config, JSON.stringify({ ...c.config, baseUrl: 'http://exemplo.com.br' }));
-  const r = rodar('build.mjs', { CNM_DIST: nova('recusado'), CNM_CONFIG: config });
-  assert.equal(r.codigo, 1);
-  assert.match(r.erro, /ERRO {3}site\.config\.json: "baseUrl"[\s\S]*Build interrompido: corrija a configuração\./);
+  const r = run('build.mjs', { CNM_DIST: newFolder('refused'), CNM_CONFIG: config });
+  assert.equal(r.code, 1);
+  assert.match(r.error, /ERROR {3}site\.config\.json: "baseUrl"[\s\S]*Build aborted: fix the configuration\./);
 });
 
-test('build recusa banco com erro e guia com link para página que não existe', () => {
-  const destino = nova('recusado');
-  const bancos = trocar(c.bancos, 0, { questoes: trocar(c.bancos[0].questoes, 0, { explicacao: 'curta' }) });
+test('build refuses a bank with an error and a guide with a link to a page that does not exist', () => {
+  const target = newFolder('refused');
+  const banks = replaceAt(c.banks, 0, { questions: replaceAt(c.banks[0].questions, 0, { explanation: 'short' }) });
   assert.throws(
-    () => construir({ dist: destino, conteudo: { ...c, bancos } }),
-    e => e.erros.length === 1 && /1 erro\(s\) de conteúdo/.test(e.message)
+    () => buildSite({ dist: target, content: { ...c, banks } }),
+    e => e.errors.length === 1 && /1 content error\(s\)/.test(e.message)
   );
-  assert.equal(existsSync(destino), false);
-  const guias = trocar(c.guias, 0, { texto: c.guias[0].texto.replace('## Fontes', '[x](/nao-existe/)\n\n## Fontes') });
+  assert.equal(existsSync(target), false);
+  const guides = replaceAt(c.guides, 0, {
+    text: c.guides[0].text.replace('## Fontes', '[x](/does-not-exist/)\n\n## Fontes'),
+  });
   assert.throws(
-    () => construir({ dist: destino, conteudo: { ...c, guias } }),
-    e => /página que não existe: \/nao-existe\//.test(e.erros.join()) && e.message === 'Build interrompido.'
+    () => buildSite({ dist: target, content: { ...c, guides } }),
+    e => /page that does not exist: \/does-not-exist\//.test(e.errors.join()) && e.message === 'Build aborted.'
   );
 });
 
-test('build recusa caminho, título ou descrição repetidos, descrição curta e placa com SVG perigoso', () => {
-  const com = mudancas => () => construir({ dist: nova('recusado'), conteudo: { ...c, ...mudancas } });
-  const guia = (i, chave, valor) =>
-    trocar(c.guias, i, { texto: c.guias[i].texto.replace(new RegExp(`^${chave}: .*$`, 'm'), `${chave}: ${valor}`) });
-  const campo = (i, chave) => new RegExp(`^${chave}: (.*)$`, 'm').exec(c.guias[i].texto)[1];
-  assert.throws(com({ guias: [...c.guias, c.guias[0]] }), /Caminho repetido: \/guias\//);
-  assert.throws(com({ guias: guia(1, 'titulo', campo(0, 'titulo')) }), /Título repetido em/);
-  assert.throws(com({ guias: guia(1, 'descricao', campo(0, 'descricao')) }), /Descrição repetida em/);
-  assert.throws(com({ guias: guia(1, 'descricao', 'Curta.') }), /Descrição curta demais em/);
-  const i = c.placas.findIndex(p => p.origem === 'codigo');
-  assert.throws(com({ placas: trocar(c.placas, i, { nome: '<script>' }) }), /SVG com conteúdo não permitido/);
+test('build refuses a repeated path, title or description, a short description and a sign with a dangerous SVG', () => {
+  const withChanges = changes => () => buildSite({ dist: newFolder('refused'), content: { ...c, ...changes } });
+  const guide = (i, key, value) =>
+    replaceAt(c.guides, i, { text: c.guides[i].text.replace(new RegExp(`^${key}: .*$`, 'm'), `${key}: ${value}`) });
+  const field = (i, key) => new RegExp(`^${key}: (.*)$`, 'm').exec(c.guides[i].text)[1];
+  assert.throws(withChanges({ guides: [...c.guides, c.guides[0]] }), /Repeated path: \/guias\//);
+  assert.throws(withChanges({ guides: guide(1, 'title', field(0, 'title')) }), /Repeated title in/);
+  assert.throws(withChanges({ guides: guide(1, 'description', field(0, 'description')) }), /Repeated description in/);
+  assert.throws(withChanges({ guides: guide(1, 'description', 'Curta.') }), /Description too short in/);
+  const i = c.signs.findIndex(p => p.origin === 'code');
+  assert.throws(withChanges({ signs: replaceAt(c.signs, i, { name: '<script>' }) }), /SVG with forbidden content/);
 });
 
-test('validar: aprova o banco real, reprova com a lista de erros e aguenta banco vazio', t => {
+test('validate: approves the real bank, rejects with the list of errors and withstands an empty bank', t => {
   const log = t.mock.method(console, 'log', () => {});
-  const erro = t.mock.method(console, 'error', () => {});
-  const escrito = m => m.mock.calls.map(x => x.arguments[0]).join('\n');
-  assert.equal(validar(c), true);
-  assert.match(escrito(log), new RegExp(`Questões: ${c.questoes.length}\\n[\\s\\S]*Tudo certo: 0 erros`));
-  const guias = trocar(c.guias, 0, { texto: c.guias[0].texto.replace(/^descricao: .*$/m, 'descricao: Curta.') });
-  assert.equal(validar({ ...c, bancos: [], guias }), false);
-  assert.match(escrito(log), /AVISO {2}guias\//);
-  assert.match(escrito(erro), /ERRO {3}Módulo/);
-  assert.match(escrito(erro), /erro\(s\)\. Corrija antes de publicar\./);
+  const error = t.mock.method(console, 'error', () => {});
+  const written = m => m.mock.calls.map(x => x.arguments[0]).join('\n');
+  assert.equal(validate(c), true);
+  assert.match(written(log), new RegExp(`Questions: ${c.questions.length}\\n[\\s\\S]*All good: 0 errors`));
+  const guides = replaceAt(c.guides, 0, {
+    text: c.guides[0].text.replace(/^description: .*$/m, 'description: Curta.'),
+  });
+  assert.equal(validate({ ...c, banks: [], guides }), false);
+  assert.match(written(log), /WARNING {2}guides\//);
+  assert.match(written(error), /ERROR {3}Module/);
+  assert.match(written(error), /error\(s\)\. Fix them before publishing\./);
 });
 
-test('validar pela linha de comando sai com 0 no banco real', () => {
-  const r = rodar('validar.mjs');
-  assert.equal(r.codigo, 0, r.erro);
-  assert.match(r.saida, /Tudo certo/);
+test('validate from the command line exits with 0 on the real bank', () => {
+  const r = run('validate.mjs');
+  assert.equal(r.code, 0, r.error);
+  assert.match(r.output, /All good/);
 });
 
-test('conteúdo: licença sem arquivo é ignorada; questão de módulo desconhecido vai para o fim', () => {
-  const raiz = nova('conteudo');
-  cpSync(join(RAIZ, 'conteudo'), join(raiz, 'conteudo'), { recursive: true });
-  cpSync(join(RAIZ, 'site.config.json'), join(raiz, 'site.config.json'));
-  const questoes = join(raiz, 'conteudo', 'questoes');
-  const doModulo = f => JSON.parse(readFileSync(join(questoes, f), 'utf8'));
-  const [primeiro] = readdirSync(questoes);
+test('content: a licence without a file is ignored; a question from an unknown module goes to the end', () => {
+  const root = newFolder('content');
+  cpSync(join(ROOT, 'content'), join(root, 'content'), { recursive: true });
+  cpSync(join(ROOT, 'site.config.json'), join(root, 'site.config.json'));
+  const questions = join(root, 'content', 'questions');
+  const inModule = f => JSON.parse(readFileSync(join(questions, f), 'utf8'));
+  const [firstFile] = readdirSync(questions);
   writeFileSync(
-    join(questoes, 'aaa.json'),
+    join(questions, 'aaa.json'),
     JSON.stringify([
-      { ...doModulo(primeiro)[0], id: 'aaa-002', modulo: 'aaa' },
-      { ...doModulo(primeiro)[0], id: 'aaa-001', modulo: 'aaa' },
+      { ...inModule(firstFile)[0], id: 'aaa-002', module: 'aaa' },
+      { ...inModule(firstFile)[0], id: 'aaa-001', module: 'aaa' },
     ])
   );
-  const licencas = join(raiz, 'conteudo', 'placas', 'LICENCAS.json');
-  const [codigo, item] = Object.entries(c.licencas)[0];
-  rmSync(join(raiz, 'conteudo', 'placas', 'commons', item.arquivo));
-  const lido = carregarConteudo(raiz);
+  const licenses = join(root, 'content', 'signs', 'LICENSES.json');
+  const [code, item] = Object.entries(c.licenses)[0];
+  rmSync(join(root, 'content', 'signs', 'commons', item.file));
+  const loadedContent = loadContent(root);
   assert.deepEqual(
-    lido.questoes.slice(-2).map(q => q.id),
+    loadedContent.questions.slice(-2).map(q => q.id),
     ['aaa-001', 'aaa-002']
   );
-  assert.equal(codigo in lido.licencas, false);
-  assert.equal(Object.keys(lido.licencas).length, Object.keys(c.licencas).length - 1);
-  writeFileSync(licencas, '{}');
-  assert.deepEqual(carregarLicencas(raiz), {});
-  rmSync(licencas);
-  assert.deepEqual(carregarLicencas(raiz), {});
+  assert.equal(code in loadedContent.licenses, false);
+  assert.equal(Object.keys(loadedContent.licenses).length, Object.keys(c.licenses).length - 1);
+  writeFileSync(licenses, '{}');
+  assert.deepEqual(loadLicenses(root), {});
+  rmSync(licenses);
+  assert.deepEqual(loadLicenses(root), {});
 });
 
-test('chamadoDireto só é verdade para o próprio script', () => {
-  const url = new URL('../scripts/validar.mjs', import.meta.url).href;
-  assert.equal(chamadoDireto(url, join(RAIZ, 'scripts', 'validar.mjs')), true);
-  assert.equal(chamadoDireto(url, join(RAIZ, 'scripts', 'build.mjs')), false);
-  assert.equal(chamadoDireto(url, ''), false);
+test('calledDirectly is only true for the script itself', () => {
+  const url = new URL('../scripts/validate.mjs', import.meta.url).href;
+  assert.equal(calledDirectly(url, join(ROOT, 'scripts', 'validate.mjs')), true);
+  assert.equal(calledDirectly(url, join(ROOT, 'scripts', 'build.mjs')), false);
+  assert.equal(calledDirectly(url, ''), false);
 });
 
-test('servidor local: não sai da pasta do site, só aceita leitura e manda os cabeçalhos de segurança', async t => {
-  const servidor = criarServidor({ dist, basePath: c.config.basePath });
-  await new Promise(ok => servidor.listen(0, '127.0.0.1', ok));
-  t.after(() => servidor.close());
-  const pedir = (caminho, opcoes) =>
-    fetch(`http://127.0.0.1:${servidor.address().port}${caminho}`, { redirect: 'manual', ...opcoes });
+test('local server: does not leave the site folder, only accepts reads and sends the security headers', async t => {
+  const server = createSiteServer({ dist, basePath: c.config.basePath });
+  await new Promise(ok => server.listen(0, '127.0.0.1', ok));
+  t.after(() => server.close());
+  const request = (path, options) =>
+    fetch(`http://127.0.0.1:${server.address().port}${path}`, { redirect: 'manual', ...options });
   const base = c.config.basePath;
-  const inicio = await pedir(`${base}/`);
-  assert.equal(inicio.status, 200);
-  assert.equal(inicio.headers.get('x-content-type-options'), 'nosniff');
-  assert.match(await inicio.text(), /<html lang="pt-BR"/);
-  assert.equal((await pedir('/')).headers.get('location'), `${base}/`);
-  assert.equal((await pedir(`${base}/treino?m=x`)).headers.get('location'), `${base}/treino/?m=x`);
-  assert.equal((await pedir(`${base}/`, { method: 'POST' })).status, 405);
-  for (const fora of [`${base}/..%2f..%2fpackage.json`, '/outro/', `${base}/nao-existe`])
-    assert.equal((await pedir(fora)).status, 404, fora);
+  const home = await request(`${base}/`);
+  assert.equal(home.status, 200);
+  assert.equal(home.headers.get('x-content-type-options'), 'nosniff');
+  assert.match(await home.text(), /<html lang="pt-BR"/);
+  assert.equal((await request('/')).headers.get('location'), `${base}/`);
+  assert.equal((await request(`${base}/treino?m=x`)).headers.get('location'), `${base}/treino/?m=x`);
+  assert.equal((await request(`${base}/`, { method: 'POST' })).status, 405);
+  for (const outside of [`${base}/..%2f..%2fpackage.json`, '/other/', `${base}/does-not-exist`])
+    assert.equal((await request(outside)).status, 404, outside);
 });
 
-test('pastaDoSite: dist/ por padrão, ou a pasta indicada em CNM_DIST', () => {
-  assert.equal(pastaDoSite({}), join(RAIZ, 'dist'));
-  assert.equal(pastaDoSite({ CNM_DIST: '/x' }), '/x');
+test('siteFolder: dist/ by default, or the folder given in CNM_DIST', () => {
+  assert.equal(siteFolder({}), join(ROOT, 'dist'));
+  assert.equal(siteFolder({ CNM_DIST: '/x' }), '/x');
 });
 
-test('build pela linha de comando não esconde erro inesperado', () => {
-  const r = rodar('build.mjs', { CNM_DIST: nova('recusado'), CNM_CONFIG: nova('nao-existe.json') });
-  assert.equal(r.codigo, 1);
-  assert.match(r.erro, /ENOENT/);
+test('build from the command line does not hide an unexpected error', () => {
+  const r = run('build.mjs', { CNM_DIST: newFolder('refused'), CNM_CONFIG: newFolder('does-not-exist.json') });
+  assert.equal(r.code, 1);
+  assert.match(r.error, /ENOENT/);
 });
 
-test('em uma cópia do projeto com banco quebrado, validar e build saem com 1 e listam o erro; aviso não impede', () => {
-  const copia = nova('copia');
-  for (const item of ['scripts', 'src', 'conteudo', 'static', 'site.config.json', 'package.json'])
-    cpSync(join(RAIZ, item), join(copia, item), { recursive: true });
-  const rodarCopia = script => spawnSync(process.execPath, [join(copia, 'scripts', script)], { encoding: 'utf8' });
-  const guia = join(copia, 'conteudo', 'guias', `${c.guias[0].slug}.md`);
+test('in a copy of the project with a broken bank, validate and build exit with 1 and list the error; a warning does not block', () => {
+  const copy = newFolder('copy');
+  for (const item of ['scripts', 'src', 'content', 'static', 'site.config.json', 'package.json'])
+    cpSync(join(ROOT, item), join(copy, item), { recursive: true });
+  const runCopy = script => spawnSync(process.execPath, [join(copy, 'scripts', script)], { encoding: 'utf8' });
+  const guide = join(copy, 'content', 'guides', `${c.guides[0].slug}.md`);
   writeFileSync(
-    guia,
-    c.guias[0].texto.replace(
-      /^descricao: .*$/m,
-      'descricao: Descrição com cinquenta letras ou mais, mas curta para o Google.'
+    guide,
+    c.guides[0].text.replace(
+      /^description: .*$/m,
+      'description: Descrição com cinquenta letras ou mais, mas curta para o Google.'
     )
   );
-  const comAviso = rodarCopia('build.mjs');
-  assert.equal(comAviso.status, 0, comAviso.stderr);
-  assert.match(comAviso.stdout, /AVISO {2}guias\//);
-  const banco = join(copia, 'conteudo', 'questoes', c.bancos[0].arquivo);
-  writeFileSync(banco, JSON.stringify(trocar(c.bancos[0].questoes, 0, { base: '' })));
-  for (const script of ['validar.mjs', 'build.mjs']) {
-    const r = rodarCopia(script);
+  const withNotice = runCopy('build.mjs');
+  assert.equal(withNotice.status, 0, withNotice.stderr);
+  assert.match(withNotice.stdout, /WARNING {2}guides\//);
+  const bank = join(copy, 'content', 'questions', c.banks[0].file);
+  writeFileSync(bank, JSON.stringify(replaceAt(c.banks[0].questions, 0, { legalBasis: '' })));
+  for (const script of ['validate.mjs', 'build.mjs']) {
+    const r = runCopy(script);
     assert.equal(r.status, 1, script);
-    assert.match(r.stderr, /ERRO {3}.*base legal ausente/, script);
+    assert.match(r.stderr, /ERROR {3}.*legal basis missing/, script);
   }
 });
 
-test('build mostra os avisos de conteúdo sem interromper', t => {
+test('build shows the content warnings without aborting', t => {
   const log = t.mock.method(console, 'log', () => {});
   t.mock.method(console, 'warn', () => {});
-  const guias = trocar(c.guias, 0, {
-    texto: c.guias[0].texto.replace(
-      /^descricao: .*$/m,
-      'descricao: Descrição com cinquenta letras ou mais, mas curta para o Google.'
+  const guides = replaceAt(c.guides, 0, {
+    text: c.guides[0].text.replace(
+      /^description: .*$/m,
+      'description: Descrição com cinquenta letras ou mais, mas curta para o Google.'
     ),
   });
-  construir({ dist: nova('com-aviso'), conteudo: { ...c, guias } });
-  assert.ok(log.mock.calls.some(x => /^AVISO {2}guias\//.test(x.arguments[0])));
+  buildSite({ dist: newFolder('with-warning'), content: { ...c, guides } });
+  assert.ok(log.mock.calls.some(x => /^WARNING {2}guides\//.test(x.arguments[0])));
 });

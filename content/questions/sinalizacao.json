@@ -1,0 +1,1243 @@
+[
+  {
+    "id": "sin-001",
+    "module": "sinalizacao",
+    "topic": "placas-de-regulamentacao",
+    "statement": "O que a placa abaixo determina ao condutor?",
+    "options": [
+      "Reduzir a velocidade e passar com cuidado, sem precisar parar.",
+      "Dar a preferência apenas se houver outro veículo se aproximando.",
+      "Parar o veículo antes de entrar na via ou de cruzá-la.",
+      "Não seguir em frente, pois a via adiante é contramão."
+    ],
+    "correctOption": 2,
+    "explanation": "A R-1, de formato octogonal e com a palavra PARE, obriga a parada total do veículo antes de entrar ou cruzar a via, mesmo que não venha ninguém. Só reduzir não basta. Avançar a parada obrigatória é infração gravíssima.",
+    "legalBasis": "CTB, Anexo II (placa R-1) e art. 208",
+    "sign": "R-1",
+    "difficulty": 1
+  },
+  {
+    "id": "sin-002",
+    "module": "sinalizacao",
+    "topic": "placas-de-regulamentacao",
+    "statement": "Em um trecho sinalizado com a placa abaixo, o que é permitido?",
+    "options": [
+      "Nem parar nem estacionar, mesmo para embarque ou desembarque rápido.",
+      "Parar para embarque e desembarque, mas não estacionar.",
+      "Estacionar por até cinco minutos, desde que o pisca-alerta fique ligado.",
+      "Estacionar somente fora do horário comercial."
+    ],
+    "correctOption": 0,
+    "explanation": "A R-6c tem a letra E cortada por dois traços em X: fica proibido parar e estacionar. Ela é diferente da R-6a, que tem um traço só e proíbe apenas o estacionamento. O pisca-alerta não autoriza parar em local proibido.",
+    "legalBasis": "CTB, Anexo II (placa R-6c) e arts. 181 e 182",
+    "sign": "R-6c",
+    "difficulty": 1
+  },
+  {
+    "id": "sin-003",
+    "module": "sinalizacao",
+    "topic": "placas-de-regulamentacao",
+    "statement": "Você precisa deixar um passageiro em uma rua sinalizada com a placa abaixo. O que a regra permite?",
+    "options": [
+      "Nada: a placa proíbe qualquer imobilização do veículo.",
+      "Estacionar, desde que o condutor permaneça dentro do veículo.",
+      "Estacionar por tempo curto com o pisca-alerta ligado.",
+      "Parar apenas o tempo necessário para o desembarque, sem atrapalhar o trânsito."
+    ],
+    "correctOption": 3,
+    "explanation": "A R-6a proíbe estacionar, não parar. Parada é a imobilização pelo tempo estritamente necessário para embarque ou desembarque de passageiros; estacionamento é ficar mais do que isso, com ou sem o condutor dentro. Onde o estacionamento é proibido, a parada deve se limitar a esse tempo e não pode perturbar o fluxo.",
+    "legalBasis": "CTB, art. 47 e Anexo I (definições de parada e estacionamento); Anexo II (placa R-6a)",
+    "sign": "R-6a",
+    "difficulty": 2
+  },
+  {
+    "id": "sin-004",
+    "module": "sinalizacao",
+    "topic": "placas-de-regulamentacao",
+    "statement": "Ao chegar a um cruzamento com a placa abaixo, o condutor deve:",
+    "options": [
+      "parar sempre, por completo, como na placa PARE.",
+      "dar passagem aos veículos da via em que vai entrar ou que vai cruzar.",
+      "seguir normalmente, pois a placa dá preferência de passagem a quem a vê primeiro.",
+      "buzinar para avisar que vai entrar no cruzamento."
+    ],
+    "correctOption": 1,
+    "explanation": "A R-2 (triângulo com a ponta para baixo) obriga a dar a preferência a quem circula na outra via. O condutor reduz e só entra quando não atrapalhar ninguém; se a via estiver livre, não precisa parar por completo. Deixar de dar a preferência onde há essa placa é infração grave.",
+    "legalBasis": "CTB, Anexo II (placa R-2) e art. 215, II",
+    "sign": "R-2",
+    "difficulty": 1
+  },
+  {
+    "id": "sin-005",
+    "module": "sinalizacao",
+    "topic": "placas-de-regulamentacao",
+    "statement": "A placa abaixo, colocada na entrada de uma rua, indica que:",
+    "options": [
+      "é proibido parar e estacionar naquela rua.",
+      "a rua está fechada para obras.",
+      "é proibido entrar ou seguir em frente por aquela via.",
+      "a rua é exclusiva para pedestres."
+    ],
+    "correctOption": 2,
+    "explanation": "A R-3 (círculo vermelho com faixa branca horizontal) significa sentido proibido: o condutor não pode entrar naquela via ou pista. Entrar é transitar na contramão em via de sentido único, infração gravíssima.",
+    "legalBasis": "CTB, Anexo II (placa R-3) e art. 186, II",
+    "sign": "R-3",
+    "difficulty": 1
+  },
+  {
+    "id": "sin-006",
+    "module": "sinalizacao",
+    "topic": "placas-de-regulamentacao",
+    "statement": "Em uma via de trânsito rápido há a placa abaixo. O CTB prevê 80 km/h para vias de trânsito rápido sem sinalização. Qual é o limite nesse trecho?",
+    "options": [
+      "80 km/h, porque a lei vale mais do que a placa.",
+      "70 km/h, a média entre os dois valores.",
+      "O condutor escolhe o que achar mais seguro.",
+      "60 km/h, porque vale o que a placa determina."
+    ],
+    "correctOption": 3,
+    "explanation": "Os limites do art. 61 só valem onde não existe sinalização. O órgão de trânsito pode fixar, por placa, velocidade maior ou menor do que a geral, e a placa prevalece sobre as normas gerais de circulação.",
+    "legalBasis": "CTB, art. 61, caput e § 2º, e art. 89, III",
+    "sign": "R-19",
+    "difficulty": 2
+  },
+  {
+    "id": "sin-007",
+    "module": "sinalizacao",
+    "topic": "placas-de-regulamentacao",
+    "statement": "Qual é a característica visual predominante das placas de regulamentação?",
+    "options": [
+      "Formato circular, fundo branco, orla vermelha e símbolo preto.",
+      "Formato de losango, fundo amarelo e símbolo preto.",
+      "Formato retangular, fundo verde e letras brancas.",
+      "Formato retangular, fundo azul, quadro interno branco e símbolo preto."
+    ],
+    "correctOption": 0,
+    "explanation": "A maioria das placas de regulamentação é circular, com fundo branco, orla vermelha e símbolo preto. As exceções de formato são a R-1 (octogonal) e a R-2 (triangular). Losango amarelo é advertência; retângulos verdes e azuis são placas de indicação.",
+    "legalBasis": "CTB, Anexo II (sinalização vertical de regulamentação)",
+    "sign": null,
+    "difficulty": 1
+  },
+  {
+    "id": "sin-008",
+    "module": "sinalizacao",
+    "topic": "placas-de-advertencia",
+    "statement": "A placa abaixo adverte o condutor de que há, adiante:",
+    "options": [
+      "uma ponte estreita.",
+      "uma lombada ou saliência na pista.",
+      "uma depressão ou valeta no meio da pista.",
+      "um trecho de pista irregular."
+    ],
+    "correctOption": 1,
+    "explanation": "A A-18 mostra uma única elevação: adverte para saliência ou lombada. A depressão (A-19) tem o desenho invertido, com um rebaixo, e a pista irregular (A-17) mostra várias ondulações. Em todas, a conduta é reduzir a velocidade antes do obstáculo.",
+    "legalBasis": "CTB, Anexo II (placa A-18)",
+    "sign": "A-18",
+    "difficulty": 2
+  },
+  {
+    "id": "sin-009",
+    "module": "sinalizacao",
+    "topic": "placas-de-advertencia",
+    "statement": "O que a placa abaixo avisa?",
+    "options": [
+      "Que é proibido o trânsito de pedestres.",
+      "Que há uma área escolar adiante.",
+      "Que pedestres devem andar pela esquerda.",
+      "Que há uma faixa de travessia de pedestres adiante."
+    ],
+    "correctOption": 3,
+    "explanation": "A A-32b adverte para uma passagem sinalizada de pedestres adiante. Por ser placa de advertência (amarela), não proíbe nada: avisa para o condutor reduzir e se preparar para dar a prioridade a quem atravessa na faixa.",
+    "legalBasis": "CTB, Anexo II (placa A-32b) e art. 70",
+    "sign": "A-32b",
+    "difficulty": 1
+  },
+  {
+    "id": "sin-010",
+    "module": "sinalizacao",
+    "topic": "placas-de-advertencia",
+    "statement": "Ao ver a placa abaixo, o condutor deve esperar encontrar adiante:",
+    "options": [
+      "um semáforo.",
+      "um cruzamento com linha férrea.",
+      "uma placa de parada obrigatória.",
+      "um posto de fiscalização."
+    ],
+    "correctOption": 0,
+    "explanation": "A A-14 traz o desenho de um semáforo dentro do losango amarelo e adverte que há sinalização semafórica à frente. É usada, por exemplo, depois de curvas ou em rodovias, onde o condutor poderia ser surpreendido por um sinal fechado.",
+    "legalBasis": "CTB, Anexo II (placa A-14)",
+    "sign": "A-14",
+    "difficulty": 1
+  },
+  {
+    "id": "sin-011",
+    "module": "sinalizacao",
+    "topic": "placas-de-advertencia",
+    "statement": "Diante da placa abaixo, qual é a conduta correta?",
+    "options": [
+      "Acelerar para passar logo pelo trecho.",
+      "Manter a velocidade e ligar o pisca-alerta até o fim do trecho sinalizado.",
+      "Reduzir a velocidade e redobrar a atenção a trabalhadores e máquinas.",
+      "Parar no acostamento e aguardar a liberação da pista por um agente."
+    ],
+    "correctOption": 2,
+    "explanation": "A A-24 adverte para obras na pista ou ao lado dela. Pode haver trabalhadores, máquinas, desvios e pista mais estreita. O condutor deve reduzir a velocidade com antecedência e seguir a sinalização temporária do trecho. Deixar de reduzir a velocidade ao se aproximar de locais sinalizados com advertência de obras ou de trabalhadores na pista é infração grave.",
+    "legalBasis": "CTB, Anexo II (placa A-24) e art. 220, VII",
+    "sign": "A-24",
+    "difficulty": 1
+  },
+  {
+    "id": "sin-012",
+    "module": "sinalizacao",
+    "topic": "placas-de-advertencia",
+    "statement": "Qual é a função das placas de advertência?",
+    "options": [
+      "Impor proibições, obrigações e restrições, sob pena de multa.",
+      "Alertar para condições potencialmente perigosas adiante.",
+      "Indicar direções, distâncias e serviços.",
+      "Transmitir mensagens educativas de segurança."
+    ],
+    "correctOption": 1,
+    "explanation": "As placas de advertência alertam os usuários para situações de risco à frente, indicando sua natureza. Em geral têm forma de losango, fundo amarelo e símbolo preto. Impor proibições é papel das placas de regulamentação; indicar direções e serviços, das placas de indicação.",
+    "legalBasis": "CTB, Anexo II (sinalização vertical de advertência)",
+    "sign": null,
+    "difficulty": 1
+  },
+  {
+    "id": "sin-013",
+    "module": "sinalizacao",
+    "topic": "placas-de-advertencia",
+    "statement": "A placa abaixo aparece antes de um cruzamento com linha férrea sem cancela. Segundo o CTB, o que o condutor deve fazer ao chegar à linha?",
+    "options": [
+      "Buzinar e atravessar sem reduzir.",
+      "Atravessar devagar, sem necessidade de parar.",
+      "Parar apenas se ouvir o apito ou vir o farol do trem.",
+      "Parar o veículo antes de transpor a linha férrea."
+    ],
+    "correctOption": 3,
+    "explanation": "A A-39 adverte para passagem de nível sem barreira. O CTB trata como infração gravíssima deixar de parar o veículo antes de transpor linha férrea. Sem cancela, toda a segurança depende do condutor: parar, olhar para os dois lados, ouvir e só então cruzar.",
+    "legalBasis": "CTB, art. 212 e Anexo II (placa A-39)",
+    "sign": "A-39",
+    "difficulty": 2
+  },
+  {
+    "id": "sin-014",
+    "module": "sinalizacao",
+    "topic": "placas-de-indicacao",
+    "statement": "Uma placa retangular de fundo verde, com letras e setas brancas, serve para:",
+    "options": [
+      "proibir a entrada na via indicada.",
+      "advertir sobre perigo no trecho.",
+      "orientar sobre direção e distância de destinos.",
+      "indicar atrativos turísticos."
+    ],
+    "correctOption": 2,
+    "explanation": "As placas de orientação de destino têm fundo verde e ajudam o condutor a escolher o caminho, indicando localidades, direções e distâncias. São placas de indicação: não impõem obrigação. Atrativos turísticos usam fundo marrom.",
+    "legalBasis": "CTB, Anexo II (sinalização vertical de indicação)",
+    "sign": null,
+    "difficulty": 1
+  },
+  {
+    "id": "sin-015",
+    "module": "sinalizacao",
+    "topic": "placas-de-indicacao",
+    "statement": "As placas que indicam serviços auxiliares, como pronto-socorro, abastecimento e borracharia, têm fundo de que cor?",
+    "options": [
+      "Azul.",
+      "Amarelo.",
+      "Marrom.",
+      "Vermelho."
+    ],
+    "correctOption": 0,
+    "explanation": "As placas de serviços auxiliares têm fundo azul, com um quadro branco onde aparece o símbolo do serviço. Amarelo é a cor das placas de advertência, marrom identifica atrativos turísticos e o vermelho aparece na orla das placas de regulamentação.",
+    "legalBasis": "CTB, Anexo II (placas de serviços auxiliares)",
+    "sign": null,
+    "difficulty": 2
+  },
+  {
+    "id": "sin-016",
+    "module": "sinalizacao",
+    "topic": "sinalizacao-horizontal",
+    "statement": "Na pintura do pavimento, para que serve a cor amarela nas linhas longitudinais?",
+    "options": [
+      "Para separar faixas de trânsito do mesmo sentido.",
+      "Para separar fluxos de sentidos opostos.",
+      "Para marcar ciclovias e ciclofaixas.",
+      "Para indicar vagas de pessoas com deficiência."
+    ],
+    "correctOption": 1,
+    "explanation": "Nas marcas longitudinais, o amarelo separa movimentos de sentidos opostos e o branco separa faixas do mesmo sentido e delimita o bordo da pista. O vermelho aparece em ciclovias e ciclofaixas, e o azul, em símbolos como o de vagas para pessoas com deficiência.",
+    "legalBasis": "CTB, Anexo II (sinalização horizontal, padrão de cores)",
+    "sign": null,
+    "difficulty": 1
+  },
+  {
+    "id": "sin-017",
+    "module": "sinalizacao",
+    "topic": "sinalizacao-horizontal",
+    "statement": "Você segue por uma rodovia de pista simples com linha dupla contínua amarela no centro. O que essa marca significa?",
+    "options": [
+      "A ultrapassagem é permitida só para quem vai no seu sentido.",
+      "A ultrapassagem é permitida para os dois sentidos, com atenção.",
+      "A ultrapassagem é permitida apenas durante o dia.",
+      "A ultrapassagem é proibida para os dois sentidos."
+    ],
+    "correctOption": 3,
+    "explanation": "A linha dupla contínua amarela separa fluxos opostos e proíbe a ultrapassagem e a transposição para os dois sentidos. Ultrapassar pela contramão onde há linha dupla contínua ou simples contínua amarela é infração gravíssima, com multa multiplicada por cinco.",
+    "legalBasis": "CTB, art. 203, V, e Anexo II (marcas longitudinais)",
+    "sign": null,
+    "difficulty": 1
+  },
+  {
+    "id": "sin-018",
+    "module": "sinalizacao",
+    "topic": "sinalizacao-horizontal",
+    "statement": "No centro da pista há duas linhas amarelas lado a lado: a do seu lado é contínua e a do lado oposto é seccionada. Você pode ultrapassar?",
+    "options": [
+      "Não. A linha contínua do seu lado proíbe a ultrapassagem para você.",
+      "Sim, pois basta uma das linhas ser seccionada.",
+      "Sim, desde que o veículo da frente esteja abaixo do limite.",
+      "Não, e o sentido contrário também não pode."
+    ],
+    "correctOption": 0,
+    "explanation": "Na linha dupla formada por uma contínua e uma seccionada, vale a linha que está mais perto do condutor. Quem tem a contínua do seu lado não pode ultrapassar; quem tem a seccionada pode, se houver segurança.",
+    "legalBasis": "CTB, Anexo II (marcas longitudinais) e art. 203, V",
+    "sign": null,
+    "difficulty": 2
+  },
+  {
+    "id": "sin-019",
+    "module": "sinalizacao",
+    "topic": "sinalizacao-horizontal",
+    "statement": "O semáforo fecha e você para o veículo em cima da faixa de pedestres. Essa conduta:",
+    "options": [
+      "é permitida, se não houver pedestre atravessando naquele momento.",
+      "é permitida, se o veículo ficar com as rodas dianteiras antes da faixa.",
+      "é infração de trânsito de natureza média.",
+      "só é infração se um agente mandar recuar e o condutor se recusar."
+    ],
+    "correctOption": 2,
+    "explanation": "O veículo deve parar antes da linha de retenção, deixando a faixa livre. Parar sobre a faixa de pedestres na mudança de sinal luminoso é infração média, haja ou não pedestre atravessando naquele instante.",
+    "legalBasis": "CTB, art. 183",
+    "sign": null,
+    "difficulty": 2
+  },
+  {
+    "id": "sin-020",
+    "module": "sinalizacao",
+    "topic": "semaforos-gestos-e-sons",
+    "statement": "O que a luz amarela do semáforo determina ao condutor?",
+    "options": [
+      "Que acelere para aproveitar o tempo que resta.",
+      "Que pare, a não ser que a parada crie situação de perigo.",
+      "Que siga normalmente, pois o amarelo vale como o sinal verde.",
+      "Que pare apenas se houver pedestres aguardando."
+    ],
+    "correctOption": 1,
+    "explanation": "A luz amarela indica atenção e avisa que o sinal vai fechar: o condutor deve parar, salvo se a parada resultar em perigo para os veículos que vêm atrás. Não é convite para acelerar.",
+    "legalBasis": "CTB, Anexo II (sinalização semafórica)",
+    "sign": null,
+    "difficulty": 1
+  },
+  {
+    "id": "sin-021",
+    "module": "sinalizacao",
+    "topic": "semaforos-gestos-e-sons",
+    "statement": "Um agente de trânsito emite dois silvos breves com o apito. O que esse sinal sonoro significa?",
+    "options": [
+      "Siga.",
+      "Diminua a marcha.",
+      "Acenda as luzes.",
+      "Pare."
+    ],
+    "correctOption": 3,
+    "explanation": "Os sinais sonoros do agente são: um silvo breve, siga; dois silvos breves, pare; um silvo longo, diminua a marcha. Eles devem ser usados junto com os gestos do agente.",
+    "legalBasis": "CTB, Anexo II (sinais sonoros)",
+    "sign": null,
+    "difficulty": 2
+  },
+  {
+    "id": "sin-022",
+    "module": "sinalizacao",
+    "topic": "hierarquia-da-sinalizacao",
+    "statement": "O semáforo está vermelho, mas um agente de trânsito faz sinal para você seguir. O que fazer?",
+    "options": [
+      "Aguardar o sinal verde, pois o semáforo vale mais.",
+      "Seguir apenas se não houver placa de PARE no local.",
+      "Obedecer ao agente e seguir, com atenção.",
+      "Parar e perguntar ao agente o que ele quis dizer."
+    ],
+    "correctOption": 2,
+    "explanation": "A ordem de prevalência é: ordens do agente de trânsito sobre as normas de circulação e os outros sinais; semáforo sobre os demais sinais; sinais sobre as demais normas. Com o agente atuando, vale a ordem dele.",
+    "legalBasis": "CTB, art. 89",
+    "sign": null,
+    "difficulty": 1
+  },
+  {
+    "id": "sin-023",
+    "module": "sinalizacao",
+    "topic": "hierarquia-da-sinalizacao",
+    "statement": "O que o CTB prevê quando a sinalização de um local é insuficiente ou está incorreta?",
+    "options": [
+      "As sanções por desobediência a essa sinalização não são aplicadas.",
+      "O condutor é multado mesmo assim, pois deve conhecer a via.",
+      "A multa é aplicada pela metade do valor.",
+      "A infração passa a ser de responsabilidade do proprietário do veículo."
+    ],
+    "correctOption": 0,
+    "explanation": "O CTB determina que não serão aplicadas as sanções por inobservância à sinalização quando ela for insuficiente ou incorreta. O órgão com circunscrição sobre a via é o responsável pela implantação da sinalização e responde pela falta ou colocação incorreta.",
+    "legalBasis": "CTB, art. 90, caput e § 1º",
+    "sign": null,
+    "difficulty": 3
+  },
+  {
+    "id": "sin-024",
+    "module": "sinalizacao",
+    "topic": "placas-de-regulamentacao",
+    "statement": "Você chega a um cruzamento e encontra a placa abaixo. O que ela proíbe?",
+    "options": [
+      "Seguir em frente, pois a via adiante é contramão.",
+      "Ultrapassar pela esquerda naquele trecho.",
+      "Estacionar do lado esquerdo da via.",
+      "Virar à esquerda naquele cruzamento."
+    ],
+    "correctOption": 3,
+    "explanation": "A R-4a proíbe a conversão à esquerda. Quem vira mesmo assim comete infração grave. Um detalhe: essa placa, sozinha, não proíbe o retorno; para isso existe a placa de retorno proibido (R-5a).",
+    "legalBasis": "CTB, art. 207; Resolução Contran nº 973/2022 (MBST, Volume I, sinal R-4a)",
+    "sign": "R-4a",
+    "difficulty": 1
+  },
+  {
+    "id": "sin-025",
+    "module": "sinalizacao",
+    "topic": "placas-de-regulamentacao",
+    "statement": "Em uma avenida sinalizada com a placa abaixo, um motorista faz o retorno mesmo assim. Qual é a natureza da infração?",
+    "options": [
+      "Gravíssima, por executar retorno em local proibido pela sinalização.",
+      "Grave, como na conversão proibida à esquerda ou à direita.",
+      "Média, por desobedecer a uma placa de regulamentação.",
+      "Leve, desde que a manobra não atrapalhe ninguém."
+    ],
+    "correctOption": 0,
+    "explanation": "A R-5a proíbe o retorno. Executar operação de retorno em local proibido pela sinalização é infração gravíssima (7 pontos, multa de R$ 293,47). A pegadinha é confundir com a conversão proibida, que é infração grave (art. 207): o retorno proibido pesa mais.",
+    "legalBasis": "CTB, art. 206, I; Resolução Contran nº 973/2022 (MBST, Volume I, sinal R-5a)",
+    "sign": "R-5a",
+    "difficulty": 3
+  },
+  {
+    "id": "sin-026",
+    "module": "sinalizacao",
+    "topic": "placas-de-regulamentacao",
+    "statement": "Uma rua tem a placa abaixo com uma informação complementar: de segunda a sexta, das 8h às 18h, permanência máxima de 2 horas. O que isso significa?",
+    "options": [
+      "É proibido estacionar nos dias e horários informados.",
+      "É permitido estacionar, desde que respeitadas essas condições.",
+      "Só é permitido parar para embarque e desembarque.",
+      "O estacionamento é livre, e a informação é apenas uma recomendação."
+    ],
+    "correctOption": 1,
+    "explanation": "A letra E sem tarja é a R-6b, estacionamento regulamentado: pode estacionar, mas nas condições indicadas (dias, horário, tempo máximo, tipo de veículo). Quem estaciona em desacordo com essas condições comete infração grave, com remoção do veículo. A placa que proíbe estacionar tem a letra E cortada por uma tarja (R-6a).",
+    "legalBasis": "CTB, art. 181, XVII; Resolução Contran nº 973/2022 (MBST, Volume I, sinal R-6b)",
+    "sign": "R-6b",
+    "difficulty": 2
+  },
+  {
+    "id": "sin-027",
+    "module": "sinalizacao",
+    "topic": "placas-de-regulamentacao",
+    "statement": "Em uma rodovia de pista simples, o que a placa abaixo proíbe?",
+    "options": [
+      "Transitar ao lado de outro veículo, mesmo em faixas do mesmo sentido.",
+      "Ultrapassar usando a faixa do sentido oposto.",
+      "A ultrapassagem apenas para caminhões e ônibus.",
+      "A circulação de automóveis naquele trecho."
+    ],
+    "correctOption": 1,
+    "explanation": "A R-7 proíbe a ultrapassagem pela faixa destinada ao sentido oposto, em todo o trecho regulamentado. Vale para qualquer veículo, e não só para os pesados. Como é placa de regulamentação, vale por si só, mesmo que a pintura do chão esteja apagada.",
+    "legalBasis": "Resolução Contran nº 973/2022 (MBST, Volume I, sinal R-7); CTB, art. 89, III",
+    "sign": "R-7",
+    "difficulty": 2
+  },
+  {
+    "id": "sin-028",
+    "module": "sinalizacao",
+    "topic": "placas-de-regulamentacao",
+    "statement": "A placa abaixo foi instalada na ponta de um canteiro que divide a pista. O que ela determina?",
+    "options": [
+      "Virar à direita na próxima rua.",
+      "Reduzir a velocidade, pois a pista desce à direita.",
+      "Passar pelo lado indicado pela seta, à direita do obstáculo.",
+      "Dar a preferência a quem vem pela direita."
+    ],
+    "correctOption": 2,
+    "explanation": "A R-24b, passagem obrigatória, mostra de que lado o condutor deve passar por um obstáculo na pista, como ilha ou canteiro. Ela não manda virar: o trajeto continua, só que pelo lado apontado pela seta. Passar pelo outro lado pode colocar o veículo na contramão.",
+    "legalBasis": "Resolução Contran nº 973/2022 (MBST, Volume I, sinal R-24b); CTB, art. 89, III",
+    "sign": "R-24b",
+    "difficulty": 2
+  },
+  {
+    "id": "sin-029",
+    "module": "sinalizacao",
+    "topic": "placas-de-regulamentacao",
+    "statement": "Antes de um cruzamento, a placa abaixo informa que o condutor:",
+    "options": [
+      "só pode seguir em frente ou virar à esquerda.",
+      "é obrigado a virar à direita.",
+      "vai encontrar uma bifurcação e pode escolher qualquer lado.",
+      "só pode seguir em frente ou virar à direita."
+    ],
+    "correctOption": 3,
+    "explanation": "A R-25d permite apenas os movimentos mostrados pelas setas: seguir em frente ou virar à direita. Virar à esquerda fica proibido, e quem faz essa conversão comete infração grave. Por ser placa de regulamentação (circular, com orla vermelha), ela cria uma obrigação, e não um simples aviso.",
+    "legalBasis": "CTB, art. 207; Resolução Contran nº 973/2022 (MBST, Volume I, sinal R-25d)",
+    "sign": "R-25d",
+    "difficulty": 2
+  },
+  {
+    "id": "sin-030",
+    "module": "sinalizacao",
+    "topic": "placas-de-regulamentacao",
+    "statement": "Você vem por uma rua de mão única e passa pela placa abaixo. A partir dali:",
+    "options": [
+      "a via continua de mão única, agora com duas faixas.",
+      "é permitido ultrapassar por qualquer faixa, pois ninguém vem no sentido contrário.",
+      "começa uma faixa reversível.",
+      "a via passa a ter circulação nos dois sentidos."
+    ],
+    "correctOption": 3,
+    "explanation": "A R-28 avisa que a via ou pista de sentido único passa a ser de sentido duplo depois daquele ponto. O condutor deve se manter do lado direito, porque pode vir veículo de frente. Em via de duplo sentido, transitar pela contramão fora de uma ultrapassagem regular é infração grave.",
+    "legalBasis": "CTB, art. 186, I; Resolução Contran nº 973/2022 (MBST, Volume I, sinal R-28)",
+    "sign": "R-28",
+    "difficulty": 1
+  },
+  {
+    "id": "sin-031",
+    "module": "sinalizacao",
+    "topic": "placas-de-regulamentacao",
+    "statement": "Na entrada de uma rotatória há a placa abaixo. O que ela obriga o condutor a fazer?",
+    "options": [
+      "Circular em volta da ilha central no sentido das setas, o anti-horário.",
+      "Parar por completo antes de entrar, mesmo com a rotatória vazia.",
+      "Fazer o retorno e voltar pela mesma via.",
+      "Circular sempre pela faixa mais próxima da ilha central."
+    ],
+    "correctOption": 0,
+    "explanation": "A R-33 regulamenta o sentido de circulação na rotatória: anti-horário, com a ilha central sempre à esquerda do condutor. Contornar pelo outro lado é andar na contramão. A placa não trata da preferência: sem sinalização específica, a preferência é de quem já está circulando na rotatória.",
+    "legalBasis": "CTB, arts. 29, III, b, e 186, II; Resolução Contran nº 973/2022 (MBST, Volume I, sinal R-33)",
+    "sign": "R-33",
+    "difficulty": 1
+  },
+  {
+    "id": "sin-032",
+    "module": "sinalizacao",
+    "topic": "placas-de-regulamentacao",
+    "statement": "Para fugir do congestionamento, um motociclista entra na ciclovia sinalizada com a placa abaixo e segue por ela. Qual é a consequência prevista no CTB?",
+    "options": [
+      "Infração grave, com multa simples.",
+      "Infração média, por desobedecer a uma placa de regulamentação.",
+      "Infração gravíssima, com multa multiplicada por três.",
+      "Infração gravíssima, com multa simples."
+    ],
+    "correctOption": 2,
+    "explanation": "A R-34 reserva a via, pista ou faixa para bicicletas. Transitar com o veículo em ciclovia ou ciclofaixa é infração gravíssima com multa multiplicada por três: 3 x R$ 293,47 = R$ 880,41, além de 7 pontos. A mesma regra vale para quem anda com carro ou moto sobre calçada, canteiro central ou acostamento.",
+    "legalBasis": "CTB, art. 193; Resolução Contran nº 973/2022 (MBST, Volume I, sinal R-34)",
+    "sign": "R-34",
+    "difficulty": 3
+  },
+  {
+    "id": "sin-033",
+    "module": "sinalizacao",
+    "topic": "placas-de-regulamentacao",
+    "statement": "Em frente a um hospital há a placa abaixo. Um motorista buzina para apressar o carro da frente. Que infração ele comete?",
+    "options": [
+      "Média, por perturbar o sossego público.",
+      "Grave, por desobedecer a uma placa de regulamentação.",
+      "Nenhuma, porque um toque breve é permitido em qualquer lugar.",
+      "Leve, por usar a buzina em local proibido pela sinalização."
+    ],
+    "correctOption": 3,
+    "explanation": "A R-20 proíbe acionar buzina ou sinal sonoro no local. Usar a buzina em locais e horários proibidos pela sinalização é infração leve (3 pontos, R$ 88,38). Buzinar para apressar outro condutor também é uso irregular: a buzina só pode ser usada em toque breve, para fazer as advertências necessárias a fim de evitar sinistros.",
+    "legalBasis": "CTB, arts. 41 e 227, IV; Resolução Contran nº 973/2022 (MBST, Volume I, sinal R-20)",
+    "sign": "R-20",
+    "difficulty": 2
+  },
+  {
+    "id": "sin-034",
+    "module": "sinalizacao",
+    "topic": "placas-de-regulamentacao",
+    "statement": "Um caminhão que mede 4,30 m de altura com a carga chega a um viaduto sinalizado com a placa abaixo. O que o motorista deve fazer?",
+    "options": [
+      "Passar devagar pelo meio da pista, onde o vão é maior.",
+      "Passar com o pisca-alerta ligado, pois a placa é só um aviso.",
+      "Não passar e buscar outro caminho, pois o veículo supera a altura máxima permitida.",
+      "Passar normalmente, porque a placa vale apenas para ônibus."
+    ],
+    "correctOption": 2,
+    "explanation": "A R-15 regulamenta a altura máxima permitida, contando a carga: na imagem, 4,0 m. É placa de regulamentação, não um simples aviso. Transitar com dimensões do veículo ou da carga acima do limite fixado pela sinalização, sem autorização, é infração grave, com retenção do veículo para regularização, além do risco de bater na estrutura.",
+    "legalBasis": "CTB, art. 231, IV; Resolução Contran nº 973/2022 (MBST, Volume I, sinal R-15)",
+    "sign": "R-15",
+    "difficulty": 2
+  },
+  {
+    "id": "sin-035",
+    "module": "sinalizacao",
+    "topic": "placas-de-regulamentacao",
+    "statement": "Em uma avenida de três faixas sinalizada com a placa abaixo, um caminhão segue pela faixa da esquerda sem necessidade. O motorista comete infração?",
+    "options": [
+      "Não, porque a placa apenas recomenda a faixa da direita.",
+      "Sim, gravíssima, por transitar na contramão.",
+      "Não, desde que respeite o limite de velocidade.",
+      "Sim, média, por não manter o veículo na faixa destinada a ele pela sinalização."
+    ],
+    "correctOption": 3,
+    "explanation": "A R-27 obriga ônibus, caminhões e veículos de grande porte a se manterem à direita. Deixar de conservar o veículo na faixa a ele destinada pela sinalização de regulamentação é infração média (4 pontos, R$ 130,16), salvo em situação de emergência. A regra geral do CTB já reserva as faixas da direita aos veículos mais lentos e de maior porte.",
+    "legalBasis": "CTB, arts. 29, IV, e 185, I; Resolução Contran nº 973/2022 (MBST, Volume I, sinal R-27)",
+    "sign": "R-27",
+    "difficulty": 3
+  },
+  {
+    "id": "sin-036",
+    "module": "sinalizacao",
+    "topic": "placas-de-advertencia",
+    "statement": "Na serra, a placa abaixo aparece antes de uma descida longa. Qual é a conduta correta?",
+    "options": [
+      "Descer com o veículo engrenado e em velocidade reduzida.",
+      "Colocar o câmbio em ponto morto para poupar combustível.",
+      "Desligar o motor e controlar o veículo apenas com o freio.",
+      "Manter a velocidade e frear forte só perto das curvas."
+    ],
+    "correctOption": 0,
+    "explanation": "A A-20a adverte sobre declive acentuado adiante. Em descidas, o veículo deve seguir engrenado, com o motor ajudando a segurar a velocidade: transitar desligado ou desengrenado em declive (a chamada banguela) é infração média, com retenção do veículo. Deixar de reduzir a velocidade em declive, de forma compatível com a segurança, é infração grave.",
+    "legalBasis": "CTB, arts. 220, XII, e 231, IX; Resolução Contran nº 973/2022 (MBST, Volume II, sinal A-20a)",
+    "sign": "A-20a",
+    "difficulty": 2
+  },
+  {
+    "id": "sin-037",
+    "module": "sinalizacao",
+    "topic": "placas-de-advertencia",
+    "statement": "No horário de saída das aulas, um motorista passa pela placa abaixo e segue sem reduzir a velocidade, com crianças na calçada e atravessando a rua. Como o CTB classifica essa conduta?",
+    "options": [
+      "Infração grave.",
+      "Infração gravíssima.",
+      "Infração média.",
+      "Não é infração, se ele estiver abaixo do limite da via."
+    ],
+    "correctOption": 1,
+    "explanation": "A A-33a adverte sobre área escolar. Deixar de reduzir a velocidade de forma compatível com a segurança nas proximidades de escolas, hospitais, estações de embarque e desembarque ou onde haja intensa movimentação de pedestres é infração gravíssima (7 pontos, R$ 293,47). Respeitar o limite da via não basta: a velocidade precisa ser compatível com a situação.",
+    "legalBasis": "CTB, art. 220, XIV; Resolução Contran nº 973/2022 (MBST, Volume II, sinal A-33a)",
+    "sign": "A-33a",
+    "difficulty": 2
+  },
+  {
+    "id": "sin-038",
+    "module": "sinalizacao",
+    "topic": "placas-de-advertencia",
+    "statement": "O que a placa abaixo adverte sobre o trecho adiante?",
+    "options": [
+      "Que a pista pode ficar escorregadia.",
+      "Que há uma sequência de curvas fechadas.",
+      "Que é proibido o trânsito de automóveis em dia de chuva.",
+      "Que a pista é irregular, com buracos e ondulações."
+    ],
+    "correctOption": 0,
+    "explanation": "A A-28 adverte que a pista adiante pode se tornar escorregadia, por exemplo com chuva. O condutor deve reduzir a velocidade, aumentar a distância do veículo da frente e evitar freadas e manobras bruscas. Deixar de reduzir a velocidade quando o pavimento está escorregadio é infração grave.",
+    "legalBasis": "CTB, art. 220, X; Resolução Contran nº 973/2022 (MBST, Volume II, sinal A-28)",
+    "sign": "A-28",
+    "difficulty": 1
+  },
+  {
+    "id": "sin-039",
+    "module": "sinalizacao",
+    "topic": "placas-de-advertencia",
+    "statement": "A placa abaixo avisa o condutor de que adiante há:",
+    "options": [
+      "uma rotatória.",
+      "um local de retorno obrigatório.",
+      "uma via de sentido único.",
+      "um trecho em que é proibido fazer retorno."
+    ],
+    "correctOption": 0,
+    "explanation": "A A-12 adverte sobre interseção em círculo (rotatória) adiante. Como toda placa de advertência, ela avisa, sem impor obrigação: o condutor deve reduzir a velocidade e se preparar. A obrigação de circular no sentido anti-horário vem da placa de regulamentação R-33, que é circular e tem orla vermelha.",
+    "legalBasis": "Resolução Contran nº 973/2022 (MBST, Volume II, sinal A-12, e Volume I, sinal R-33); CTB, art. 29, III, b",
+    "sign": "A-12",
+    "difficulty": 1
+  },
+  {
+    "id": "sin-040",
+    "module": "sinalizacao",
+    "topic": "placas-de-advertencia",
+    "statement": "Você trafega por uma rodovia com canteiro central e vê a placa abaixo. O que muda adiante?",
+    "options": [
+      "Começa um trecho de pista dupla, com os sentidos separados por canteiro.",
+      "A pista se divide em duas, ambas no mesmo sentido.",
+      "O canteiro termina e os dois sentidos passam a dividir a mesma pista.",
+      "A faixa da direita termina e é preciso passar para a da esquerda."
+    ],
+    "correctOption": 2,
+    "explanation": "A A-42b adverte sobre o fim da pista dupla: os fluxos opostos deixam de ser separados por canteiro ou obstáculo e passam a circular lado a lado. É hora de redobrar a atenção com as ultrapassagens, porque passa a vir veículo no sentido contrário na faixa ao lado. O início da pista dupla é avisado pela A-42a.",
+    "legalBasis": "Resolução Contran nº 973/2022 (MBST, Volume II, sinais A-42a e A-42b)",
+    "sign": "A-42b",
+    "difficulty": 3
+  },
+  {
+    "id": "sin-041",
+    "module": "sinalizacao",
+    "topic": "placas-de-advertencia",
+    "statement": "Ao ver a placa abaixo em uma estrada, o que o condutor deve esperar adiante?",
+    "options": [
+      "Um túnel com altura limitada.",
+      "Uma ponte ou viaduto mais estreito do que a via.",
+      "Uma passagem de nível com cancela.",
+      "O fim do acostamento dos dois lados da pista."
+    ],
+    "correctOption": 1,
+    "explanation": "A A-22 adverte sobre ponte ou viaduto com largura inferior à da via. O condutor deve reduzir a velocidade e redobrar o cuidado ao cruzar com veículos no sentido contrário. Lembre-se também de que, em via de pista única e duplo sentido, é proibido ultrapassar em pontes e viadutos, salvo quando houver sinalização permitindo.",
+    "legalBasis": "CTB, art. 32; Resolução Contran nº 973/2022 (MBST, Volume II, sinal A-22)",
+    "sign": "A-22",
+    "difficulty": 1
+  },
+  {
+    "id": "sin-042",
+    "module": "sinalizacao",
+    "topic": "placas-de-advertencia",
+    "statement": "Em um trecho de serra aparece a placa abaixo. Para o que o condutor deve se preparar?",
+    "options": [
+      "Para a proximidade de um aeroporto, com aviões em voo baixo.",
+      "Para vento lateral forte, que pode deslocar o veículo.",
+      "Para neblina frequente no trecho.",
+      "Para um trecho sujeito a queda de pedras."
+    ],
+    "correctOption": 1,
+    "explanation": "A A-44, com o desenho de uma biruta, adverte que naquele trecho é frequente o vento lateral forte. O condutor deve reduzir a velocidade e segurar o volante com firmeza; motos e veículos altos ou leves são os mais afetados. Não confunda com a A-43, que indica aeroporto. Deixar de reduzir a velocidade sob ventos fortes é infração grave.",
+    "legalBasis": "CTB, art. 220, VIII; Resolução Contran nº 973/2022 (MBST, Volume II, sinais A-43 e A-44)",
+    "sign": "A-44",
+    "difficulty": 2
+  },
+  {
+    "id": "sin-043",
+    "module": "sinalizacao",
+    "topic": "placas-de-advertencia",
+    "statement": "Em uma rodovia que corta uma área de mata, a placa abaixo adverte para:",
+    "options": [
+      "a travessia de gado e de outros animais de criação.",
+      "a entrada de um zoológico ou parque aberto à visitação.",
+      "a proibição de veículos de tração animal.",
+      "a possibilidade de animais selvagens na pista."
+    ],
+    "correctOption": 3,
+    "explanation": "A A-36 adverte sobre a possibilidade de animais selvagens na via. A placa de advertência para os demais animais, como o gado, é a A-35. Nos dois casos, o condutor deve reduzir a velocidade e redobrar a atenção, sobretudo à noite. Deixar de reduzir a velocidade à aproximação de animais na pista é infração grave.",
+    "legalBasis": "CTB, art. 220, XI; Resolução Contran nº 973/2022 (MBST, Volume II, sinais A-35 e A-36)",
+    "sign": "A-36",
+    "difficulty": 1
+  },
+  {
+    "id": "sin-044",
+    "module": "sinalizacao",
+    "topic": "placas-de-advertencia",
+    "statement": "A placa abaixo aparece alguns metros antes de um cruzamento. O que ela informa?",
+    "options": [
+      "Que a parada é obrigatória no ponto em que ela está instalada.",
+      "Que há uma placa de parada obrigatória adiante.",
+      "Que há um semáforo adiante.",
+      "Que os veículos da via transversal é que são obrigados a parar."
+    ],
+    "correctOption": 1,
+    "explanation": "A A-15 é placa de advertência: avisa que adiante existe a placa R-1 (PARE). A obrigação de parar vale no local da R-1, antes de entrar no cruzamento, e não no ponto em que está o aviso. Ao ver a A-15, o condutor já deve reduzir a velocidade e se preparar para a parada.",
+    "legalBasis": "Resolução Contran nº 973/2022 (MBST, Volume II, sinal A-15); CTB, art. 208",
+    "sign": "A-15",
+    "difficulty": 2
+  },
+  {
+    "id": "sin-045",
+    "module": "sinalizacao",
+    "topic": "placas-de-advertencia",
+    "statement": "A placa abaixo, em forma de X e conhecida como Cruz de Santo André, indica:",
+    "options": [
+      "que há uma passagem de nível a alguns quilômetros.",
+      "o local do cruzamento com a linha férrea, em nível.",
+      "um cruzamento de duas rodovias.",
+      "que a via está interditada adiante."
+    ],
+    "correctOption": 1,
+    "explanation": "A Cruz de Santo André (A-41) é uma das exceções de forma entre as placas de advertência e fica no próprio local em que a via cruza a linha férrea em nível. Ali o condutor deve parar antes de transpor os trilhos, e os veículos que se deslocam sobre trilhos têm preferência de passagem. Deixar de parar antes da linha férrea é infração gravíssima.",
+    "legalBasis": "CTB, arts. 29, XII, e 212; Resolução Contran nº 973/2022 (MBST, Volume II, sinal A-41)",
+    "sign": "A-41a",
+    "difficulty": 2
+  },
+  {
+    "id": "sin-046",
+    "module": "sinalizacao",
+    "topic": "placas-de-indicacao",
+    "statement": "A placa abaixo tem fundo marrom e letras brancas. O que esse tipo de placa indica?",
+    "options": [
+      "Atrativos turísticos.",
+      "Serviços auxiliares, como posto e borracharia.",
+      "Obras na pista.",
+      "Postos de fiscalização."
+    ],
+    "correctOption": 0,
+    "explanation": "As placas de atrativos turísticos têm fundo marrom e legendas brancas e orientam o caminho até praias, cachoeiras, museus e outros pontos de interesse. As de serviços auxiliares têm fundo azul, as de orientação de destino têm fundo verde e a sinalização de obras usa o laranja.",
+    "legalBasis": "Resolução Contran nº 973/2022 (MBST, Volume III, placas de atrativos turísticos)",
+    "sign": "IND-turistico",
+    "difficulty": 1
+  },
+  {
+    "id": "sin-047",
+    "module": "sinalizacao",
+    "topic": "placas-de-indicacao",
+    "statement": "A placa abaixo, de fundo branco e letras pretas, pertence a qual grupo de sinalização?",
+    "options": [
+      "Placas de regulamentação, que criam uma obrigação naquele trecho.",
+      "Placas de advertência, que avisam sobre perigo adiante.",
+      "Placas educativas, que reforçam comportamentos seguros.",
+      "Placas de serviços auxiliares."
+    ],
+    "correctOption": 2,
+    "explanation": "É uma placa educativa, do grupo das placas de indicação: fundo e orla brancos, com legenda preta. Ela não cria a obrigação; apenas lembra uma regra ou um comportamento seguro. A obrigação de usar o cinto vem do próprio CTB, em todas as vias do país, com ou sem placa.",
+    "legalBasis": "CTB, arts. 65 e 167; Resolução Contran nº 973/2022 (MBST, Volume III, placas educativas)",
+    "sign": "IND-educativa",
+    "difficulty": 2
+  },
+  {
+    "id": "sin-048",
+    "module": "sinalizacao",
+    "topic": "placas-de-indicacao",
+    "statement": "À margem da pista aparece a placa abaixo, em forma de brasão. Para que ela serve?",
+    "options": [
+      "Para informar que faltam 116 km até o fim da rodovia.",
+      "Para indicar um posto da Polícia Rodoviária Federal.",
+      "Para identificar a rodovia em que o condutor está.",
+      "Para informar o limite de velocidade das rodovias federais."
+    ],
+    "correctOption": 2,
+    "explanation": "As placas de identificação de rodovias têm forma de brasão, fundo branco e legendas pretas, e mostram a sigla e o número da rodovia ou estrada em que o condutor está transitando. Elas não informam distância: a posição na via aparece nas placas de identificação quilométrica (os marcos quilométricos), de fundo azul.",
+    "legalBasis": "Resolução Contran nº 973/2022 (MBST, Volume III, placas de identificação)",
+    "sign": "IND-rodovia",
+    "difficulty": 1
+  },
+  {
+    "id": "sin-049",
+    "module": "sinalizacao",
+    "topic": "placas-de-indicacao",
+    "statement": "Em uma viagem, você vê a placa abaixo à beira da rodovia. De que tipo ela é e o que exige do condutor?",
+    "options": [
+      "É de indicação de serviço auxiliar e apenas informa.",
+      "É de regulamentação e obriga a reduzir a velocidade.",
+      "É de advertência e avisa sobre um perigo adiante.",
+      "É de orientação de destino e mostra a distância até a próxima cidade."
+    ],
+    "correctOption": 0,
+    "explanation": "É uma placa de serviços auxiliares, do grupo de indicação: fundo azul, com o símbolo dentro de um quadro branco. Ela só informa onde há o serviço, sem impor obrigação. Um detalhe do padrão: nessas placas a figura é preta, com exceção do símbolo de pronto-socorro, que é vermelho.",
+    "legalBasis": "Resolução Contran nº 973/2022 (MBST, Volume III, placas de serviços auxiliares)",
+    "sign": "IND-servico",
+    "difficulty": 2
+  },
+  {
+    "id": "sin-050",
+    "module": "sinalizacao",
+    "topic": "placas-de-indicacao",
+    "statement": "Seu carro quebra em uma rodovia e você liga para o socorro, que pede a sua localização. Que sinalização traz essa informação?",
+    "options": [
+      "A de identificação quilométrica, de fundo azul, com o quilômetro da via.",
+      "A de orientação de destino, de fundo verde, com as distâncias até as cidades.",
+      "A de atrativo turístico, de fundo marrom.",
+      "A de advertência mais próxima, de fundo amarelo."
+    ],
+    "correctOption": 0,
+    "explanation": "As placas de identificação quilométrica (marcos quilométricos) têm fundo azul e indicam a posição na via em relação ao seu início ou à divisa de estados. Junto com o nome da rodovia e o sentido, o quilômetro é a forma mais precisa de dizer onde você está. As placas verdes mostram a distância que falta até os destinos, e não o ponto em que você se encontra.",
+    "legalBasis": "Resolução Contran nº 973/2022 (MBST, Volume III, placas de identificação quilométrica)",
+    "sign": null,
+    "difficulty": 2
+  },
+  {
+    "id": "sin-051",
+    "module": "sinalizacao",
+    "topic": "placas-de-indicacao",
+    "statement": "O que as placas de indicação têm em comum?",
+    "options": [
+      "Desrespeitá-las é sempre infração de natureza média.",
+      "Todas têm fundo verde e letras brancas.",
+      "Têm caráter informativo ou educativo, sem impor obrigações ou proibições.",
+      "Prevalecem sobre as placas de regulamentação quando há conflito."
+    ],
+    "correctOption": 2,
+    "explanation": "A sinalização de indicação identifica vias e locais, orienta sobre destinos, distâncias, serviços e atrativos turísticos e traz mensagens educativas. Seu caráter é informativo ou educativo. Quem cria obrigação, proibição ou restrição são as placas de regulamentação. As cores variam conforme o grupo: verde para destinos, azul para serviços, marrom para turismo e branco para as educativas.",
+    "legalBasis": "Resolução Contran nº 973/2022 (MBST, Volume III, sinalização vertical de indicação)",
+    "sign": null,
+    "difficulty": 2
+  },
+  {
+    "id": "sin-052",
+    "module": "sinalizacao",
+    "topic": "sinalizacao-horizontal",
+    "statement": "Em uma avenida de mão única com três faixas, as faixas são separadas por linhas brancas tracejadas. O que essas linhas indicam?",
+    "options": [
+      "Faixas de sentidos opostos, com ultrapassagem permitida.",
+      "Faixas de mesmo sentido, com mudança de faixa proibida.",
+      "Faixas exclusivas para ônibus e táxis.",
+      "Faixas de mesmo sentido, com mudança de faixa permitida."
+    ],
+    "correctOption": 3,
+    "explanation": "A linha branca separa fluxos de mesmo sentido; a amarela, fluxos de sentidos opostos. Quando a linha branca é seccionada (tracejada), a ultrapassagem e a mudança de faixa são permitidas, sempre com seta e segurança. Quando é contínua, ficam proibidas.",
+    "legalBasis": "Resolução Contran nº 973/2022 (MBST, Volume IV, linhas de divisão de fluxos de mesmo sentido)",
+    "sign": null,
+    "difficulty": 1
+  },
+  {
+    "id": "sin-053",
+    "module": "sinalizacao",
+    "topic": "sinalizacao-horizontal",
+    "statement": "Perto de um cruzamento, a linha branca que separa duas faixas do mesmo sentido deixa de ser tracejada e passa a ser contínua. Nesse trecho:",
+    "options": [
+      "a mudança de faixa continua livre, pois só a linha amarela proíbe.",
+      "é proibido apenas ultrapassar pela direita.",
+      "a faixa da direita passa a ser acostamento.",
+      "é proibido mudar de faixa."
+    ],
+    "correctOption": 3,
+    "explanation": "A linha simples contínua branca divide fluxos de mesmo sentido e proíbe a ultrapassagem e a transposição de faixa naquele trecho. O condutor deve escolher a faixa antes, enquanto a linha ainda é seccionada. A cor mostra o sentido dos fluxos (branca, mesmo sentido; amarela, sentidos opostos); o traço contínuo é o que proíbe.",
+    "legalBasis": "Resolução Contran nº 973/2022 (MBST, Volume IV, linha simples contínua de divisão de fluxos de mesmo sentido)",
+    "sign": null,
+    "difficulty": 2
+  },
+  {
+    "id": "sin-054",
+    "module": "sinalizacao",
+    "topic": "sinalizacao-horizontal",
+    "statement": "Em uma rodovia, para que serve a linha branca contínua pintada junto à margem da pista?",
+    "options": [
+      "Para proibir a parada no acostamento.",
+      "Para separar os fluxos de sentidos opostos.",
+      "Para reservar uma faixa a motocicletas e bicicletas.",
+      "Para delimitar a parte da pista destinada à circulação dos veículos."
+    ],
+    "correctOption": 3,
+    "explanation": "É a linha de bordo: ela delimita a parte da pista destinada ao deslocamento dos veículos, marcando seus limites laterais. Ajuda muito à noite, na chuva e na neblina. O que fica além dela, como o acostamento, não é faixa de trânsito: transitar pelo acostamento é infração gravíssima com multa multiplicada por três.",
+    "legalBasis": "CTB, art. 193; Resolução Contran nº 973/2022 (MBST, Volume IV, linha de bordo)",
+    "sign": null,
+    "difficulty": 2
+  },
+  {
+    "id": "sin-055",
+    "module": "sinalizacao",
+    "topic": "sinalizacao-horizontal",
+    "statement": "O semáforo está vermelho e há uma linha branca pintada de um lado ao outro da sua faixa, antes da faixa de pedestres. Onde o veículo deve parar?",
+    "options": [
+      "Sobre a faixa de pedestres, se ninguém estiver atravessando.",
+      "Antes dessa linha, que é a linha de retenção.",
+      "Depois da faixa de pedestres, para ver melhor a via transversal.",
+      "Com as rodas dianteiras em cima da linha."
+    ],
+    "correctOption": 1,
+    "explanation": "A linha de retenção indica o limite em que o condutor deve parar o veículo. Parando antes dela, a faixa fica livre para os pedestres. Parar o veículo sobre a faixa de pedestres na mudança de sinal luminoso é infração média.",
+    "legalBasis": "CTB, art. 183; Resolução Contran nº 973/2022 (MBST, Volume IV, linha de retenção)",
+    "sign": null,
+    "difficulty": 1
+  },
+  {
+    "id": "sin-056",
+    "module": "sinalizacao",
+    "topic": "sinalizacao-horizontal",
+    "statement": "Na pintura do pavimento, a cor azul é usada para:",
+    "options": [
+      "marcar as vagas de estacionamento rotativo pago.",
+      "servir de base ao símbolo de pessoa com deficiência em vagas e áreas de embarque reservadas.",
+      "demarcar ciclovias e ciclofaixas.",
+      "separar as faixas exclusivas de ônibus."
+    ],
+    "correctOption": 1,
+    "explanation": "Na sinalização horizontal, o azul serve de base para o símbolo pintado em áreas especiais de estacionamento ou de parada para embarque e desembarque de pessoas com deficiência. O estacionamento rotativo, apesar do apelido de zona azul, é regulamentado por placa e delimitado por marcas brancas. Ciclovias e ciclofaixas usam o vermelho. Estacionar em vaga reservada a pessoa com deficiência sem a credencial é infração gravíssima.",
+    "legalBasis": "CTB, art. 181, XX; Resolução Contran nº 973/2022 (MBST, Volume IV, padrão de cores)",
+    "sign": null,
+    "difficulty": 2
+  },
+  {
+    "id": "sin-057",
+    "module": "sinalizacao",
+    "topic": "sinalizacao-horizontal",
+    "statement": "Junto ao meio-fio de uma avenida há uma faixa com o piso pintado de vermelho e uma linha branca contínua na borda. O que essa marcação delimita?",
+    "options": [
+      "Uma faixa exclusiva de ônibus.",
+      "Uma área em que é proibido estacionar, mas livre para circular.",
+      "Uma ciclofaixa, para circulação exclusiva de bicicletas.",
+      "Uma faixa reservada a veículos de emergência."
+    ],
+    "correctOption": 2,
+    "explanation": "A marcação de ciclofaixa usa linha branca nos bordos e o vermelho para contraste. A ciclofaixa é a parte da pista de rolamento destinada à circulação exclusiva de ciclos. Carros e motos não podem transitar nem parar ali: transitar em ciclofaixa é infração gravíssima com multa multiplicada por três, e parar ou estacionar sobre ela é infração grave.",
+    "legalBasis": "CTB, Anexo I e arts. 181, VIII, 182, XI, e 193; Resolução Contran nº 973/2022 (MBST, Volume IV, marcação de ciclofaixa)",
+    "sign": null,
+    "difficulty": 2
+  },
+  {
+    "id": "sin-058",
+    "module": "sinalizacao",
+    "topic": "sinalizacao-horizontal",
+    "statement": "Para cortar caminho no acesso a um viaduto, um motorista passa por cima da área zebrada pintada no asfalto. Qual é a infração?",
+    "options": [
+      "Grave, com multa simples.",
+      "Gravíssima, com multa multiplicada por três.",
+      "Média, a mesma de parar sobre a faixa de pedestres.",
+      "Leve, pois a pintura apenas orienta o fluxo."
+    ],
+    "correctOption": 1,
+    "explanation": "O zebrado faz parte das marcas de canalização: indica uma área do pavimento que não deve ser usada para circulação. Transitar com o veículo sobre marcas de canalização é infração gravíssima com multa multiplicada por três (R$ 880,41) e 7 pontos, a mesma de andar sobre calçada ou canteiro central. Estacionar sobre essas marcas é infração grave.",
+    "legalBasis": "CTB, arts. 181, VIII, e 193; Resolução Contran nº 973/2022 (MBST, Volume IV, marcas de canalização)",
+    "sign": null,
+    "difficulty": 3
+  },
+  {
+    "id": "sin-059",
+    "module": "sinalizacao",
+    "topic": "sinalizacao-horizontal",
+    "statement": "Alguns cruzamentos têm um quadriculado amarelo pintado no asfalto. O que essa marcação indica?",
+    "options": [
+      "Uma área de espera reservada a motocicletas.",
+      "A área do cruzamento em que os veículos não devem ficar parados.",
+      "Um local de carga e descarga.",
+      "Um trecho em que o pedestre pode atravessar em diagonal."
+    ],
+    "correctOption": 1,
+    "explanation": "É a marcação de área de conflito: mostra a área da interseção em que os veículos não devem parar, para não fechar o cruzamento. Ela reforça uma proibição que existe mesmo sem a pintura: parar o veículo na área de cruzamento de vias, prejudicando a circulação de veículos e pedestres, é infração média, e estacionar ali é infração grave.",
+    "legalBasis": "CTB, arts. 181, XII, e 182, VII; Resolução Contran nº 973/2022 (MBST, Volume IV, marcação de área de conflito)",
+    "sign": null,
+    "difficulty": 2
+  },
+  {
+    "id": "sin-060",
+    "module": "sinalizacao",
+    "topic": "sinalizacao-horizontal",
+    "statement": "Em alguns semáforos há um espaço delimitado por duas linhas de retenção, à frente da linha em que param os carros. Segundo o CTB, essa área de espera é destinada a:",
+    "options": [
+      "ônibus e táxis.",
+      "veículos que vão virar à esquerda.",
+      "motocicletas, motonetas e ciclomotores.",
+      "viaturas de polícia e ambulâncias."
+    ],
+    "correctOption": 2,
+    "explanation": "A área de espera é delimitada por duas linhas de retenção, junto à aproximação do semáforo, imediatamente à frente da linha de retenção dos demais veículos. Pela definição do CTB, destina-se exclusivamente à espera de motocicletas, motonetas e ciclomotores. Os automóveis devem parar antes da primeira linha.",
+    "legalBasis": "CTB, Anexo I (área de espera), incluído pela Lei nº 14.071/2020",
+    "sign": null,
+    "difficulty": 2
+  },
+  {
+    "id": "sin-061",
+    "module": "sinalizacao",
+    "topic": "semaforos-gestos-e-sons",
+    "statement": "Em um cruzamento controlado por agente de trânsito, ele emite um silvo longo com o apito. O que o condutor deve fazer?",
+    "options": [
+      "Seguir em frente.",
+      "Parar imediatamente.",
+      "Acender os faróis.",
+      "Diminuir a marcha."
+    ],
+    "correctOption": 3,
+    "explanation": "Nos sinais sonoros do agente de trânsito, um silvo longo significa diminuir a marcha. Um silvo breve significa siga, e dois silvos breves significam pare. Os sons por apito são emitidos exclusivamente pelos agentes e, como as demais ordens do agente, prevalecem sobre as normas de circulação e os outros sinais.",
+    "legalBasis": "CTB, Anexo II (sinais sonoros), Anexo I (sons por apito) e art. 89, I",
+    "sign": null,
+    "difficulty": 2
+  },
+  {
+    "id": "sin-062",
+    "module": "sinalizacao",
+    "topic": "semaforos-gestos-e-sons",
+    "statement": "Um agente de trânsito, no meio de um cruzamento, levanta um braço na vertical. O que esse gesto ordena?",
+    "options": [
+      "Parada obrigatória para todos os veículos.",
+      "Parada apenas para os veículos que vêm pela frente do agente.",
+      "Passagem livre para todos, com atenção.",
+      "Redução de velocidade, sem necessidade de parar."
+    ],
+    "correctOption": 0,
+    "explanation": "O braço levantado verticalmente é ordem de parada obrigatória para todos os veículos. Quando o gesto é feito em um cruzamento, os veículos que já estão dentro dele não são obrigados a parar e devem concluir a passagem. A ordem do agente prevalece sobre o semáforo, as placas e as normas gerais.",
+    "legalBasis": "CTB, Anexo II (gestos de agentes da autoridade de trânsito) e art. 89, I",
+    "sign": null,
+    "difficulty": 2
+  },
+  {
+    "id": "sin-063",
+    "module": "sinalizacao",
+    "topic": "semaforos-gestos-e-sons",
+    "statement": "Um agente de trânsito está de frente para você e estende os dois braços na horizontal, um para cada lado. O que você deve fazer?",
+    "options": [
+      "Seguir, pois a ordem de parada vale só para quem vem pelas laterais.",
+      "Virar para um dos lados apontados pelos braços.",
+      "Parar, pois a sua direção cruza em ângulo reto a direção dos braços.",
+      "Diminuir a marcha e passar pela direita do agente."
+    ],
+    "correctOption": 2,
+    "explanation": "Braços estendidos horizontalmente são ordem de parada para todos os veículos que venham de direções que cortem ortogonalmente (em ângulo reto) a direção indicada pelos braços, qualquer que seja o sentido. Na prática, param os veículos que vêm pela frente e pelas costas do agente.",
+    "legalBasis": "CTB, Anexo II (gestos de agentes da autoridade de trânsito) e art. 89, I",
+    "sign": null,
+    "difficulty": 3
+  },
+  {
+    "id": "sin-064",
+    "module": "sinalizacao",
+    "topic": "semaforos-gestos-e-sons",
+    "statement": "A seta do carro queimou. Para avisar que vai virar à direita, que gesto de braço o condutor deve fazer?",
+    "options": [
+      "Braço para fora da janela, dobrado para cima.",
+      "Braço estendido para fora da janela, na horizontal.",
+      "Braço para fora da janela, movendo-o para cima e para baixo.",
+      "Braço direito estendido em direção à janela do passageiro."
+    ],
+    "correctOption": 0,
+    "explanation": "Nos gestos de condutores, o braço para fora da janela e dobrado para cima indica que o veículo vai dobrar à direita; o braço estendido na horizontal indica que vai dobrar à esquerda. Sinalizar é obrigatório, por seta ou por gesto: deixar de indicar com antecedência a mudança de direção ou de faixa é infração grave.",
+    "legalBasis": "CTB, arts. 35 e 196 e Anexo II (gestos de condutores)",
+    "sign": null,
+    "difficulty": 2
+  },
+  {
+    "id": "sin-065",
+    "module": "sinalizacao",
+    "topic": "semaforos-gestos-e-sons",
+    "statement": "Você está atravessando na faixa quando o semáforo de pedestres começa a piscar em vermelho. O que essa indicação significa?",
+    "options": [
+      "Quem já começou a travessia deve concluí-la; quem não começou não deve iniciar.",
+      "Todos devem voltar imediatamente para a calçada de onde saíram.",
+      "A travessia continua liberada enquanto a luz piscar, inclusive para quem ainda vai começar.",
+      "O semáforo está com defeito e a preferência passa a ser dos veículos."
+    ],
+    "correctOption": 0,
+    "explanation": "No foco de pedestres, o vermelho intermitente avisa que o tempo de travessia está terminando: quem ainda está na calçada não deve começar a atravessar, e quem já está na faixa deve concluir a travessia. Para o condutor vale regra parecida: mesmo que o semáforo abra para os veículos, o pedestre que não concluiu a travessia tem preferência.",
+    "legalBasis": "CTB, art. 70, parágrafo único; Resolução Contran nº 973/2022 (MBST, Volume V, sinalização semafórica para pedestres)",
+    "sign": null,
+    "difficulty": 2
+  },
+  {
+    "id": "sin-066",
+    "module": "sinalizacao",
+    "topic": "semaforos-gestos-e-sons",
+    "statement": "De madrugada, o semáforo de um cruzamento está em amarelo piscante. O que o condutor deve fazer?",
+    "options": [
+      "Parar e aguardar a luz verde.",
+      "Passar sem reduzir, pois o amarelo piscante dá preferência à via principal.",
+      "Reduzir a velocidade e respeitar as regras de preferência do cruzamento.",
+      "Acelerar para liberar logo o cruzamento."
+    ],
+    "correctOption": 2,
+    "explanation": "O amarelo intermitente adverte sobre situação perigosa ou obstáculo: o condutor deve reduzir a velocidade e respeitar as regras de preferência do art. 29, III, do CTB, como a de quem vem pela direita, a de quem já está na rotatória e a de quem circula por rodovia. O piscante, por si só, não dá preferência a ninguém.",
+    "legalBasis": "CTB, art. 29, III; Resolução Contran nº 973/2022 (MBST, Volume V, sinalização semafórica de advertência)",
+    "sign": null,
+    "difficulty": 2
+  },
+  {
+    "id": "sin-067",
+    "module": "sinalizacao",
+    "topic": "semaforos-gestos-e-sons",
+    "statement": "O semáforo está vermelho e você quer virar à direita. Em que situação o CTB permite essa conversão sem esperar o verde?",
+    "options": [
+      "Sempre que não vier veículo pela via transversal.",
+      "Apenas entre 22h e 6h, por segurança.",
+      "Em qualquer cruzamento, desde que o condutor pare antes.",
+      "Quando houver sinalização no local permitindo a conversão."
+    ],
+    "correctOption": 3,
+    "explanation": "A conversão à direita diante do sinal vermelho só é livre onde houver sinalização indicativa que a permita. Mesmo assim, o condutor deve agir com prudência, dar preferência aos pedestres e não bloquear o cruzamento. Sem essa sinalização, avançar o sinal vermelho é infração gravíssima, e o CTB não abre exceção por horário.",
+    "legalBasis": "CTB, arts. 44-A e 208",
+    "sign": null,
+    "difficulty": 2
+  },
+  {
+    "id": "sin-068",
+    "module": "sinalizacao",
+    "topic": "semaforos-gestos-e-sons",
+    "statement": "O semáforo abre para você, mas o trânsito à frente está parado e não há espaço livre depois do cruzamento. O que fazer?",
+    "options": [
+      "Entrar no cruzamento e esperar dentro dele, para não perder o verde.",
+      "Avançar, pois a luz verde garante o direito de passagem em qualquer situação.",
+      "Entrar no cruzamento buzinando para que os veículos da frente andem.",
+      "Aguardar antes do cruzamento, mesmo com a luz verde."
+    ],
+    "correctOption": 3,
+    "explanation": "A luz verde permite prosseguir, mas não a qualquer custo. Mesmo com a indicação do semáforo favorável, nenhum condutor pode entrar em uma interseção se houver possibilidade de ser obrigado a imobilizar o veículo na área do cruzamento, obstruindo ou impedindo a passagem do trânsito transversal.",
+    "legalBasis": "CTB, art. 45; Resolução Contran nº 973/2022 (MBST, Volume V, significado da luz verde)",
+    "sign": null,
+    "difficulty": 2
+  },
+  {
+    "id": "sin-069",
+    "module": "sinalizacao",
+    "topic": "hierarquia-da-sinalizacao",
+    "statement": "Em um cruzamento sem semáforo, você vem pela direita do outro veículo, mas na sua via há a placa abaixo. Quem passa primeiro?",
+    "options": [
+      "Você, porque quem vem pela direita sempre tem preferência.",
+      "Quem chegar primeiro ao cruzamento.",
+      "O outro veículo, porque a placa prevalece sobre a regra geral da direita.",
+      "O veículo maior, por questão de segurança."
+    ],
+    "correctOption": 2,
+    "explanation": "A preferência de quem vem pela direita é norma geral e só vale em local não sinalizado. Havendo a placa R-2 (dê a preferência) na sua via, você deve dar passagem a quem circula pela outra, porque as indicações dos sinais prevalecem sobre as demais normas de trânsito. Deixar de dar preferência em interseção com essa sinalização é infração grave.",
+    "legalBasis": "CTB, arts. 29, III, 89, III, e 215, II",
+    "sign": "R-2",
+    "difficulty": 2
+  },
+  {
+    "id": "sin-070",
+    "module": "sinalizacao",
+    "topic": "hierarquia-da-sinalizacao",
+    "statement": "Um cruzamento tem a placa PARE e também um semáforo, que está verde para você. O que fazer?",
+    "options": [
+      "Seguir com atenção, pois o semáforo prevalece sobre a placa.",
+      "Parar por completo, pois a placa PARE prevalece sobre o semáforo.",
+      "Parar e aguardar a ordem de um agente de trânsito.",
+      "Seguir apenas depois de buzinar para avisar os outros condutores."
+    ],
+    "correctOption": 0,
+    "explanation": "Na ordem de prevalência, as indicações do semáforo valem mais do que os demais sinais, incluindo as placas. Por isso, com a luz verde você pode seguir, com a atenção de sempre, mesmo havendo a placa PARE; com a luz vermelha, deve parar e aguardar, haja ou não placa.",
+    "legalBasis": "CTB, art. 89, II",
+    "sign": null,
+    "difficulty": 2
+  },
+  {
+    "id": "sin-071",
+    "module": "sinalizacao",
+    "topic": "hierarquia-da-sinalizacao",
+    "statement": "Qual é a ordem de prevalência da sinalização de trânsito, da mais forte para a mais fraca?",
+    "options": [
+      "Semáforo, ordens do agente, demais sinais e normas gerais de circulação.",
+      "Ordens do agente, semáforo, demais sinais e normas gerais de circulação.",
+      "Placas, semáforo, ordens do agente e normas gerais de circulação.",
+      "Normas gerais de circulação, placas, semáforo e ordens do agente."
+    ],
+    "correctOption": 1,
+    "explanation": "O CTB estabelece: primeiro, as ordens do agente de trânsito, que prevalecem sobre as normas de circulação e os outros sinais; depois, as indicações do semáforo, sobre os demais sinais; por fim, as indicações dos sinais (placas e marcas no pavimento), sobre as demais normas de trânsito. As normas gerais valem quando não há sinal dizendo outra coisa.",
+    "legalBasis": "CTB, art. 89, I a III",
+    "sign": null,
+    "difficulty": 1
+  },
+  {
+    "id": "sin-072",
+    "module": "sinalizacao",
+    "topic": "hierarquia-da-sinalizacao",
+    "statement": "Por causa de um sinistro, um agente de trânsito manda os veículos virarem à esquerda em um cruzamento onde uma placa proíbe essa conversão. O que o condutor deve fazer?",
+    "options": [
+      "Obedecer à placa, que só perde para o semáforo.",
+      "Obedecer ao agente, cuja ordem prevalece sobre a placa.",
+      "Parar e esperar que a placa seja retirada.",
+      "Seguir em frente, pois ninguém pode autorizar uma manobra proibida."
+    ],
+    "correctOption": 1,
+    "explanation": "As ordens do agente de trânsito prevalecem sobre as normas de circulação e sobre os outros sinais, incluindo placas e semáforo. Por isso a conversão, nesse caso, é regular. Já desobedecer às ordens da autoridade de trânsito ou de seus agentes é infração grave.",
+    "legalBasis": "CTB, arts. 89, I, e 195",
+    "sign": null,
+    "difficulty": 2
+  },
+  {
+    "id": "sin-073",
+    "module": "sinalizacao",
+    "topic": "hierarquia-da-sinalizacao",
+    "statement": "O semáforo de pedestres está verde, mas um agente de trânsito faz sinal para os pedestres aguardarem na calçada. O que o pedestre deve fazer?",
+    "options": [
+      "Aguardar, pois a ordem do agente prevalece sobre o semáforo.",
+      "Atravessar, pois o semáforo de pedestres prevalece sobre o agente.",
+      "Atravessar depressa, antes que os veículos avancem.",
+      "Atravessar fora da faixa, em um ponto que o agente não esteja controlando."
+    ],
+    "correctOption": 0,
+    "explanation": "A ordem de prevalência da sinalização vale para todos os usuários da via, e não só para os condutores: as ordens do agente de trânsito se sobrepõem ao semáforo, às placas e às normas gerais. O pedestre deve aguardar na calçada e atravessar quando o agente liberar a passagem.",
+    "legalBasis": "CTB, art. 89, I, e Anexo I (gestos de agentes)",
+    "sign": null,
+    "difficulty": 2
+  }
+]

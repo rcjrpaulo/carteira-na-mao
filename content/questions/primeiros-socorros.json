@@ -1,0 +1,1090 @@
+[
+  {
+    "id": "pri-001",
+    "module": "primeiros-socorros",
+    "topic": "seguranca-e-sinalizacao-do-local",
+    "statement": "Você é a primeira pessoa a chegar a um sinistro de trânsito com vítimas. Qual deve ser a primeira providência?",
+    "options": [
+      "Retirar as vítimas dos veículos o mais rápido possível e deitá-las no acostamento.",
+      "Garantir a segurança do local, sinalizando-o, para evitar novos sinistros.",
+      "Levar a vítima mais grave ao hospital no seu carro.",
+      "Oferecer água às vítimas para acalmá-las."
+    ],
+    "correctOption": 1,
+    "explanation": "Antes de qualquer atendimento, é preciso cuidar da própria segurança e evitar que o sinistro aumente: estacionar em local seguro, ligar o pisca-alerta, sinalizar o local e observar riscos como fogo e vazamento de combustível. Depois, acionar o socorro. Quem se acidenta ao ajudar vira mais uma vítima.",
+    "legalBasis": "CTB, art. 46 e art. 176, II; Portaria Senatran nº 923/2025 (primeiros socorros básicos)",
+    "sign": null,
+    "difficulty": 1
+  },
+  {
+    "id": "pri-002",
+    "module": "primeiros-socorros",
+    "topic": "seguranca-e-sinalizacao-do-local",
+    "statement": "Ao sinalizar o local de um sinistro, em que situação a sinalização deve começar mais longe do ponto da ocorrência?",
+    "options": [
+      "Em rua local, de dia e com tempo bom.",
+      "Em estacionamento de centro comercial.",
+      "Em via de baixa velocidade, com boa iluminação e trecho em linha reta.",
+      "Em via rápida, depois de curva ou lombada, à noite ou com chuva."
+    ],
+    "correctOption": 3,
+    "explanation": "A sinalização serve para dar tempo de reação a quem se aproxima. Quanto maior a velocidade da via e pior a visibilidade (curva, lombada, noite, chuva, neblina), mais antes do local ela deve começar, e antes da curva ou do topo da lombada, não depois. O CTB exige a sinalização imediata de advertência sempre que um veículo ficar imobilizado no leito viário em emergência.",
+    "legalBasis": "CTB, art. 46",
+    "sign": null,
+    "difficulty": 2
+  },
+  {
+    "id": "pri-003",
+    "module": "primeiros-socorros",
+    "topic": "seguranca-e-sinalizacao-do-local",
+    "statement": "No local de um sinistro há cheiro forte de combustível vazando. Qual cuidado é essencial?",
+    "options": [
+      "Desligar a ignição dos veículos e impedir que alguém fume ou produza faísca por perto.",
+      "Jogar água sobre o combustível derramado.",
+      "Dar partida nos veículos para tirá-los do local.",
+      "Acender um sinalizador de fogo perto dos veículos, para alertar os outros motoristas da via."
+    ],
+    "correctOption": 0,
+    "explanation": "Combustível derramado pode pegar fogo com uma faísca. Desligar a ignição, não fumar, afastar os curiosos e informar o vazamento ao pedir socorro são as medidas de segurança básicas. Dar partida ou usar fogo perto do vazamento aumenta o risco de incêndio.",
+    "legalBasis": "Portaria Senatran nº 923/2025 (conduta em emergência); CTB, art. 176, II",
+    "sign": null,
+    "difficulty": 1
+  },
+  {
+    "id": "pri-004",
+    "module": "primeiros-socorros",
+    "topic": "acionamento-do-socorro",
+    "statement": "Qual é o número de telefone do SAMU, o Serviço de Atendimento Móvel de Urgência?",
+    "options": [
+      "190.",
+      "191.",
+      "192.",
+      "199."
+    ],
+    "correctOption": 2,
+    "explanation": "O SAMU atende pelo 192, em ligação gratuita. Os outros números de emergência mais usados no trânsito são 193 (Corpo de Bombeiros), 190 (Polícia Militar) e 191 (Polícia Rodoviária Federal).",
+    "legalBasis": "Portaria Senatran nº 923/2025 (acionamento do socorro); números nacionais de emergência",
+    "sign": null,
+    "difficulty": 1
+  },
+  {
+    "id": "pri-005",
+    "module": "primeiros-socorros",
+    "topic": "acionamento-do-socorro",
+    "statement": "Em um sinistro com vítima presa nas ferragens e princípio de incêndio, qual serviço tem os recursos de resgate para essa situação?",
+    "options": [
+      "A Polícia Militar, pelo 190.",
+      "O Corpo de Bombeiros, pelo 193.",
+      "A Polícia Rodoviária Federal, pelo 191.",
+      "A Defesa Civil, pelo 199."
+    ],
+    "correctOption": 1,
+    "explanation": "O Corpo de Bombeiros (193) faz o resgate de vítimas presas, o combate a incêndios e o atendimento a ocorrências com produtos perigosos. Em qualquer central de emergência, informe que há vítima presa e fogo, para que o recurso certo seja enviado.",
+    "legalBasis": "Portaria Senatran nº 923/2025 (acionamento do socorro); números nacionais de emergência",
+    "sign": null,
+    "difficulty": 1
+  },
+  {
+    "id": "pri-006",
+    "module": "primeiros-socorros",
+    "topic": "acionamento-do-socorro",
+    "statement": "Você presencia um sinistro em uma rodovia federal (uma BR). Além do SAMU e dos Bombeiros, que número aciona a polícia responsável por essa via?",
+    "options": [
+      "197.",
+      "199.",
+      "181.",
+      "191."
+    ],
+    "correctOption": 3,
+    "explanation": "A Polícia Rodoviária Federal atende pelo 191 e é responsável pelo patrulhamento das rodovias federais. Nas rodovias estaduais, o policiamento é da polícia rodoviária do estado, e muitas rodovias concedidas têm telefone próprio de emergência indicado nas placas.",
+    "legalBasis": "CTB, art. 20 (competência da Polícia Rodoviária Federal); números nacionais de emergência",
+    "sign": null,
+    "difficulty": 2
+  },
+  {
+    "id": "pri-007",
+    "module": "primeiros-socorros",
+    "topic": "acionamento-do-socorro",
+    "statement": "Ao ligar para o serviço de emergência, quais informações são mais importantes?",
+    "options": [
+      "O local exato, o tipo de ocorrência, o número de vítimas e o estado aparente delas.",
+      "O nome completo e o CPF de cada vítima.",
+      "A marca, o modelo e o ano dos veículos.",
+      "A opinião de quem ligou sobre quem causou o sinistro."
+    ],
+    "correctOption": 0,
+    "explanation": "A central precisa saber onde enviar o socorro e que recursos mandar: endereço ou quilômetro e sentido da via, pontos de referência, o que aconteceu, quantas vítimas há, se estão conscientes e respirando, e se existem riscos como fogo, vazamento ou vítimas presas. Só desligue quando o atendente orientar.",
+    "legalBasis": "Portaria Senatran nº 923/2025 (acionamento do socorro)",
+    "sign": null,
+    "difficulty": 1
+  },
+  {
+    "id": "pri-008",
+    "module": "primeiros-socorros",
+    "topic": "avaliacao-e-cuidados-com-a-vitima",
+    "statement": "Você se aproxima de uma vítima caída e imóvel. Depois de garantir a segurança do local, o que observar primeiro?",
+    "options": [
+      "Se ela tem documentos e o telefone de algum familiar para avisar.",
+      "Se há fraturas nas pernas e nos braços.",
+      "Se ela responde quando chamada e se está respirando.",
+      "Se as roupas estão rasgadas ou sujas."
+    ],
+    "correctOption": 2,
+    "explanation": "Consciência e respiração são as informações mais urgentes: definem a gravidade e orientam a central de emergência sobre o que fazer até a chegada da equipe. Chame a vítima em voz alta, sem sacudi-la, veja se o peito se movimenta e passe essas informações ao telefone.",
+    "legalBasis": "Portaria Senatran nº 923/2025 (primeiros socorros básicos)",
+    "sign": null,
+    "difficulty": 2
+  },
+  {
+    "id": "pri-009",
+    "module": "primeiros-socorros",
+    "topic": "o-que-nao-fazer",
+    "statement": "Em que situação um leigo deve remover do lugar a vítima de um sinistro, antes da chegada do socorro?",
+    "options": [
+      "Sempre, para deixá-la em posição mais confortável.",
+      "Apenas se houver perigo imediato no local, como incêndio ou risco de novo atropelamento.",
+      "Sempre que ela reclamar de dor nas costas.",
+      "Quando o trânsito estiver parado por causa do sinistro."
+    ],
+    "correctOption": 1,
+    "explanation": "Mover a vítima pode agravar lesões na coluna e causar danos permanentes. A regra é não movimentar e aguardar a equipe especializada. A exceção é o perigo imediato que não possa ser afastado de outra forma, como fogo, risco de explosão ou de novo impacto.",
+    "legalBasis": "Portaria Senatran nº 923/2025 (o que não fazer)",
+    "sign": null,
+    "difficulty": 1
+  },
+  {
+    "id": "pri-010",
+    "module": "primeiros-socorros",
+    "topic": "o-que-nao-fazer",
+    "statement": "Um motociclista sofreu uma queda e está no chão, consciente e respirando. O que fazer com o capacete?",
+    "options": [
+      "Retirá-lo imediatamente, para ele respirar melhor.",
+      "Retirá-lo com a ajuda de outra pessoa, puxando para cima.",
+      "Cortar a cinta jugular e girar o capacete para soltá-lo.",
+      "Não retirá-lo e aguardar o socorro especializado."
+    ],
+    "correctOption": 3,
+    "explanation": "Retirar o capacete movimenta a cabeça e o pescoço e pode agravar uma lesão na coluna cervical. O conteúdo oficial do curso teórico lista a remoção do capacete entre as coisas que o leigo não deve fazer. Se for preciso, abra apenas a viseira e mantenha a vítima calma e imóvel até a chegada da equipe.",
+    "legalBasis": "Portaria Senatran nº 923/2025 (o que não fazer: remoção de capacete)",
+    "sign": null,
+    "difficulty": 1
+  },
+  {
+    "id": "pri-011",
+    "module": "primeiros-socorros",
+    "topic": "o-que-nao-fazer",
+    "statement": "A vítima de um sinistro está consciente e pede água. O que fazer?",
+    "options": [
+      "Não dar água, alimentos nem remédios, e aguardar o socorro.",
+      "Dar água em pequenos goles, para hidratá-la e evitar o estado de choque.",
+      "Dar água com açúcar, para evitar desmaio.",
+      "Dar um analgésico, se ela disser que sente dor."
+    ],
+    "correctOption": 0,
+    "explanation": "Não se dá nada para a vítima beber, comer ou tomar. Ela pode engasgar, vomitar ou precisar de cirurgia com anestesia, e líquidos ou remédios atrapalham o atendimento. O certo é tranquilizá-la, mantê-la imóvel e aquecida e aguardar a equipe.",
+    "legalBasis": "Portaria Senatran nº 923/2025 (o que não fazer)",
+    "sign": null,
+    "difficulty": 1
+  },
+  {
+    "id": "pri-012",
+    "module": "primeiros-socorros",
+    "topic": "avaliacao-e-cuidados-com-a-vitima",
+    "statement": "A vítima tem um corte no braço com sangramento intenso. Qual é a conduta básica indicada para um leigo, enquanto o socorro não chega?",
+    "options": [
+      "Lavar o corte com álcool e deixá-lo descoberto.",
+      "Aplicar pó de café ou outra substância para estancar.",
+      "Comprimir o local com um pano limpo, protegendo as mãos do contato com o sangue.",
+      "Dar líquidos à vítima para repor o sangue perdido."
+    ],
+    "correctOption": 2,
+    "explanation": "A compressão direta sobre o ferimento, com pano limpo, é a medida básica para conter o sangramento. Proteja as mãos com luvas ou um saco plástico limpo e mantenha a pressão. Não aplique substâncias caseiras nem retire objetos encravados. Informe a hemorragia à central de emergência e siga a orientação recebida.",
+    "legalBasis": "Portaria Senatran nº 923/2025 (primeiros socorros básicos)",
+    "sign": null,
+    "difficulty": 2
+  },
+  {
+    "id": "pri-013",
+    "module": "primeiros-socorros",
+    "topic": "deveres-legais-no-sinistro",
+    "statement": "O condutor envolvido em sinistro com vítima que, podendo fazê-lo, deixa de prestar ou providenciar socorro comete infração de que natureza?",
+    "options": [
+      "Grave, com multa simples.",
+      "Gravíssima, com multa de cinco vezes e suspensão do direito de dirigir.",
+      "Média, com advertência por escrito.",
+      "Leve, se a vítima não tiver ferimentos graves e for atendida por outras pessoas."
+    ],
+    "correctOption": 1,
+    "explanation": "Deixar o condutor envolvido em sinistro com vítima de prestar ou providenciar socorro, podendo fazê-lo, é infração gravíssima, com multa multiplicada por cinco e suspensão do direito de dirigir. A mesma conduta pode ainda configurar o crime de omissão de socorro.",
+    "legalBasis": "CTB, art. 176, I, e art. 304",
+    "sign": null,
+    "difficulty": 2
+  },
+  {
+    "id": "pri-014",
+    "module": "primeiros-socorros",
+    "topic": "deveres-legais-no-sinistro",
+    "statement": "Um condutor se envolve em sinistro com vítima e vai embora sem prestar socorro, porque outras pessoas já estavam ajudando. Ele responde pelo crime de omissão de socorro?",
+    "options": [
+      "Não, porque a vítima foi atendida por terceiros.",
+      "Não, se os ferimentos da vítima forem leves.",
+      "Só responde se a vítima morrer a caminho do hospital ou depois de chegar lá.",
+      "Sim, mesmo que a omissão tenha sido suprida por terceiros."
+    ],
+    "correctOption": 3,
+    "explanation": "O crime é deixar o condutor, na ocasião do sinistro, de prestar imediato socorro à vítima ou, não podendo fazê-lo por justa causa, de pedir auxílio à autoridade pública. A lei diz que ele responde ainda que a omissão seja suprida por terceiros, ou que a vítima tenha morte instantânea ou ferimentos leves.",
+    "legalBasis": "CTB, art. 304, caput e parágrafo único",
+    "sign": null,
+    "difficulty": 3
+  },
+  {
+    "id": "pri-015",
+    "module": "primeiros-socorros",
+    "topic": "deveres-legais-no-sinistro",
+    "statement": "Dois carros colidem levemente, sem vítimas, e ficam parados no meio da pista, atrapalhando o trânsito. O que o CTB espera dos condutores?",
+    "options": [
+      "Que removam os veículos do local, quando isso for necessário para a segurança e a fluidez do trânsito.",
+      "Que deixem os veículos onde pararam até a chegada da perícia.",
+      "Que aguardem um agente de trânsito autorizar qualquer movimentação.",
+      "Que só retirem os veículos depois de registrar a ocorrência na delegacia."
+    ],
+    "correctOption": 0,
+    "explanation": "Em sinistro sem vítima, o condutor deve adotar providências para remover o veículo quando isso for necessário para garantir a segurança e a fluidez do trânsito; não fazê-lo é infração média. A preservação do local para a perícia é exigida nos sinistros com vítima.",
+    "legalBasis": "CTB, art. 178 e art. 176, III",
+    "sign": null,
+    "difficulty": 2
+  },
+  {
+    "id": "pri-016",
+    "module": "primeiros-socorros",
+    "topic": "seguranca-e-sinalizacao-do-local",
+    "statement": "Qual é a sequência recomendada de ações para quem chega a um sinistro de trânsito com vítimas?",
+    "options": [
+      "Pedir socorro, retirar as vítimas dos veículos e, se sobrar tempo, sinalizar o local.",
+      "Verificar as vítimas, retirá-las dos veículos, sinalizar o local e, por fim, pedir socorro.",
+      "Manter a calma, garantir a segurança do local, pedir socorro e só então cuidar das vítimas.",
+      "Sinalizar o local, levar as vítimas ao hospital no próprio carro e depois avisar a polícia."
+    ],
+    "correctOption": 2,
+    "explanation": "A sequência ensinada é: manter a calma, garantir a segurança, pedir socorro, controlar a situação, verificar as vítimas e só então fazer o que estiver ao seu alcance por elas. Uma ação pode começar antes de a outra terminar, e várias pessoas podem agir ao mesmo tempo. Retirar as vítimas dos veículos não faz parte da sequência: a regra é não movimentá-las.",
+    "legalBasis": "Portaria Senatran nº 923/2025 (atuação segura em situações de emergência); CTB, art. 176, I e II; cartilha Noções de Primeiros Socorros no Trânsito (Denatran/ABRAMET)",
+    "sign": null,
+    "difficulty": 2
+  },
+  {
+    "id": "pri-017",
+    "module": "primeiros-socorros",
+    "topic": "seguranca-e-sinalizacao-do-local",
+    "statement": "Além do triângulo, o que pode ser usado para sinalizar o local de um sinistro enquanto o socorro não chega?",
+    "options": [
+      "Uma fogueira acesa no meio da pista, que pode ser vista de longe por quem se aproxima.",
+      "Apenas gestos feitos de dentro do veículo sinistrado, com os vidros fechados.",
+      "Pisca-alerta e objetos bem visíveis que não ofereçam risco, como galhos de árvore.",
+      "Pedras grandes espalhadas pela faixa de rolamento, que obrigam os veículos a frear."
+    ],
+    "correctOption": 2,
+    "explanation": "Vale usar o triângulo, o pisca-alerta e materiais encontrados por perto, como galhos, cavaletes e panos. O que for usado deve ser fácil de ver e não pode virar armadilha para os outros motoristas. Pedras na pista causam novos sinistros, e fogo é um risco grave quando há combustível derramado.",
+    "legalBasis": "CTB, art. 46; Portaria Senatran nº 923/2025 (autoproteção e proteção de terceiros); orientações do SAMU 192 (Ministério da Saúde)",
+    "sign": null,
+    "difficulty": 1
+  },
+  {
+    "id": "pri-018",
+    "module": "primeiros-socorros",
+    "topic": "seguranca-e-sinalizacao-do-local",
+    "statement": "O que muda na sinalização do local de um sinistro quando ele acontece à noite?",
+    "options": [
+      "Ela pode ser dispensada, porque os faróis de quem se aproxima já iluminam todo o local.",
+      "Ela fica mais perto do sinistro, para ser vista junto com os veículos envolvidos.",
+      "Ela começa mais longe e usa materiais luminosos, como pisca-alerta, faróis e lanternas.",
+      "Ela deve usar só galhos e objetos escuros, que não ofuscam os outros condutores."
+    ],
+    "correctOption": 2,
+    "explanation": "À noite, assim como sob chuva, neblina ou fumaça, os motoristas demoram mais para perceber o perigo. A sinalização deve começar a uma distância maior e ser feita com materiais luminosos. O CTB pune como infração grave quem, ao ter de remover o veículo da pista ou permanecer no acostamento, deixa de sinalizar a via e, à noite, de manter acesas as luzes externas ou de tornar o local visível.",
+    "legalBasis": "CTB, arts. 46 e 225; Portaria Senatran nº 923/2025 (autoproteção e proteção de terceiros)",
+    "sign": null,
+    "difficulty": 2
+  },
+  {
+    "id": "pri-019",
+    "module": "primeiros-socorros",
+    "topic": "seguranca-e-sinalizacao-do-local",
+    "statement": "Um sinistro ocupa parte das duas mãos de direção de uma via de pista simples. Como deve ser feita a sinalização?",
+    "options": [
+      "Apenas junto aos veículos envolvidos, com o pisca-alerta de um deles ligado.",
+      "Apenas no sentido em que os veículos envolvidos trafegavam antes da colisão.",
+      "Apenas depois do local, para orientar os motoristas que já passaram por ele.",
+      "Nos dois sentidos, antes do ponto em que o sinistro se torna visível."
+    ],
+    "correctOption": 3,
+    "explanation": "A sinalização existe para avisar quem ainda não viu o sinistro, a tempo de reduzir a velocidade e desviar. Se o sinistro interfere nas duas mãos de direção, os dois fluxos precisam ser avisados com antecedência. Sinalizar só junto aos veículos não dá tempo de reação a ninguém.",
+    "legalBasis": "CTB, art. 46; Portaria Senatran nº 923/2025 (autoproteção e proteção de terceiros)",
+    "sign": null,
+    "difficulty": 2
+  },
+  {
+    "id": "pri-020",
+    "module": "primeiros-socorros",
+    "topic": "seguranca-e-sinalizacao-do-local",
+    "statement": "Por que, sempre que for possível, se deve manter uma passagem segura para o trânsito continuar fluindo ao lado do sinistro?",
+    "options": [
+      "Porque a lei proíbe interromper o trânsito em qualquer circunstância, mesmo com vítimas.",
+      "Porque os veículos que passam devagar ajudam a iluminar o local durante o atendimento.",
+      "Porque assim os curiosos conseguem ver o que aconteceu sem precisar descer do carro.",
+      "Porque o trânsito parado pode causar novas colisões e atrasa a chegada do socorro."
+    ],
+    "correctOption": 3,
+    "explanation": "Um congestionamento que surge de repente provoca colisões traseiras, e com o trânsito parado as viaturas de socorro demoram mais a chegar. Por isso se orienta o fluxo por uma passagem segura e se impede que curiosos parem na pista. A exceção é o risco grave, como vazamento de produto perigoso, em que a via deve ser totalmente interditada.",
+    "legalBasis": "CTB, art. 176, II; Portaria Senatran nº 923/2025 (autoproteção e proteção de terceiros)",
+    "sign": null,
+    "difficulty": 2
+  },
+  {
+    "id": "pri-021",
+    "module": "primeiros-socorros",
+    "topic": "seguranca-e-sinalizacao-do-local",
+    "statement": "Um carro bateu em um poste e há fios elétricos caídos sobre ele. Os ocupantes estão conscientes, dentro do veículo, e não há fogo. O que fazer?",
+    "options": [
+      "Abrir a porta e ajudar os ocupantes a descer o mais rápido possível, um de cada vez.",
+      "Jogar água sobre os fios caídos, para verificar se eles ainda estão energizados.",
+      "Puxar os fios para longe do carro, com as mãos protegidas por um pano seco ou por luvas.",
+      "Não tocar no carro nem nos fios e pedir que os ocupantes fiquem dentro dele."
+    ],
+    "correctOption": 3,
+    "explanation": "Fios caídos devem ser tratados sempre como energizados. Quem está dentro do veículo fica protegido enquanto não tocar o solo, e pode ser eletrocutado ao descer. Quem está fora não deve encostar nos fios nem no carro. Isole a área, afaste os curiosos e informe a situação ao serviço de emergência.",
+    "legalBasis": "Portaria Senatran nº 923/2025 (autoproteção e proteção de terceiros); CTB, art. 176, II; cartilha Noções de Primeiros Socorros no Trânsito (Denatran/ABRAMET)",
+    "sign": null,
+    "difficulty": 2
+  },
+  {
+    "id": "pri-022",
+    "module": "primeiros-socorros",
+    "topic": "seguranca-e-sinalizacao-do-local",
+    "statement": "Um caminhão-tanque com painéis de produto perigoso tombou e há vazamento da carga. Qual é a conduta de quem chega ao local?",
+    "options": [
+      "Manter distância, afastar as pessoas e avisar o socorro do vazamento.",
+      "Organizar a passagem dos veículos ao lado do caminhão, um a um e em baixa velocidade.",
+      "Aproximar-se para ler o rótulo da carga de perto e tentar conter o vazamento com terra.",
+      "Lavar a pista com bastante água, para diluir o produto antes da chegada dos bombeiros."
+    ],
+    "correctOption": 0,
+    "explanation": "Com vazamento de produto perigoso, a orientação é interditar totalmente a pista e evacuar a área. O produto pode ser inflamável, tóxico ou corrosivo, e o leigo não tem como saber. Fique longe, não deixe ninguém passar ao lado e informe o vazamento ao pedir socorro, para que venha a equipe adequada.",
+    "legalBasis": "Portaria Senatran nº 923/2025 (autoproteção e proteção de terceiros); CTB, art. 176, II; cartilha Noções de Primeiros Socorros no Trânsito (Denatran/ABRAMET)",
+    "sign": null,
+    "difficulty": 2
+  },
+  {
+    "id": "pri-023",
+    "module": "primeiros-socorros",
+    "topic": "seguranca-e-sinalizacao-do-local",
+    "statement": "Por que é recomendável ter luvas no veículo e usá-las ao ajudar uma vítima que está sangrando?",
+    "options": [
+      "Para evitar o contato com sangue e secreções, que podem transmitir doenças.",
+      "Para não deixar impressões digitais nos veículos e nos objetos do local do sinistro.",
+      "Porque a lei de trânsito proíbe tocar em qualquer vítima sem o uso de luvas.",
+      "Para aquecer as mãos e ter mais firmeza na hora de retirar a vítima do veículo."
+    ],
+    "correctOption": 0,
+    "explanation": "A autoproteção vem antes do atendimento. O contato com sangue e secreções pode transmitir doenças infectocontagiosas, por isso se recomenda ter no veículo um par de luvas de borracha ou de procedimento. Sem proteção, evite o contato direto com o sangue.",
+    "legalBasis": "Portaria Senatran nº 923/2025 (autoproteção); cartilha Noções de Primeiros Socorros no Trânsito (Denatran/ABRAMET)",
+    "sign": null,
+    "difficulty": 1
+  },
+  {
+    "id": "pri-024",
+    "module": "primeiros-socorros",
+    "topic": "seguranca-e-sinalizacao-do-local",
+    "statement": "Uma pessoa vai ajudar na sinalização do sinistro, agitando um pano colorido para os motoristas. Onde ela deve ficar?",
+    "options": [
+      "No meio da faixa de rolamento, de costas para os veículos que se aproximam.",
+      "Logo depois de uma curva, para que os motoristas a vejam só ao chegar perto.",
+      "Na lateral da pista, de frente para o fluxo, onde seja vista de longe.",
+      "Encostada nos veículos sinistrados, para proteger as vítimas com o próprio corpo."
+    ],
+    "correctOption": 2,
+    "explanation": "Usar pessoas na sinalização funciona, mas é arriscado. Quem sinaliza deve ficar fora da pista, de frente para o fluxo, atento a algum veículo desgovernado, de preferência com roupa que contraste com o ambiente. Nunca logo depois de uma curva: o motorista precisa vê-la de longe.",
+    "legalBasis": "CTB, art. 46; Portaria Senatran nº 923/2025 (autoproteção e proteção de terceiros); cartilha Noções de Primeiros Socorros no Trânsito (Denatran/ABRAMET)",
+    "sign": null,
+    "difficulty": 2
+  },
+  {
+    "id": "pri-025",
+    "module": "primeiros-socorros",
+    "topic": "seguranca-e-sinalizacao-do-local",
+    "statement": "Você vê um sinistro com vítimas do outro lado de uma rodovia movimentada. Qual atitude respeita o princípio da autoproteção?",
+    "options": [
+      "Parar em local seguro e só se aproximar quando puder fazê-lo sem se colocar em risco.",
+      "Atravessar a pista correndo entre os veículos em movimento, pois cada segundo conta.",
+      "Parar o carro na faixa de rolamento, bem ao lado do sinistro, para chegar mais rápido.",
+      "Dar marcha à ré pelo acostamento por um longo trecho, até a altura do sinistro."
+    ],
+    "correctOption": 0,
+    "explanation": "Quem se acidenta ao tentar ajudar vira mais uma vítima e sobrecarrega o socorro. A primeira pergunta diante de um sinistro é se você mesmo está seguro. A própria lei fala em prestar assistência quando for possível fazê-lo sem risco pessoal. De um local seguro já é possível sinalizar e chamar o socorro.",
+    "legalBasis": "Portaria Senatran nº 923/2025 (autoproteção e proteção de terceiros); Decreto-Lei nº 2.848/1940 (Código Penal), art. 135",
+    "sign": null,
+    "difficulty": 1
+  },
+  {
+    "id": "pri-026",
+    "module": "primeiros-socorros",
+    "topic": "acionamento-do-socorro",
+    "statement": "Sobre o acionamento do SAMU pelo telefone 192, qual afirmação está correta?",
+    "options": [
+      "O atendimento só é feito para quem informa o número do cartão do SUS da vítima.",
+      "O serviço atende em horário comercial; fora dele, o chamado vai para a polícia.",
+      "A ligação é gratuita e o serviço funciona 24 horas por dia.",
+      "A ligação é cobrada como chamada local e só é completada se o celular tiver créditos."
+    ],
+    "correctOption": 2,
+    "explanation": "Segundo o Ministério da Saúde, o SAMU 192 é gratuito, funciona 24 horas por dia, sete dias por semana, e a ligação é gratuita para telefones fixos e móveis. Nenhum documento da vítima é exigido para o atendimento de urgência.",
+    "legalBasis": "Portaria Senatran nº 923/2025 (acionamento dos serviços); orientações do SAMU 192 (Ministério da Saúde)",
+    "sign": null,
+    "difficulty": 1
+  },
+  {
+    "id": "pri-027",
+    "module": "primeiros-socorros",
+    "topic": "acionamento-do-socorro",
+    "statement": "Ao ligar para o 192, o que acontece depois que o atendente colhe as primeiras informações sobre as vítimas e a localização?",
+    "options": [
+      "Uma ambulância é enviada na hora para qualquer chamado, sem avaliação do caso.",
+      "A chamada passa por um médico regulador, que orienta e decide o envio.",
+      "O atendente indica um hospital e pede que a própria pessoa leve a vítima até lá.",
+      "A ligação é transferida para a delegacia mais próxima, que registra a ocorrência."
+    ],
+    "correctOption": 1,
+    "explanation": "No SAMU, os técnicos do atendimento telefônico identificam a emergência e colhem as primeiras informações. Em seguida a chamada vai para o médico regulador, que dá as orientações de socorro e aciona as ambulâncias quando necessário. Por isso é importante responder com calma e seguir o que for orientado.",
+    "legalBasis": "Portaria Senatran nº 923/2025 (acionamento dos serviços); orientações do SAMU 192 (Ministério da Saúde)",
+    "sign": null,
+    "difficulty": 2
+  },
+  {
+    "id": "pri-028",
+    "module": "primeiros-socorros",
+    "topic": "acionamento-do-socorro",
+    "statement": "Enquanto aguarda a ambulância, como deve agir quem ligou para o serviço de emergência?",
+    "options": [
+      "Deixar o local assim que terminar a ligação, pois o socorro já foi avisado.",
+      "Seguir as orientações recebidas e voltar a ligar se a situação mudar.",
+      "Desligar logo e procurar na internet vídeos que ensinem o que fazer com a vítima.",
+      "Ligar várias vezes seguidas para o mesmo número, para apressar o envio da equipe."
+    ],
+    "correctOption": 1,
+    "explanation": "A orientação oficial é ligar e seguir as instruções do médico regulador. Se o estado da vítima mudar, por exemplo se ela deixar de responder, ligue de novo e complemente as informações. Ligações repetidas sem novidade ocupam a linha, e procedimentos improvisados podem agravar as lesões.",
+    "legalBasis": "Portaria Senatran nº 923/2025 (condutas seguras até o atendimento especializado); orientações do SAMU 192 (Ministério da Saúde)",
+    "sign": null,
+    "difficulty": 1
+  },
+  {
+    "id": "pri-029",
+    "module": "primeiros-socorros",
+    "topic": "acionamento-do-socorro",
+    "statement": "Em uma rodovia administrada por concessionária, que recurso próprio de socorro costuma estar disponível para o usuário?",
+    "options": [
+      "Nenhum: em rodovias concedidas, o único número de emergência aceito é o 190.",
+      "O atendimento ao usuário da concessionária, pelo telefone indicado nas placas.",
+      "Apenas o guincho particular, que deve ser contratado e pago pelo próprio motorista.",
+      "Somente a ambulância do hospital da cidade mais próxima, chamada pelo pedágio."
+    ],
+    "correctOption": 1,
+    "explanation": "Nas rodovias concedidas, a concessionária mantém um serviço de atendimento ao usuário, que atua em sinistros e emergências. O número, em geral um 0800, aparece nas placas da rodovia, e muitos trechos têm telefones de emergência no acostamento. Vale anotar o número ao entrar na estrada. A portaria que define o conteúdo dos cursos cita a concessionária da via entre os recursos a acionar.",
+    "legalBasis": "Portaria Senatran nº 923/2025 (acionamento dos serviços; a lista de recursos inclui a concessionária da via); cartilha Noções de Primeiros Socorros no Trânsito (Denatran/ABRAMET)",
+    "sign": null,
+    "difficulty": 2
+  },
+  {
+    "id": "pri-030",
+    "module": "primeiros-socorros",
+    "topic": "acionamento-do-socorro",
+    "statement": "Para o socorro chegar ao local de um sinistro em rodovia, o que é mais útil informar ao atendente sobre a localização?",
+    "options": [
+      "O nome da última cidade pela qual você passou, sem mais detalhes.",
+      "A rodovia, o quilômetro, o sentido e um ponto de referência.",
+      "A placa do seu veículo e o número da sua habilitação.",
+      "A cor, a marca e o modelo de cada veículo envolvido."
+    ],
+    "correctOption": 1,
+    "explanation": "A equipe precisa saber exatamente aonde ir e por qual pista chegar. Em rodovia, diga o nome ou o número da via, o quilômetro (veja os marcos na margem), o sentido em que o sinistro ocorreu e uma referência próxima, como posto, ponte ou trevo. Na cidade, informe a rua e o número mais próximo.",
+    "legalBasis": "Portaria Senatran nº 923/2025 (acionamento dos serviços); cartilha Noções de Primeiros Socorros no Trânsito (Denatran/ABRAMET)",
+    "sign": null,
+    "difficulty": 1
+  },
+  {
+    "id": "pri-031",
+    "module": "primeiros-socorros",
+    "topic": "acionamento-do-socorro",
+    "statement": "O sinistro aconteceu em um trecho sem sinal de celular, e outros veículos passam pelo local. Como providenciar o socorro?",
+    "options": [
+      "Pedir a quem passa que avise o socorro no primeiro telefone ou posto.",
+      "Colocar a vítima no carro e seguir viagem até encontrar um ponto com sinal de celular.",
+      "Aguardar no local, sem pedir ajuda a ninguém, até que alguma viatura passe por acaso.",
+      "Deixar a vítima sozinha e o local sem sinalização para buscar ajuda a pé pela rodovia."
+    ],
+    "correctOption": 0,
+    "explanation": "Sem telefone, o caminho é pedir a alguém que esteja passando que acione o socorro no primeiro telefone, base da concessionária ou posto policial, informando o local exato. Enquanto isso, quem fica cuida da sinalização e das vítimas. Transportar a vítima por conta própria pode agravar as lesões.",
+    "legalBasis": "Portaria Senatran nº 923/2025 (acionamento dos serviços); CTB, art. 176, I; cartilha Noções de Primeiros Socorros no Trânsito (Denatran/ABRAMET)",
+    "sign": null,
+    "difficulty": 2
+  },
+  {
+    "id": "pri-032",
+    "module": "primeiros-socorros",
+    "topic": "acionamento-do-socorro",
+    "statement": "Por que o atendente do serviço de emergência faz várias perguntas a quem liga pedindo socorro?",
+    "options": [
+      "Para confirmar se a vítima tem plano de saúde antes de enviar a equipe.",
+      "Para ganhar tempo, pois a ambulância só pode sair depois de dez minutos.",
+      "Para registrar desde logo quem será responsabilizado pelo sinistro.",
+      "Para definir que equipe e que recursos enviar e orientar quem está no local."
+    ],
+    "correctOption": 3,
+    "explanation": "As perguntas servem para enviar o socorro certo: tipo de sinistro, gravidade aparente, endereço, número aproximado de vítimas, pessoas presas nas ferragens, vazamento de combustível ou de produtos químicos, ônibus ou caminhões envolvidos. Responder com calma melhora o atendimento.",
+    "legalBasis": "Portaria Senatran nº 923/2025 (acionamento dos serviços); cartilha Noções de Primeiros Socorros no Trânsito (Denatran/ABRAMET)",
+    "sign": null,
+    "difficulty": 2
+  },
+  {
+    "id": "pri-033",
+    "module": "primeiros-socorros",
+    "topic": "acionamento-do-socorro",
+    "statement": "Em uma localidade que não conta com SAMU nem com unidade do Corpo de Bombeiros, a quem recorrer em um sinistro com vítima?",
+    "options": [
+      "Ao Detran do estado, pelo telefone da ouvidoria, que envia uma equipe de vistoria.",
+      "À Polícia Militar, pelo 190, que pode dar apoio e acionar os recursos disponíveis.",
+      "A ninguém: sem SAMU, resta transportar a vítima por conta própria, sem avisar nenhum órgão.",
+      "Ao Procon, pelo 151, que registra o sinistro e orienta os condutores envolvidos."
+    ],
+    "correctOption": 1,
+    "explanation": "Onde não há serviço próprio de socorro, a orientação é acionar a Polícia Militar pelo 190. Mesmo sem os equipamentos de uma ambulância, ela é o recurso público disponível e pode mobilizar outros. Quem circula por regiões assim deve se informar antes sobre como conseguir ajuda.",
+    "legalBasis": "Portaria Senatran nº 923/2025 (acionamento dos serviços); cartilha Noções de Primeiros Socorros no Trânsito (Denatran/ABRAMET)",
+    "sign": null,
+    "difficulty": 2
+  },
+  {
+    "id": "pri-034",
+    "module": "primeiros-socorros",
+    "topic": "acionamento-do-socorro",
+    "statement": "Durante uma viagem, um passageiro passa mal de repente, com dor forte no peito. Que serviço público atende esse tipo de emergência de saúde, mesmo sem ter havido sinistro?",
+    "options": [
+      "A Defesa Civil, pelo 199.",
+      "A Polícia Rodoviária Federal, pelo 191.",
+      "O SAMU, pelo 192.",
+      "O Disque-Denúncia, pelo 181."
+    ],
+    "correctOption": 2,
+    "explanation": "O SAMU atende urgências de saúde de qualquer natureza, e não só traumas: dores no peito de aparecimento súbito, suspeita de infarto ou de AVC, crises convulsivas, entre outras. Pare em local seguro, ligue 192 e siga as orientações do médico regulador.",
+    "legalBasis": "Portaria Senatran nº 923/2025 (acionamento dos serviços); orientações do SAMU 192 (Ministério da Saúde)",
+    "sign": null,
+    "difficulty": 1
+  },
+  {
+    "id": "pri-035",
+    "module": "primeiros-socorros",
+    "topic": "acionamento-do-socorro",
+    "statement": "Há várias pessoas paradas em volta de um sinistro. Qual é a melhor forma de garantir que o socorro seja mesmo chamado?",
+    "options": [
+      "Esperar que um agente de trânsito chegue ao local e faça o chamado.",
+      "Supor que alguém já ligou, uma vez que há muita gente reunida no local.",
+      "Pedir que todos liguem ao mesmo tempo para o mesmo número de emergência.",
+      "Pedir a uma pessoa específica que ligue e confirme que conseguiu."
+    ],
+    "correctOption": 3,
+    "explanation": "Em grupo, é comum cada um achar que outro já ligou, e ninguém liga. Quem assume o controle da situação deve distribuir tarefas claras: uma pessoa telefona, outra sinaliza, outra afasta os curiosos. Confirmar que a ligação foi feita evita que o socorro atrase.",
+    "legalBasis": "Portaria Senatran nº 923/2025 (acionamento dos serviços); cartilha Noções de Primeiros Socorros no Trânsito (Denatran/ABRAMET)",
+    "sign": null,
+    "difficulty": 2
+  },
+  {
+    "id": "pri-036",
+    "module": "primeiros-socorros",
+    "topic": "avaliacao-e-cuidados-com-a-vitima",
+    "statement": "Ao se aproximar de uma vítima consciente dentro do veículo, depois de garantir a segurança e chamar o socorro, como iniciar o contato?",
+    "options": [
+      "Dizer quem você é, avisar que o socorro foi chamado e pedir que ela não se mexa.",
+      "Evitar falar com ela, para que não gaste energia respondendo.",
+      "Sacudi-la pelos ombros, para testar se ela reage bem aos estímulos.",
+      "Pedir que saia do carro e caminhe um pouco, para avaliar as lesões."
+    ],
+    "correctOption": 0,
+    "explanation": "O contato com a vítima se apoia em quatro atitudes: informar, ouvir, aceitar e ser solidário. Diga o que está sendo feito para ajudá-la, ouça as queixas e responda com calma. Pedir que não se mexa protege a coluna. Sacudir a vítima ou fazê-la andar pode agravar as lesões.",
+    "legalBasis": "Portaria Senatran nº 923/2025 (avaliação inicial); cartilha Noções de Primeiros Socorros no Trânsito (Denatran/ABRAMET)",
+    "sign": null,
+    "difficulty": 1
+  },
+  {
+    "id": "pri-037",
+    "module": "primeiros-socorros",
+    "topic": "avaliacao-e-cuidados-com-a-vitima",
+    "statement": "A vítima não responde quando é chamada em voz alta. Qual é a conduta indicada para quem não tem treinamento em primeiros socorros?",
+    "options": [
+      "Colocá-la deitada no banco traseiro de um carro e levá-la ao hospital mais próximo.",
+      "Sentá-la com as costas apoiadas e jogar água fria no rosto, para que desperte.",
+      "Virá-la de lado e sacudi-la com força, até que ela volte a responder às perguntas.",
+      "Ligar de novo para o socorro e informar que ela está inconsciente."
+    ],
+    "correctOption": 3,
+    "explanation": "A falta de resposta indica inconsciência, sinal de gravidade que muda a prioridade do atendimento. A orientação é ligar novamente para o serviço de socorro, complementar as informações e seguir o que for orientado, além de perguntar se há no local alguém treinado. Movimentar uma vítima inconsciente exige treinamento prático.",
+    "legalBasis": "Portaria Senatran nº 923/2025 (reconhecimento de sinais; condutas seguras até o atendimento especializado); cartilha Noções de Primeiros Socorros no Trânsito (Denatran/ABRAMET)",
+    "sign": null,
+    "difficulty": 2
+  },
+  {
+    "id": "pri-038",
+    "module": "primeiros-socorros",
+    "topic": "avaliacao-e-cuidados-com-a-vitima",
+    "statement": "Depois da colisão, um dos ocupantes sai andando e diz que não sente nada. O que aconselhar?",
+    "options": [
+      "Que tome um analgésico por precaução e siga viagem normalmente.",
+      "Que vá para casa descansar, já que não tem nenhum ferimento aparente.",
+      "Que ajude a empurrar os veículos envolvidos para fora da pista.",
+      "Que aguarde sentado, em local seguro, a avaliação da equipe de socorro."
+    ],
+    "correctOption": 3,
+    "explanation": "Logo após o sinistro, a pessoa pode estar desorientada e não perceber lesões que só aparecem depois. Mesmo as vítimas que saem andando devem evitar se movimentar e esperar a avaliação profissional, sentadas em local sem risco. Reunir essas pessoas em um ponto seguro também facilita o trabalho do socorro.",
+    "legalBasis": "Portaria Senatran nº 923/2025 (avaliação inicial; condutas seguras até o atendimento especializado); cartilha Noções de Primeiros Socorros no Trânsito (Denatran/ABRAMET)",
+    "sign": null,
+    "difficulty": 1
+  },
+  {
+    "id": "pri-039",
+    "module": "primeiros-socorros",
+    "topic": "avaliacao-e-cuidados-com-a-vitima",
+    "statement": "Nos primeiros socorros, o que significa aquecer a vítima enquanto o socorro não chega?",
+    "options": [
+      "Friccionar os braços e as pernas dela com álcool, para ativar a circulação.",
+      "Levá-la para dentro de outro veículo, com o aquecedor ligado no máximo.",
+      "Dar a ela uma bebida quente, para elevar depressa a temperatura do corpo.",
+      "Cobri-la e protegê-la do frio, da chuva e do sol."
+    ],
+    "correctOption": 3,
+    "explanation": "Aquecer não é elevar a temperatura da vítima: é impedir que ela perca o calor do próprio corpo, usando um agasalho, uma manta ou outra peça disponível, sem mudá-la de posição. Ela também deve ser protegida do sol e da chuva. Não se dá nada para beber, nem bebida quente.",
+    "legalBasis": "Portaria Senatran nº 923/2025 (condutas seguras até o atendimento especializado); cartilha Noções de Primeiros Socorros no Trânsito (Denatran/ABRAMET)",
+    "sign": null,
+    "difficulty": 2
+  },
+  {
+    "id": "pri-040",
+    "module": "primeiros-socorros",
+    "topic": "avaliacao-e-cuidados-com-a-vitima",
+    "statement": "Em que situação quem presta os primeiros socorros deve soltar o cinto de segurança da vítima?",
+    "options": [
+      "Apenas se o cinto estiver dificultando a respiração, e sem movimentar o corpo dela.",
+      "Nunca, mesmo que o cinto esteja impedindo a vítima de respirar direito.",
+      "Sempre, porque o cinto afivelado atrapalha o trabalho da equipe de resgate.",
+      "Sempre que a vítima estiver consciente e pedir para sair do veículo."
+    ],
+    "correctOption": 0,
+    "explanation": "O cinto só deve ser solto se estiver dificultando a respiração da vítima, e nesse caso com cuidado, sem movimentar o corpo. Fora dessa situação, ele ajuda a mantê-la na posição até a chegada da equipe, que sabe como retirá-la com segurança.",
+    "legalBasis": "Portaria Senatran nº 923/2025 (condutas seguras até o atendimento especializado); cartilha Noções de Primeiros Socorros no Trânsito (Denatran/ABRAMET)",
+    "sign": null,
+    "difficulty": 2
+  },
+  {
+    "id": "pri-041",
+    "module": "primeiros-socorros",
+    "topic": "avaliacao-e-cuidados-com-a-vitima",
+    "statement": "A vítima de um atropelamento está deitada no asfalto, consciente, e tenta se levantar. Não há risco imediato no local. O que fazer?",
+    "options": [
+      "Pedir que fique imóvel e manter a cabeça dela parada até o socorro chegar.",
+      "Sentá-la no meio-fio e apoiar as costas dela em um poste ou em uma parede.",
+      "Dobrar as pernas dela e erguer sua cabeça com uma mochila ou um casaco.",
+      "Ajudá-la a se levantar devagar e a caminhar até a calçada mais próxima."
+    ],
+    "correctOption": 0,
+    "explanation": "No atropelamento, o risco de lesão na coluna é alto. A orientação é impedir os movimentos da cabeça, segurando-a pelos lados, na posição em que está, e conversar com a vítima para que ela fique parada. Levantar, sentar ou erguer a cabeça pode deslocar uma vértebra fraturada e causar paralisia.",
+    "legalBasis": "Portaria Senatran nº 923/2025 (condutas seguras até o atendimento especializado); cartilha Noções de Primeiros Socorros no Trânsito (Denatran/ABRAMET)",
+    "sign": null,
+    "difficulty": 2
+  },
+  {
+    "id": "pri-042",
+    "module": "primeiros-socorros",
+    "topic": "avaliacao-e-cuidados-com-a-vitima",
+    "statement": "Uma vítima consciente pergunta, nervosa, de quem foi a culpa e como estão os outros ocupantes do veículo. Como responder?",
+    "options": [
+      "Contando todos os detalhes do sinistro, inclusive sobre as vítimas em estado mais grave.",
+      "Dizendo que a culpa foi dela, para que fique quieta e pare de fazer perguntas.",
+      "Ignorando as perguntas e se afastando do veículo até a chegada do socorro.",
+      "Com calma e sem mentir, evitando discutir de quem foi a culpa."
+    ],
+    "correctOption": 3,
+    "explanation": "A vítima precisa de tranquilidade. A orientação é ouvir e aceitar as queixas, responder com calma, não mentir e não dar informações que causem impacto ou estimulem a discussão sobre a culpa. Diga que o socorro está a caminho e permaneça onde ela possa ver você.",
+    "legalBasis": "Portaria Senatran nº 923/2025 (avaliação inicial); cartilha Noções de Primeiros Socorros no Trânsito (Denatran/ABRAMET)",
+    "sign": null,
+    "difficulty": 2
+  },
+  {
+    "id": "pri-043",
+    "module": "primeiros-socorros",
+    "topic": "avaliacao-e-cuidados-com-a-vitima",
+    "statement": "Ao conter sangramentos pela compressão do ferimento, de quais lesões o leigo deve cuidar?",
+    "options": [
+      "Só das pequenas, deixando os ferimentos maiores sem nenhuma compressão.",
+      "Das que estão visíveis, sangrando, e podem ser comprimidas sem movimentar a vítima.",
+      "De todas, virando a vítima de lado para procurar ferimentos escondidos nas costas.",
+      "Das que estão sob a roupa, que deve ser retirada por inteiro para o exame."
+    ],
+    "correctOption": 1,
+    "explanation": "A compressão direta com gaze ou pano limpo é a técnica simples ao alcance de qualquer pessoa, de preferência com as mãos protegidas por luvas. Ela se limita às lesões facilmente visíveis que continuam sangrando e que podem ser cuidadas sem mexer na vítima. Procurar outros ferimentos virando o corpo pode agravar lesões na coluna.",
+    "legalBasis": "Portaria Senatran nº 923/2025 (primeiros socorros básicos; movimentação incorreta da vítima); cartilha Noções de Primeiros Socorros no Trânsito (Denatran/ABRAMET)",
+    "sign": null,
+    "difficulty": 3
+  },
+  {
+    "id": "pri-044",
+    "module": "primeiros-socorros",
+    "topic": "avaliacao-e-cuidados-com-a-vitima",
+    "statement": "Depois de sinalizar o local, chamar o socorro e fazer o que estava ao seu alcance, o que fazer até a equipe chegar?",
+    "options": [
+      "Afastar-se bastante, para não ser chamado como testemunha depois.",
+      "Ir embora, pois a partir da ligação a responsabilidade é só do socorro.",
+      "Aproveitar a espera para retirar a vítima do veículo e deitá-la no chão.",
+      "Ficar perto da vítima, onde ela possa ver você, sem se expor a risco."
+    ],
+    "correctOption": 3,
+    "explanation": "Ser solidário faz parte do atendimento: permaneça junto à vítima, em local onde ela possa ver você, desde que isso não ponha em risco a sua segurança. Assim você percebe se o estado dela muda, pode avisar o serviço de emergência e passa à equipe, na chegada, o que observou.",
+    "legalBasis": "Portaria Senatran nº 923/2025 (condutas seguras até o atendimento especializado); cartilha Noções de Primeiros Socorros no Trânsito (Denatran/ABRAMET)",
+    "sign": null,
+    "difficulty": 1
+  },
+  {
+    "id": "pri-045",
+    "module": "primeiros-socorros",
+    "topic": "avaliacao-e-cuidados-com-a-vitima",
+    "statement": "Um motociclista está caído de bruços, respirando, e não há risco imediato no local. Qual é a conduta indicada até a chegada do socorro?",
+    "options": [
+      "Mantê-lo na posição em que está, apoiando a cabeça, e aguardar o socorro.",
+      "Virá-lo de barriga para cima sem demora, para facilitar a respiração.",
+      "Puxá-lo pelos braços até a calçada, para tirá-lo logo do asfalto.",
+      "Sentá-lo com cuidado e retirar o capacete, para ele respirar melhor."
+    ],
+    "correctOption": 0,
+    "explanation": "Se a vítima está de bruços e respirando, a orientação é sustentar a cabeça nessa posição e esperar o socorro. Em geral, ela só precisa ser virada se não estiver respirando, e essa manobra exige alguém treinado. Virar, sentar ou arrastar a vítima pode agravar uma lesão na coluna, e o capacete não deve ser retirado.",
+    "legalBasis": "Portaria Senatran nº 923/2025 (movimentação incorreta da vítima; remoção de capacete); cartilha Noções de Primeiros Socorros no Trânsito (Denatran/ABRAMET)",
+    "sign": null,
+    "difficulty": 3
+  },
+  {
+    "id": "pri-046",
+    "module": "primeiros-socorros",
+    "topic": "o-que-nao-fazer",
+    "statement": "Por que não se deve colocar a vítima de um sinistro no próprio carro e levá-la ao hospital, quando há serviço de socorro a caminho?",
+    "options": [
+      "Porque o CTB proíbe transportar pessoas feridas em automóveis particulares.",
+      "Porque o condutor pode ser multado por transportar passageiro sem cinto.",
+      "Porque o transporte improvisado pode agravar as lesões, sobretudo na coluna.",
+      "Porque apenas ambulâncias têm autorização para parar na porta dos hospitais."
+    ],
+    "correctOption": 2,
+    "explanation": "Colocar a vítima no carro exige dobrá-la, puxá-la e carregá-la, movimentos que podem deslocar uma vértebra fraturada ou piorar fraturas e hemorragias internas. A ambulância leva equipe, maca e material de imobilização. A regra é não movimentar e aguardar o socorro, salvo perigo imediato no local.",
+    "legalBasis": "Portaria Senatran nº 923/2025 (movimentação incorreta da vítima)",
+    "sign": null,
+    "difficulty": 1
+  },
+  {
+    "id": "pri-047",
+    "module": "primeiros-socorros",
+    "topic": "o-que-nao-fazer",
+    "statement": "Para conter um sangramento forte na perna da vítima, alguém sugere amarrar um torniquete improvisado com um cinto. Qual é a orientação para quem não é profissional?",
+    "options": [
+      "Fazer dois torniquetes, um acima e outro abaixo do ferimento.",
+      "Fazer o torniquete e dar água à vítima, para repor o sangue perdido.",
+      "Não fazer o torniquete e comprimir o ferimento diretamente, com pano limpo.",
+      "Fazer o torniquete bem apertado e afrouxá-lo um pouco a cada minuto."
+    ],
+    "correctOption": 2,
+    "explanation": "A cartilha de primeiros socorros no trânsito apoiada pelo Denatran lista o torniquete entre as coisas que o leigo não deve fazer: é procedimento de profissionais treinados, usado em caráter de exceção. Para quem não tem treinamento, a medida é a compressão direta sobre o ferimento. Também não se dá água à vítima.",
+    "legalBasis": "Portaria Senatran nº 923/2025 (procedimentos arriscados ou sem capacitação); cartilha Noções de Primeiros Socorros no Trânsito (Denatran/ABRAMET)",
+    "sign": null,
+    "difficulty": 2
+  },
+  {
+    "id": "pri-048",
+    "module": "primeiros-socorros",
+    "topic": "o-que-nao-fazer",
+    "statement": "A vítima está consciente, com as pernas presas nas ferragens, e não há fogo nem outro risco imediato. O que não se deve fazer?",
+    "options": [
+      "Desligar a ignição do veículo acidentado, se isso for fácil e seguro.",
+      "Conversar com ela e pedir que procure não se mexer até o socorro chegar.",
+      "Puxá-la com força para tirá-la do veículo antes da chegada do resgate.",
+      "Informar ao serviço de emergência que há uma vítima presa nas ferragens."
+    ],
+    "correctOption": 2,
+    "explanation": "Vítima presa nas ferragens é trabalho para o resgate, que tem equipamento para abrir o veículo sem movimentá-la. Puxar a pessoa pode agravar fraturas e lesões na coluna. O que cabe a quem chega é avisar o socorro de que há vítima presa, eliminar riscos simples, como a ignição ligada, e tranquilizá-la.",
+    "legalBasis": "Portaria Senatran nº 923/2025 (movimentação incorreta da vítima); cartilha Noções de Primeiros Socorros no Trânsito (Denatran/ABRAMET)",
+    "sign": null,
+    "difficulty": 2
+  },
+  {
+    "id": "pri-049",
+    "module": "primeiros-socorros",
+    "topic": "o-que-nao-fazer",
+    "statement": "Uma vítima de sinistro está desacordada. Qual destas atitudes é um erro?",
+    "options": [
+      "Chamá-la em voz alta, sem movimentar o corpo dela.",
+      "Sacudi-la ou tentar sentá-la, para que recobre os sentidos.",
+      "Protegê-la do sol ou da chuva, sem mudá-la de posição.",
+      "Avisar o serviço de socorro de que ela não responde."
+    ],
+    "correctOption": 1,
+    "explanation": "Sacudir, sentar ou levantar uma vítima inconsciente movimenta a cabeça e o tronco e pode agravar uma lesão na coluna. O correto é chamá-la em voz alta, informar ao serviço de emergência que ela não responde e seguir as orientações recebidas, protegendo-a do tempo sem mudá-la de lugar.",
+    "legalBasis": "Portaria Senatran nº 923/2025 (movimentação incorreta da vítima); cartilha Noções de Primeiros Socorros no Trânsito (Denatran/ABRAMET)",
+    "sign": null,
+    "difficulty": 1
+  },
+  {
+    "id": "pri-050",
+    "module": "primeiros-socorros",
+    "topic": "o-que-nao-fazer",
+    "statement": "A vítima está com o braço visivelmente deformado, com suspeita de fratura. O que o leigo não deve fazer?",
+    "options": [
+      "Informar a suspeita de fratura ao serviço de socorro.",
+      "Aguardar a equipe especializada para fazer a imobilização.",
+      "Tentar endireitar o braço ou colocar o osso no lugar.",
+      "Pedir que ela mantenha o braço parado, na posição em que está."
+    ],
+    "correctOption": 2,
+    "explanation": "Movimentar um membro fraturado pode romper vasos sanguíneos e lesar nervos no ponto da fratura. Imobilizações exigem treinamento específico e ficam a cargo da equipe de socorro. O leigo deve apenas evitar que o membro se mova e informar a suspeita ao pedir ajuda.",
+    "legalBasis": "Portaria Senatran nº 923/2025 (movimentação incorreta da vítima; procedimentos arriscados ou sem capacitação); cartilha Noções de Primeiros Socorros no Trânsito (Denatran/ABRAMET)",
+    "sign": null,
+    "difficulty": 2
+  },
+  {
+    "id": "pri-052",
+    "module": "primeiros-socorros",
+    "topic": "o-que-nao-fazer",
+    "statement": "Qual é o limite da atuação de um leigo ao prestar os primeiros socorros?",
+    "options": [
+      "Fazer o mínimo necessário e seguro, sem tentar o que não foi treinado para fazer.",
+      "Não fazer absolutamente nada, nem mesmo sinalizar o local ou chamar o socorro.",
+      "Fazer tudo o que um profissional faria, pois a boa intenção compensa a falta de prática.",
+      "Agir apenas quando a vítima for um parente ou uma pessoa conhecida."
+    ],
+    "correctOption": 0,
+    "explanation": "Quem não é profissional de resgate deve se limitar ao mínimo necessário até o socorro chegar: garantir a segurança, pedir ajuda, tranquilizar a vítima e seguir as orientações do serviço de emergência. O conteúdo oficial inclui, entre o que não fazer, os procedimentos arriscados ou sem capacitação. Técnicas mais avançadas se aprendem em curso prático.",
+    "legalBasis": "Portaria Senatran nº 923/2025 (procedimentos arriscados ou sem capacitação); cartilha Noções de Primeiros Socorros no Trânsito (Denatran/ABRAMET)",
+    "sign": null,
+    "difficulty": 1
+  },
+  {
+    "id": "pri-053",
+    "module": "primeiros-socorros",
+    "topic": "o-que-nao-fazer",
+    "statement": "A vítima está sentada ao volante, consciente, com o vidro aberto. Qual cuidado evita movimentá-la sem necessidade?",
+    "options": [
+      "Retirar o encosto de cabeça, para aliviar o pescoço.",
+      "Falar com ela pela janela, sem abrir a porta.",
+      "Abrir a porta de uma vez e reclinar o banco.",
+      "Puxá-la para o banco do passageiro, mais espaçoso."
+    ],
+    "correctOption": 1,
+    "explanation": "Se a janela estiver aberta, a orientação é falar com a vítima sem abrir a porta, na qual ela pode estar apoiada. Se for preciso abrir, isso deve ser feito com muito cuidado, para não movimentá-la. Reclinar o banco, mudar a vítima de lugar ou mexer no encosto de cabeça movimenta a coluna.",
+    "legalBasis": "Portaria Senatran nº 923/2025 (movimentação incorreta da vítima); cartilha Noções de Primeiros Socorros no Trânsito (Denatran/ABRAMET)",
+    "sign": null,
+    "difficulty": 2
+  },
+  {
+    "id": "pri-054",
+    "module": "primeiros-socorros",
+    "topic": "o-que-nao-fazer",
+    "statement": "Um motociclista caído ocupa uma faixa da avenida, e os motoristas reclamam do bloqueio. Ele respira e não há perigo imediato. O que fazer?",
+    "options": [
+      "Deixá-lo onde está, sinalizar e desviar o trânsito até o socorro chegar.",
+      "Colocá-lo sentado no meio-fio, com o capacete já retirado.",
+      "Arrastá-lo pelos braços até a calçada, para liberar logo a faixa.",
+      "Carregá-lo com a ajuda de três pessoas, cada uma segurando um membro."
+    ],
+    "correctOption": 0,
+    "explanation": "Trânsito parado não é motivo para movimentar a vítima. A remoção por leigos só se justifica diante de perigo imediato que não possa ser controlado, como incêndio. A fluidez se resolve com sinalização e desvio do fluxo. Arrastar ou carregar a vítima pode agravar lesões na coluna, e o capacete não deve ser retirado.",
+    "legalBasis": "Portaria Senatran nº 923/2025 (movimentação incorreta da vítima; remoção de capacete); CTB, art. 46",
+    "sign": null,
+    "difficulty": 1
+  },
+  {
+    "id": "pri-055",
+    "module": "primeiros-socorros",
+    "topic": "deveres-legais-no-sinistro",
+    "statement": "Depois de um sinistro com vítima, o condutor envolvido se recusa a se identificar ao policial e a dar as informações necessárias ao boletim de ocorrência. Essa recusa é:",
+    "options": [
+      "infração gravíssima, com multa de cinco vezes e suspensão do direito de dirigir.",
+      "infração média, com retenção do veículo até a chegada da perícia.",
+      "infração leve, desde que ele já tenha prestado socorro à vítima.",
+      "um direito do condutor, pois ninguém é obrigado a fornecer os próprios dados."
+    ],
+    "correctOption": 0,
+    "explanation": "O condutor envolvido em sinistro com vítima que deixa de se identificar ao policial e de lhe prestar as informações necessárias à confecção do boletim de ocorrência comete infração gravíssima, com multa multiplicada por cinco e suspensão do direito de dirigir, além do recolhimento do documento de habilitação.",
+    "legalBasis": "CTB, art. 176, V",
+    "sign": null,
+    "difficulty": 2
+  },
+  {
+    "id": "pri-056",
+    "module": "primeiros-socorros",
+    "topic": "deveres-legais-no-sinistro",
+    "statement": "Em um sinistro com vítima, o que o CTB exige do condutor envolvido em relação ao local da ocorrência?",
+    "options": [
+      "Que retire os veículos imediatamente, por conta própria, para liberar o trânsito.",
+      "Que recolha os destroços e os guarde no porta-malas até o dia seguinte.",
+      "Que o preserve, para facilitar os trabalhos da polícia e da perícia.",
+      "Que lave a pista, para eliminar as manchas de óleo, de combustível e de sangue."
+    ],
+    "correctOption": 2,
+    "explanation": "Com vítima, o condutor envolvido deve preservar o local, de forma a facilitar os trabalhos da polícia e da perícia; não fazê-lo é infração gravíssima. Ele só remove o veículo se o policial ou o agente de trânsito determinar. Sem vítima, a lógica se inverte: os veículos devem ser retirados quando isso for necessário para a segurança e a fluidez.",
+    "legalBasis": "CTB, art. 176, III e IV, e art. 178",
+    "sign": null,
+    "difficulty": 2
+  },
+  {
+    "id": "pri-057",
+    "module": "primeiros-socorros",
+    "topic": "deveres-legais-no-sinistro",
+    "statement": "Em um sinistro com vítima, o policial determina que os veículos sejam retirados da pista. O condutor envolvido se recusa, dizendo que só mexe no carro depois da perícia. Ele:",
+    "options": [
+      "só pode ser obrigado a remover o veículo se houver uma ordem judicial.",
+      "comete infração gravíssima, pois deve remover o veículo quando o policial determinar.",
+      "comete infração leve, por atrapalhar a circulação dos demais veículos.",
+      "age corretamente, pois o local de um sinistro com vítima nunca pode ser alterado."
+    ],
+    "correctOption": 1,
+    "explanation": "A regra, no sinistro com vítima, é preservar o local. Mas o condutor envolvido também comete infração gravíssima se deixar de adotar providências para remover o veículo quando determinadas por policial ou agente da autoridade de trânsito. Cabe à autoridade decidir quando a remoção é necessária.",
+    "legalBasis": "CTB, art. 176, III e IV",
+    "sign": null,
+    "difficulty": 3
+  },
+  {
+    "id": "pri-058",
+    "module": "primeiros-socorros",
+    "topic": "deveres-legais-no-sinistro",
+    "statement": "Um agente de trânsito pede a um condutor que passava pelo local, sem envolvimento no sinistro, que ajude no socorro a uma vítima. O condutor se recusa e vai embora. O que o CTB prevê?",
+    "options": [
+      "Infração grave, por deixar de prestar socorro quando solicitado pela autoridade.",
+      "Infração gravíssima, punida com a cassação imediata do documento de habilitação do condutor.",
+      "Infração leve, que pode ser convertida em advertência por escrito se ele não for reincidente.",
+      "Nenhuma infração, uma vez que ele não teve qualquer envolvimento no sinistro de trânsito."
+    ],
+    "correctOption": 0,
+    "explanation": "Deixar o condutor de prestar socorro à vítima de sinistro de trânsito quando solicitado pela autoridade e seus agentes é infração grave. O dever não se limita a quem se envolveu na ocorrência: qualquer condutor pode ser chamado a ajudar. Para o condutor envolvido, a omissão é mais grave ainda: infração gravíssima.",
+    "legalBasis": "CTB, art. 177",
+    "sign": null,
+    "difficulty": 2
+  },
+  {
+    "id": "pri-059",
+    "module": "primeiros-socorros",
+    "topic": "deveres-legais-no-sinistro",
+    "statement": "O condutor que se envolve em sinistro com vítima e presta a ela pronto e integral socorro tem que garantia prevista no CTB?",
+    "options": [
+      "Fica isento de responder a processo criminal ou a ação de indenização.",
+      "Não recebe multa nem pontos pelas infrações que tiver cometido.",
+      "Tem a habilitação renovada sem precisar fazer novos exames.",
+      "Não será preso em flagrante nem terá de pagar fiança."
+    ],
+    "correctOption": 3,
+    "explanation": "Ao condutor de veículo, nos sinistros de trânsito que resultem em vítima, não se imporá a prisão em flagrante nem se exigirá fiança, se prestar pronto e integral socorro à vítima. A regra estimula o socorro. Ela não é perdão: o condutor continua respondendo pelas infrações e pelos crimes que tiver cometido.",
+    "legalBasis": "CTB, art. 301",
+    "sign": null,
+    "difficulty": 2
+  },
+  {
+    "id": "pri-060",
+    "module": "primeiros-socorros",
+    "topic": "deveres-legais-no-sinistro",
+    "statement": "O condutor que se afasta do local do sinistro para fugir à responsabilidade penal ou civil que lhe possa ser atribuída comete:",
+    "options": [
+      "apenas infração administrativa de natureza média, sem reflexo criminal.",
+      "nenhuma irregularidade, desde que retorne ao local no dia seguinte.",
+      "crime somente quando a vítima do sinistro morre ou fica em estado grave.",
+      "crime de trânsito, com pena de detenção de seis meses a um ano, ou multa."
+    ],
+    "correctOption": 3,
+    "explanation": "Afastar-se do local do sinistro para fugir à responsabilidade penal ou civil é crime previsto no CTB, com pena de detenção de seis meses a um ano, ou multa. O crime não depende da gravidade das lesões: o que a lei pune é a fuga.",
+    "legalBasis": "CTB, art. 305",
+    "sign": null,
+    "difficulty": 2
+  },
+  {
+    "id": "pri-061",
+    "module": "primeiros-socorros",
+    "topic": "deveres-legais-no-sinistro",
+    "statement": "O condutor envolvido em um sinistro com vítima está ferido e não consegue socorrê-la pessoalmente, mas consegue usar o celular. Para não incorrer em omissão de socorro, o que a lei espera dele?",
+    "options": [
+      "Que aguarde em silêncio, dentro do veículo, a chegada de um agente de trânsito.",
+      "Que solicite auxílio da autoridade pública, ligando para o serviço de emergência.",
+      "Nada, pois o condutor que se fere fica dispensado de tomar qualquer providência.",
+      "Que remova a vítima mesmo assim, ainda que isso agrave os seus próprios ferimentos."
+    ],
+    "correctOption": 1,
+    "explanation": "O crime de omissão de socorro do CTB é deixar de prestar imediato socorro à vítima ou, não podendo fazê-lo diretamente, por justa causa, deixar de solicitar auxílio da autoridade pública. Quem não pode socorrer com as próprias mãos cumpre o dever pedindo ajuda.",
+    "legalBasis": "CTB, art. 304",
+    "sign": null,
+    "difficulty": 2
+  },
+  {
+    "id": "pri-062",
+    "module": "primeiros-socorros",
+    "topic": "deveres-legais-no-sinistro",
+    "statement": "No homicídio culposo na direção de veículo automotor, o que acontece com a pena se o condutor deixa de prestar socorro à vítima, quando era possível fazê-lo sem risco pessoal?",
+    "options": [
+      "É convertida em prestação de serviços à comunidade.",
+      "É aumentada de um terço à metade.",
+      "É reduzida, se ele se apresentar à polícia mais tarde.",
+      "Não muda, pois a omissão gera apenas multa."
+    ],
+    "correctOption": 1,
+    "explanation": "No homicídio culposo cometido na direção de veículo automotor, a pena é aumentada de um terço à metade se o agente deixar de prestar socorro, quando possível fazê-lo sem risco pessoal, à vítima do sinistro. O mesmo aumento vale para quem não tem habilitação ou pratica o crime na faixa de pedestres ou na calçada.",
+    "legalBasis": "CTB, art. 302, § 1º, III",
+    "sign": null,
+    "difficulty": 3
+  },
+  {
+    "id": "pri-063",
+    "module": "primeiros-socorros",
+    "topic": "deveres-legais-no-sinistro",
+    "statement": "Depois de um sinistro com vítima, o condutor muda a posição do veículo e retira objetos da pista para enganar a perícia sobre o que aconteceu. Essa conduta:",
+    "options": [
+      "é apenas infração leve, por alterar o local sem avisar a autoridade.",
+      "é crime previsto no CTB, mesmo que a investigação ainda não tenha começado.",
+      "só é punida quando a perícia já está em andamento no local.",
+      "é permitida, pois cada envolvido pode se defender da forma que quiser."
+    ],
+    "correctOption": 1,
+    "explanation": "Inovar artificiosamente o estado de lugar, de coisa ou de pessoa, em sinistro com vítima, para induzir a erro o agente policial, o perito ou o juiz, é crime com pena de detenção de seis meses a um ano, ou multa. A lei diz que o crime existe ainda que o procedimento, o inquérito ou o processo não tenham sido iniciados.",
+    "legalBasis": "CTB, art. 312, caput e parágrafo único",
+    "sign": null,
+    "difficulty": 3
+  },
+  {
+    "id": "pri-064",
+    "module": "primeiros-socorros",
+    "topic": "deveres-legais-no-sinistro",
+    "statement": "Um pedestre presencia um atropelamento, e a vítima fica caída, ferida. Ele não tem nenhum envolvimento no sinistro. Qual é o seu dever legal?",
+    "options": [
+      "Nenhum, porque o dever de socorro recai apenas sobre os condutores envolvidos no sinistro.",
+      "Anotar as placas e ir embora, deixando o socorro por conta de quem causou o sinistro.",
+      "Prestar assistência, se não houver risco pessoal, ou pedir socorro à autoridade pública.",
+      "Transportar a vítima ao hospital por conta própria, ainda que não saiba como movê-la."
+    ],
+    "correctOption": 2,
+    "explanation": "O dever de socorro vale para qualquer pessoa. O Código Penal pune quem deixa de prestar assistência, quando possível fazê-lo sem risco pessoal, a pessoa ferida ou em grave e iminente perigo, ou não pede, nesses casos, o socorro da autoridade pública. Ligar para o 192 ou o 193 e permanecer no local já é uma forma de cumprir esse dever.",
+    "legalBasis": "Decreto-Lei nº 2.848/1940 (Código Penal), art. 135; CTB, art. 304",
+    "sign": null,
+    "difficulty": 2
+  },
+  {
+    "id": "pri-065",
+    "module": "primeiros-socorros",
+    "topic": "deveres-legais-no-sinistro",
+    "statement": "Para o CTB, o condutor envolvido em sinistro com vítima só cumpre o dever de socorro se cuidar pessoalmente dos ferimentos dela?",
+    "options": [
+      "Sim: a lei exige que ele próprio transporte a vítima até o hospital mais próximo.",
+      "Não: a lei fala em prestar ou providenciar socorro à vítima.",
+      "Não: basta avisar um parente da vítima por telefone e seguir viagem em seguida.",
+      "Sim: quem apenas telefona para o serviço de emergência responde por omissão de socorro."
+    ],
+    "correctOption": 1,
+    "explanation": "A infração é deixar de prestar ou providenciar socorro à vítima, podendo fazê-lo. Providenciar é sinalizar o local, chamar o serviço de emergência e permanecer até a chegada da equipe. Ninguém é obrigado a fazer procedimentos que não domina. Ir embora sem providenciar socorro é infração gravíssima e pode ser crime.",
+    "legalBasis": "CTB, art. 176, I, e arts. 304 e 305",
+    "sign": null,
+    "difficulty": 1
+  }
+]

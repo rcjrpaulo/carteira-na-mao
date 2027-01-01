@@ -1,10 +1,10 @@
 {
-  "nome": "Carteira na Mão",
+  "name": "Carteira na Mão",
   "baseUrl": "https://rcjrpaulo.github.io/carteira-na-mao",
   "basePath": "/carteira-na-mao",
-  "emailContato": "",
+  "contactEmail": "",
   "adsenseClient": "",
   "ga4Id": "",
-  "afiliados": {},
-  "pixChave": ""
+  "affiliates": {},
+  "pixKey": ""
 }

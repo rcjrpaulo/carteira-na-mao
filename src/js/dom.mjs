@@ -1,66 +1,66 @@
-// Criação de elementos e endereços do site. Usado por todas as telas.
-import { atributoSeguro } from './dados-externos.mjs';
+// Creation of elements and addresses of the site. Used by every screen.
+import { isSafeAttribute } from './external-data.mjs';
 
 export const BASE = document.documentElement.dataset.base || '';
-export const u = caminho => BASE + caminho;
+export const u = path => BASE + path;
 
-/** Um atributo de el(). Os que não são tratados aqui passam pela lista de dados-externos.mjs. */
-function aplicarAtributo(no, chave, valor) {
-  if (chave === 'class') no.className = valor;
-  else if (chave === 'text') no.textContent = valor;
-  else if (chave === 'dataset') for (const [k, v] of Object.entries(valor)) no.dataset[k] = String(v);
-  else if (chave === 'estilo')
-    // CSSOM: permitido pela CSP, ao contrário do atributo style
-    for (const [prop, v] of Object.entries(valor)) no.style.setProperty(prop, String(v));
-  else if (chave.startsWith('on') && typeof valor === 'function')
-    no.addEventListener(chave.slice(2).toLowerCase(), valor);
-  else if (!atributoSeguro(chave, valor, BASE))
-    // eslint-disable-next-line no-console -- aviso para quem desenvolve: o atributo não foi aplicado
-    console.warn(`Atributo recusado: ${chave}`);
-  else no.setAttribute(chave, valor === true ? '' : String(valor));
+/** One attribute of el(). Those not handled here go through the list in external-data.mjs. */
+function applyAttribute(node, key, value) {
+  if (key === 'class') node.className = value;
+  else if (key === 'text') node.textContent = value;
+  else if (key === 'dataset') for (const [k, v] of Object.entries(value)) node.dataset[k] = String(v);
+  else if (key === 'css')
+    // CSSOM: allowed by the CSP, unlike the style attribute
+    for (const [prop, v] of Object.entries(value)) node.style.setProperty(prop, String(v));
+  else if (key.startsWith('on') && typeof value === 'function')
+    node.addEventListener(key.slice(2).toLowerCase(), value);
+  else if (!isSafeAttribute(key, value, BASE))
+    // eslint-disable-next-line no-console -- warning for developers: the attribute was not applied
+    console.warn(`Refused attribute: ${key}`);
+  else node.setAttribute(key, value === true ? '' : String(value));
 }
 
-const vazio = v => v === null || v === undefined || v === false;
+const isEmpty = v => v === null || v === undefined || v === false;
 
-/** Põe os filhos no elemento e pula os vazios, que o append do navegador escreveria na tela como "null". */
-function acrescentar(no, filhos) {
-  for (const filho of filhos.flat(Infinity))
-    if (!vazio(filho)) no.append(filho instanceof Node ? filho : document.createTextNode(String(filho)));
-  return no;
+/** Puts the children in the element and skips the empty ones, which the browser's append would write on screen as "null". */
+function appendChildren(node, children) {
+  for (const child of children.flat(Infinity))
+    if (!isEmpty(child)) node.append(child instanceof Node ? child : document.createTextNode(String(child)));
+  return node;
 }
 
 /**
- * Cria um elemento. attrs: class, text, on<Evento> (função), dataset, estilo e atributos da lista
- * permitida em dados-externos.mjs. Texto entra sempre como texto (textContent), nunca como HTML;
- * href e src só aceitam endereços internos do site.
+ * Creates an element. attrs: class, text, on<Event> (function), dataset, style and attributes of the list
+ * allowed in external-data.mjs. Text always goes in as text (textContent), never as HTML;
+ * href and src only accept internal addresses of the site.
  */
-export function el(tag, attrs = {}, ...filhos) {
-  const no = document.createElement(tag);
-  for (const [chave, valor] of Object.entries(attrs || {})) if (!vazio(valor)) aplicarAtributo(no, chave, valor);
-  return acrescentar(no, filhos);
+export function el(tag, attrs = {}, ...children) {
+  const node = document.createElement(tag);
+  for (const [key, value] of Object.entries(attrs || {})) if (!isEmpty(value)) applyAttribute(node, key, value);
+  return appendChildren(node, children);
 }
 
-export function limpar(no) {
-  while (no.firstChild) no.removeChild(no.firstChild);
-  return no;
+export function clear(node) {
+  while (node.firstChild) node.removeChild(node.firstChild);
+  return node;
 }
 
-/** Troca o conteúdo do elemento. Aceita filho vazio (null, undefined ou false), que não aparece. */
-export const preencher = (no, ...filhos) => acrescentar(limpar(no), filhos);
+/** Replaces the content of the element. Accepts an empty child (null, undefined or false), which does not show. */
+export const fill = (node, ...children) => appendChildren(clear(node), children);
 
-export function erroDeCarga(raiz, erro) {
-  preencher(
-    raiz,
+export function loadError(root, error) {
+  fill(
+    root,
     el('p', {
-      class: 'aviso',
+      class: 'notice',
       text: 'Não foi possível carregar as questões. Verifique a conexão e recarregue a página.',
     })
   );
-  // eslint-disable-next-line no-console -- o erro real ajuda a achar a causa; a pessoa vê o aviso acima
-  console.error(erro);
+  // eslint-disable-next-line no-console -- the real error helps to find the cause; the person sees the notice above
+  console.error(error);
 }
 
-/** Lê os parâmetros da URL. */
-export function parametros() {
+/** Reads the URL parameters. */
+export function urlParams() {
   return new URLSearchParams(location.search);
 }

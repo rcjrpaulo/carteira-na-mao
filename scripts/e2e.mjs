@@ -1,424 +1,431 @@
-// npm run e2e: testes de ponta a ponta no navegador (Chrome instalado na máquina, via puppeteer-core).
-// Sobe o servidor local sob o basePath, faz um simulado inteiro e confere nota, revisão,
-// minhas erradas, treino, questão do dia, quiz de placas, progresso, impressão e responsividade.
-// Segurança e privacidade: toda requisição é interceptada e o teste falha se alguma sair da
-// origem do site; entradas maliciosas (URL e localStorage) não podem virar HTML; e uma segunda
-// versão do site, gerada com AdSense e GA4 de teste, prova que nada do Google é pedido antes do
-// consentimento (os endereços do Google são respondidos aqui mesmo, sem sair da máquina).
-// Requer "npm run build" antes. Porta: PORTA (padrão 8102).
+// npm run e2e: end-to-end tests in the browser (Chrome installed on the machine, through puppeteer-core).
+// Starts the local server under the basePath, takes a whole mock exam and checks the score, the review,
+// missed questions, practice, daily question, signs quiz, progress, printing and responsiveness.
+// Security and privacy: every request is intercepted and the test fails if any leaves the
+// site's origin; malicious input (URL and localStorage) cannot become HTML; and a second
+// version of the site, generated with test AdSense and GA4, proves that nothing from Google is requested before
+// consent (the Google addresses are answered right here, without leaving the machine).
+// Requires "npm run build" first. Port: PORT (default 8102).
 import { mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { execFileSync } from 'node:child_process';
 import puppeteer from 'puppeteer-core';
-import { criarServidor } from './servir.mjs';
-import { carregarConfig, RAIZ } from './lib/conteudo.mjs';
-import { caminhoDoChrome } from './lib/chrome.mjs';
+import { createSiteServer } from './serve.mjs';
+import { loadConfig, ROOT } from './lib/content.mjs';
+import { chromePath } from './lib/chrome.mjs';
 
-const PORTA = Number(process.env.PORTA || 8102);
-const config = carregarConfig();
+const PORT = Number(process.env.PORT || 8102);
+const config = loadConfig();
 const base = (config.basePath || '').replace(/\/$/, '');
-const ORIGEM = `http://localhost:${PORTA}`;
-const URL_BASE = `http://localhost:${PORTA}${base}`;
-let verificacoes = 0;
-const falhas = [];
-function confere(condicao, descricao) {
-  verificacoes++;
-  if (!condicao) {
-    falhas.push(descricao);
-    console.error(`  FALHOU: ${descricao}`);
+const ORIGIN = `http://localhost:${PORT}`;
+const BASE_URL = `http://localhost:${PORT}${base}`;
+let checks = 0;
+const failures = [];
+function check(condition, description) {
+  checks++;
+  if (!condition) {
+    failures.push(description);
+    console.error(`  FAILED: ${description}`);
   }
 }
-const igual = (obtido, esperado, descricao) =>
-  confere(obtido === esperado, `${descricao} (esperado ${JSON.stringify(esperado)}, veio ${JSON.stringify(obtido)})`);
-const etapa = nome => console.log(`- ${nome}`);
+const equal = (actual, expected, description) =>
+  check(actual === expected, `${description} (expected ${JSON.stringify(expected)}, got ${JSON.stringify(actual)})`);
+const step = name => console.log(`- ${name}`);
 
-const escutar = srv => new Promise((ok, erro) => srv.once('error', erro).listen(PORTA, '127.0.0.1', ok));
-const fechar = srv => new Promise(ok => srv.close(ok));
-let servidor = criarServidor();
-await escutar(servidor);
-const navegador = await puppeteer.launch({
-  executablePath: caminhoDoChrome(),
+const listen = srv => new Promise((ok, error) => srv.once('error', error).listen(PORT, '127.0.0.1', ok));
+const close = srv => new Promise(ok => srv.close(ok));
+let server = createSiteServer();
+await listen(server);
+const browser = await puppeteer.launch({
+  executablePath: chromePath(),
   headless: true,
   userDataDir: mkdtempSync(join(tmpdir(), 'cnm-e2e-')),
   args: ['--disable-gpu', '--no-first-run', '--no-default-browser-check'],
 });
 
 try {
-  const pagina = await navegador.newPage();
-  await pagina.setViewport({ width: 1100, height: 900 });
-  const errosConsole = [];
-  const respostasRuins = [];
-  pagina.on('console', m => m.type() === 'error' && errosConsole.push(`${pagina.url()}: ${m.text()}`));
-  pagina.on('pageerror', e => errosConsole.push(`${pagina.url()}: ${e.message}`));
-  pagina.on('response', r => r.status() >= 400 && respostasRuins.push(`${r.status()} ${r.url()}`));
-  pagina.on('requestfailed', r => respostasRuins.push(`falhou ${r.url()}`));
-  // Sem animação de rolagem, para os cliques caírem no lugar certo.
-  const MIDIA = [{ name: 'prefers-reduced-motion', value: 'reduce' }];
-  await pagina.emulateMediaFeatures(MIDIA);
-  // Toda requisição passa por aqui. Fora da origem do site: bloqueia e registra (o teste falha).
-  const foraDaOrigem = [];
-  const pedidosGoogle = [];
-  let simularGoogle = false;
-  await pagina.setRequestInterception(true);
-  pagina.on('request', r => {
+  const page = await browser.newPage();
+  await page.setViewport({ width: 1100, height: 900 });
+  const consoleErrors = [];
+  const badResponses = [];
+  page.on('console', m => m.type() === 'error' && consoleErrors.push(`${page.url()}: ${m.text()}`));
+  page.on('pageerror', e => consoleErrors.push(`${page.url()}: ${e.message}`));
+  page.on('response', r => r.status() >= 400 && badResponses.push(`${r.status()} ${r.url()}`));
+  page.on('requestfailed', r => badResponses.push(`failed ${r.url()}`));
+  // No scroll animation, so that the clicks land in the right place.
+  const MEDIA = [{ name: 'prefers-reduced-motion', value: 'reduce' }];
+  await page.emulateMediaFeatures(MEDIA);
+  // Every request goes through here. Outside the site's origin: blocks and records it (the test fails).
+  const offOrigin = [];
+  const googleRequests = [];
+  let simulateGoogle = false;
+  await page.setRequestInterception(true);
+  page.on('request', r => {
     const url = r.url();
-    if (url.startsWith(`${ORIGEM}/`)) return r.continue();
-    if (simularGoogle && /^https:\/\/(www\.googletagmanager\.com|pagead2\.googlesyndication\.com)\//.test(url)) {
-      pedidosGoogle.push(url);
+    if (url.startsWith(`${ORIGIN}/`)) return r.continue();
+    if (simulateGoogle && /^https:\/\/(www\.googletagmanager\.com|pagead2\.googlesyndication\.com)\//.test(url)) {
+      googleRequests.push(url);
       return r.respond({
         status: 200,
         contentType: 'text/javascript',
         headers: { 'access-control-allow-origin': '*' },
-        body: '/* resposta simulada pelo teste */',
+        body: '/* response simulated by the test */',
       });
     }
-    foraDaOrigem.push(url);
+    offOrigin.push(url);
     return r.abort();
   });
-  const dialogos = [];
-  pagina.on('dialog', async d => {
-    dialogos.push(d.message());
+  const dialogs = [];
+  page.on('dialog', async d => {
+    dialogs.push(d.message());
     await d.dismiss();
   });
-  const ir = caminho => pagina.goto(`${URL_BASE}${caminho}`, { waitUntil: 'networkidle0' });
-  const texto = seletor => pagina.$eval(seletor, e => e.textContent.trim());
-  const existe = async seletor => (await pagina.$(seletor)) !== null;
-  const estado = () => pagina.evaluate(() => JSON.parse(localStorage.getItem('cnm:v1') || 'null'));
+  const goTo = path => page.goto(`${BASE_URL}${path}`, { waitUntil: 'networkidle0' });
+  const text = selector => page.$eval(selector, e => e.textContent.trim());
+  const exists = async selector => (await page.$(selector)) !== null;
+  const state = () => page.evaluate(() => JSON.parse(localStorage.getItem('cnm:state') || 'null'));
 
-  const banco = await (await fetch(`${URL_BASE}/dados/banco.json`)).json();
-  const questao = id => banco.questoes.find(q => q.id === id);
-  const { prova } = banco;
+  const bank = await (await fetch(`${BASE_URL}/data/bank.json`)).json();
+  const question = id => bank.questions.find(q => q.id === id);
+  const { exam } = bank;
 
-  // ------------------------------------------------------------ Início
-  etapa('Página inicial sob o basePath');
-  const resposta = await ir('/');
-  igual(resposta.status(), 200, 'início responde 200');
-  confere((await texto('h1')).length > 10, 'início tem título');
-  igual(await pagina.$eval('html', e => e.lang), 'pt-BR', 'lang da página');
-  confere(
-    !(await pagina.$eval('#retomar', e => !e.hidden)),
-    'sem dados guardados, a caixa "continue de onde parou" fica escondida'
+  // ------------------------------------------------------------ Home
+  step('Home page under the basePath');
+  const answer = await goTo('/');
+  equal(answer.status(), 200, 'home answers 200');
+  check((await text('h1')).length > 10, 'home has a title');
+  equal(await page.$eval('html', e => e.lang), 'pt-BR', 'lang of the page');
+  check(
+    !(await page.$eval('#resume', e => !e.hidden)),
+    'without stored data, the box "continue de onde parou" stays hidden'
   );
-  confere(
-    (await pagina.$eval('.rodape', r => r.textContent)).includes('Preferências de privacidade'),
-    'rodapé tem o link permanente de preferências de privacidade'
+  check(
+    (await page.$eval('.footer', r => r.textContent)).includes('Preferências de privacidade'),
+    'the footer has the permanent link to the privacy preferences'
   );
-  igual(
-    await pagina.$eval(
+  equal(
+    await page.$eval(
       'meta[http-equiv="Content-Security-Policy"]',
       m => m.content.includes("script-src 'self';") && !m.content.includes('unsafe') && !m.content.includes('http')
     ),
     true,
-    'CSP restritiva na página'
+    'restrictive CSP on the page'
   );
-  await pagina.keyboard.press('Tab');
-  igual(
-    await pagina.evaluate(() => document.activeElement.className),
-    'pular',
-    'primeiro Tab leva ao link de pular para o conteúdo'
+  await page.keyboard.press('Tab');
+  equal(
+    await page.evaluate(() => document.activeElement.className),
+    'skip-link',
+    'the first Tab leads to the link that skips to the content'
   );
-  igual((await pagina.goto(`${URL_BASE}/nao-existe/`)).status(), 404, 'endereço inexistente responde 404');
-  confere((await texto('h1')).includes('não encontrada'), 'página 404 própria');
-  respostasRuins.length = 0;
-  errosConsole.length = 0;
+  equal((await page.goto(`${BASE_URL}/does-not-exist/`)).status(), 404, 'a missing address answers 404');
+  check((await text('h1')).includes('não encontrada'), 'our own 404 page');
+  badResponses.length = 0;
+  consoleErrors.length = 0;
 
-  // ------------------------------------------------------------ Simulado completo
-  /** Faz um simulado: acerta `certas`, erra `erradas` e deixa o resto em branco. */
-  async function fazerSimulado(certas, erradas) {
-    await ir('/simulado/');
-    await pagina.waitForSelector('#comecar-simulado');
-    await pagina.click('#comecar-simulado');
-    await pagina.waitForSelector('.questao[data-id]');
-    const marcadas = {};
+  // ------------------------------------------------------------ Full mock exam
+  /** Takes a mock exam: gets `correctCount` right, `wrongCount` wrong and leaves the rest blank. */
+  async function takeMockExam(correctCount, wrongCount) {
+    await goTo('/simulado/');
+    await page.waitForSelector('#start-mock-exam');
+    await page.click('#start-mock-exam');
+    await page.waitForSelector('.question[data-id]');
+    const chosenById = {};
     const ids = [];
-    let embaralhadas = 0;
-    for (let i = 0; i < prova.questoes; i++) {
-      await pagina.waitForFunction(
-        n => document.querySelector('.questao-meta')?.textContent.startsWith(`Questão ${n} de`),
+    let shuffled = 0;
+    for (let i = 0; i < exam.questionCount; i++) {
+      await page.waitForFunction(
+        n => document.querySelector('.question-meta')?.textContent.startsWith(`Questão ${n} de`),
         {},
         i + 1
       );
-      const id = await pagina.$eval('.questao', e => e.dataset.id);
+      const id = await page.$eval('.question', e => e.dataset.id);
       ids.push(id);
-      const q = questao(id);
-      const ordem = await pagina.$$eval('.questao .alt', ls => ls.map(l => Number(l.dataset.original)));
-      if (ordem.join() !== '0,1,2,3') embaralhadas++;
-      const textos = await pagina.$$eval('.questao .alt', ls =>
-        ls.map(l => l.querySelector('.alt-texto').lastChild.textContent)
+      const q = question(id);
+      const order = await page.$$eval('.question .option', ls => ls.map(l => Number(l.dataset.original)));
+      if (order.join() !== '0,1,2,3') shuffled++;
+      const texts = await page.$$eval('.question .option', ls =>
+        ls.map(l => l.querySelector('.option-text').lastChild.textContent)
       );
-      confere(
-        ordem.every((orig, pos) => textos[pos] === q.alternativas[orig]),
-        `texto das alternativas confere com o índice original (${id})`
+      check(
+        order.every((originalIndex, position) => texts[position] === q.options[originalIndex]),
+        `the text of the options matches the original index (${id})`
       );
-      let escolha = null;
-      if (i < certas) escolha = q.correta;
-      else if (i < certas + erradas) escolha = (q.correta + 1) % prova.alternativas;
-      if (escolha !== null) {
-        await pagina.click(`.questao .alt[data-original="${escolha}"]`);
-        marcadas[id] = escolha;
+      let choice = null;
+      if (i < correctCount) choice = q.correctOption;
+      else if (i < correctCount + wrongCount) choice = (q.correctOption + 1) % exam.optionCount;
+      if (choice !== null) {
+        await page.click(`.question .option[data-original="${choice}"]`);
+        chosenById[id] = choice;
       }
-      if (i < prova.questoes - 1) await pagina.click('#proxima');
+      if (i < exam.questionCount - 1) await page.click('#next');
     }
-    return { ids, marcadas, embaralhadas };
+    return { ids, chosenById, shuffled };
   }
 
-  etapa('Simulado completo: 22 certas, 6 erradas, 2 em branco');
-  const s1 = await fazerSimulado(22, 6);
-  igual(new Set(s1.ids).size, prova.questoes, 'simulado tem 30 questões diferentes');
-  for (const [m, qtd] of Object.entries(prova.distribuicao))
-    igual(s1.ids.filter(id => questao(id).modulo === m).length, qtd, `distribuição do módulo ${m}`);
-  confere(s1.embaralhadas >= 20, `alternativas embaralhadas na tela (${s1.embaralhadas} de 30 fora da ordem original)`);
-  // O teste pode terminar as questões antes do primeiro segundo, com o relógio ainda em 1:00:00.
-  const relogio = await texto('.relogio');
-  confere(/^(1:00:00|5\d:\d{2})$/.test(relogio), `relógio conta a partir de 60 minutos (veio ${relogio})`);
-  confere(/28 respondidas/.test(await texto('.barra-prova')), 'barra mostra 28 respondidas');
-  igual((await pagina.$$('.mapa button.respondida')).length, 28, 'mapa marca 28 respondidas');
-  await pagina.click('#proxima'); // na última questão, o botão vira "Finalizar simulado"
-  await pagina.waitForSelector('#confirmar-fim:not([hidden])');
-  confere((await texto('#confirmar-fim')).includes('2 questões em branco'), 'confirmação avisa das 2 em branco');
-  await pagina.click('#confirmar-finalizar');
-  await pagina.waitForSelector('#resultado');
-  igual(await texto('#resultado-acertos'), '22', 'nota do simulado');
-  igual(await texto('#resultado-selo'), 'Aprovado', 'resultado aprovado com 22');
-  igual(await pagina.$eval('#resultado', e => e.dataset.aprovado), 'sim', 'marcação de aprovado');
-  confere((await texto('#resultado')).includes('Em branco: 2'), 'resultado mostra 2 em branco');
-  const linhasModulo = await pagina.$$eval('#resultado tbody tr', trs =>
+  step('Full mock exam: 22 correct, 6 missed, 2 blank');
+  const s1 = await takeMockExam(22, 6);
+  equal(new Set(s1.ids).size, exam.questionCount, 'the mock exam has 30 different questions');
+  for (const [m, quantity] of Object.entries(exam.distribution))
+    equal(s1.ids.filter(id => question(id).module === m).length, quantity, `distribution of the module ${m}`);
+  check(s1.shuffled >= 20, `options shuffled on screen (${s1.shuffled} of 30 out of the original order)`);
+  // The test can finish the questions before the first second, with the clock still at 1:00:00.
+  const clock = await text('.clock');
+  check(/^(1:00:00|5\d:\d{2})$/.test(clock), `the clock counts from 60 minutes (got ${clock})`);
+  check(/28 respondidas/.test(await text('.exam-bar')), 'the bar shows 28 answered');
+  equal((await page.$$('.map button.answered')).length, 28, 'the map marks 28 answered');
+  await page.click('#next'); // on the last question, the button becomes "Finalizar simulado" (finish mock exam)
+  await page.waitForSelector('#confirm-finish:not([hidden])');
+  check((await text('#confirm-finish')).includes('2 questões em branco'), 'the confirmation warns about the 2 blanks');
+  await page.click('#confirm-finish-button');
+  await page.waitForSelector('#result');
+  equal(await text('#result-correct'), '22', 'score of the mock exam');
+  equal(await text('#result-badge'), 'Aprovado', 'passed with 22');
+  equal(await page.$eval('#result', e => e.dataset.passed), 'yes', 'marked as passed');
+  check((await text('#result')).includes('Em branco: 2'), 'the result shows 2 blanks');
+  const moduleRows = await page.$$eval('#result tbody tr', trs =>
     trs.map(tr => [...tr.children].map(td => td.textContent))
   );
-  igual(linhasModulo.length, Object.keys(prova.distribuicao).length, 'tabela de acertos por assunto tem os 6 assuntos');
-  igual(
-    linhasModulo.reduce((s, l) => s + Number(l[1].split(' de ')[0]), 0),
+  equal(
+    moduleRows.length,
+    Object.keys(exam.distribution).length,
+    'the table of correct answers by subject has the 6 subjects'
+  );
+  equal(
+    moduleRows.reduce((s, l) => s + Number(l[1].split(' de ')[0]), 0),
     22,
-    'acertos por assunto somam a nota'
+    'correct answers by subject add up to the score'
   );
 
-  etapa('Revisão questão a questão');
-  const revisao = await pagina.$$eval('#revisao-lista .questao', cs =>
+  step('Review question by question');
+  const review = await page.$$eval('#review-list .question', cs =>
     cs.map(c => ({
       id: c.dataset.id,
-      acertou: c.dataset.acertou,
-      certa: c.querySelector('.alt-certa')?.dataset.original,
-      errada: c.querySelector('.alt-errada')?.dataset.original ?? null,
-      gabarito: c.querySelector('.gabarito').hidden ? '' : c.querySelector('.gabarito').textContent,
-      travada: [...c.querySelectorAll('input')].every(i => i.disabled),
+      isCorrect: c.dataset.correct,
+      correctOption: c.querySelector('.option-correct')?.dataset.original,
+      wrong: c.querySelector('.option-wrong')?.dataset.original ?? null,
+      feedback: c.querySelector('.feedback').hidden ? '' : c.querySelector('.feedback').textContent,
+      locked: [...c.querySelectorAll('input')].every(i => i.disabled),
     }))
   );
-  igual(revisao.length, 30, 'revisão lista as 30 questões');
-  igual(revisao.filter(r => r.acertou === 'sim').length, 22, 'revisão marca 22 acertos');
-  igual(revisao.map(r => r.id).join(), s1.ids.join(), 'revisão segue a ordem da prova');
-  for (const r of revisao) {
-    const q = questao(r.id);
-    const marcada = s1.marcadas[r.id];
-    confere(Number(r.certa) === q.correta, `revisão destaca a alternativa correta (${r.id})`);
-    confere(
-      r.gabarito.includes(q.explicacao) && r.gabarito.includes(`Base legal: ${q.base}`),
-      `revisão traz explicação e base legal (${r.id})`
+  equal(review.length, 30, 'the review lists the 30 questions');
+  equal(review.filter(r => r.isCorrect === 'yes').length, 22, 'the review marks 22 correct answers');
+  equal(review.map(r => r.id).join(), s1.ids.join(), 'the review follows the order of the exam');
+  for (const r of review) {
+    const q = question(r.id);
+    const chosen = s1.chosenById[r.id];
+    check(Number(r.correctOption) === q.correctOption, `the review highlights the correct option (${r.id})`);
+    check(
+      r.feedback.includes(q.explanation) && r.feedback.includes(`Base legal: ${q.legalBasis}`),
+      `the review brings the explanation and the legal basis (${r.id})`
     );
-    confere(r.travada, `alternativas travadas na revisão (${r.id})`);
-    if (marcada === undefined)
-      confere(r.gabarito.includes('Você deixou em branco') && r.errada === null, `em branco indicado (${r.id})`);
-    else if (marcada === q.correta)
-      confere(r.gabarito.includes('Você acertou') && r.errada === null, `acerto indicado (${r.id})`);
+    check(r.locked, `options locked in the review (${r.id})`);
+    if (chosen === undefined)
+      check(r.feedback.includes('Você deixou em branco') && r.wrong === null, `blank indicated (${r.id})`);
+    else if (chosen === q.correctOption)
+      check(r.feedback.includes('Você acertou') && r.wrong === null, `correct answer indicated (${r.id})`);
     else
-      confere(
-        r.gabarito.includes('Você errou') && Number(r.errada) === marcada,
-        `erro indicado com a alternativa marcada (${r.id})`
+      check(
+        r.feedback.includes('Você errou') && Number(r.wrong) === chosen,
+        `miss indicated with the ticked option (${r.id})`
       );
   }
-  await pagina.click('#filtro-erradas');
-  igual((await pagina.$$('#revisao-lista .questao')).length, 8, 'filtro "só as que errei" mostra 8');
-  let e = await estado();
-  igual(e.simulados.length, 1, 'simulado guardado no histórico');
-  igual(e.simulados[0].acertos, 22, 'histórico guarda a nota');
-  igual(Object.keys(e.erradas).length, 8, '8 questões foram para Minhas erradas');
-  igual(Object.keys(e.q).length, 30, 'estatística das 30 questões registrada');
-  igual(
-    await pagina.evaluate(() => localStorage.getItem('cnm:simulado')),
+  await page.click('#missed-filter');
+  equal((await page.$$('#review-list .question')).length, 8, 'the filter "só as que errei" shows 8');
+  let e = await state();
+  equal(e.mockExams.length, 1, 'mock exam stored in the history');
+  equal(e.mockExams[0].correct, 22, 'the history stores the score');
+  equal(Object.keys(e.missed).length, 8, '8 questions went to the missed questions');
+  equal(Object.keys(e.questions).length, 30, 'statistics of the 30 questions recorded');
+  equal(
+    await page.evaluate(() => localStorage.getItem('cnm:mock-exam')),
     null,
-    'simulado em andamento é limpo ao finalizar'
+    'the mock exam in progress is cleared on finishing'
   );
 
-  etapa('Simulado reprovado: 19 certas');
-  await fazerSimulado(19, 11);
-  await pagina.click('#proxima');
-  await pagina.waitForSelector('#confirmar-fim:not([hidden])');
-  confere((await texto('#confirmar-fim')).includes('respondeu todas'), 'confirmação sem questões em branco');
-  await pagina.click('#confirmar-finalizar');
-  await pagina.waitForSelector('#resultado');
-  igual(await texto('#resultado-acertos'), '19', 'nota do segundo simulado');
-  igual(await texto('#resultado-selo'), 'Reprovado', 'reprovado com 19 (mínimo é 20)');
+  step('Failed mock exam: 19 correct');
+  await takeMockExam(19, 11);
+  await page.click('#next');
+  await page.waitForSelector('#confirm-finish:not([hidden])');
+  check((await text('#confirm-finish')).includes('respondeu todas'), 'confirmation without blank questions');
+  await page.click('#confirm-finish-button');
+  await page.waitForSelector('#result');
+  equal(await text('#result-correct'), '19', 'score of the second mock exam');
+  equal(await text('#result-badge'), 'Reprovado', 'failed with 19 (the minimum is 20)');
 
-  etapa('Simulado em andamento: recarregar, continuar, tempo em dobro e fim do tempo');
-  await ir('/simulado/');
-  await pagina.click('#tempo-dobro');
-  await pagina.click('#comecar-simulado');
-  await pagina.waitForSelector('.questao[data-id]');
-  confere(
-    /^(2:00:00|1:59:5\d)$/.test(await texto('.relogio')),
-    `tempo em dobro começa em 120 minutos (veio ${await texto('.relogio')})`
+  step('Mock exam in progress: reload, resume, double time and end of the time');
+  await goTo('/simulado/');
+  await page.click('#double-time');
+  await page.click('#start-mock-exam');
+  await page.waitForSelector('.question[data-id]');
+  check(
+    /^(2:00:00|1:59:5\d)$/.test(await text('.clock')),
+    `double time starts at 120 minutes (got ${await text('.clock')})`
   );
-  const primeiraId = await pagina.$eval('.questao', el => el.dataset.id);
-  await pagina.click(`.questao .alt[data-original="${questao(primeiraId).correta}"]`);
-  await pagina.click('#proxima');
-  await pagina.reload({ waitUntil: 'networkidle0' });
-  await pagina.waitForSelector('#continuar-simulado');
-  await pagina.click('#continuar-simulado');
-  await pagina.waitForSelector('.questao[data-id]');
-  confere(
-    /Questão 2 de 30 · 1 respondidas/.test(await texto('.barra-prova')),
-    'depois de recarregar, continua na questão 2 com 1 respondida'
+  const firstId = await page.$eval('.question', el => el.dataset.id);
+  await page.click(`.question .option[data-original="${question(firstId).correctOption}"]`);
+  await page.click('#next');
+  await page.reload({ waitUntil: 'networkidle0' });
+  await page.waitForSelector('#resume-mock-exam');
+  await page.click('#resume-mock-exam');
+  await page.waitForSelector('.question[data-id]');
+  check(
+    /Questão 2 de 30 · 1 respondidas/.test(await text('.exam-bar')),
+    'after reloading, it continues at question 2 with 1 answered'
   );
-  await pagina.click('#anterior');
-  igual(
-    await pagina.$eval('.questao input:checked', i => Number(i.value)),
-    questao(primeiraId).correta,
-    'resposta marcada é restaurada'
+  await page.click('#previous');
+  equal(
+    await page.$eval('.question input:checked', i => Number(i.value)),
+    question(firstId).correctOption,
+    'the ticked answer is restored'
   );
-  await pagina.evaluate(() => {
-    const s = JSON.parse(localStorage.getItem('cnm:simulado'));
-    s.fim = Date.now() + 2500;
-    localStorage.setItem('cnm:simulado', JSON.stringify(s));
+  await page.evaluate(() => {
+    const s = JSON.parse(localStorage.getItem('cnm:mock-exam'));
+    s.endsAt = Date.now() + 2500;
+    localStorage.setItem('cnm:mock-exam', JSON.stringify(s));
   });
-  await pagina.reload({ waitUntil: 'networkidle0' });
-  await pagina.click('#continuar-simulado');
-  await pagina.waitForSelector('#resultado', { timeout: 10000 });
-  confere((await texto('#resultado')).includes('O tempo acabou'), 'simulado encerra sozinho quando o tempo acaba');
-  igual(await texto('#resultado-acertos'), '1', 'nota do simulado encerrado por tempo');
-  e = await estado();
-  igual(e.simulados.length, 3, 'três simulados no histórico');
+  await page.reload({ waitUntil: 'networkidle0' });
+  await page.click('#resume-mock-exam');
+  await page.waitForSelector('#result', { timeout: 10000 });
+  check((await text('#result')).includes('O tempo acabou'), 'the mock exam ends by itself when the time is up');
+  equal(await text('#result-correct'), '1', 'score of the mock exam ended by time');
+  e = await state();
+  equal(e.mockExams.length, 3, 'three mock exams in the history');
 
-  // ------------------------------------------------------------ Minhas erradas
-  etapa('Minhas erradas');
-  const totalErradas = Object.keys(e.erradas).length;
-  await ir('/minhas-erradas/');
-  await pagina.waitForSelector('#erradas-total');
-  igual(Number(await texto('#erradas-total')), totalErradas, 'total da lista de erradas');
-  // Quem errou em um simulado e acertou a mesma questão no seguinte já tem 1 acerto seguido,
-  // com revisão só amanhã: por isso "para revisar agora" pode ser menor que o total.
-  const devidasAgora = Object.values(e.erradas).filter(item => item.d <= Date.now()).length;
-  igual(Number(await texto('#erradas-devidas')), devidasAgora, 'contagem do que está disponível para revisar agora');
-  confere(devidasAgora > 0 && devidasAgora <= totalErradas, 'há erradas para revisar agora');
-  await pagina.click('#revisar-erradas');
-  await pagina.waitForSelector('.questao[data-id]');
-  const idE1 = await pagina.$eval('.questao', el => el.dataset.id);
-  confere(await pagina.$eval('[data-acao="confirmar"]', b => b.disabled), 'confirmar fica desativado até escolher');
-  await pagina.click(`.questao .alt[data-original="${questao(idE1).correta}"]`);
-  await pagina.click('[data-acao="confirmar"]');
-  confere((await texto('.veredito')).includes('Você acertou'), 'acerto na revisão');
-  confere((await texto('#app-erradas')).includes('Acertos seguidos: 1 de 3'), 'conta 1 de 3 acertos seguidos');
-  e = await estado();
-  igual(e.erradas[idE1].s, 1, 'acerto seguido gravado');
-  confere(e.erradas[idE1].d > Date.now() + 23 * 3600 * 1000, 'próxima revisão fica para o dia seguinte');
-  await pagina.click('[data-acao="proxima"]');
-  await pagina.waitForFunction(anterior => document.querySelector('.questao')?.dataset.id !== anterior, {}, idE1);
-  const idE2 = await pagina.$eval('.questao', el => el.dataset.id);
-  await pagina.click(`.questao .alt[data-original="${(questao(idE2).correta + 2) % 4}"]`);
-  await pagina.click('[data-acao="confirmar"]');
-  confere((await texto('.veredito')).includes('Você errou'), 'erro na revisão');
-  confere((await texto('#app-erradas')).includes('voltou para zero'), 'erro zera a contagem');
-  // Três acertos seguidos tiram a questão da lista (simulando a passagem dos dias no armazenamento).
-  await pagina.evaluate(id => {
-    const s = JSON.parse(localStorage.getItem('cnm:v1'));
-    s.erradas = { [id]: { s: 2, d: Date.now() - 1000, e: 1 } };
-    localStorage.setItem('cnm:v1', JSON.stringify(s));
-  }, idE1);
-  await ir('/minhas-erradas/');
-  await pagina.click('#revisar-erradas');
-  await pagina.waitForSelector('.questao[data-id]');
-  await pagina.click(`.questao .alt[data-original="${questao(idE1).correta}"]`);
-  await pagina.click('[data-acao="confirmar"]');
-  confere(
-    (await texto('#app-erradas')).includes('saiu da sua lista'),
-    'terceiro acerto seguido tira a questão da lista'
+  // ------------------------------------------------------------ Missed questions
+  step('Missed questions');
+  const totalMissed = Object.keys(e.missed).length;
+  await goTo('/minhas-erradas/');
+  await page.waitForSelector('#missed-total');
+  equal(Number(await text('#missed-total')), totalMissed, 'total of the list of missed questions');
+  // Whoever missed a question in one mock exam and got the same one right in the next already has a streak of 1,
+  // with the review only tomorrow: that is why "to review now" can be lower than the total.
+  const dueNow = Object.values(e.missed).filter(item => item.dueAt <= Date.now()).length;
+  equal(Number(await text('#missed-due')), dueNow, 'count of what is available to review now');
+  check(dueNow > 0 && dueNow <= totalMissed, 'there are missed questions to review now');
+  await page.click('#review-missed');
+  await page.waitForSelector('.question[data-id]');
+  const missedId1 = await page.$eval('.question', el => el.dataset.id);
+  check(await page.$eval('[data-action="confirm"]', b => b.disabled), 'confirm stays disabled until a choice is made');
+  await page.click(`.question .option[data-original="${question(missedId1).correctOption}"]`);
+  await page.click('[data-action="confirm"]');
+  check((await text('.verdict')).includes('Você acertou'), 'correct answer in the review');
+  check((await text('#app-missed')).includes('Acertos seguidos: 1 de 3'), 'counts 1 of 3 correct answers in a row');
+  e = await state();
+  equal(e.missed[missedId1].streak, 1, 'streak saved');
+  check(e.missed[missedId1].dueAt > Date.now() + 23 * 3600 * 1000, 'the next review is set for the next day');
+  await page.click('[data-action="next"]');
+  await page.waitForFunction(previous => document.querySelector('.question')?.dataset.id !== previous, {}, missedId1);
+  const missedId2 = await page.$eval('.question', el => el.dataset.id);
+  await page.click(`.question .option[data-original="${(question(missedId2).correctOption + 2) % 4}"]`);
+  await page.click('[data-action="confirm"]');
+  check((await text('.verdict')).includes('Você errou'), 'miss in the review');
+  check((await text('#app-missed')).includes('voltou para zero'), 'a miss resets the streak');
+  // Three correct answers in a row take the question off the list (simulating the passing days in the storage).
+  await page.evaluate(id => {
+    const s = JSON.parse(localStorage.getItem('cnm:state'));
+    s.missed = { [id]: { streak: 2, dueAt: Date.now() - 1000, misses: 1 } };
+    localStorage.setItem('cnm:state', JSON.stringify(s));
+  }, missedId1);
+  await goTo('/minhas-erradas/');
+  await page.click('#review-missed');
+  await page.waitForSelector('.question[data-id]');
+  await page.click(`.question .option[data-original="${question(missedId1).correctOption}"]`);
+  await page.click('[data-action="confirm"]');
+  check(
+    (await text('#app-missed')).includes('saiu da sua lista'),
+    'the third correct answer in a row takes the question off the list'
   );
-  await pagina.click('[data-acao="proxima"]');
-  await pagina.waitForSelector('#erradas-fim');
-  await ir('/minhas-erradas/');
-  confere(await existe('#erradas-vazia'), 'lista vazia mostra orientação');
+  await page.click('[data-action="next"]');
+  await page.waitForSelector('#missed-end');
+  await goTo('/minhas-erradas/');
+  check(await exists('#missed-empty'), 'an empty list shows guidance');
 
-  // ------------------------------------------------------------ Treino
-  etapa('Treino por assunto');
-  await ir('/treino/?m=sinalizacao&n=3');
-  await pagina.waitForSelector('.questao[data-id]');
+  // ------------------------------------------------------------ Practice
+  step('Practice by subject');
+  await goTo('/treino/?m=sinalizacao&n=3');
+  await page.waitForSelector('.question[data-id]');
   for (let i = 0; i < 3; i++) {
-    const id = await pagina.$eval('.questao', el => el.dataset.id);
-    igual(questao(id).modulo, 'sinalizacao', 'treino só traz o assunto pedido');
-    const q = questao(id);
-    await pagina.click(`.questao .alt[data-original="${i === 0 ? (q.correta + 1) % 4 : q.correta}"]`);
-    await pagina.click('[data-acao="confirmar"]');
-    confere(
-      (await texto('.veredito')).includes(i === 0 ? 'Você errou' : 'Você acertou'),
-      `correção na hora (questão ${i + 1})`
+    const id = await page.$eval('.question', el => el.dataset.id);
+    equal(question(id).module, 'sinalizacao', 'practice brings only the requested subject');
+    const q = question(id);
+    await page.click(`.question .option[data-original="${i === 0 ? (q.correctOption + 1) % 4 : q.correctOption}"]`);
+    await page.click('[data-action="confirm"]');
+    check(
+      (await text('.verdict')).includes(i === 0 ? 'Você errou' : 'Você acertou'),
+      `graded at once (question ${i + 1})`
     );
-    confere((await texto('.gabarito')).includes(q.explicacao), 'explicação aparece depois de responder');
-    await pagina.click('[data-acao="proxima"]');
+    check((await text('.feedback')).includes(q.explanation), 'the explanation appears after answering');
+    await page.click('[data-action="next"]');
     if (i < 2)
-      await pagina.waitForFunction(anterior => document.querySelector('.questao')?.dataset.id !== anterior, {}, id);
+      await page.waitForFunction(previous => document.querySelector('.question')?.dataset.id !== previous, {}, id);
   }
-  await pagina.waitForSelector('#resumo-treino');
-  confere((await texto('#resumo-treino')).includes('2 de 3 acertos'), 'resumo do treino');
-  await ir('/treino/');
-  await pagina.waitForSelector('button.cartao');
-  igual((await pagina.$$('button.cartao')).length, banco.modulos.length + 1, 'tela de escolha lista os assuntos');
-  await pagina.click('button.cartao[data-modulo="primeiros-socorros"]');
-  await pagina.waitForSelector('.questao[data-id]');
-  igual(
-    questao(await pagina.$eval('.questao', el => el.dataset.id)).modulo,
+  await page.waitForSelector('#practice-summary');
+  check((await text('#practice-summary')).includes('2 de 3 acertos'), 'summary of the practice');
+  await goTo('/treino/');
+  await page.waitForSelector('button.card');
+  equal((await page.$$('button.card')).length, bank.modules.length + 1, 'the choice screen lists the subjects');
+  await page.click('button.card[data-module="primeiros-socorros"]');
+  await page.waitForSelector('.question[data-id]');
+  equal(
+    question(await page.$eval('.question', el => el.dataset.id)).module,
     'primeiros-socorros',
-    'escolha de assunto pela tela'
+    'subject chosen on screen'
   );
 
-  // ------------------------------------------------------------ Questão do dia
-  etapa('Questão do dia');
-  await ir('/questao-do-dia/');
-  await pagina.waitForSelector('.questao[data-id]');
-  const idDia = await pagina.$eval('.questao', el => el.dataset.id);
-  await pagina.click(`.questao .alt[data-original="${questao(idDia).correta}"]`);
-  await pagina.click('[data-acao="confirmar"]');
-  confere((await texto('.veredito')).includes('Você acertou'), 'questão do dia corrigida');
-  await pagina.reload({ waitUntil: 'networkidle0' });
-  await pagina.waitForSelector('.questao[data-revelada="sim"]');
-  igual(await pagina.$eval('.questao', el => el.dataset.id), idDia, 'mesma questão ao recarregar no mesmo dia');
-  confere(
-    (await texto('#app-qdd')).includes('já respondeu a questão de hoje'),
-    'não deixa responder duas vezes no dia'
+  // ------------------------------------------------------------ Daily question
+  step('Daily question');
+  await goTo('/questao-do-dia/');
+  await page.waitForSelector('.question[data-id]');
+  const dailyId = await page.$eval('.question', el => el.dataset.id);
+  await page.click(`.question .option[data-original="${question(dailyId).correctOption}"]`);
+  await page.click('[data-action="confirm"]');
+  check((await text('.verdict')).includes('Você acertou'), 'daily question graded');
+  await page.reload({ waitUntil: 'networkidle0' });
+  await page.waitForSelector('.question[data-revealed="yes"]');
+  equal(await page.$eval('.question', el => el.dataset.id), dailyId, 'same question when reloading on the same day');
+  check(
+    (await text('#app-daily-question')).includes('já respondeu a questão de hoje'),
+    'does not allow answering twice on the same day'
   );
 
-  // ------------------------------------------------------------ Página de questão
-  etapa('Página de uma questão');
-  const qPlaca = banco.questoes.find(q => q.placa);
-  await ir(`/questoes/${qPlaca.id}/`);
-  await pagina.waitForSelector('#questao-interativa .questao');
-  igual(await texto('h1'), qPlaca.enunciado, 'título da página é o enunciado');
-  confere(await existe('#questao-interativa img'), 'questão com placa mostra a imagem');
-  const largura = await pagina.$eval('#questao-interativa img', i => i.naturalWidth);
-  confere(largura > 0, 'imagem da placa carregou');
-  await pagina.click(`#questao-interativa .alt[data-original="${qPlaca.correta}"]`);
-  await pagina.click('[data-acao="confirmar"]');
-  confere((await texto('.veredito')).includes('Você acertou'), 'questão da página corrigida');
-  await pagina.setJavaScriptEnabled(false);
-  await ir(`/questoes/${qPlaca.id}/`);
-  igual((await pagina.$$('.alternativas-estaticas li')).length, 4, 'sem JavaScript, a página mostra as 4 alternativas');
-  confere((await texto('.resposta')).includes(qPlaca.explicacao), 'sem JavaScript, a explicação está no HTML');
-  await pagina.setJavaScriptEnabled(true);
+  // ------------------------------------------------------------ Question page
+  step('Page of a question');
+  const signQuestion = bank.questions.find(q => q.sign);
+  await goTo(`/questoes/${signQuestion.id}/`);
+  await page.waitForSelector('#interactive-question .question');
+  equal(await text('h1'), signQuestion.statement, 'the title of the page is the statement');
+  check(await exists('#interactive-question img'), 'a question with a sign shows the image');
+  const width = await page.$eval('#interactive-question img', i => i.naturalWidth);
+  check(width > 0, 'image of the sign loaded');
+  await page.click(`#interactive-question .option[data-original="${signQuestion.correctOption}"]`);
+  await page.click('[data-action="confirm"]');
+  check((await text('.verdict')).includes('Você acertou'), 'question of the page graded');
+  await page.setJavaScriptEnabled(false);
+  await goTo(`/questoes/${signQuestion.id}/`);
+  equal((await page.$$('.static-options li')).length, 4, 'without JavaScript, the page shows the 4 options');
+  check(
+    (await text('.answer')).includes(signQuestion.explanation),
+    'without JavaScript, the explanation is in the HTML'
+  );
+  await page.setJavaScriptEnabled(true);
 
-  // ------------------------------------------------------------ Quiz de placas
-  etapa('Quiz de placas');
-  await ir('/placas/quiz/');
-  await pagina.click('#comecar-quiz');
+  // ------------------------------------------------------------ Signs quiz
+  step('Signs quiz');
+  await goTo('/placas/quiz/');
+  await page.click('#start-quiz');
   for (let i = 0; i < 10; i++) {
-    await pagina.waitForFunction(
-      n => document.querySelector('.questao-meta')?.textContent.startsWith(`Placa ${n} de`),
+    await page.waitForFunction(
+      n => document.querySelector('.question-meta')?.textContent.startsWith(`Placa ${n} de`),
       {},
       i + 1
     );
-    const codigo = await pagina.$eval('.questao', el => el.dataset.codigo);
-    igual((await pagina.$$('.quiz-opcoes button')).length, 4, 'quiz mostra 4 opções');
-    const carregou = await pagina
+    const code = await page.$eval('.question', el => el.dataset.code);
+    equal((await page.$$('.quiz-options button')).length, 4, 'the quiz shows 4 options');
+    const loaded = await page
       .waitForFunction(
         () => {
-          const img = document.querySelector('.quiz-placa img');
+          const img = document.querySelector('.quiz-sign img');
           return img && img.complete && img.naturalWidth > 0;
         },
         { timeout: 5000 }
@@ -427,201 +434,203 @@ try {
         () => true,
         () => false
       );
-    confere(carregou, `imagem da placa ${codigo} carregou`);
-    const escolha =
+    check(loaded, `image of the sign ${code} loaded`);
+    const choice =
       i === 0
-        ? await pagina.$$eval(
-            '.quiz-opcoes button',
-            (bs, c) => bs.find(b => b.dataset.codigo !== c).dataset.codigo,
-            codigo
-          )
-        : codigo;
-    await pagina.click(`.quiz-opcoes button[data-codigo="${escolha}"]`);
-    confere(
-      (await texto('.veredito')).includes(i === 0 ? 'Você errou' : 'Você acertou'),
-      `quiz corrige a placa ${i + 1}`
-    );
-    await pagina.click('#quiz-proxima');
+        ? await page.$$eval('.quiz-options button', (bs, c) => bs.find(b => b.dataset.code !== c).dataset.code, code)
+        : code;
+    await page.click(`.quiz-options button[data-code="${choice}"]`);
+    check((await text('.verdict')).includes(i === 0 ? 'Você errou' : 'Você acertou'), `the quiz grades sign ${i + 1}`);
+    await page.click('#quiz-next');
   }
-  await pagina.waitForSelector('#quiz-fim');
-  igual(await texto('#quiz-acertos'), '9', 'placar do quiz');
-  e = await estado();
-  igual(`${e.placas.a}/${e.placas.r}`, '9/10', 'placar do quiz gravado');
+  await page.waitForSelector('#quiz-end');
+  equal(await text('#quiz-correct'), '9', 'quiz score');
+  e = await state();
+  equal(`${e.signs.correct}/${e.signs.answered}`, '9/10', 'quiz score saved');
 
-  // ------------------------------------------------------------ Placas e tabelas
-  etapa('Catálogo de placas');
-  await ir('/placas/');
-  const imagens = await pagina.$$eval('.grade-placas img', is => is.map(i => i.getAttribute('src')));
-  igual(imagens.length, banco.placas.length, 'catálogo mostra todas as placas');
-  const quebradas = [];
-  for (const src of imagens) {
-    const r = await fetch(`http://localhost:${PORTA}${src}`);
-    const corpo = await r.text();
-    if (!r.ok || !corpo.includes('<svg')) quebradas.push(src);
+  // ------------------------------------------------------------ Signs and tables
+  step('Signs catalog');
+  await goTo('/placas/');
+  const images = await page.$$eval('.signs-grid img', is => is.map(i => i.getAttribute('src')));
+  equal(images.length, bank.signs.length, 'the catalog shows all the signs');
+  const broken = [];
+  for (const src of images) {
+    const r = await fetch(`http://localhost:${PORT}${src}`);
+    const body = await r.text();
+    if (!r.ok || !body.includes('<svg')) broken.push(src);
   }
-  igual(quebradas.length, 0, `todas as imagens de placa existem e são SVG (${quebradas.join(', ')})`);
-  // Arquivo existir não basta: o navegador precisa conseguir desenhar cada um.
-  await pagina.evaluate(() =>
+  equal(broken.length, 0, `all the sign images exist and are SVG (${broken.join(', ')})`);
+  // The file existing is not enough: the browser must be able to draw each one.
+  await page.evaluate(() =>
     Promise.all(
-      [...document.querySelectorAll('.grade-placas img')].map(img => {
+      [...document.querySelectorAll('.signs-grid img')].map(img => {
         img.loading = 'eager';
         return img.decode().catch(() => {});
       })
     )
   );
-  const naoDesenhadas = await pagina.$$eval('.grade-placas img', is =>
+  const notDrawn = await page.$$eval('.signs-grid img', is =>
     is.filter(i => !(i.complete && i.naturalWidth > 0)).map(i => i.getAttribute('src').split('/').pop())
   );
-  igual(naoDesenhadas.length, 0, `o navegador desenha todas as placas do catálogo (${naoDesenhadas.join(', ')})`);
+  equal(notDrawn.length, 0, `the browser draws every sign in the catalog (${notDrawn.join(', ')})`);
 
-  // ------------------------------------------------------------ Progresso
-  etapa('Progresso');
-  await ir('/progresso/');
-  await pagina.waitForSelector('#prontidao');
-  igual(await texto('#n-simulados'), '3', 'progresso conta os simulados');
-  igual(
-    await pagina.$eval('#prontidao', el => el.dataset.nivel),
-    'vermelho',
-    'indicador vermelho com média 14 nos 3 últimos (22, 19 e 1)'
+  // ------------------------------------------------------------ Progress
+  step('Progress');
+  await goTo('/progresso/');
+  await page.waitForSelector('#readiness');
+  equal(await text('#mock-exam-count'), '3', 'progress counts the mock exams');
+  equal(
+    await page.$eval('#readiness', el => el.dataset.level),
+    'red',
+    'red indicator with an average of 14 in the last 3 (22, 19 and 1)'
   );
-  igual((await pagina.$$('#tabela-simulados tbody tr')).length, 3, 'histórico lista os 3 simulados');
-  const textoProntidao = await texto('#prontidao');
-  confere(
-    !textoProntidao.includes('http') && !textoProntidao.includes('[object'),
-    'indicador de prontidão sem texto técnico vazado'
+  equal((await page.$$('#mock-exams-table tbody tr')).length, 3, 'the history lists the 3 mock exams');
+  const readinessText = await text('#readiness');
+  check(
+    !readinessText.includes('http') && !readinessText.includes('[object'),
+    'readiness indicator without leaked technical text'
   );
-  if (textoProntidao.includes('Assuntos para reforçar'))
-    confere(
-      (await pagina.$$('#prontidao a[href*="/treino/?m="]')).length > 0,
-      'assuntos para reforçar viram links de treino'
+  if (readinessText.includes('Assuntos para reforçar'))
+    check(
+      (await page.$$('#readiness a[href*="/treino/?m="]')).length > 0,
+      'the subjects to reinforce become practice links'
     );
-  igual((await pagina.$$('.barras li')).length, banco.modulos.length, 'uma barra por assunto');
-  await ir('/');
-  confere(
-    await pagina.$eval('#retomar', el => !el.hidden && el.textContent.includes('Último simulado')),
-    'início mostra "continue de onde parou"'
+  equal((await page.$$('.bars li')).length, bank.modules.length, 'one bar per subject');
+  await goTo('/');
+  check(
+    await page.$eval('#resume', el => !el.hidden && el.textContent.includes('Último simulado')),
+    'home shows "continue de onde parou"'
   );
-  await ir('/progresso/');
-  await pagina.click('#apagar-dados');
-  await pagina.click('#confirmar-apagar');
-  await pagina.waitForSelector('#progresso-vazio');
-  igual(
-    await pagina.evaluate(() => Object.keys(localStorage).filter(k => k.startsWith('cnm:')).length),
+  await goTo('/progresso/');
+  await page.click('#erase-data');
+  await page.click('#confirm-erase');
+  await page.waitForSelector('#progress-empty');
+  equal(
+    await page.evaluate(() => Object.keys(localStorage).filter(k => k.startsWith('cnm:')).length),
     0,
-    'apagar meus dados limpa o armazenamento'
+    'erasing my data clears the storage'
   );
 
-  // ------------------------------------------------------------ Imprimir
-  etapa('Simulado para imprimir');
-  const idsImpressos = async n => {
-    await ir(`/simulado-para-imprimir/?n=${n}`);
-    await pagina.waitForSelector('#folha');
-    return pagina.$$eval('.q-impressa', qs =>
+  // ------------------------------------------------------------ Print
+  step('Printable mock exam');
+  const printedIds = async n => {
+    await goTo(`/simulado-para-imprimir/?n=${n}`);
+    await page.waitForSelector('#sheet');
+    return page.$$eval('.printed-question', qs =>
       qs.map(q => q.dataset.id + ':' + [...q.querySelectorAll('ol li')].map(li => li.textContent).join('|'))
     );
   };
-  const imp7 = await idsImpressos(7);
-  igual(imp7.length, 30, 'folha impressa tem 30 questões');
-  igual((await pagina.$$('#gabarito-impresso ol li')).length, 30, 'gabarito comentado tem 30 itens');
-  const gabaritoOk = await pagina.$$eval('#gabarito-impresso ol li', lis =>
+  const print7 = await printedIds(7);
+  equal(print7.length, 30, 'the printed sheet has 30 questions');
+  equal((await page.$$('#printed-answer-key ol li')).length, 30, 'the commented answer key has 30 items');
+  const answerKeyOk = await page.$$eval('#printed-answer-key ol li', lis =>
     lis.every(li => li.textContent.includes('Base legal:'))
   );
-  confere(gabaritoOk, 'gabarito traz a base legal de cada questão');
-  const imp8 = await idsImpressos(8);
-  const imp7b = await idsImpressos(7);
-  igual(imp7b.join('#'), imp7.join('#'), 'mesmo número gera a mesma prova');
-  confere(imp8.join('#') !== imp7.join('#'), 'números diferentes geram provas diferentes');
-  // O gabarito impresso bate com o banco: a letra indicada corresponde à alternativa correta.
-  const letras = await pagina.$$eval('#gabarito-impresso ol li strong', ss => ss.map(s => s.textContent.trim()));
-  const idsFolha = imp7b.map(x => x.split(':')[0]);
-  confere(
-    letras.every((t, i) => t.slice(3) === questao(idsFolha[i]).alternativas[questao(idsFolha[i]).correta]),
-    'gabarito impresso aponta a alternativa correta'
+  check(answerKeyOk, 'the answer key brings the legal basis of each question');
+  const print8 = await printedIds(8);
+  const print7Again = await printedIds(7);
+  equal(print7Again.join('#'), print7.join('#'), 'the same number generates the same exam');
+  check(print8.join('#') !== print7.join('#'), 'different numbers generate different exams');
+  // The printed answer key matches the bank: the letter shown corresponds to the correct option.
+  const letters = await page.$$eval('#printed-answer-key ol li strong', ss => ss.map(s => s.textContent.trim()));
+  const sheetIds = print7Again.map(x => x.split(':')[0]);
+  check(
+    letters.every((t, i) => t.slice(3) === question(sheetIds[i]).options[question(sheetIds[i]).correctOption]),
+    'the printed answer key points to the correct option'
   );
-  const alternativasNaFolha = imp7b.map(x => x.slice(x.indexOf(':') + 1).split('|'));
-  confere(
-    letras.every((t, i) => alternativasNaFolha[i]['ABCD'.indexOf(t[0])] === t.slice(3)),
-    'letra do gabarito corresponde à posição impressa'
+  const optionsOnSheet = print7Again.map(x => x.slice(x.indexOf(':') + 1).split('|'));
+  check(
+    letters.every((t, i) => optionsOnSheet[i]['ABCD'.indexOf(t[0])] === t.slice(3)),
+    'the letter in the answer key matches the printed position'
   );
-  await pagina.emulateMediaType('print');
-  igual(await pagina.$eval('.topo', el => getComputedStyle(el).display), 'none', 'na impressão o menu some');
-  igual(await pagina.$eval('.rodape', el => getComputedStyle(el).display), 'none', 'na impressão o rodapé some');
-  igual(
-    await pagina.$eval('#imprimir', el => getComputedStyle(el.closest('.nao-imprimir')).display),
+  await page.emulateMediaType('print');
+  equal(await page.$eval('.header', el => getComputedStyle(el).display), 'none', 'the menu disappears in print');
+  equal(await page.$eval('.footer', el => getComputedStyle(el).display), 'none', 'the footer disappears in print');
+  equal(
+    await page.$eval('#print', el => getComputedStyle(el.closest('.no-print')).display),
     'none',
-    'na impressão os botões somem'
+    'the buttons disappear in print'
   );
-  await pagina.emulateMediaType('screen');
+  await page.emulateMediaType('screen');
 
-  // ------------------------------------------------------------ Entradas maliciosas
-  etapa('Entradas maliciosas na URL e no armazenamento');
+  // ------------------------------------------------------------ Malicious input
+  step('Malicious input in the URL and in the storage');
   const payload = '<img src=x onerror="window.__xss=1">';
-  const semInjecao = async descricao => {
-    const r = await pagina.evaluate(() => ({
+  const checkNoInjection = async description => {
+    const r = await page.evaluate(() => ({
       xss: window.__xss === 1,
-      injetados: document.querySelectorAll(
-        'img[src="x"], script:not([src]):not([type]), [onerror], [onclick], [onload]'
-      ).length,
-      poluido: {}.poluido,
+      injected: document.querySelectorAll('img[src="x"], script:not([src]):not([type]), [onerror], [onclick], [onload]')
+        .length,
+      polluted: {}.polluted,
     }));
-    confere(
-      !r.xss && r.injetados === 0 && r.poluido === undefined,
-      `${descricao} (xss=${r.xss}, injetados=${r.injetados})`
+    check(
+      !r.xss && r.injected === 0 && r.polluted === undefined,
+      `${description} (xss=${r.xss}, injected=${r.injected})`
     );
   };
-  await ir(
+  await goTo(
     `/treino/?m=${encodeURIComponent(payload)}&t=${encodeURIComponent('"><script>window.__xss=1</script>')}&n=${encodeURIComponent('1;alert(1)')}`
   );
-  await pagina.waitForSelector('button.cartao');
-  await semInjecao('treino com assunto malicioso na URL cai na tela de escolha');
-  await ir(`/treino/?m=sinalizacao&t=${encodeURIComponent(payload)}&n=${encodeURIComponent('-5<script>')}`);
-  await pagina.waitForSelector('.questao[data-id]');
-  await semInjecao('treino ignora tema e quantidade maliciosos');
-  confere((await texto('.questao-meta')).includes('de 10'), 'quantidade inválida volta para o padrão de 10 questões');
-  await ir(`/simulado-para-imprimir/?n=${encodeURIComponent(payload)}`);
-  await pagina.waitForSelector('#folha');
-  await semInjecao('simulado para imprimir ignora número malicioso');
-  confere(
-    /^[1-9]\d{0,3}$/.test(await pagina.$eval('#folha', f => f.dataset.numero)),
-    'número do simulado impresso é sempre um inteiro de 1 a 9999'
+  await page.waitForSelector('button.card');
+  await checkNoInjection('practice with a malicious subject in the URL falls back to the choice screen');
+  await goTo(`/treino/?m=sinalizacao&t=${encodeURIComponent(payload)}&n=${encodeURIComponent('-5<script>')}`);
+  await page.waitForSelector('.question[data-id]');
+  await checkNoInjection('practice ignores a malicious topic and quantity');
+  check(
+    (await text('.question-meta')).includes('de 10'),
+    'an invalid quantity goes back to the default of 10 questions'
   );
-  confere(/\?n=\d{1,4}$/.test(pagina.url()), 'endereço é corrigido para um número válido');
-  await ir(`/questoes/${qPlaca.id}/?x=${encodeURIComponent(payload)}#${encodeURIComponent(payload)}`);
-  await semInjecao('página de questão ignora parâmetro e âncora desconhecidos');
-  await ir(
+  await goTo(`/simulado-para-imprimir/?n=${encodeURIComponent(payload)}`);
+  await page.waitForSelector('#sheet');
+  await checkNoInjection('the printable mock exam ignores a malicious number');
+  check(
+    /^[1-9]\d{0,3}$/.test(await page.$eval('#sheet', f => f.dataset.number)),
+    'the number of the printed mock exam is always an integer from 1 to 9999'
+  );
+  check(/\?n=\d{1,4}$/.test(page.url()), 'the address is corrected to a valid number');
+  await goTo(`/questoes/${signQuestion.id}/?x=${encodeURIComponent(payload)}#${encodeURIComponent(payload)}`);
+  await checkNoInjection('the question page ignores unknown parameters and anchors');
+  await goTo(
     `/?next=${encodeURIComponent('https://evil.example/')}&url=${encodeURIComponent('//evil.example')}&redirect=${encodeURIComponent('javascript:alert(1)')}`
   );
   await new Promise(ok => setTimeout(ok, 300));
-  confere(pagina.url().startsWith(`${URL_BASE}/?next=`), 'nenhum parâmetro de URL redireciona a página');
-  // Armazenamento adulterado: chaves com HTML, __proto__, tipos errados e JSON quebrado.
-  await pagina.evaluate(p => {
-    const estado = {
-      v: 1,
-      q: { [p]: { r: 1, a: 1, u: 1 }, 'sin-001': { r: 2, a: 1, u: Date.now() } },
-      erradas: { [p]: { s: 0, d: 0, e: 1 }, 'sin-001': { s: 0, d: 0, e: 1 }, 'zzz-999': { s: 0, d: 0, e: 1 } },
-      simulados: [
-        { t: p, acertos: p, total: 30, aprovado: true, seg: p, porModulo: { [p]: { acertos: 1, total: 1 } } },
-        { t: Date.now(), acertos: 21, total: 30, aprovado: true, seg: 100, porModulo: {} },
+  check(page.url().startsWith(`${BASE_URL}/?next=`), 'no URL parameter redirects the page');
+  // Tampered storage: keys with HTML, __proto__, wrong types and broken JSON.
+  await page.evaluate(p => {
+    const state = {
+      v: 2,
+      questions: {
+        [p]: { answered: 1, correct: 1, lastAt: 1 },
+        'sin-001': { answered: 2, correct: 1, lastAt: Date.now() },
+      },
+      missed: {
+        [p]: { streak: 0, dueAt: 0, misses: 1 },
+        'sin-001': { streak: 0, dueAt: 0, misses: 1 },
+        'zzz-999': { streak: 0, dueAt: 0, misses: 1 },
+      },
+      mockExams: [
+        { at: p, correct: p, total: 30, passed: true, seconds: p, byModule: { [p]: { correct: 1, total: 1 } } },
+        { at: Date.now(), correct: 21, total: 30, passed: true, seconds: 100, byModule: {} },
         p,
       ],
-      placas: { r: p, a: p },
+      signs: { answered: p, correct: p },
     };
-    localStorage.setItem('cnm:v1', JSON.stringify(estado).replace('{"v":1,', '{"v":1,"__proto__":{"poluido":1},'));
+    localStorage.setItem('cnm:state', JSON.stringify(state).replace('{"v":2,', '{"v":2,"__proto__":{"polluted":1},'));
     localStorage.setItem(
-      'cnm:simulado',
+      'cnm:mock-exam',
       JSON.stringify({
         ids: [p, '__proto__'],
-        ordens: { [p]: [p] },
-        respostas: { [p]: p },
-        fim: Date.now() + 1e6,
-        limite: 3600,
-        atual: p,
+        orders: { [p]: [p] },
+        answers: { [p]: p },
+        endsAt: Date.now() + 1e6,
+        limitSeconds: 3600,
+        current: p,
       })
     );
-    localStorage.setItem('cnm:qdd', JSON.stringify({ data: p, id: p, marcada: p }));
-    localStorage.setItem('cnm:consentimento', JSON.stringify({ v: 1, ads: true, ga: true, em: Date.now() }));
+    localStorage.setItem('cnm:daily-question', JSON.stringify({ date: p, id: p, chosen: p }));
+    localStorage.setItem('cnm:consent', JSON.stringify({ v: 2, ads: true, ga: true, at: Date.now() }));
   }, payload);
-  for (const caminho of [
+  for (const path of [
     '/',
     '/progresso/',
     '/minhas-erradas/',
@@ -631,80 +640,131 @@ try {
     '/placas/quiz/',
     '/privacidade/',
   ]) {
-    await ir(caminho);
-    await semInjecao(`${caminho} com armazenamento adulterado`);
+    await goTo(path);
+    await checkNoInjection(`${path} with tampered storage`);
   }
-  await ir('/progresso/');
-  await pagina.waitForSelector('#prontidao');
-  igual(await texto('#n-simulados'), '2', 'progresso só conta os registros de simulado com formato válido');
-  confere(!(await texto('#conteudo')).includes('<img'), 'nenhum texto adulterado aparece no progresso');
-  await ir('/minhas-erradas/');
-  igual(Number(await texto('#erradas-total')), 1, 'minhas erradas só lista ids que existem no banco');
-  await ir('/simulado/');
-  await pagina.waitForSelector('#comecar-simulado');
-  confere(!(await existe('#continuar-simulado')), 'simulado em andamento adulterado é descartado');
-  igual(await pagina.evaluate(() => localStorage.getItem('cnm:simulado')), null, 'e removido do armazenamento');
-  await pagina.evaluate(() => {
-    for (const chave of ['cnm:v1', 'cnm:simulado', 'cnm:qdd', 'cnm:consentimento'])
-      localStorage.setItem(chave, '{isto não é json');
+  await goTo('/progresso/');
+  await page.waitForSelector('#readiness');
+  equal(await text('#mock-exam-count'), '2', 'progress only counts the mock exam records with a valid format');
+  check(!(await text('#conteudo')).includes('<img'), 'no tampered text appears in the progress');
+  await goTo('/minhas-erradas/');
+  equal(Number(await text('#missed-total')), 1, 'missed questions only lists ids that exist in the bank');
+  await goTo('/simulado/');
+  await page.waitForSelector('#start-mock-exam');
+  check(!(await exists('#resume-mock-exam')), 'a tampered mock exam in progress is discarded');
+  equal(await page.evaluate(() => localStorage.getItem('cnm:mock-exam')), null, 'and removed from the storage');
+  await page.evaluate(() => {
+    for (const key of ['cnm:state', 'cnm:mock-exam', 'cnm:daily-question', 'cnm:consent'])
+      localStorage.setItem(key, '{this is not json');
   });
-  for (const caminho of ['/', '/progresso/', '/simulado/', '/questao-do-dia/']) {
-    await ir(caminho);
-    await semInjecao(`${caminho} com JSON quebrado no armazenamento`);
+  for (const path of ['/', '/progresso/', '/simulado/', '/questao-do-dia/']) {
+    await goTo(path);
+    await checkNoInjection(`${path} with broken JSON in the storage`);
   }
-  await pagina.waitForSelector('.questao[data-id]');
+  await page.waitForSelector('.question[data-id]');
 
-  etapa('Apagar meus dados deste aparelho (política de privacidade)');
-  await pagina.evaluate(() => {
+  step('Erase my data from this device (privacy policy)');
+  await page.evaluate(() => {
     localStorage.setItem(
-      'cnm:v1',
+      'cnm:state',
       JSON.stringify({
-        v: 1,
-        q: { 'sin-001': { r: 1, a: 1, u: 1 } },
-        erradas: {},
-        simulados: [],
-        placas: { r: 0, a: 0 },
+        v: 2,
+        questions: { 'sin-001': { answered: 1, correct: 1, lastAt: 1 } },
+        missed: {},
+        mockExams: [],
+        signs: { answered: 0, correct: 0 },
       })
     );
-    localStorage.setItem('outro-site:chave', 'não é deste site');
+    localStorage.setItem('other-site:key', 'not from this site');
   });
-  await ir('/privacidade/');
-  confere(
-    (await texto('h1')) === 'Política de privacidade' && (await existe('#preferencias')),
-    'política de privacidade com a seção de preferências'
+  await goTo('/privacidade/');
+  check(
+    (await text('h1')) === 'Política de privacidade' && (await exists('#preferencias')),
+    'privacy policy with the preferences section'
   );
-  await pagina.click('[data-apagar-dados]');
-  igual(
-    await pagina.evaluate(() => Object.keys(localStorage).filter(k => k.startsWith('cnm:')).length),
+  await page.click('[data-erase-data]');
+  equal(
+    await page.evaluate(() => Object.keys(localStorage).filter(k => k.startsWith('cnm:')).length),
     4,
-    'o primeiro clique só pede confirmação'
+    'the first click only asks for confirmation'
   );
-  await pagina.click('[data-apagar-dados]');
-  igual(
-    await pagina.evaluate(() => Object.keys(localStorage).filter(k => k.startsWith('cnm:')).length),
+  await page.click('[data-erase-data]');
+  equal(
+    await page.evaluate(() => Object.keys(localStorage).filter(k => k.startsWith('cnm:')).length),
     0,
-    'o segundo clique apaga tudo o que é do site'
+    'the second click erases everything that belongs to the site'
   );
-  igual(
-    await pagina.evaluate(() => localStorage.getItem('outro-site:chave')),
-    'não é deste site',
-    'chaves de outros sites do mesmo domínio não são tocadas'
+  equal(
+    await page.evaluate(() => localStorage.getItem('other-site:key')),
+    'not from this site',
+    'keys of other sites on the same domain are not touched'
   );
-  confere((await texto('#apagar-aviso')).includes('foi apagado'), 'a página confirma que apagou');
-  await pagina.evaluate(() => localStorage.clear());
+  check((await text('#erase-notice')).includes('foi apagado'), 'the page confirms that it erased');
+  await page.evaluate(() => localStorage.clear());
 
-  // ------------------------------------------------------------ Responsivo, tema escuro e monetização desligada
-  etapa('Responsivo em 320 px e 390 px, tema escuro');
-  const semRolagemLateral = async (caminho, largura) => {
-    await pagina.setViewport({ width: largura, height: 700, isMobile: true });
-    await ir(caminho);
-    const sobra = await pagina.evaluate(
+  // ------------------------------------------------------------ Old data
+  step('Data saved by the old version of the site');
+  await page.evaluate(
+    ids => {
+      const now = Date.now();
+      localStorage.setItem(
+        'cnm:v1',
+        JSON.stringify({
+          v: 1,
+          q: { [ids[0]]: { r: 2, a: 1, u: now - 1000 } },
+          erradas: { [ids[0]]: { s: 2, d: now - 1000, e: 1 } },
+          simulados: [{ t: now - 1000, acertos: 21, total: 30, aprovado: true, seg: 900, porModulo: {} }],
+          placas: { r: 10, a: 9 },
+        })
+      );
+      localStorage.setItem(
+        'cnm:simulado',
+        JSON.stringify({
+          ids,
+          ordens: { [ids[0]]: [3, 2, 1, 0] },
+          respostas: { [ids[0]]: 2 },
+          inicio: now - 60000,
+          fim: now + 3540000,
+          limite: 3600,
+          atual: 0,
+        })
+      );
+    },
+    bank.questions.slice(0, 3).map(q => q.id)
+  );
+  await goTo('/progresso/');
+  await page.waitForSelector('#readiness');
+  equal(await text('#mock-exam-count'), '1', 'the history of the old version appears in the progress');
+  equal(
+    await page.evaluate(() => Object.keys(localStorage).sort().join()),
+    'cnm:mock-exam,cnm:state',
+    'the old keys became the new ones'
+  );
+  await goTo('/minhas-erradas/');
+  equal(await text('#missed-due'), '1', 'the missed question of the old version is still due');
+  await goTo('/simulado/');
+  await page.click('#resume-mock-exam');
+  await page.waitForSelector('.question[data-id]');
+  equal(
+    await page.$$eval('.question .option', ls => ls.map(l => l.dataset.original).join()),
+    '3,2,1,0',
+    'the mock exam of the old version keeps the order of the options'
+  );
+  equal(await page.$eval('.question input:checked', i => i.value), '2', 'and the answer that was ticked');
+  await page.evaluate(() => localStorage.clear());
+
+  // ------------------------------------------------------------ Responsive, dark theme and monetization off
+  step('Responsive at 320 px and 390 px, dark theme');
+  const checkNoSideScroll = async (path, width) => {
+    await page.setViewport({ width, height: 700, isMobile: true });
+    await goTo(path);
+    const overflow = await page.evaluate(
       () => document.documentElement.scrollWidth - document.documentElement.clientWidth
     );
-    confere(sobra <= 0, `${caminho} em ${largura}px sem rolagem lateral (sobra ${sobra}px)`);
+    check(overflow <= 0, `${path} at ${width}px without side scrolling (overflow of ${overflow}px)`);
   };
-  const guiaExemplo = '/guias/como-e-a-prova-teorica/';
-  for (const caminho of [
+  const sampleGuide = '/guias/como-e-a-prova-teorica/';
+  for (const path of [
     '/',
     '/simulado/',
     '/treino/',
@@ -712,280 +772,278 @@ try {
     '/placas/r-1/',
     '/tabelas/infracoes-e-pontos/',
     '/tabelas/limites-de-velocidade/',
-    guiaExemplo,
+    sampleGuide,
     '/detran/',
     '/detran/sp/',
-    `/questoes/${qPlaca.id}/`,
+    `/questoes/${signQuestion.id}/`,
     '/progresso/',
     '/simulado-para-imprimir/?n=3',
     '/privacidade/',
   ]) {
-    await semRolagemLateral(caminho, 320);
+    await checkNoSideScroll(path, 320);
   }
-  await semRolagemLateral('/', 390);
-  await ir('/simulado/');
-  await pagina.click('#comecar-simulado');
-  await pagina.waitForSelector('.questao[data-id]');
-  confere(
-    (await pagina.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)) <= 0,
-    'simulado em andamento cabe em 320px'
+  await checkNoSideScroll('/', 390);
+  await goTo('/simulado/');
+  await page.click('#start-mock-exam');
+  await page.waitForSelector('.question[data-id]');
+  check(
+    (await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)) <= 0,
+    'the mock exam in progress fits in 320px'
   );
-  await pagina.evaluate(() => localStorage.clear());
-  await pagina.setViewport({ width: 1100, height: 900 });
-  await pagina.emulateMediaFeatures([...MIDIA, { name: 'prefers-color-scheme', value: 'light' }]);
-  await ir('/');
-  const claro = await pagina.evaluate(() => getComputedStyle(document.body).backgroundColor);
-  await pagina.emulateMediaFeatures([...MIDIA, { name: 'prefers-color-scheme', value: 'dark' }]);
-  const escuro = await pagina.evaluate(() => getComputedStyle(document.body).backgroundColor);
-  confere(claro !== escuro, `tema escuro muda o fundo (${claro} x ${escuro})`);
-  await pagina.emulateMediaFeatures([...MIDIA, { name: 'prefers-color-scheme', value: 'light' }]);
-  igual((await pagina.$$('.ad-slot')).length, 0, 'sem AdSense configurado não há espaço de anúncio');
-  confere(!(await existe('#consentimento')), 'sem AdSense nem GA4 não há aviso de cookies');
-  const terceiros = await pagina.evaluate(() =>
+  await page.evaluate(() => localStorage.clear());
+  await page.setViewport({ width: 1100, height: 900 });
+  await page.emulateMediaFeatures([...MEDIA, { name: 'prefers-color-scheme', value: 'light' }]);
+  await goTo('/');
+  const light = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+  await page.emulateMediaFeatures([...MEDIA, { name: 'prefers-color-scheme', value: 'dark' }]);
+  const dark = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+  check(light !== dark, `the dark theme changes the background (${light} x ${dark})`);
+  await page.emulateMediaFeatures([...MEDIA, { name: 'prefers-color-scheme', value: 'light' }]);
+  equal((await page.$$('.ad-slot')).length, 0, 'without AdSense configured there is no ad slot');
+  check(!(await exists('#consent')), 'without AdSense or GA4 there is no cookie notice');
+  const thirdParties = await page.evaluate(() =>
     performance
       .getEntriesByType('resource')
       .filter(r => !r.name.startsWith(location.origin))
       .map(r => r.name)
   );
-  igual(terceiros.length, 0, 'nenhum recurso de outro domínio é carregado');
+  equal(thirdParties.length, 0, 'no resource from another domain is loaded');
 
-  igual(
-    errosConsole.length,
+  equal(
+    consoleErrors.length,
     0,
-    `sem erros no console, inclusive de Content-Security-Policy (${errosConsole.slice(0, 3).join(' | ')})`
+    `no errors in the console, including Content-Security-Policy ones (${consoleErrors.slice(0, 3).join(' | ')})`
   );
-  igual(respostasRuins.length, 0, `sem requisições com erro (${respostasRuins.slice(0, 3).join(' | ')})`);
-  igual(
-    foraDaOrigem.length,
+  equal(badResponses.length, 0, `no requests with an error (${badResponses.slice(0, 3).join(' | ')})`);
+  equal(
+    offOrigin.length,
     0,
-    `configuração padrão: nenhuma requisição sai da origem do site em todo o teste (${foraDaOrigem.slice(0, 3).join(' | ')})`
+    `default configuration: no request leaves the site's origin in the whole test (${offOrigin.slice(0, 3).join(' | ')})`
   );
-  igual(dialogos.length, 0, `nenhum alert/confirm foi aberto (${dialogos.join(' | ')})`);
-  igual((await pagina.cookies()).length, 0, 'configuração padrão: o site não grava nenhum cookie');
+  equal(dialogs.length, 0, `no alert/confirm was opened (${dialogs.join(' | ')})`);
+  equal((await page.cookies()).length, 0, 'default configuration: the site stores no cookie');
 
-  // ------------------------------------------------------------ Consentimento (site gerado com AdSense e GA4 de teste)
-  etapa('Consentimento: versão com AdSense e GA4 de teste');
-  const pastaTeste = mkdtempSync(join(tmpdir(), 'cnm-consentimento-'));
+  // ------------------------------------------------------------ Consent (site generated with test AdSense and GA4)
+  step('Consent: version with test AdSense and GA4');
+  const testFolder = mkdtempSync(join(tmpdir(), 'cnm-consent-'));
   writeFileSync(
-    join(pastaTeste, 'config.json'),
+    join(testFolder, 'config.json'),
     JSON.stringify({
       ...config,
       adsenseClient: 'ca-pub-0000000000000000',
       ga4Id: 'G-TESTE12345',
-      emailContato: 'contato@exemplo.com.br',
+      contactEmail: 'contato@exemplo.com.br',
     })
   );
-  execFileSync(process.execPath, [join(RAIZ, 'scripts', 'build.mjs')], {
-    env: { ...process.env, CNM_CONFIG: join(pastaTeste, 'config.json'), CNM_DIST: join(pastaTeste, 'dist') },
+  execFileSync(process.execPath, [join(ROOT, 'scripts', 'build.mjs')], {
+    env: { ...process.env, CNM_CONFIG: join(testFolder, 'config.json'), CNM_DIST: join(testFolder, 'dist') },
     stdio: 'pipe',
   });
-  await fechar(servidor);
-  servidor = criarServidor({ dist: join(pastaTeste, 'dist') });
-  await escutar(servidor);
-  simularGoogle = true;
-  const zerar = () => {
-    pedidosGoogle.length = 0;
+  await close(server);
+  server = createSiteServer({ dist: join(testFolder, 'dist') });
+  await listen(server);
+  simulateGoogle = true;
+  const resetRequests = () => {
+    googleRequests.length = 0;
   };
-  const camadas = () =>
-    pagina.evaluate(() =>
+  const dataLayers = () =>
+    page.evaluate(() =>
       window.dataLayer
-        ? Array.from(window.dataLayer).map(a => Array.from(a).map(x => (x instanceof Date ? 'data' : x)))
+        ? Array.from(window.dataLayer).map(a => Array.from(a).map(x => (x instanceof Date ? 'date' : x)))
         : null
     );
-  const escolhaGuardada = () => pagina.evaluate(() => JSON.parse(localStorage.getItem('cnm:consentimento') || 'null'));
-  const avisoVisivel = () => pagina.$eval('#consentimento', c => !c.hidden);
-  const NEGADO = {
+  const storedChoice = () => page.evaluate(() => JSON.parse(localStorage.getItem('cnm:consent') || 'null'));
+  const noticeVisible = () => page.$eval('#consent', c => !c.hidden);
+  const DENIED = {
     ad_storage: 'denied',
     ad_user_data: 'denied',
     ad_personalization: 'denied',
     analytics_storage: 'denied',
   };
-  const doAds = () => pedidosGoogle.filter(u => u.includes('pagead2.googlesyndication.com')).length;
-  const doGa = () => pedidosGoogle.filter(u => u.includes('googletagmanager.com')).length;
+  const adsRequests = () => googleRequests.filter(u => u.includes('pagead2.googlesyndication.com')).length;
+  const gaRequests = () => googleRequests.filter(u => u.includes('googletagmanager.com')).length;
 
-  await ir('/');
-  confere(await avisoVisivel(), 'primeira visita: o aviso de privacidade aparece');
-  igual(pedidosGoogle.length, 0, 'antes da escolha, nenhuma requisição ao Google');
-  igual(await camadas(), null, 'antes da escolha, nem o dataLayer existe');
-  igual((await pagina.cookies()).length, 0, 'antes da escolha, nenhum cookie');
-  igual(
-    await pagina.$$eval('#consentimento input[type=checkbox]', cs => cs.filter(c => c.checked).length),
+  await goTo('/');
+  check(await noticeVisible(), 'first visit: the privacy notice appears');
+  equal(googleRequests.length, 0, 'before the choice, no request to Google');
+  equal(await dataLayers(), null, 'before the choice, not even the dataLayer exists');
+  equal((await page.cookies()).length, 0, 'before the choice, no cookie');
+  equal(
+    await page.$$eval('#consent input[type=checkbox]', cs => cs.filter(c => c.checked).length),
     0,
-    'nenhuma caixa pré-marcada'
+    'no pre-ticked box'
   );
-  igual(
-    await pagina.$$eval('.ad-slot', vs => vs.filter(v => v.getBoundingClientRect().height > 0).length),
+  equal(
+    await page.$$eval('.ad-slot', vs => vs.filter(v => v.getBoundingClientRect().height > 0).length),
     0,
-    'sem consentimento, o espaço de anúncio não ocupa lugar'
+    'without consent, the ad slot takes no space'
   );
-  const botoes = await pagina.$$eval(
-    '#consentimento [data-consentir="tudo"], #consentimento [data-consentir="nada"]',
-    bs =>
-      bs.map(b => ({
-        classe: b.className,
-        altura: Math.round(b.getBoundingClientRect().height),
-        fonte: getComputedStyle(b).fontSize,
-        fundo: getComputedStyle(b).backgroundColor,
-      }))
+  const buttons = await page.$$eval('#consent [data-consent="all"], #consent [data-consent="none"]', bs =>
+    bs.map(b => ({
+      className: b.className,
+      height: Math.round(b.getBoundingClientRect().height),
+      fontSize: getComputedStyle(b).fontSize,
+      background: getComputedStyle(b).backgroundColor,
+    }))
   );
-  confere(
-    botoes.length === 2 &&
-      botoes[0].classe === botoes[1].classe &&
-      botoes[0].altura === botoes[1].altura &&
-      botoes[0].fundo === botoes[1].fundo,
-    'aceitar e recusar têm o mesmo destaque visual'
+  check(
+    buttons.length === 2 &&
+      buttons[0].className === buttons[1].className &&
+      buttons[0].height === buttons[1].height &&
+      buttons[0].background === buttons[1].background,
+    'accepting and refusing have the same visual prominence'
   );
-  await ir('/simulado/');
-  confere(
-    (await avisoVisivel()) && pedidosGoogle.length === 0,
-    'navegar sem escolher não carrega nada e o aviso continua'
+  await goTo('/simulado/');
+  check(
+    (await noticeVisible()) && googleRequests.length === 0,
+    'browsing without choosing loads nothing and the notice stays'
   );
-  await pagina.click('#comecar-simulado');
-  await pagina.waitForSelector('.questao[data-id]');
-  confere(pedidosGoogle.length === 0, 'usar o site sem responder ao aviso não carrega nada');
-  await pagina.evaluate(() => localStorage.removeItem('cnm:simulado'));
+  await page.click('#start-mock-exam');
+  await page.waitForSelector('.question[data-id]');
+  check(googleRequests.length === 0, 'using the site without answering the notice loads nothing');
+  await page.evaluate(() => localStorage.removeItem('cnm:mock-exam'));
 
-  await pagina.click('[data-consentir="nada"]');
-  confere(!(await avisoVisivel()), 'recusar fecha o aviso com um clique');
-  let escolha = await escolhaGuardada();
-  confere(escolha && escolha.ads === false && escolha.ga === false, 'a recusa fica guardada só no navegador');
-  await ir('/');
-  confere(
-    !(await avisoVisivel()) && pedidosGoogle.length === 0 && (await camadas()) === null,
-    'depois de recusar: sem aviso, sem requisição ao Google, sem dataLayer'
+  await page.click('[data-consent="none"]');
+  check(!(await noticeVisible()), 'refusing closes the notice with one click');
+  let choice = await storedChoice();
+  check(choice && choice.ads === false && choice.ga === false, 'the refusal is stored only in the browser');
+  await goTo('/');
+  check(
+    !(await noticeVisible()) && googleRequests.length === 0 && (await dataLayers()) === null,
+    'after refusing: no notice, no request to Google, no dataLayer'
   );
-  igual((await pagina.cookies()).length, 0, 'depois de recusar, nenhum cookie');
+  equal((await page.cookies()).length, 0, 'after refusing, no cookie');
 
-  await ir('/privacidade/');
-  confere((await texto('#preferencias-estado')).includes('Anúncios: recusado'), 'a política mostra a escolha atual');
-  await pagina.click('[data-abrir-preferencias]');
-  confere(await pagina.$eval('#consentimento-opcoes', o => !o.hidden), 'preferências abrem com as opções separadas');
-  igual(
-    await pagina.$$eval('#consentimento input[type=checkbox]', cs => cs.filter(c => c.checked).length),
+  await goTo('/privacidade/');
+  check((await text('#preferences-status')).includes('Anúncios: recusado'), 'the policy shows the current choice');
+  await page.click('[data-open-preferences]');
+  check(await page.$eval('#consent-options', o => !o.hidden), 'the preferences open with separate options');
+  equal(
+    await page.$$eval('#consent input[type=checkbox]', cs => cs.filter(c => c.checked).length),
     0,
-    'depois de recusar, as caixas continuam desmarcadas'
+    'after refusing, the boxes are still unticked'
   );
-  zerar();
-  await pagina.click('#consentir-ads');
-  await pagina.click('[data-consentir="salvar"]');
-  await pagina.waitForFunction(() => document.querySelector('.ad-slot.ativo'));
+  resetRequests();
+  await page.click('#consent-ads');
+  await page.click('[data-consent="save"]');
+  await page.waitForFunction(() => document.querySelector('.ad-slot.active'));
   await new Promise(ok => setTimeout(ok, 300));
-  confere(doAds() === 1 && doGa() === 0, `aceitar só anúncios carrega só o AdSense (ads=${doAds()}, ga=${doGa()})`);
-  let dl = await camadas();
-  igual(
-    JSON.stringify(dl[0]),
-    JSON.stringify(['consent', 'default', NEGADO]),
-    'Consent Mode v2: o primeiro comando é o padrão com tudo negado'
+  check(
+    adsRequests() === 1 && gaRequests() === 0,
+    `accepting only ads loads only AdSense (ads=${adsRequests()}, ga=${gaRequests()})`
   );
-  igual(
+  let dl = await dataLayers();
+  equal(
+    JSON.stringify(dl[0]),
+    JSON.stringify(['consent', 'default', DENIED]),
+    'Consent Mode v2: the first command is the default with everything denied'
+  );
+  equal(
     JSON.stringify(dl[1]),
     JSON.stringify([
       'consent',
       'update',
-      { ...NEGADO, ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted' },
+      { ...DENIED, ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted' },
     ]),
-    'depois, a atualização só com o que foi aceito'
+    'then, the update with only what was accepted'
   );
-  zerar();
-  await ir('/');
-  confere(doAds() === 1 && doGa() === 0, 'na visita seguinte a escolha é lembrada: só AdSense');
-  confere(
-    (await pagina.$eval('.ad-slot.ativo .ad-rotulo', r => r.textContent)) === 'Publicidade',
-    'o anúncio aparece identificado como publicidade'
+  resetRequests();
+  await goTo('/');
+  check(adsRequests() === 1 && gaRequests() === 0, 'on the next visit the choice is remembered: only AdSense');
+  check(
+    (await page.$eval('.ad-slot.active .ad-label', r => r.textContent)) === 'Publicidade',
+    'the ad appears identified as advertising'
   );
 
-  await ir('/privacidade/');
-  await pagina.click('[data-abrir-preferencias]');
-  igual(await pagina.$eval('#consentir-ads', c => c.checked), true, 'as preferências mostram o que a pessoa aceitou');
-  zerar();
-  await pagina.click('#consentir-ga');
-  await pagina.click('[data-consentir="salvar"]');
+  await goTo('/privacidade/');
+  await page.click('[data-open-preferences]');
+  equal(await page.$eval('#consent-ads', c => c.checked), true, 'the preferences show what the person accepted');
+  resetRequests();
+  await page.click('#consent-ga');
+  await page.click('[data-consent="save"]');
   await new Promise(ok => setTimeout(ok, 400));
-  confere(doGa() === 1, 'aceitar estatísticas carrega o GA4');
-  dl = await camadas();
-  confere(
+  check(gaRequests() === 1, 'accepting analytics loads GA4');
+  dl = await dataLayers();
+  check(
     dl.some(a => a[0] === 'consent' && a[1] === 'update' && a[2].analytics_storage === 'granted') &&
       dl.some(a => a[0] === 'config' && a[1] === 'G-TESTE12345'),
-    'GA4 é configurado só depois do consentimento'
+    'GA4 is configured only after the consent'
   );
 
-  // Revogar: apaga os cookies de terceiros gravados no site e recarrega sem os scripts.
-  await pagina.evaluate(() => {
-    document.cookie = '_ga=GA1.1.teste; path=/';
-    document.cookie = '__gads=ID=teste; path=/';
-    document.cookie = 'outro=fica; path=/';
+  // Revoking: erases the third-party cookies stored on the site and reloads without the scripts.
+  await page.evaluate(() => {
+    document.cookie = '_ga=GA1.1.test; path=/';
+    document.cookie = '__gads=ID=test; path=/';
+    document.cookie = 'other=stays; path=/';
   });
-  await pagina.click('[data-abrir-preferencias]');
-  await pagina.click('#consentir-ads');
-  await pagina.click('#consentir-ga');
-  zerar();
-  await Promise.all([
-    pagina.waitForNavigation({ waitUntil: 'networkidle0' }),
-    pagina.click('[data-consentir="salvar"]'),
-  ]);
-  escolha = await escolhaGuardada();
-  confere(escolha.ads === false && escolha.ga === false, 'revogar grava a recusa');
-  confere(
-    pedidosGoogle.length === 0 && (await camadas()) === null,
-    'depois de revogar, a página recarrega sem nada do Google'
+  await page.click('[data-open-preferences]');
+  await page.click('#consent-ads');
+  await page.click('#consent-ga');
+  resetRequests();
+  await Promise.all([page.waitForNavigation({ waitUntil: 'networkidle0' }), page.click('[data-consent="save"]')]);
+  choice = await storedChoice();
+  check(choice.ads === false && choice.ga === false, 'revoking stores the refusal');
+  check(
+    googleRequests.length === 0 && (await dataLayers()) === null,
+    'after revoking, the page reloads without anything from Google'
   );
-  const cookies = (await pagina.cookies()).map(ck => ck.name);
-  confere(
-    !cookies.includes('_ga') && !cookies.includes('__gads') && cookies.includes('outro'),
-    `revogar apaga os cookies de anúncios e estatísticas (ficaram: ${cookies.join(', ')})`
+  const cookies = (await page.cookies()).map(ck => ck.name);
+  check(
+    !cookies.includes('_ga') && !cookies.includes('__gads') && cookies.includes('other'),
+    `revoking erases the ads and analytics cookies (left: ${cookies.join(', ')})`
   );
-  await pagina.deleteCookie({ name: 'outro', url: `${URL_BASE}/` });
+  await page.deleteCookie({ name: 'other', url: `${BASE_URL}/` });
 
-  await pagina.click('[data-abrir-preferencias]');
-  zerar();
-  await pagina.click('[data-consentir="tudo"]');
+  await page.click('[data-open-preferences]');
+  resetRequests();
+  await page.click('[data-consent="all"]');
   await new Promise(ok => setTimeout(ok, 400));
-  confere(doAds() === 1 && doGa() === 1, 'aceitar tudo carrega os dois serviços');
-  // Escolha vencida (mais de 12 meses) ou adulterada: volta a perguntar e não carrega nada.
-  for (const [descricao, valor] of [
-    ['vencida', { v: 1, ads: true, ga: true, em: Date.now() - 400 * 86400000 }],
-    ['adulterada', { v: 1, ads: 'true', ga: 1, em: Date.now() }],
-    ['no formato antigo', 'sim'],
+  check(adsRequests() === 1 && gaRequests() === 1, 'accepting all loads both services');
+  // Expired (more than 12 months) or tampered choice: asks again and loads nothing.
+  for (const [description, value] of [
+    ['expired', { v: 2, ads: true, ga: true, at: Date.now() - 400 * 86400000 }],
+    ['tampered', { v: 2, ads: 'true', ga: 1, at: Date.now() }],
+    ['in an unknown format', 'yes'],
   ]) {
-    await pagina.evaluate(v => localStorage.setItem('cnm:consentimento', JSON.stringify(v)), valor);
-    zerar();
-    await ir('/');
-    confere(
-      (await avisoVisivel()) && pedidosGoogle.length === 0,
-      `escolha ${descricao}: pergunta de novo e não carrega nada`
+    await page.evaluate(v => localStorage.setItem('cnm:consent', JSON.stringify(v)), value);
+    resetRequests();
+    await goTo('/');
+    check(
+      (await noticeVisible()) && googleRequests.length === 0,
+      `${description} choice: asks again and loads nothing`
     );
   }
-  await pagina.click('[data-consentir="tudo"]');
-  await ir('/privacidade/');
-  await pagina.click('[data-apagar-dados]');
-  await pagina.click('[data-apagar-dados]');
-  igual(await escolhaGuardada(), null, 'apagar meus dados também apaga a escolha de privacidade');
-  zerar();
-  await ir('/');
-  confere(
-    (await avisoVisivel()) && pedidosGoogle.length === 0,
-    'depois de apagar, o site volta ao estado inicial: pergunta e não carrega nada'
+  await page.click('[data-consent="all"]');
+  await goTo('/privacidade/');
+  await page.click('[data-erase-data]');
+  await page.click('[data-erase-data]');
+  equal(await storedChoice(), null, 'erasing my data also erases the privacy choice');
+  resetRequests();
+  await goTo('/');
+  check(
+    (await noticeVisible()) && googleRequests.length === 0,
+    'after erasing, the site goes back to the initial state: asks and loads nothing'
   );
-  igual(
-    foraDaOrigem.length,
+  equal(
+    offOrigin.length,
     0,
-    `com AdSense e GA4, só os dois endereços esperados do Google foram pedidos (${foraDaOrigem.slice(0, 3).join(' | ')})`
+    `with AdSense and GA4, only the two expected Google addresses were requested (${offOrigin.slice(0, 3).join(' | ')})`
   );
-  igual(
-    errosConsole.length,
+  equal(
+    consoleErrors.length,
     0,
-    `versão com anúncios: sem erros no console nem bloqueio da CSP (${errosConsole.slice(0, 3).join(' | ')})`
+    `version with ads: no errors in the console nor CSP blocking (${consoleErrors.slice(0, 3).join(' | ')})`
   );
-} catch (erro) {
-  falhas.push(`exceção: ${erro.message}`);
-  console.error(erro);
+} catch (error) {
+  failures.push(`exception: ${error.message}`);
+  console.error(error);
 } finally {
-  await navegador.close();
-  await fechar(servidor);
+  await browser.close();
+  await close(server);
 }
 
-console.log(`\nE2E: ${verificacoes} verificações, ${falhas.length} falha(s).`);
-if (falhas.length) {
-  for (const f of falhas) console.error(`FALHOU ${f}`);
+console.log(`\nE2E: ${checks} checks, ${failures.length} failure(s).`);
+if (failures.length) {
+  for (const f of failures) console.error(`FAILED ${f}`);
   process.exit(1);
 }

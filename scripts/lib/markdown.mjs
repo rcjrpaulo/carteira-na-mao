@@ -1,27 +1,27 @@
-// Mini-Markdown do Carteira na Mão. Suporta só o que os guias usam:
-// front matter, ## e ###, parágrafos, listas (- e 1.), **negrito**, [texto](url),
-// tabelas com | e avisos com "> ".
-// Links internos começam com "/" e recebem o basePath pela função `link`.
+// Mini-Markdown of Carteira na Mão. Supports only what the guides use:
+// front matter, ## and ###, paragraphs, lists (- and 1.), **bold**, [text](url),
+// tables with | and notices with "> ".
+// Internal links start with "/" and receive the basePath through the `link` function.
 
-export function esc(texto) {
-  return String(texto).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+export function esc(text) {
+  return String(text).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
 
-/** Separa o front matter (chave: valor) do corpo. */
-export function separarFrontMatter(texto) {
-  const m = /^---\n([\s\S]*?)\n---\n?([\s\S]*)$/.exec(texto.replace(/\r\n/g, '\n'));
-  if (!m) return { dados: {}, corpo: texto };
-  const dados = {};
-  for (const linha of m[1].split('\n')) {
-    const i = linha.indexOf(': ');
+/** Separates the front matter (key: value) from the body. */
+export function splitFrontMatter(text) {
+  const m = /^---\n([\s\S]*?)\n---\n?([\s\S]*)$/.exec(text.replace(/\r\n/g, '\n'));
+  if (!m) return { data: {}, body: text };
+  const data = {};
+  for (const line of m[1].split('\n')) {
+    const i = line.indexOf(': ');
     if (i === -1) continue;
-    dados[linha.slice(0, i).trim()] = linha.slice(i + 2).trim();
+    data[line.slice(0, i).trim()] = line.slice(i + 2).trim();
   }
-  return { dados, corpo: m[2] };
+  return { data, body: m[2] };
 }
 
-export function slugificar(texto) {
-  return String(texto)
+export function slugify(text) {
+  return String(text)
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '')
     .toLowerCase()
@@ -29,43 +29,43 @@ export function slugificar(texto) {
     .replace(/^-+|-+$/g, '');
 }
 
-/** Formatação dentro da linha. */
-export function inline(texto, link = u => u) {
-  let s = esc(texto);
-  s = s.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, rotulo, url) => {
-    // Só entram links https e links internos ("/caminho/" ou "#ancora"). Qualquer outro
-    // esquema (javascript:, data:, http: etc.) vira texto simples, sem link.
-    const externo = /^https:\/\/[^\s"'<>\\]+$/.test(url);
-    const interno = /^(?:\/(?!\/)|#)[^\s"'<>\\]*$/.test(url);
-    if (!externo && !interno) return rotulo;
-    const href = externo ? url : link(url);
-    return `<a href="${href}"${externo ? ' rel="noopener noreferrer external"' : ''}>${rotulo}</a>`;
+/** Inline formatting. */
+export function inline(text, link = u => u) {
+  let s = esc(text);
+  s = s.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, label, url) => {
+    // Only https links and internal links ("/path/" or "#anchor") get in. Any other
+    // scheme (javascript:, data:, http: etc.) becomes plain text, without a link.
+    const external = /^https:\/\/[^\s"'<>\\]+$/.test(url);
+    const internal = /^(?:\/(?!\/)|#)[^\s"'<>\\]*$/.test(url);
+    if (!external && !internal) return label;
+    const href = external ? url : link(url);
+    return `<a href="${href}"${external ? ' rel="noopener noreferrer external"' : ''}>${label}</a>`;
   });
   s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
   return s;
 }
 
-/** Texto puro de uma linha (sem marcação), para JSON-LD e descrições. */
-export function textoPuro(texto) {
-  return String(texto)
+/** Plain text of a line (without markup), for JSON-LD and descriptions. */
+export function plainText(text) {
+  return String(text)
     .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, '$1')
     .replace(/\*\*([^*]+)\*\*/g, '$1')
     .trim();
 }
 
-function tipoDaLinha(linha) {
-  if (/^###\s+/.test(linha)) return 'h3';
-  if (/^##\s+/.test(linha)) return 'h2';
-  if (/^-\s+/.test(linha)) return 'ul';
-  if (/^\d+\.\s+/.test(linha)) return 'ol';
-  if (/^\|/.test(linha)) return 'tabela';
-  if (/^>\s?/.test(linha)) return 'aviso';
-  if (linha.trim() === '') return 'vazio';
+function lineType(line) {
+  if (/^###\s+/.test(line)) return 'h3';
+  if (/^##\s+/.test(line)) return 'h2';
+  if (/^-\s+/.test(line)) return 'ul';
+  if (/^\d+\.\s+/.test(line)) return 'ol';
+  if (/^\|/.test(line)) return 'table';
+  if (/^>\s?/.test(line)) return 'notice';
+  if (line.trim() === '') return 'empty';
   return 'p';
 }
 
-function celulas(linha) {
-  return linha
+function cells(line) {
+  return line
     .trim()
     .replace(/^\|/, '')
     .replace(/\|$/, '')
@@ -73,123 +73,123 @@ function celulas(linha) {
     .map(c => c.trim());
 }
 
-/** Monta um bloco com as linhas seguidas do mesmo tipo (parágrafo, lista, tabela ou aviso). */
-function agrupar(tipo, linhas) {
-  if (tipo === 'ul') return { tipo, itens: linhas.map(l => l.replace(/^-\s+/, '').trim()) };
-  if (tipo === 'ol') return { tipo, itens: linhas.map(l => l.replace(/^\d+\.\s+/, '').trim()) };
-  if (tipo === 'aviso') return { tipo, texto: linhas.map(l => l.replace(/^>\s?/, '').trim()).join(' ') };
-  if (tipo === 'p') return { tipo, texto: linhas.map(l => l.trim()).join(' ') };
-  const brutas = linhas.map(celulas);
-  const temSeparador = brutas.length > 1 && brutas[1].every(c => /^:?-{2,}:?$/.test(c));
-  return { tipo, cabecalho: temSeparador ? brutas[0] : null, linhas: temSeparador ? brutas.slice(2) : brutas };
+/** Assembles a block from consecutive lines of the same type (paragraph, list, table or notice). */
+function group(type, rows) {
+  if (type === 'ul') return { type, items: rows.map(l => l.replace(/^-\s+/, '').trim()) };
+  if (type === 'ol') return { type, items: rows.map(l => l.replace(/^\d+\.\s+/, '').trim()) };
+  if (type === 'notice') return { type, text: rows.map(l => l.replace(/^>\s?/, '').trim()).join(' ') };
+  if (type === 'p') return { type, text: rows.map(l => l.trim()).join(' ') };
+  const rawRows = rows.map(cells);
+  const hasSeparator = rawRows.length > 1 && rawRows[1].every(c => /^:?-{2,}:?$/.test(c));
+  return { type, header: hasSeparator ? rawRows[0] : null, rows: hasSeparator ? rawRows.slice(2) : rawRows };
 }
 
 /**
- * Converte o corpo em blocos: { tipo, ... }.
- * Um título h2 seguido de número ("## 1. Fulano") continua sendo título.
+ * Converts the body into blocks: { type, ... }.
+ * An h2 title followed by a number ("## 1. Fulano") is still a title.
  */
-export function blocos(corpo) {
-  const linhas = corpo.replace(/\r\n/g, '\n').split('\n');
-  const saida = [];
+export function blocks(body) {
+  const rows = body.replace(/\r\n/g, '\n').split('\n');
+  const output = [];
   let i = 0;
-  while (i < linhas.length) {
-    const inicio = i;
-    const tipo = tipoDaLinha(linhas[i++]);
-    if (tipo === 'vazio') continue;
-    if (tipo === 'h2' || tipo === 'h3') {
-      saida.push({ tipo, texto: linhas[inicio].replace(/^#+\s+/, '').trim() });
+  while (i < rows.length) {
+    const start = i;
+    const type = lineType(rows[i++]);
+    if (type === 'empty') continue;
+    if (type === 'h2' || type === 'h3') {
+      output.push({ type, text: rows[start].replace(/^#+\s+/, '').trim() });
       continue;
     }
-    while (i < linhas.length && tipoDaLinha(linhas[i]) === tipo) i++;
-    saida.push(agrupar(tipo, linhas.slice(inicio, i)));
+    while (i < rows.length && lineType(rows[i]) === type) i++;
+    output.push(group(type, rows.slice(start, i)));
   }
-  return saida;
+  return output;
 }
 
-export function renderizarBlocos(lista, link = u => u) {
-  const usados = new Map();
-  const idUnico = texto => {
-    const base = slugificar(texto) || 'secao';
-    const n = usados.get(base) || 0;
-    usados.set(base, n + 1);
+export function renderBlocks(list, link = u => u) {
+  const used = new Map();
+  const uniqueId = text => {
+    const base = slugify(text) || 'secao';
+    const n = used.get(base) || 0;
+    used.set(base, n + 1);
     return n ? `${base}-${n + 1}` : base;
   };
-  return lista
+  return list
     .map(b => {
-      switch (b.tipo) {
+      switch (b.type) {
         case 'h2':
-          return `<h2 id="${idUnico(b.texto)}">${inline(b.texto, link)}</h2>`;
+          return `<h2 id="${uniqueId(b.text)}">${inline(b.text, link)}</h2>`;
         case 'h3':
-          return `<h3 id="${idUnico(b.texto)}">${inline(b.texto, link)}</h3>`;
+          return `<h3 id="${uniqueId(b.text)}">${inline(b.text, link)}</h3>`;
         case 'ul':
-          return `<ul>${b.itens.map(t => `<li>${inline(t, link)}</li>`).join('')}</ul>`;
+          return `<ul>${b.items.map(t => `<li>${inline(t, link)}</li>`).join('')}</ul>`;
         case 'ol':
-          return `<ol>${b.itens.map(t => `<li>${inline(t, link)}</li>`).join('')}</ol>`;
-        case 'tabela': {
-          const cab = b.cabecalho
-            ? `<thead><tr>${b.cabecalho.map(c => `<th scope="col">${inline(c, link)}</th>`).join('')}</tr></thead>`
+          return `<ol>${b.items.map(t => `<li>${inline(t, link)}</li>`).join('')}</ol>`;
+        case 'table': {
+          const header = b.header
+            ? `<thead><tr>${b.header.map(c => `<th scope="col">${inline(c, link)}</th>`).join('')}</tr></thead>`
             : '';
-          const corpo = b.linhas.map(l => `<tr>${l.map(c => `<td>${inline(c, link)}</td>`).join('')}</tr>`).join('');
-          return `<div class="tabela-rolagem" tabindex="0" role="region" aria-label="Tabela"><table>${cab}<tbody>${corpo}</tbody></table></div>`;
+          const body = b.rows.map(l => `<tr>${l.map(c => `<td>${inline(c, link)}</td>`).join('')}</tr>`).join('');
+          return `<div class="table-scroll" tabindex="0" role="region" aria-label="Tabela"><table>${header}<tbody>${body}</tbody></table></div>`;
         }
-        case 'aviso':
-          return `<p class="aviso">${inline(b.texto, link)}</p>`;
+        case 'notice':
+          return `<p class="notice">${inline(b.text, link)}</p>`;
         default:
-          return `<p>${inline(b.texto, link)}</p>`;
+          return `<p>${inline(b.text, link)}</p>`;
       }
     })
     .join('\n');
 }
 
 /**
- * Lê um guia: devolve dados, html do corpo (sem FAQ nem fontes), a lista de perguntas
- * frequentes, as fontes e o sumário (títulos h2).
+ * Reads a guide: returns data, html of the body (without FAQ or sources), the list of frequently asked
+ * questions, the sources and the table of contents (h2 titles).
  */
-export function lerGuia(texto, link = u => u) {
-  const { dados, corpo } = separarFrontMatter(texto);
-  const todos = blocos(corpo);
-  const iFaq = todos.findIndex(b => b.tipo === 'h2' && /^perguntas frequentes$/i.test(b.texto));
-  const iFontes = todos.findIndex(b => b.tipo === 'h2' && /^fontes$/i.test(b.texto));
-  const fimCorpo = Math.min(...[iFaq, iFontes, todos.length].filter(x => x >= 0));
-  const principais = todos.slice(0, fimCorpo);
+export function readGuide(text, link = u => u) {
+  const { data, body } = splitFrontMatter(text);
+  const all = blocks(body);
+  const iFaq = all.findIndex(b => b.type === 'h2' && /^perguntas frequentes$/i.test(b.text));
+  const iSources = all.findIndex(b => b.type === 'h2' && /^fontes$/i.test(b.text));
+  const bodyEnd = Math.min(...[iFaq, iSources, all.length].filter(x => x >= 0));
+  const mainBlocks = all.slice(0, bodyEnd);
   const faq = [];
   if (iFaq >= 0) {
-    const fim = iFontes > iFaq ? iFontes : todos.length;
-    let atual = null;
-    for (const b of todos.slice(iFaq + 1, fim)) {
-      if (b.tipo === 'h3') {
-        atual = { pergunta: textoPuro(b.texto), blocos: [] };
-        faq.push(atual);
-      } else if (atual) {
-        atual.blocos.push(b);
+    const end = iSources > iFaq ? iSources : all.length;
+    let current = null;
+    for (const b of all.slice(iFaq + 1, end)) {
+      if (b.type === 'h3') {
+        current = { question: plainText(b.text), blocks: [] };
+        faq.push(current);
+      } else if (current) {
+        current.blocks.push(b);
       }
     }
   }
-  const fontes = [];
-  if (iFontes >= 0) {
-    const fim = iFaq > iFontes ? iFaq : todos.length;
-    for (const b of todos.slice(iFontes + 1, fim)) {
-      if (b.tipo !== 'ul') continue;
-      for (const item of b.itens) {
+  const sources = [];
+  if (iSources >= 0) {
+    const end = iFaq > iSources ? iFaq : all.length;
+    for (const b of all.slice(iSources + 1, end)) {
+      if (b.type !== 'ul') continue;
+      for (const item of b.items) {
         const m = /^\[([^\]]+)\]\(([^)\s]+)\)(.*)$/.exec(item);
-        fontes.push(m ? { rotulo: m[1], url: m[2], resto: m[3].trim() } : { rotulo: item, url: null, resto: '' });
+        sources.push(m ? { label: m[1], url: m[2], rest: m[3].trim() } : { label: item, url: null, rest: '' });
       }
     }
   }
   return {
-    dados,
-    html: renderizarBlocos(principais, link),
-    sumario: principais
-      .filter(b => b.tipo === 'h2')
-      .map(b => ({ texto: textoPuro(b.texto), id: slugificar(textoPuro(b.texto)) })),
+    data,
+    html: renderBlocks(mainBlocks, link),
+    toc: mainBlocks
+      .filter(b => b.type === 'h2')
+      .map(b => ({ text: plainText(b.text), id: slugify(plainText(b.text)) })),
     faq: faq.map(f => ({
-      pergunta: f.pergunta,
-      html: renderizarBlocos(f.blocos, link),
-      texto: f.blocos
-        .map(b => (b.tipo === 'p' ? textoPuro(b.texto) : (b.itens || []).map(textoPuro).join(' ')))
+      question: f.question,
+      html: renderBlocks(f.blocks, link),
+      text: f.blocks
+        .map(b => (b.type === 'p' ? plainText(b.text) : (b.items || []).map(plainText).join(' ')))
         .join(' '),
     })),
-    fontes,
-    palavras: corpo.split(/\s+/).filter(Boolean).length,
+    sources,
+    words: body.split(/\s+/).filter(Boolean).length,
   };
 }

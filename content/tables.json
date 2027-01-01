@@ -1,0 +1,425 @@
+{
+  "checkedOn": "2026-12-30",
+  "severities": [
+    {
+      "severity": "Leve",
+      "points": 3,
+      "amount": 88.38
+    },
+    {
+      "severity": "Média",
+      "points": 4,
+      "amount": 130.16
+    },
+    {
+      "severity": "Grave",
+      "points": 5,
+      "amount": 195.23
+    },
+    {
+      "severity": "Gravíssima",
+      "points": 7,
+      "amount": 293.47
+    }
+  ],
+  "multipliers": [
+    {
+      "factor": 2,
+      "example": "Dirigir veículo de categoria diferente da habilitação (art. 162, III)"
+    },
+    {
+      "factor": 3,
+      "example": "Dirigir sem possuir habilitação (art. 162, I); velocidade mais de 50% acima do limite (art. 218, III)"
+    },
+    {
+      "factor": 5,
+      "example": "Ultrapassar pela contramão em linha contínua amarela (art. 203, V); omissão de socorro (art. 176)"
+    },
+    {
+      "factor": 10,
+      "example": "Dirigir sob influência de álcool (art. 165); recusar o teste (art. 165-A); disputar corrida (art. 173)"
+    }
+  ],
+  "suspension": [
+    {
+      "situation": "Duas ou mais infrações gravíssimas em 12 meses",
+      "limit": "20 pontos"
+    },
+    {
+      "situation": "Uma infração gravíssima em 12 meses",
+      "limit": "30 pontos"
+    },
+    {
+      "situation": "Nenhuma infração gravíssima em 12 meses",
+      "limit": "40 pontos"
+    },
+    {
+      "situation": "Condutor que exerce atividade remunerada ao veículo",
+      "limit": "40 pontos, qualquer que seja a natureza das infrações"
+    }
+  ],
+  "infractions": [
+    {
+      "conduct": "Dirigir sem possuir CNH, Permissão para Dirigir ou ACC",
+      "article": "162, I",
+      "severity": "Gravíssima",
+      "factor": 3,
+      "extra": "Retenção do veículo até a apresentação de condutor habilitado"
+    },
+    {
+      "conduct": "Dirigir com a habilitação cassada ou com o direito de dirigir suspenso",
+      "article": "162, II",
+      "severity": "Gravíssima",
+      "factor": 3,
+      "extra": "Recolhimento da habilitação e retenção do veículo; leva à cassação (art. 263)"
+    },
+    {
+      "conduct": "Dirigir veículo de categoria diferente da habilitação",
+      "article": "162, III",
+      "severity": "Gravíssima",
+      "factor": 2,
+      "extra": "Retenção do veículo até a apresentação de condutor habilitado"
+    },
+    {
+      "conduct": "Dirigir com a CNH vencida há mais de 30 dias",
+      "article": "162, V",
+      "severity": "Gravíssima",
+      "factor": 1,
+      "extra": "Retenção do veículo até a apresentação de condutor habilitado"
+    },
+    {
+      "conduct": "Dirigir sob a influência de álcool ou de outra substância psicoativa",
+      "article": "165",
+      "severity": "Gravíssima",
+      "factor": 10,
+      "extra": "Suspensão do direito de dirigir por 12 meses; multa em dobro na reincidência em 12 meses",
+      "noPoints": true
+    },
+    {
+      "conduct": "Recusar o teste do bafômetro ou outro exame",
+      "article": "165-A",
+      "severity": "Gravíssima",
+      "factor": 10,
+      "extra": "Suspensão do direito de dirigir por 12 meses",
+      "noPoints": true
+    },
+    {
+      "conduct": "Condutor ou passageiro sem cinto de segurança",
+      "article": "167",
+      "severity": "Grave",
+      "factor": 1,
+      "extra": "Retenção do veículo até a colocação do cinto"
+    },
+    {
+      "conduct": "Transportar criança sem observar as normas de segurança",
+      "article": "168",
+      "severity": "Gravíssima",
+      "factor": 1,
+      "extra": "Retenção do veículo até sanar a irregularidade"
+    },
+    {
+      "conduct": "Dirigir sem atenção ou sem os cuidados indispensáveis à segurança",
+      "article": "169",
+      "severity": "Leve",
+      "factor": 1,
+      "extra": ""
+    },
+    {
+      "conduct": "Atirar do veículo ou abandonar na via objetos ou substâncias",
+      "article": "172",
+      "severity": "Média",
+      "factor": 1,
+      "extra": ""
+    },
+    {
+      "conduct": "Disputar corrida (racha)",
+      "article": "173",
+      "severity": "Gravíssima",
+      "factor": 10,
+      "extra": "Suspensão do direito de dirigir; multa em dobro na reincidência em 12 meses",
+      "noPoints": true
+    },
+    {
+      "conduct": "Exibir manobra perigosa, arrancada brusca ou derrapagem",
+      "article": "175",
+      "severity": "Gravíssima",
+      "factor": 10,
+      "extra": "Suspensão do direito de dirigir; multa em dobro na reincidência em 12 meses",
+      "noPoints": true
+    },
+    {
+      "conduct": "Condutor envolvido em sinistro com vítima deixar de prestar ou providenciar socorro",
+      "article": "176, I",
+      "severity": "Gravíssima",
+      "factor": 5,
+      "extra": "Suspensão do direito de dirigir",
+      "noPoints": true
+    },
+    {
+      "conduct": "Ficar com o veículo imobilizado na via por falta de combustível",
+      "article": "180",
+      "severity": "Média",
+      "factor": 1,
+      "extra": "Remoção do veículo"
+    },
+    {
+      "conduct": "Estacionar na calçada, sobre a faixa de pedestres, em ciclovia ou ciclofaixa",
+      "article": "181, VIII",
+      "severity": "Grave",
+      "factor": 1,
+      "extra": "Remoção do veículo"
+    },
+    {
+      "conduct": "Estacionar em fila dupla",
+      "article": "181, XI",
+      "severity": "Grave",
+      "factor": 1,
+      "extra": "Remoção do veículo"
+    },
+    {
+      "conduct": "Estacionar onde a placa proíbe estacionar (R-6a)",
+      "article": "181, XVIII",
+      "severity": "Média",
+      "factor": 1,
+      "extra": "Remoção do veículo"
+    },
+    {
+      "conduct": "Estacionar onde a placa proíbe parar e estacionar (R-6c)",
+      "article": "181, XIX",
+      "severity": "Grave",
+      "factor": 1,
+      "extra": "Remoção do veículo"
+    },
+    {
+      "conduct": "Estacionar em vaga de pessoa com deficiência ou de idoso, sem credencial",
+      "article": "181, XX",
+      "severity": "Gravíssima",
+      "factor": 1,
+      "extra": "Remoção do veículo"
+    },
+    {
+      "conduct": "Parar sobre a faixa de pedestres na mudança de sinal luminoso",
+      "article": "183",
+      "severity": "Média",
+      "factor": 1,
+      "extra": ""
+    },
+    {
+      "conduct": "Transitar pela contramão em via de sentido único",
+      "article": "186, II",
+      "severity": "Gravíssima",
+      "factor": 1,
+      "extra": ""
+    },
+    {
+      "conduct": "Deixar de dar passagem a veículo de emergência em serviço de urgência",
+      "article": "189",
+      "severity": "Gravíssima",
+      "factor": 1,
+      "extra": ""
+    },
+    {
+      "conduct": "Deixar de guardar distância de segurança lateral e frontal",
+      "article": "192",
+      "severity": "Grave",
+      "factor": 1,
+      "extra": ""
+    },
+    {
+      "conduct": "Transitar em calçada, ciclovia, ciclofaixa, canteiro ou acostamento",
+      "article": "193",
+      "severity": "Gravíssima",
+      "factor": 3,
+      "extra": ""
+    },
+    {
+      "conduct": "Deixar de sinalizar com antecedência a manobra (seta ou gesto de braço)",
+      "article": "196",
+      "severity": "Grave",
+      "factor": 1,
+      "extra": ""
+    },
+    {
+      "conduct": "Deixar de guardar 1,50 m ao passar ou ultrapassar bicicleta",
+      "article": "201",
+      "severity": "Média",
+      "factor": 1,
+      "extra": ""
+    },
+    {
+      "conduct": "Ultrapassar pelo acostamento, em interseções ou em passagens de nível",
+      "article": "202",
+      "severity": "Gravíssima",
+      "factor": 5,
+      "extra": ""
+    },
+    {
+      "conduct": "Ultrapassar pela contramão em curva sem visibilidade, ponte, viaduto, túnel ou onde há linha contínua amarela",
+      "article": "203",
+      "severity": "Gravíssima",
+      "factor": 5,
+      "extra": "Multa em dobro na reincidência em 12 meses"
+    },
+    {
+      "conduct": "Avançar o sinal vermelho do semáforo ou a parada obrigatória",
+      "article": "208",
+      "severity": "Gravíssima",
+      "factor": 1,
+      "extra": ""
+    },
+    {
+      "conduct": "Deixar de parar antes de transpor linha férrea",
+      "article": "212",
+      "severity": "Gravíssima",
+      "factor": 1,
+      "extra": ""
+    },
+    {
+      "conduct": "Deixar de dar preferência a pedestre que está na faixa",
+      "article": "214, I",
+      "severity": "Gravíssima",
+      "factor": 1,
+      "extra": ""
+    },
+    {
+      "conduct": "Velocidade até 20% acima do limite",
+      "article": "218, I",
+      "severity": "Média",
+      "factor": 1,
+      "extra": ""
+    },
+    {
+      "conduct": "Velocidade mais de 20% e até 50% acima do limite",
+      "article": "218, II",
+      "severity": "Grave",
+      "factor": 1,
+      "extra": ""
+    },
+    {
+      "conduct": "Velocidade mais de 50% acima do limite",
+      "article": "218, III",
+      "severity": "Gravíssima",
+      "factor": 3,
+      "extra": "Suspensão do direito de dirigir",
+      "noPoints": true
+    },
+    {
+      "conduct": "Usar a buzina entre 22h e 6h ou de forma prolongada",
+      "article": "227",
+      "severity": "Leve",
+      "factor": 1,
+      "extra": ""
+    },
+    {
+      "conduct": "Conduzir veículo em mau estado de conservação, comprometendo a segurança (pneu careca, por exemplo)",
+      "article": "230, XVIII",
+      "severity": "Grave",
+      "factor": 1,
+      "extra": "Retenção do veículo para regularização"
+    },
+    {
+      "conduct": "Conduzir veículo com lâmpada queimada ou defeito na iluminação",
+      "article": "230, XXII",
+      "severity": "Média",
+      "factor": 1,
+      "extra": ""
+    },
+    {
+      "conduct": "Conduzir motocicleta sem capacete ou com passageiro sem capacete",
+      "article": "244, I e II",
+      "severity": "Gravíssima",
+      "factor": 1,
+      "extra": "Suspensão do direito de dirigir; retenção do veículo e recolhimento da habilitação",
+      "noPoints": true
+    },
+    {
+      "conduct": "Deixar de manter o farol baixo aceso à noite ou, de dia, em túnel, sob chuva ou neblina",
+      "article": "250, I",
+      "severity": "Média",
+      "factor": 1,
+      "extra": ""
+    },
+    {
+      "conduct": "Dirigir com apenas uma das mãos, com fones de ouvido ou falando ao telefone",
+      "article": "252, V e VI",
+      "severity": "Média",
+      "factor": 1,
+      "extra": ""
+    },
+    {
+      "conduct": "Dirigir segurando ou manuseando o telefone celular",
+      "article": "252, parágrafo único",
+      "severity": "Gravíssima",
+      "factor": 1,
+      "extra": ""
+    }
+  ],
+  "speed": {
+    "urban": [
+      {
+        "road": "Via de trânsito rápido",
+        "description": "Acessos especiais, trânsito livre, sem cruzamentos em nível, sem acesso direto aos lotes e sem travessia de pedestres em nível",
+        "limit": "80 km/h"
+      },
+      {
+        "road": "Via arterial",
+        "description": "Cruzamentos em nível, em geral com semáforo; dá acesso aos lotes e às vias secundárias e locais e liga regiões da cidade",
+        "limit": "60 km/h"
+      },
+      {
+        "road": "Via coletora",
+        "description": "Coleta e distribui o trânsito que precisa entrar nas vias de trânsito rápido ou arteriais, ou sair delas",
+        "limit": "40 km/h"
+      },
+      {
+        "road": "Via local",
+        "description": "Cruzamentos em nível sem semáforo; destinada ao acesso local ou a áreas restritas",
+        "limit": "30 km/h"
+      }
+    ],
+    "rural": [
+      {
+        "road": "Rodovia de pista dupla",
+        "vehicles": "Automóveis, camionetas, caminhonetes e motocicletas",
+        "limit": "110 km/h"
+      },
+      {
+        "road": "Rodovia de pista dupla",
+        "vehicles": "Demais veículos",
+        "limit": "90 km/h"
+      },
+      {
+        "road": "Rodovia de pista simples",
+        "vehicles": "Automóveis, camionetas, caminhonetes e motocicletas",
+        "limit": "100 km/h"
+      },
+      {
+        "road": "Rodovia de pista simples",
+        "vehicles": "Demais veículos",
+        "limit": "90 km/h"
+      },
+      {
+        "road": "Estrada (via rural não pavimentada)",
+        "vehicles": "Todos os veículos",
+        "limit": "60 km/h"
+      }
+    ],
+    "excess": [
+      {
+        "range": "Até 20% acima do limite",
+        "severity": "Média",
+        "consequence": "Multa de R$ 130,16 e 4 pontos"
+      },
+      {
+        "range": "Mais de 20% e até 50% acima do limite",
+        "severity": "Grave",
+        "consequence": "Multa de R$ 195,23 e 5 pontos"
+      },
+      {
+        "range": "Mais de 50% acima do limite",
+        "severity": "Gravíssima",
+        "consequence": "Multa de R$ 880,41 (três vezes), 7 pontos e suspensão do direito de dirigir"
+      }
+    ]
+  }
+}

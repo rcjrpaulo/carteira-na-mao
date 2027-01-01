@@ -1,5 +1,5 @@
-# Conteúdo editorial e arquivos gerados: o formatador não mexe.
-conteudo/
+# Editorial content and generated files: the formatter leaves them alone.
+content/
 docs/
 static/
 dist/

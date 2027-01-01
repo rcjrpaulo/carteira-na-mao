@@ -1,0 +1,1158 @@
+[
+  {
+    "id": "inf-001",
+    "module": "infracoes",
+    "topic": "natureza-pontos-e-multas",
+    "statement": "Quantos pontos são registrados no prontuário do condutor por uma infração de natureza gravíssima?",
+    "options": [
+      "3 pontos.",
+      "4 pontos.",
+      "5 pontos.",
+      "7 pontos."
+    ],
+    "correctOption": 3,
+    "explanation": "A pontuação segue a natureza da infração: leve, 3 pontos; média, 4; grave, 5; gravíssima, 7. O fator multiplicador de algumas gravíssimas aumenta o valor da multa, mas os pontos continuam sendo 7.",
+    "legalBasis": "CTB, art. 259",
+    "sign": null,
+    "difficulty": 1
+  },
+  {
+    "id": "inf-002",
+    "module": "infracoes",
+    "topic": "natureza-pontos-e-multas",
+    "statement": "Qual é o valor da multa de uma infração de natureza grave, sem fator multiplicador?",
+    "options": [
+      "R$ 88,38.",
+      "R$ 195,23.",
+      "R$ 130,16.",
+      "R$ 293,47."
+    ],
+    "correctOption": 1,
+    "explanation": "Os valores estão no próprio CTB e são os mesmos desde 2016: leve, R$ 88,38; média, R$ 130,16; grave, R$ 195,23; gravíssima, R$ 293,47. Quando o artigo da infração prevê multa multiplicada (três, cinco, dez vezes), o fator incide sobre o valor base.",
+    "legalBasis": "CTB, art. 258 (redação da Lei nº 13.281/2016)",
+    "sign": null,
+    "difficulty": 2
+  },
+  {
+    "id": "inf-003",
+    "module": "infracoes",
+    "topic": "natureza-pontos-e-multas",
+    "statement": "Um condutor comum, sem nenhuma infração gravíssima no período, tem o direito de dirigir suspenso ao atingir quantos pontos em 12 meses?",
+    "options": [
+      "40 pontos.",
+      "20 pontos.",
+      "30 pontos.",
+      "21 pontos."
+    ],
+    "correctOption": 0,
+    "explanation": "Desde a Lei nº 14.071/2020 o limite depende das gravíssimas no período de 12 meses: 20 pontos se houver duas ou mais gravíssimas; 30 pontos se houver uma; 40 pontos se não houver nenhuma.",
+    "legalBasis": "CTB, art. 261, I",
+    "sign": null,
+    "difficulty": 2
+  },
+  {
+    "id": "inf-004",
+    "module": "infracoes",
+    "topic": "natureza-pontos-e-multas",
+    "statement": "Um motorista que exerce atividade remunerada ao veículo tem que limite de pontos em 12 meses antes da suspensão do direito de dirigir?",
+    "options": [
+      "20 pontos, sempre.",
+      "30 pontos, se tiver cometido uma infração gravíssima no período.",
+      "40 pontos, independentemente da natureza das infrações.",
+      "Não há limite de pontos para quem trabalha dirigindo."
+    ],
+    "correctOption": 2,
+    "explanation": "Para o condutor que exerce atividade remunerada ao veículo, a suspensão por pontos ocorre aos 40 pontos, qualquer que seja a natureza das infrações. Ao atingir 30 pontos, ele pode optar por um curso preventivo de reciclagem.",
+    "legalBasis": "CTB, art. 261, § 5º",
+    "sign": null,
+    "difficulty": 3
+  },
+  {
+    "id": "inf-005",
+    "module": "infracoes",
+    "topic": "infracoes-mais-cometidas",
+    "statement": "Em uma via com limite de 60 km/h, um veículo é flagrado por radar a 95 km/h, valor já considerado para a autuação. Qual é a consequência?",
+    "options": [
+      "Infração média, com multa simples.",
+      "Infração grave, com multa simples.",
+      "Infração gravíssima, com multa simples, sem suspensão.",
+      "Infração gravíssima, com multa multiplicada por três e suspensão do direito de dirigir."
+    ],
+    "correctOption": 3,
+    "explanation": "95 km/h está mais de 50% acima de 60 km/h (o limite de 50% seria 90 km/h). Excesso de até 20% é infração média; acima de 20% até 50%, grave; acima de 50%, gravíssima com multa três vezes maior e suspensão do direito de dirigir.",
+    "legalBasis": "CTB, art. 218",
+    "sign": null,
+    "difficulty": 3
+  },
+  {
+    "id": "inf-006",
+    "module": "infracoes",
+    "topic": "infracoes-mais-cometidas",
+    "statement": "Dirigir segurando ou manuseando o telefone celular é infração de que natureza?",
+    "options": [
+      "Gravíssima.",
+      "Grave.",
+      "Média.",
+      "Leve."
+    ],
+    "correctOption": 0,
+    "explanation": "Dirigir com apenas uma das mãos é, em regra, infração média, mas o CTB agrava o caso do celular: se o condutor estiver segurando ou manuseando o aparelho, a infração é gravíssima. Usar fones ou falar ao telefone sem segurar o aparelho é infração média.",
+    "legalBasis": "CTB, art. 252, V, VI e parágrafo único",
+    "sign": null,
+    "difficulty": 2
+  },
+  {
+    "id": "inf-007",
+    "module": "infracoes",
+    "topic": "infracoes-mais-cometidas",
+    "statement": "O passageiro do banco traseiro está sem cinto de segurança. O que o CTB prevê?",
+    "options": [
+      "Nada: o cinto só é obrigatório para quem viaja nos bancos dianteiros do veículo.",
+      "Infração leve, apenas em rodovias.",
+      "Infração grave, com retenção do veículo até a colocação do cinto.",
+      "Infração gravíssima, com apreensão do veículo."
+    ],
+    "correctOption": 2,
+    "explanation": "O cinto é obrigatório para o condutor e para todos os passageiros, em todas as vias do território nacional. Deixar o condutor ou o passageiro de usá-lo é infração grave, e o veículo fica retido até que o cinto seja colocado.",
+    "legalBasis": "CTB, arts. 65 e 167",
+    "sign": null,
+    "difficulty": 1
+  },
+  {
+    "id": "inf-008",
+    "module": "infracoes",
+    "topic": "alcool-e-crimes-de-transito",
+    "statement": "Qual é a penalidade administrativa para quem dirige sob a influência de álcool?",
+    "options": [
+      "Multa simples de infração grave e 5 pontos.",
+      "Multa gravíssima multiplicada por dez e suspensão do direito de dirigir por 12 meses.",
+      "Multa gravíssima multiplicada por três, advertência por escrito e curso de reciclagem obrigatório.",
+      "Apenas retenção do veículo até o condutor ficar sóbrio."
+    ],
+    "correctOption": 1,
+    "explanation": "Dirigir sob a influência de álcool ou de outra substância psicoativa é infração gravíssima, com multa de dez vezes (R$ 2.934,70) e suspensão do direito de dirigir por 12 meses, além do recolhimento da habilitação e da retenção do veículo. A multa dobra em caso de reincidência em 12 meses. Qualquer concentração de álcool já sujeita o condutor a essas penalidades.",
+    "legalBasis": "CTB, arts. 165 e 276",
+    "sign": null,
+    "difficulty": 2
+  },
+  {
+    "id": "inf-009",
+    "module": "infracoes",
+    "topic": "alcool-e-crimes-de-transito",
+    "statement": "Em uma fiscalização, o condutor se recusa a fazer o teste do bafômetro. O que acontece?",
+    "options": [
+      "Nada, pois ninguém é obrigado a produzir prova contra si.",
+      "Recebe apenas uma advertência por escrito.",
+      "É multado por infração média e segue viagem.",
+      "Responde por infração gravíssima, com multa de dez vezes e suspensão por 12 meses."
+    ],
+    "correctOption": 3,
+    "explanation": "A recusa em se submeter ao teste, exame clínico, perícia ou outro procedimento que permita certificar a influência de álcool é uma infração própria, com as mesmas penalidades de dirigir alcoolizado: gravíssima, multa de dez vezes, suspensão por 12 meses, recolhimento da habilitação e retenção do veículo.",
+    "legalBasis": "CTB, art. 165-A",
+    "sign": null,
+    "difficulty": 2
+  },
+  {
+    "id": "inf-010",
+    "module": "infracoes",
+    "topic": "alcool-e-crimes-de-transito",
+    "statement": "A partir de que resultado no etilômetro a embriaguez ao volante passa a ser também crime de trânsito?",
+    "options": [
+      "0,3 miligrama de álcool por litro de ar alveolar, ou mais.",
+      "Qualquer valor acima de zero.",
+      "0,6 miligrama de álcool por litro de ar alveolar, ou mais.",
+      "1 miligrama de álcool por litro de ar alveolar, ou mais."
+    ],
+    "correctOption": 0,
+    "explanation": "A infração administrativa existe com qualquer concentração de álcool. O crime de conduzir com capacidade psicomotora alterada se configura com 6 decigramas de álcool por litro de sangue, 0,3 mg por litro de ar alveolar ou sinais de alteração da capacidade psicomotora. A pena é de detenção de seis meses a três anos, multa e suspensão ou proibição de obter a habilitação.",
+    "legalBasis": "CTB, art. 306",
+    "sign": null,
+    "difficulty": 3
+  },
+  {
+    "id": "inf-011",
+    "module": "infracoes",
+    "topic": "habilitacao-e-documentos",
+    "statement": "Durante o ano de validade da Permissão para Dirigir, o que impede o condutor de receber a CNH definitiva?",
+    "options": [
+      "Cometer qualquer infração, mesmo que leve.",
+      "Cometer infração grave ou gravíssima, ou ser reincidente em infração média.",
+      "Somar 20 pontos ou mais no prontuário.",
+      "Deixar de fazer um novo exame teórico e um novo exame de direção ao fim do período."
+    ],
+    "correctOption": 1,
+    "explanation": "A Permissão para Dirigir vale um ano. A CNH é conferida ao fim desse prazo desde que o condutor não tenha cometido infração grave ou gravíssima nem seja reincidente em infração média. Quem não cumpre a condição precisa reiniciar todo o processo de habilitação.",
+    "legalBasis": "CTB, art. 148, §§ 2º a 4º; Resolução Contran nº 1.020/2025, arts. 49 a 51",
+    "sign": null,
+    "difficulty": 2
+  },
+  {
+    "id": "inf-012",
+    "module": "infracoes",
+    "topic": "habilitacao-e-documentos",
+    "statement": "Dirigir com a CNH vencida há mais de 30 dias é infração de que natureza?",
+    "options": [
+      "Leve, com advertência.",
+      "Média, com multa.",
+      "Gravíssima, com retenção do veículo até a apresentação de condutor habilitado.",
+      "Não é infração se o condutor já tiver agendado a renovação no Detran do seu estado."
+    ],
+    "correctOption": 2,
+    "explanation": "O condutor pode dirigir por até 30 dias depois do vencimento da CNH. Passado esse prazo, dirigir com a habilitação vencida é infração gravíssima, com multa e retenção do veículo até que se apresente um condutor habilitado.",
+    "legalBasis": "CTB, art. 162, V",
+    "sign": null,
+    "difficulty": 2
+  },
+  {
+    "id": "inf-013",
+    "module": "infracoes",
+    "topic": "habilitacao-e-documentos",
+    "statement": "A categoria B habilita a conduzir veículo motorizado, não abrangido pela categoria A, com que limites?",
+    "options": [
+      "Peso bruto total de até 6.000 kg e lotação de até 12 lugares.",
+      "Qualquer peso, desde que a lotação não passe de 5 lugares.",
+      "Peso bruto total de até 2.500 kg e lotação de até 5 lugares.",
+      "Peso bruto total de até 3.500 kg e lotação de até 8 lugares, fora o do motorista."
+    ],
+    "correctOption": 3,
+    "explanation": "A categoria B cobre veículos de até 3.500 kg de peso bruto total e até oito lugares, excluído o do motorista. Acima desse peso, no transporte de carga, é preciso a categoria C; acima dessa lotação, no transporte de passageiros, a categoria D. Há regra específica para elétricos e híbridos de até 4.250 kg.",
+    "legalBasis": "CTB, art. 143, II e § 2º-A",
+    "sign": null,
+    "difficulty": 2
+  },
+  {
+    "id": "inf-014",
+    "module": "infracoes",
+    "topic": "penalidades-e-medidas-administrativas",
+    "statement": "Em que situação a penalidade de advertência por escrito deve ser aplicada no lugar da multa?",
+    "options": [
+      "Em infração leve ou média, se o infrator não cometeu nenhuma outra infração nos últimos 12 meses.",
+      "Em qualquer infração, se o infrator pedir no prazo de defesa.",
+      "Em infração grave, na primeira vez em que for cometida.",
+      "Apenas para condutores com Permissão para Dirigir."
+    ],
+    "correctOption": 0,
+    "explanation": "A advertência por escrito deve ser imposta à infração de natureza leve ou média, passível de multa, quando o infrator não tiver cometido nenhuma outra infração nos últimos 12 meses. Não vale para infrações graves ou gravíssimas.",
+    "legalBasis": "CTB, art. 267",
+    "sign": null,
+    "difficulty": 2
+  },
+  {
+    "id": "inf-015",
+    "module": "infracoes",
+    "topic": "penalidades-e-medidas-administrativas",
+    "statement": "Um condutor com o direito de dirigir suspenso é flagrado conduzindo um veículo. Além da multa, qual penalidade o CTB prevê?",
+    "options": [
+      "Nova suspensão, pelo mesmo prazo da primeira.",
+      "Advertência por escrito.",
+      "Cassação do documento de habilitação.",
+      "Apenas a retenção do veículo."
+    ],
+    "correctOption": 2,
+    "explanation": "A cassação do documento de habilitação ocorre, entre outros casos, quando o infrator conduz qualquer veículo estando com o direito de dirigir suspenso. Depois de dois anos da cassação, ele pode pedir a reabilitação, refazendo todos os exames necessários à habilitação.",
+    "legalBasis": "CTB, art. 263, I e § 2º, e art. 162, II",
+    "sign": null,
+    "difficulty": 2
+  },
+  {
+    "id": "inf-016",
+    "module": "infracoes",
+    "topic": "infracoes-mais-cometidas",
+    "statement": "Avançar o sinal vermelho do semáforo é infração de que natureza?",
+    "options": [
+      "Média, com 4 pontos.",
+      "Gravíssima, com 7 pontos.",
+      "Grave, com 5 pontos.",
+      "Gravíssima, com multa de cinco vezes."
+    ],
+    "correctOption": 1,
+    "explanation": "Avançar o sinal vermelho ou o de parada obrigatória é infração gravíssima, com multa simples (R$ 293,47) e 7 pontos. A exceção é a conversão à direita onde houver sinalização que a permita com o sinal vermelho.",
+    "legalBasis": "CTB, arts. 208, 44-A e 259",
+    "sign": null,
+    "difficulty": 1
+  },
+  {
+    "id": "inf-017",
+    "module": "infracoes",
+    "topic": "notificacao-defesa-e-recursos",
+    "statement": "O veículo foi multado por radar e quem dirigia não era o proprietário. Qual é o prazo para indicar o condutor infrator?",
+    "options": [
+      "15 dias, contados da data da infração.",
+      "60 dias, contados do vencimento da multa.",
+      "5 dias úteis, contados do pagamento da multa.",
+      "30 dias, contados da notificação da autuação."
+    ],
+    "correctOption": 3,
+    "explanation": "Quando o infrator não é identificado na hora, o principal condutor ou o proprietário tem 30 dias, contados da notificação da autuação, para apresentá-lo. Se não o fizer, a responsabilidade pela infração (e os pontos) fica com o principal condutor ou, na falta dele, com o proprietário.",
+    "legalBasis": "CTB, art. 257, § 7º",
+    "sign": null,
+    "difficulty": 2
+  },
+  {
+    "id": "inf-018",
+    "module": "infracoes",
+    "topic": "notificacao-defesa-e-recursos",
+    "statement": "Quem paga a multa de trânsito até a data de vencimento indicada na notificação paga quanto do valor?",
+    "options": [
+      "80% do valor.",
+      "100% do valor, sem desconto.",
+      "50% do valor.",
+      "90% do valor."
+    ],
+    "correctOption": 0,
+    "explanation": "O pagamento até o vencimento pode ser feito por 80% do valor da multa. Quem adere ao sistema de notificação eletrônica e reconhece a infração, abrindo mão de defesa e recurso, pode pagar 60% do valor.",
+    "legalBasis": "CTB, art. 284, caput e § 1º",
+    "sign": null,
+    "difficulty": 2
+  },
+  {
+    "id": "inf-019",
+    "module": "infracoes",
+    "topic": "natureza-pontos-e-multas",
+    "statement": "Estacionar o veículo em frente a uma guia rebaixada de entrada de garagem é infração média. Quantos pontos ela gera no prontuário do condutor?",
+    "options": [
+      "3 pontos.",
+      "4 pontos.",
+      "5 pontos.",
+      "7 pontos."
+    ],
+    "correctOption": 1,
+    "explanation": "A pontuação segue a natureza da infração: leve, 3 pontos; média, 4; grave, 5; gravíssima, 7. Estacionar onde houver guia rebaixada destinada à entrada ou saída de veículos é infração média: 4 pontos, multa de R$ 130,16 e remoção do veículo.",
+    "legalBasis": "CTB, arts. 181, IX, e 259, III",
+    "sign": null,
+    "difficulty": 1
+  },
+  {
+    "id": "inf-020",
+    "module": "infracoes",
+    "topic": "natureza-pontos-e-multas",
+    "statement": "Usar a buzina entre 22h e 6h é infração de natureza leve. Qual é o valor da multa?",
+    "options": [
+      "R$ 130,16.",
+      "R$ 88,38.",
+      "R$ 195,23.",
+      "R$ 53,20."
+    ],
+    "correctOption": 1,
+    "explanation": "A multa por infração leve é de R$ 88,38, com 3 pontos. Os outros valores da tabela são R$ 130,16 (média), R$ 195,23 (grave) e R$ 293,47 (gravíssima). Esses valores estão no próprio CTB e são os mesmos em todo o país.",
+    "legalBasis": "CTB, arts. 227, III, e 258, IV",
+    "sign": null,
+    "difficulty": 1
+  },
+  {
+    "id": "inf-021",
+    "module": "infracoes",
+    "topic": "natureza-pontos-e-multas",
+    "statement": "Dirigir sem possuir habilitação é infração gravíssima com multa multiplicada por três. Qual é o valor dessa multa?",
+    "options": [
+      "R$ 293,47.",
+      "R$ 586,94.",
+      "R$ 1.467,35.",
+      "R$ 880,41."
+    ],
+    "correctOption": 3,
+    "explanation": "A multa gravíssima é de R$ 293,47. Quando o CTB prevê fator multiplicador, o valor base é multiplicado: 3 x R$ 293,47 = R$ 880,41. Os outros valores correspondem à multa simples (R$ 293,47), à multiplicada por dois (R$ 586,94) e à multiplicada por cinco (R$ 1.467,35).",
+    "legalBasis": "CTB, arts. 162, I, e 258, I e § 2º",
+    "sign": null,
+    "difficulty": 2
+  },
+  {
+    "id": "inf-022",
+    "module": "infracoes",
+    "topic": "natureza-pontos-e-multas",
+    "statement": "Em 12 meses, um condutor que não exerce atividade remunerada ao veículo avançou um sinal vermelho, foi flagrado segurando o celular (duas infrações gravíssimas) e cometeu duas infrações leves, somando 20 pontos. Ele pode ter o direito de dirigir suspenso?",
+    "options": [
+      "Não: o limite é sempre de 40 pontos.",
+      "Sim: com duas ou mais gravíssimas, o limite é de 20 pontos.",
+      "Não: havendo gravíssima no período, o limite é de 30 pontos.",
+      "Sim: qualquer infração gravíssima suspende a habilitação de imediato."
+    ],
+    "correctOption": 1,
+    "explanation": "O limite de pontos em 12 meses depende das gravíssimas no período: 20 pontos, se constarem duas ou mais; 30 pontos, se constar uma; 40 pontos, se não constar nenhuma. Aqui são 7 + 7 + 3 + 3 = 20 pontos, com duas gravíssimas: o limite foi atingido. A suspensão não é automática; ela é aplicada em processo administrativo.",
+    "legalBasis": "CTB, arts. 259 e 261, I",
+    "sign": null,
+    "difficulty": 3
+  },
+  {
+    "id": "inf-023",
+    "module": "infracoes",
+    "topic": "natureza-pontos-e-multas",
+    "statement": "Um condutor é autuado por dirigir sob a influência de álcool, infração punida com multa e suspensão do direito de dirigir. Quantos pontos essa infração soma ao prontuário?",
+    "options": [
+      "7 pontos, como toda infração gravíssima.",
+      "14 pontos, por ser gravíssima com agravante.",
+      "70 pontos, pois a multa é multiplicada por dez.",
+      "Nenhum: infração punida de forma específica com suspensão não gera pontos."
+    ],
+    "correctOption": 3,
+    "explanation": "Desde a Lei nº 14.071/2020, não se atribuem pontos às infrações puníveis de forma específica com suspensão do direito de dirigir, como dirigir sob a influência de álcool, disputar corrida ou exceder a velocidade em mais de 50%. Nesses casos a suspensão já vem da própria infração, em processo próprio, sem depender da soma de pontos.",
+    "legalBasis": "CTB, art. 259, § 4º, III",
+    "sign": null,
+    "difficulty": 3
+  },
+  {
+    "id": "inf-024",
+    "module": "infracoes",
+    "topic": "natureza-pontos-e-multas",
+    "statement": "Você empresta o carro a um amigo habilitado, que é multado por avançar o sinal vermelho. Com o condutor corretamente indicado, quem recebe os pontos?",
+    "options": [
+      "Você, pois o proprietário sempre responde pelos pontos.",
+      "O amigo, pois a infração decorre de ato praticado na direção do veículo.",
+      "Os dois, que dividem os pontos.",
+      "Ninguém, pois os pontos só valem quando o dono está dirigindo."
+    ],
+    "correctOption": 1,
+    "explanation": "Ao condutor cabe a responsabilidade pelas infrações decorrentes de atos praticados na direção do veículo. Ao proprietário cabem as infrações ligadas à regularização e à conservação do veículo, como o licenciamento. Se o condutor não for indicado em 30 dias da notificação da autuação, a responsabilidade recai sobre o principal condutor ou, na falta dele, sobre o proprietário.",
+    "legalBasis": "CTB, art. 257, §§ 2º, 3º e 7º",
+    "sign": null,
+    "difficulty": 1
+  },
+  {
+    "id": "inf-025",
+    "module": "infracoes",
+    "topic": "natureza-pontos-e-multas",
+    "statement": "Transitar com o carro sobre a calçada é infração gravíssima com multa multiplicada por três. Quantos pontos o condutor recebe?",
+    "options": [
+      "21 pontos.",
+      "14 pontos.",
+      "7 pontos.",
+      "10 pontos."
+    ],
+    "correctOption": 2,
+    "explanation": "O fator multiplicador incide só sobre o valor da multa (3 x R$ 293,47 = R$ 880,41). A pontuação depende apenas da natureza da infração: toda gravíssima que gera pontos vale 7, com ou sem multiplicador.",
+    "legalBasis": "CTB, arts. 193, 258, § 2º, e 259, I",
+    "sign": null,
+    "difficulty": 2
+  },
+  {
+    "id": "inf-026",
+    "module": "infracoes",
+    "topic": "penalidades-e-medidas-administrativas",
+    "statement": "Qual destas é uma medida administrativa, e não uma penalidade?",
+    "options": [
+      "Multa.",
+      "Suspensão do direito de dirigir.",
+      "Advertência por escrito.",
+      "Retenção do veículo."
+    ],
+    "correctOption": 3,
+    "explanation": "As penalidades são advertência por escrito, multa, suspensão do direito de dirigir, cassação da CNH, cassação da Permissão para Dirigir e frequência obrigatória em curso de reciclagem; quem as aplica é a autoridade de trânsito. As medidas administrativas, como retenção e remoção do veículo e recolhimento de documentos, são adotadas pela autoridade ou por seus agentes e têm caráter complementar às penalidades.",
+    "legalBasis": "CTB, arts. 256 e 269",
+    "sign": null,
+    "difficulty": 2
+  },
+  {
+    "id": "inf-027",
+    "module": "infracoes",
+    "topic": "penalidades-e-medidas-administrativas",
+    "statement": "Um condutor atinge o limite de pontos em 12 meses e, ao fim do processo administrativo, tem o direito de dirigir suspenso pela primeira vez. Por quanto tempo?",
+    "options": [
+      "De 2 a 8 meses.",
+      "De 6 meses a 1 ano.",
+      "De 8 meses a 2 anos.",
+      "De 1 a 3 meses."
+    ],
+    "correctOption": 1,
+    "explanation": "Na suspensão por soma de pontos, o prazo é de 6 meses a 1 ano. Se houver reincidência no período de 12 meses, passa a ser de 8 meses a 2 anos. O prazo de 2 a 8 meses vale para outro caso: o das infrações que preveem a suspensão de forma específica e não fixam prazo próprio.",
+    "legalBasis": "CTB, art. 261, § 1º, I e II",
+    "sign": null,
+    "difficulty": 3
+  },
+  {
+    "id": "inf-028",
+    "module": "infracoes",
+    "topic": "penalidades-e-medidas-administrativas",
+    "statement": "Um motorista é flagrado a uma velocidade mais de 50% acima da máxima permitida, infração que prevê de forma específica a suspensão do direito de dirigir. Sem reincidência, qual é o prazo dessa suspensão?",
+    "options": [
+      "De 2 a 8 meses.",
+      "De 6 meses a 1 ano.",
+      "12 meses.",
+      "De 8 a 18 meses."
+    ],
+    "correctOption": 0,
+    "explanation": "Quando a própria infração prevê a suspensão e não traz prazo no seu texto, a suspensão é de 2 a 8 meses; na reincidência em 12 meses, de 8 a 18 meses. O prazo fixo de 12 meses é o das infrações que já o trazem no próprio artigo, como dirigir sob a influência de álcool. O prazo de 6 meses a 1 ano é o da suspensão por pontos.",
+    "legalBasis": "CTB, arts. 218, III, e 261, § 1º, II",
+    "sign": null,
+    "difficulty": 3
+  },
+  {
+    "id": "inf-029",
+    "module": "infracoes",
+    "topic": "penalidades-e-medidas-administrativas",
+    "statement": "Depois de ter a CNH cassada, quando o condutor pode requerer a reabilitação?",
+    "options": [
+      "Após seis meses, bastando o curso de reciclagem.",
+      "Após um ano, apenas com novo exame médico.",
+      "Após dois anos, submetendo-se a todos os exames necessários à habilitação.",
+      "Nunca: a cassação é definitiva."
+    ],
+    "correctOption": 2,
+    "explanation": "Decorridos dois anos da cassação, o infrator pode requerer a reabilitação, mas precisa se submeter a todos os exames necessários à habilitação. É bem mais pesado que a suspensão, em que o condutor cumpre o prazo, faz o curso de reciclagem e recebe a habilitação de volta.",
+    "legalBasis": "CTB, art. 263, § 2º",
+    "sign": null,
+    "difficulty": 2
+  },
+  {
+    "id": "inf-030",
+    "module": "infracoes",
+    "topic": "penalidades-e-medidas-administrativas",
+    "statement": "Um condutor é punido por dirigir sob a influência de álcool e, dez meses depois, comete a mesma infração. Além da multa em dobro, o que o CTB prevê para a habilitação dele por causa da reincidência?",
+    "options": [
+      "Apenas uma nova suspensão por 12 meses.",
+      "Suspensão por 24 meses.",
+      "Cassação do documento de habilitação.",
+      "Apenas a frequência a curso de reciclagem."
+    ],
+    "correctOption": 2,
+    "explanation": "A cassação do documento de habilitação ocorre, entre outros casos, quando há reincidência no prazo de 12 meses em certas infrações, entre elas dirigir sob a influência de álcool (art. 165), disputar corrida (art. 173) e dirigir veículo de categoria diferente da habilitação (art. 162, III). Também é cassado quem dirige com o direito de dirigir suspenso.",
+    "legalBasis": "CTB, arts. 165 e 263, I e II",
+    "sign": null,
+    "difficulty": 3
+  },
+  {
+    "id": "inf-031",
+    "module": "infracoes",
+    "topic": "penalidades-e-medidas-administrativas",
+    "statement": "Um veículo é retido porque o condutor está com a CNH vencida há mais de 30 dias. Nenhum condutor habilitado se apresenta no local. O que acontece com o veículo?",
+    "options": [
+      "É liberado ao próprio condutor, mediante assinatura de um termo.",
+      "Fica retido no local por até 24 horas, sob responsabilidade do condutor.",
+      "É conduzido pelo agente até a residência do proprietário.",
+      "É removido para o depósito."
+    ],
+    "correctOption": 3,
+    "explanation": "Nessa infração, a medida administrativa é a retenção do veículo até a apresentação de condutor habilitado. Se nenhum condutor habilitado se apresentar no local da infração, o veículo é removido a depósito, e passam a valer as regras da remoção, incluindo o pagamento das despesas para a restituição.",
+    "legalBasis": "CTB, arts. 162, V, e 270, § 4º",
+    "sign": null,
+    "difficulty": 2
+  },
+  {
+    "id": "inf-032",
+    "module": "infracoes",
+    "topic": "penalidades-e-medidas-administrativas",
+    "statement": "Um carro estacionado em local proibido foi removido para o depósito. O que o proprietário precisa fazer para reavê-lo?",
+    "options": [
+      "Pagar antes as multas, as taxas e as despesas com remoção e estada.",
+      "Apenas apresentar o documento do veículo e a CNH.",
+      "Aguardar o julgamento de todos os recursos contra a multa.",
+      "Esperar o prazo mínimo de 30 dias de permanência no depósito."
+    ],
+    "correctOption": 0,
+    "explanation": "A restituição do veículo removido só ocorre mediante prévio pagamento de multas, taxas e despesas com remoção e estada, além de outros encargos previstos em legislação específica. A liberação também depende do reparo de componente ou equipamento obrigatório que não esteja funcionando. A cobrança da estada corresponde aos dias em que o veículo ficou no depósito, limitada a seis meses.",
+    "legalBasis": "CTB, art. 271, §§ 1º, 2º e 10",
+    "sign": null,
+    "difficulty": 2
+  },
+  {
+    "id": "inf-033",
+    "module": "infracoes",
+    "topic": "penalidades-e-medidas-administrativas",
+    "statement": "Em uma mesma abordagem, o agente constata que o condutor está sem cinto de segurança e com o licenciamento do veículo vencido. Que penalidades são aplicadas?",
+    "options": [
+      "Apenas a da infração mais grave.",
+      "Apenas a da infração constatada primeiro.",
+      "As das duas infrações, de forma cumulativa.",
+      "Uma única multa, pela média dos dois valores."
+    ],
+    "correctOption": 2,
+    "explanation": "Quando o infrator comete, simultaneamente, duas ou mais infrações, as respectivas penalidades são aplicadas cumulativamente. Cada infração gera o seu auto, a sua multa e os seus pontos.",
+    "legalBasis": "CTB, art. 266",
+    "sign": null,
+    "difficulty": 1
+  },
+  {
+    "id": "inf-034",
+    "module": "infracoes",
+    "topic": "penalidades-e-medidas-administrativas",
+    "statement": "Um condutor cumpriu todo o prazo de suspensão do direito de dirigir. O que mais ele precisa para receber a habilitação de volta?",
+    "options": [
+      "Ter concluído o curso de reciclagem.",
+      "Refazer o exame prático de direção.",
+      "Aguardar dois anos e refazer todos os exames.",
+      "Nada: a devolução é automática ao fim do prazo."
+    ],
+    "correctOption": 0,
+    "explanation": "Quem tem o direito de dirigir suspenso é submetido a curso de reciclagem, e a habilitação é devolvida imediatamente depois de cumpridos a penalidade e o curso. Esperar dois anos e refazer todos os exames é a regra da cassação, não a da suspensão.",
+    "legalBasis": "CTB, arts. 261, § 2º, e 268, II",
+    "sign": null,
+    "difficulty": 2
+  },
+  {
+    "id": "inf-035",
+    "module": "infracoes",
+    "topic": "penalidades-e-medidas-administrativas",
+    "statement": "Em uma fiscalização, o agente constata uma infração que prevê a suspensão do direito de dirigir. A suspensão começa a valer naquele momento?",
+    "options": [
+      "Sim, a partir da assinatura do auto de infração.",
+      "Sim, sempre que a infração for gravíssima.",
+      "Não. Só um juiz pode suspender o direito de dirigir.",
+      "Não. Ela depende de processo administrativo, com direito de defesa, e de decisão da autoridade de trânsito."
+    ],
+    "correctOption": 3,
+    "explanation": "As penalidades de suspensão do direito de dirigir e de cassação do documento de habilitação são aplicadas por decisão fundamentada da autoridade de trânsito, em processo administrativo, assegurado amplo direito de defesa. Na abordagem, o agente lavra o auto de infração e adota as medidas administrativas previstas para o caso, como o recolhimento do documento de habilitação.",
+    "legalBasis": "CTB, arts. 265 e 269",
+    "sign": null,
+    "difficulty": 2
+  },
+  {
+    "id": "inf-036",
+    "module": "infracoes",
+    "topic": "habilitacao-e-documentos",
+    "statement": "Qual destes é um requisito do CTB para a pessoa se candidatar à habilitação?",
+    "options": [
+      "Ter concluído o ensino fundamental.",
+      "Ter completado 21 anos.",
+      "Saber ler e escrever.",
+      "Ser proprietária de um veículo."
+    ],
+    "correctOption": 2,
+    "explanation": "Para se habilitar, o candidato deve ser penalmente imputável, saber ler e escrever e possuir carteira de identidade ou documento equivalente. O CTB não exige grau de escolaridade nem a propriedade de veículo. A idade de 21 anos é requisito das categorias D e E, e não da primeira habilitação.",
+    "legalBasis": "CTB, arts. 140 e 145, I",
+    "sign": null,
+    "difficulty": 1
+  },
+  {
+    "id": "inf-037",
+    "module": "infracoes",
+    "topic": "habilitacao-e-documentos",
+    "statement": "Qual categoria de habilitação é exigida para conduzir uma motocicleta com carro lateral (sidecar)?",
+    "options": [
+      "Categoria B, por serem três rodas.",
+      "Categoria C.",
+      "Nenhuma: basta a Autorização para Conduzir Ciclomotor.",
+      "Categoria A."
+    ],
+    "correctOption": 3,
+    "explanation": "A categoria A habilita o condutor de veículo motorizado de duas ou três rodas, com ou sem carro lateral. A categoria B cobre os veículos motorizados não abrangidos pela categoria A, com peso bruto total de até 3.500 kg e até oito lugares além do motorista.",
+    "legalBasis": "CTB, art. 143, I e II",
+    "sign": null,
+    "difficulty": 2
+  },
+  {
+    "id": "inf-038",
+    "module": "infracoes",
+    "topic": "habilitacao-e-documentos",
+    "statement": "Um motorista de 55 anos renova a habilitação. Em regra, de quanto em quanto tempo ele deve refazer o exame de aptidão física e mental?",
+    "options": [
+      "A cada 10 anos.",
+      "A cada 3 anos.",
+      "A cada 2 anos e 6 meses.",
+      "A cada 5 anos."
+    ],
+    "correctOption": 3,
+    "explanation": "O exame de aptidão física e mental é renovável a cada 10 anos para condutores com menos de 50 anos; a cada 5 anos para quem tem de 50 a menos de 70 anos; e a cada 3 anos a partir dos 70. O perito pode propor prazo menor quando houver indícios de deficiência ou de doença progressiva. A validade da CNH acompanha a vigência desse exame.",
+    "legalBasis": "CTB, arts. 147, §§ 2º e 4º, e 159, § 10",
+    "sign": null,
+    "difficulty": 2
+  },
+  {
+    "id": "inf-039",
+    "module": "infracoes",
+    "topic": "habilitacao-e-documentos",
+    "statement": "Você esquece a CNH em casa e é parado em uma fiscalização. O agente consulta o sistema e confirma que você está habilitado. Há infração por não portar o documento?",
+    "options": [
+      "Não: o porte é dispensado quando a fiscalização consegue verificar a habilitação no sistema.",
+      "Sim, leve, com retenção do veículo, em qualquer situação.",
+      "Sim, gravíssima, a mesma de dirigir sem habilitação.",
+      "Não, porque o porte do documento nunca é obrigatório."
+    ],
+    "correctOption": 0,
+    "explanation": "O porte da Permissão para Dirigir ou da CNH é obrigatório, mas fica dispensado quando, no momento da fiscalização, for possível acessar o sistema informatizado para verificar se o condutor está habilitado. Sem essa consulta, conduzir sem os documentos de porte obrigatório é infração leve, com retenção do veículo até a apresentação do documento.",
+    "legalBasis": "CTB, arts. 159, §§ 1º e 1º-A, e 232",
+    "sign": null,
+    "difficulty": 2
+  },
+  {
+    "id": "inf-040",
+    "module": "infracoes",
+    "topic": "habilitacao-e-documentos",
+    "statement": "Um motorista quer mudar para a categoria D, para dirigir ônibus. Entre os requisitos do CTB estão:",
+    "options": [
+      "ter mais de 18 anos e estar habilitado há pelo menos 1 ano na categoria B.",
+      "ter mais de 21 anos e estar habilitado há pelo menos 5 anos na categoria B.",
+      "ter mais de 25 anos e já estar habilitado na categoria E.",
+      "ter mais de 21 anos e estar habilitado há pelo menos 2 anos na categoria B ou 1 ano na C."
+    ],
+    "correctOption": 3,
+    "explanation": "Para a categoria D, o candidato deve ser maior de 21 anos, estar habilitado há no mínimo 2 anos na categoria B ou 1 ano na C, não ter cometido mais de uma infração gravíssima nos últimos 12 meses e ser aprovado em curso especializado. Um ano de habilitação na categoria B é o requisito para a categoria C.",
+    "legalBasis": "CTB, arts. 143, § 1º, e 145",
+    "sign": null,
+    "difficulty": 3
+  },
+  {
+    "id": "inf-041",
+    "module": "infracoes",
+    "topic": "habilitacao-e-documentos",
+    "statement": "Um condutor habilitado apenas na categoria B é flagrado pilotando uma motocicleta. O que o CTB prevê?",
+    "options": [
+      "Infração gravíssima, com multa multiplicada por dois e retenção do veículo até a apresentação de condutor habilitado.",
+      "Infração gravíssima, com multa multiplicada por três, como a de quem nunca se habilitou.",
+      "Infração grave, com multa simples.",
+      "Infração média, pois o condutor possui habilitação válida."
+    ],
+    "correctOption": 0,
+    "explanation": "Dirigir com CNH ou Permissão para Dirigir de categoria diferente da do veículo é infração gravíssima com multa multiplicada por dois (R$ 586,94) e retenção do veículo até a apresentação de condutor habilitado. A multa multiplicada por três é a de quem dirige sem possuir habilitação nenhuma.",
+    "legalBasis": "CTB, art. 162, I e III",
+    "sign": null,
+    "difficulty": 3
+  },
+  {
+    "id": "inf-042",
+    "module": "infracoes",
+    "topic": "habilitacao-e-documentos",
+    "statement": "Um caminhoneiro de 40 anos, habilitado na categoria E, deve refazer o exame toxicológico de quanto em quanto tempo?",
+    "options": [
+      "A cada 10 anos, junto com o exame de aptidão física e mental.",
+      "A cada 5 anos.",
+      "A cada 2 anos e 6 meses.",
+      "Todos os anos."
+    ],
+    "correctOption": 2,
+    "explanation": "Os condutores das categorias C, D e E devem comprovar resultado negativo em exame toxicológico para obter e renovar a CNH. Além disso, os que têm menos de 70 anos são submetidos a novo exame a cada 2 anos e 6 meses, independentemente da validade dos demais exames.",
+    "legalBasis": "CTB, art. 148-A, caput e § 2º",
+    "sign": null,
+    "difficulty": 2
+  },
+  {
+    "id": "inf-043",
+    "module": "infracoes",
+    "topic": "habilitacao-e-documentos",
+    "statement": "A CNH de um condutor registra a obrigatoriedade de lentes corretoras de visão. Ele é flagrado dirigindo sem óculos e sem lentes de contato. O que o CTB prevê?",
+    "options": [
+      "Infração gravíssima, com retenção do veículo até a irregularidade ser sanada ou até a apresentação de condutor habilitado.",
+      "Infração leve, punida apenas com multa.",
+      "Infração média, com retenção do documento de habilitação.",
+      "Nenhuma infração, pois a exigência vale apenas para o exame médico."
+    ],
+    "correctOption": 0,
+    "explanation": "Dirigir sem usar lentes corretoras de visão, aparelho auxiliar de audição, prótese física ou as adaptações do veículo impostas na concessão ou renovação da habilitação é infração gravíssima (7 pontos, R$ 293,47). O veículo fica retido até a irregularidade ser sanada, por exemplo com a colocação dos óculos, ou até a apresentação de condutor habilitado.",
+    "legalBasis": "CTB, art. 162, VI",
+    "sign": null,
+    "difficulty": 2
+  },
+  {
+    "id": "inf-044",
+    "module": "infracoes",
+    "topic": "alcool-e-crimes-de-transito",
+    "statement": "Que quantidade de álcool o CTB tolera para quem vai dirigir?",
+    "options": [
+      "Até 0,3 miligrama de álcool por litro de ar expelido.",
+      "Nenhuma: qualquer concentração sujeita o condutor às penalidades.",
+      "Até 6 decigramas de álcool por litro de sangue.",
+      "O equivalente a uma lata de cerveja ou a uma taça de vinho."
+    ],
+    "correctOption": 1,
+    "explanation": "Qualquer concentração de álcool por litro de sangue ou de ar alveolar sujeita o condutor às penalidades da infração de dirigir sob a influência de álcool. Os valores de 0,3 mg por litro de ar e de 6 decigramas por litro de sangue não são limites tolerados: são os marcos a partir dos quais a conduta também é crime de trânsito. A margem que o Contran disciplina refere-se apenas ao erro de medição do aparelho.",
+    "legalBasis": "CTB, arts. 165, 276 e 306, § 1º, I",
+    "sign": null,
+    "difficulty": 1
+  },
+  {
+    "id": "inf-045",
+    "module": "infracoes",
+    "topic": "alcool-e-crimes-de-transito",
+    "statement": "Um condutor é flagrado dirigindo sob a influência de álcool. Além da multa e da suspensão, que medidas administrativas o CTB prevê na abordagem?",
+    "options": [
+      "Apenas a anotação dos dados para envio posterior da multa.",
+      "Cassação imediata da CNH pelo agente de trânsito.",
+      "Remoção do veículo ao depósito em qualquer caso, mesmo havendo outro condutor habilitado.",
+      "Recolhimento do documento de habilitação e retenção do veículo."
+    ],
+    "correctOption": 3,
+    "explanation": "As medidas administrativas dessa infração são o recolhimento do documento de habilitação e a retenção do veículo. O veículo pode ser entregue a um condutor habilitado que se apresente; se ninguém se apresentar, é removido a depósito. A cassação é penalidade, aplicada só em processo administrativo.",
+    "legalBasis": "CTB, arts. 165 e 270, § 4º",
+    "sign": null,
+    "difficulty": 2
+  },
+  {
+    "id": "inf-046",
+    "module": "infracoes",
+    "topic": "alcool-e-crimes-de-transito",
+    "statement": "Um condutor multado por dirigir sob a influência de álcool comete a mesma infração oito meses depois. Qual é o valor da nova multa?",
+    "options": [
+      "R$ 2.934,70.",
+      "R$ 5.869,40.",
+      "R$ 1.467,35.",
+      "R$ 8.804,10."
+    ],
+    "correctOption": 1,
+    "explanation": "A multa por dirigir sob a influência de álcool é a gravíssima multiplicada por dez: 10 x R$ 293,47 = R$ 2.934,70. Em caso de reincidência no período de até 12 meses, a multa é aplicada em dobro: R$ 5.869,40. A reincidência nesse prazo também leva à cassação do documento de habilitação.",
+    "legalBasis": "CTB, arts. 165, parágrafo único, 258, I, e 263, II",
+    "sign": null,
+    "difficulty": 3
+  },
+  {
+    "id": "inf-047",
+    "module": "infracoes",
+    "topic": "alcool-e-crimes-de-transito",
+    "statement": "Um motorista sob a influência de álcool atropela e mata um pedestre, sem intenção de matar. Qual é a pena prevista no CTB para esse homicídio culposo?",
+    "options": [
+      "Detenção, de dois a quatro anos, e suspensão ou proibição de obter a habilitação.",
+      "Reclusão, de cinco a oito anos, e suspensão ou proibição de obter a habilitação.",
+      "Detenção, de seis meses a três anos, e multa.",
+      "Apenas multa e suspensão do direito de dirigir, por ser crime culposo."
+    ],
+    "correctOption": 1,
+    "explanation": "O homicídio culposo na direção de veículo automotor tem pena de detenção de dois a quatro anos. Se o agente conduz o veículo sob a influência de álcool ou de outra substância psicoativa que determine dependência, a pena passa a ser de reclusão, de cinco a oito anos, além da suspensão ou proibição de obter a permissão ou a habilitação.",
+    "legalBasis": "CTB, art. 302, caput e § 3º",
+    "sign": null,
+    "difficulty": 3
+  },
+  {
+    "id": "inf-048",
+    "module": "infracoes",
+    "topic": "alcool-e-crimes-de-transito",
+    "statement": "Dois motoristas disputam um racha em uma avenida, sem autorização, colocando outras pessoas em risco. Como o CTB trata essa conduta?",
+    "options": [
+      "É apenas infração gravíssima, sem consequência penal.",
+      "É crime somente se houver vítima.",
+      "É infração grave, punida com multa simples.",
+      "É infração gravíssima e também crime de trânsito."
+    ],
+    "correctOption": 3,
+    "explanation": "Disputar corrida é infração gravíssima, com multa multiplicada por dez, suspensão do direito de dirigir, recolhimento do documento de habilitação e remoção do veículo. Além disso, participar de corrida, disputa ou competição não autorizada em via pública, gerando situação de risco, é crime, com pena de detenção de seis meses a três anos, multa e suspensão ou proibição de obter a habilitação. O crime não depende de haver vítima; se houver lesão grave ou morte, a pena aumenta.",
+    "legalBasis": "CTB, arts. 173 e 308",
+    "sign": null,
+    "difficulty": 2
+  },
+  {
+    "id": "inf-049",
+    "module": "infracoes",
+    "topic": "alcool-e-crimes-de-transito",
+    "statement": "Dirigir sem habilitação é sempre infração administrativa. Em que situação essa conduta passa a ser também crime de trânsito?",
+    "options": [
+      "Quando a condução gera perigo de dano.",
+      "Em qualquer situação, mesmo sem risco para ninguém.",
+      "Somente quando ocorre sinistro com vítima.",
+      "Somente quando o condutor é menor de 18 anos."
+    ],
+    "correctOption": 0,
+    "explanation": "Dirigir veículo automotor em via pública sem a devida Permissão para Dirigir ou habilitação, ou com o direito de dirigir cassado, gerando perigo de dano, é crime, com pena de detenção de seis meses a um ano, ou multa. Sem o perigo de dano, fica a infração administrativa gravíssima, com multa multiplicada por três e retenção do veículo.",
+    "legalBasis": "CTB, arts. 162, I, e 309",
+    "sign": null,
+    "difficulty": 2
+  },
+  {
+    "id": "inf-050",
+    "module": "infracoes",
+    "topic": "alcool-e-crimes-de-transito",
+    "statement": "Um pai entrega a chave do carro ao filho de 16 anos, que não é habilitado, para ele ir sozinho à padaria. Como o CTB trata a conduta do pai?",
+    "options": [
+      "Como infração leve, punida com advertência.",
+      "Como conduta regular, se o trajeto for curto e dentro do bairro.",
+      "Como infração administrativa e também como crime de trânsito.",
+      "Não há punição para o pai: só o filho responde."
+    ],
+    "correctOption": 2,
+    "explanation": "Entregar a direção do veículo a pessoa sem habilitação é infração gravíssima, com a mesma multa de quem dirige sem ser habilitado. Além disso, permitir, confiar ou entregar a direção de veículo automotor a pessoa não habilitada é crime de trânsito, com pena de detenção de seis meses a um ano, ou multa.",
+    "legalBasis": "CTB, arts. 162, I, 163 e 310",
+    "sign": null,
+    "difficulty": 2
+  },
+  {
+    "id": "inf-051",
+    "module": "infracoes",
+    "topic": "alcool-e-crimes-de-transito",
+    "statement": "Em uma abordagem não há etilômetro (bafômetro) disponível. A infração de dirigir sob a influência de álcool ainda pode ser caracterizada?",
+    "options": [
+      "Não: sem o teste do etilômetro não existe prova válida.",
+      "Sim, por imagem, vídeo, sinais de alteração da capacidade psicomotora ou outras provas admitidas em direito.",
+      "Não: nesse caso só o exame de sangue serve de prova.",
+      "Sim, mas somente se o condutor confessar que bebeu."
+    ],
+    "correctOption": 1,
+    "explanation": "A infração de dirigir sob a influência de álcool também pode ser caracterizada mediante imagem, vídeo, constatação de sinais que indiquem alteração da capacidade psicomotora, na forma disciplinada pelo Contran, ou outras provas em direito admitidas. O etilômetro é o meio mais comum, mas não o único.",
+    "legalBasis": "CTB, art. 277, caput e § 2º",
+    "sign": null,
+    "difficulty": 2
+  },
+  {
+    "id": "inf-052",
+    "module": "infracoes",
+    "topic": "infracoes-mais-cometidas",
+    "statement": "Em uma avenida com limite de 80 km/h, o radar registra um veículo a 100 km/h, valor já considerado para a autuação. Qual é a infração?",
+    "options": [
+      "Grave, por exceder a máxima em mais de 20% até 50%.",
+      "Média, por exceder a máxima em até 20%.",
+      "Gravíssima, com multa multiplicada por três e suspensão.",
+      "Leve, pois o excesso é inferior a 30 km/h."
+    ],
+    "correctOption": 0,
+    "explanation": "100 km/h está 25% acima de 80 km/h. Pela regra, excesso de até 20% é infração média; acima de 20% até 50%, grave (5 pontos, R$ 195,23); acima de 50%, gravíssima, com multa multiplicada por três e suspensão. Em uma via de 80 km/h, a faixa da infração grave vai de mais de 96 km/h até 120 km/h.",
+    "legalBasis": "CTB, art. 218, II",
+    "sign": null,
+    "difficulty": 2
+  },
+  {
+    "id": "inf-053",
+    "module": "infracoes",
+    "topic": "infracoes-mais-cometidas",
+    "statement": "Um motorista estaciona em fila dupla em frente a uma escola, com o pisca-alerta ligado, para esperar o filho. Qual é a infração?",
+    "options": [
+      "Leve, pois o pisca-alerta estava ligado.",
+      "Média, sem remoção do veículo.",
+      "Nenhuma, desde que ele permaneça ao volante.",
+      "Grave, com remoção do veículo."
+    ],
+    "correctOption": 3,
+    "explanation": "Estacionar ao lado de outro veículo em fila dupla é infração grave (5 pontos, R$ 195,23), com remoção do veículo. O pisca-alerta não autoriza estacionar em local proibido, e ficar ao volante não muda nada: esperar alguém é mais do que o tempo de embarque ou desembarque, portanto é estacionamento.",
+    "legalBasis": "CTB, art. 181, XI, e Anexo I (estacionamento)",
+    "sign": null,
+    "difficulty": 1
+  },
+  {
+    "id": "inf-054",
+    "module": "infracoes",
+    "topic": "infracoes-mais-cometidas",
+    "statement": "Estacionar em vaga reservada a pessoas idosas ou com deficiência, sem a credencial, é infração:",
+    "options": [
+      "grave, com remoção do veículo.",
+      "média, sem remoção do veículo.",
+      "leve, se for por menos de dez minutos.",
+      "gravíssima, com remoção do veículo."
+    ],
+    "correctOption": 3,
+    "explanation": "Estacionar nas vagas reservadas às pessoas com deficiência ou idosas, sem a credencial que comprove essa condição, é infração gravíssima (7 pontos, R$ 293,47), com remoção do veículo. Não existe tolerância de tempo.",
+    "legalBasis": "CTB, art. 181, XX",
+    "sign": null,
+    "difficulty": 1
+  },
+  {
+    "id": "inf-055",
+    "module": "infracoes",
+    "topic": "infracoes-mais-cometidas",
+    "statement": "Um motorista dirige ouvindo música com fones nos dois ouvidos, conectados ao celular guardado no bolso. Como o CTB trata essa conduta?",
+    "options": [
+      "Como infração gravíssima, a mesma de segurar o celular.",
+      "Como conduta permitida, porque as mãos estão no volante.",
+      "Como infração média.",
+      "Como infração leve."
+    ],
+    "correctOption": 2,
+    "explanation": "Dirigir utilizando fones nos ouvidos conectados a aparelhagem sonora ou a telefone celular é infração média (4 pontos, R$ 130,16). A infração gravíssima é outra: dirigir com apenas uma das mãos por estar segurando ou manuseando o celular.",
+    "legalBasis": "CTB, art. 252, VI e parágrafo único",
+    "sign": null,
+    "difficulty": 2
+  },
+  {
+    "id": "inf-056",
+    "module": "infracoes",
+    "topic": "infracoes-mais-cometidas",
+    "statement": "Um motociclista é flagrado pilotando sem capacete. O que o CTB prevê?",
+    "options": [
+      "Infração gravíssima, com multa e suspensão do direito de dirigir.",
+      "Infração grave, com multa e retenção da motocicleta.",
+      "Infração gravíssima, punida apenas com multa.",
+      "Infração média, com retenção até a colocação do capacete."
+    ],
+    "correctOption": 0,
+    "explanation": "Conduzir motocicleta, motoneta ou ciclomotor sem capacete de segurança é infração gravíssima, com multa e suspensão do direito de dirigir. As medidas administrativas são a retenção do veículo até a regularização e o recolhimento do documento de habilitação. A mesma punição vale para quem transporta passageiro sem capacete.",
+    "legalBasis": "CTB, art. 244, I e II",
+    "sign": null,
+    "difficulty": 2
+  },
+  {
+    "id": "inf-057",
+    "module": "infracoes",
+    "topic": "infracoes-mais-cometidas",
+    "statement": "Em uma rodovia com linha dupla contínua amarela, um motorista ultrapassa um caminhão pela contramão. Qual é a penalidade?",
+    "options": [
+      "Multa gravíssima simples.",
+      "Multa gravíssima multiplicada por cinco.",
+      "Multa grave.",
+      "Multa gravíssima multiplicada por dez e suspensão."
+    ],
+    "correctOption": 1,
+    "explanation": "Ultrapassar pela contramão onde houver marcação longitudinal de divisão de fluxos opostos do tipo linha dupla contínua ou simples contínua amarela é infração gravíssima com multa multiplicada por cinco: 5 x R$ 293,47 = R$ 1.467,35, além de 7 pontos. Em caso de reincidência em até 12 meses, a multa é aplicada em dobro.",
+    "legalBasis": "CTB, art. 203, V e parágrafo único",
+    "sign": null,
+    "difficulty": 2
+  },
+  {
+    "id": "inf-058",
+    "module": "infracoes",
+    "topic": "infracoes-mais-cometidas",
+    "statement": "Um veículo é abordado com o licenciamento anual vencido. O que o CTB prevê?",
+    "options": [
+      "Infração gravíssima, com remoção do veículo.",
+      "Infração leve, com retenção até a apresentação do documento.",
+      "Infração média, sem medida administrativa.",
+      "Infração grave, com retenção do veículo para regularização."
+    ],
+    "correctOption": 0,
+    "explanation": "Conduzir veículo que não esteja registrado e devidamente licenciado é infração gravíssima (7 pontos, R$ 293,47), com remoção do veículo. Não confunda com a falta do documento: se o veículo está licenciado e o condutor apenas não porta o certificado, a infração é leve, e o porte é dispensado quando a fiscalização consegue consultar o sistema.",
+    "legalBasis": "CTB, arts. 133, 230, V, e 232",
+    "sign": null,
+    "difficulty": 2
+  },
+  {
+    "id": "inf-059",
+    "module": "infracoes",
+    "topic": "infracoes-mais-cometidas",
+    "statement": "Dirigir de chinelo de dedo, calçado que não fica firme nos pés, é:",
+    "options": [
+      "permitido, pois o CTB não trata de calçados.",
+      "infração grave, com retenção do veículo.",
+      "infração média.",
+      "infração leve, punida apenas com advertência."
+    ],
+    "correctOption": 2,
+    "explanation": "Dirigir usando calçado que não se firme nos pés ou que comprometa a utilização dos pedais é infração média (4 pontos, R$ 130,16). O risco é o calçado escapar ou enroscar nos pedais na hora de frear. O que o CTB pune é o calçado inadequado.",
+    "legalBasis": "CTB, art. 252, IV",
+    "sign": null,
+    "difficulty": 1
+  },
+  {
+    "id": "inf-060",
+    "module": "infracoes",
+    "topic": "notificacao-defesa-e-recursos",
+    "statement": "Depois de uma infração registrada por radar, que prazo máximo o órgão de trânsito tem para expedir a notificação da autuação?",
+    "options": [
+      "30 dias; fora desse prazo, o auto de infração é arquivado.",
+      "60 dias; fora desse prazo, a multa cai pela metade.",
+      "180 dias, o mesmo prazo da notificação da penalidade.",
+      "Não há prazo, desde que a infração esteja comprovada."
+    ],
+    "correctOption": 0,
+    "explanation": "O auto de infração é arquivado e seu registro julgado insubsistente se a notificação da autuação não for expedida no prazo máximo de 30 dias. O prazo de 180 dias (ou 360, se houver defesa prévia) é outro: é o da expedição da notificação da penalidade.",
+    "legalBasis": "CTB, arts. 281, § 1º, II, e 282, § 6º",
+    "sign": null,
+    "difficulty": 2
+  },
+  {
+    "id": "inf-061",
+    "module": "infracoes",
+    "topic": "notificacao-defesa-e-recursos",
+    "statement": "Você recebe a notificação da autuação de uma infração que não reconhece. Qual é a primeira forma de contestar?",
+    "options": [
+      "Recorrer diretamente ao Cetran.",
+      "Entrar com recurso na JARI antes de qualquer outra medida.",
+      "Apresentar defesa prévia, no prazo indicado na notificação.",
+      "Pagar a multa e pedir o reembolso ao agente que a aplicou."
+    ],
+    "correctOption": 2,
+    "explanation": "A notificação da autuação abre o prazo para a defesa prévia, que não pode ser inferior a 30 dias contados da expedição da notificação. Se a defesa for indeferida ou não for apresentada, a penalidade é aplicada e o infrator recebe a notificação da penalidade. Só então cabe o recurso à JARI e, depois, o recurso em segunda instância.",
+    "legalBasis": "CTB, arts. 281-A, 282 e 285",
+    "sign": null,
+    "difficulty": 2
+  },
+  {
+    "id": "inf-062",
+    "module": "infracoes",
+    "topic": "notificacao-defesa-e-recursos",
+    "statement": "A defesa prévia foi indeferida e a multa foi aplicada. Que órgão julga o recurso contra essa penalidade?",
+    "options": [
+      "A JARI, Junta Administrativa de Recursos de Infrações.",
+      "O Contran, Conselho Nacional de Trânsito.",
+      "O agente que lavrou o auto de infração.",
+      "A Polícia Rodoviária Federal."
+    ],
+    "correctOption": 0,
+    "explanation": "As JARI são órgãos colegiados que funcionam junto a cada órgão executivo de trânsito ou rodoviário e julgam os recursos contra as penalidades por eles impostas. O recurso é apresentado à autoridade que aplicou a penalidade, que o remete à JARI, e tem efeito suspensivo quando interposto dentro do prazo.",
+    "legalBasis": "CTB, arts. 16, 17, I, e 285",
+    "sign": null,
+    "difficulty": 1
+  },
+  {
+    "id": "inf-063",
+    "module": "infracoes",
+    "topic": "notificacao-defesa-e-recursos",
+    "statement": "A JARI negou o recurso contra uma multa aplicada pelo órgão de trânsito do município. Ainda cabe recurso administrativo?",
+    "options": [
+      "Sim, ao Contran, no prazo de 15 dias.",
+      "Sim, à mesma JARI, no prazo de 60 dias.",
+      "Sim, ao Cetran, no prazo de 30 dias.",
+      "Não: a decisão da JARI encerra a discussão administrativa."
+    ],
+    "correctOption": 2,
+    "explanation": "Das decisões da JARI cabe recurso no prazo de 30 dias, contado da publicação ou da notificação da decisão. Quando a penalidade foi imposta por órgão estadual ou municipal, quem julga é o Cetran (no Distrito Federal, o Contrandife). Com essa decisão se encerra a instância administrativa.",
+    "legalBasis": "CTB, arts. 14, V, a, 288, 289, II, e 290, I",
+    "sign": null,
+    "difficulty": 3
+  },
+  {
+    "id": "inf-064",
+    "module": "infracoes",
+    "topic": "notificacao-defesa-e-recursos",
+    "statement": "Pelo sistema de notificação eletrônica, o infrator que reconhece a infração e abre mão de defesa prévia e de recurso paga quanto do valor da multa?",
+    "options": [
+      "80% do valor.",
+      "50% do valor.",
+      "60% do valor.",
+      "40% do valor."
+    ],
+    "correctOption": 2,
+    "explanation": "Quem opta, pelo sistema de notificação eletrônica, por não apresentar defesa prévia nem recurso, reconhecendo o cometimento da infração, pode pagar a multa por 60% do valor, até o vencimento. A adesão ao sistema precisa ter sido feita antes do envio da notificação da autuação. O desconto comum, para quem paga até o vencimento, é de 20% (paga-se 80%).",
+    "legalBasis": "CTB, art. 284, caput e § 1º",
+    "sign": null,
+    "difficulty": 2
+  },
+  {
+    "id": "inf-065",
+    "module": "infracoes",
+    "topic": "notificacao-defesa-e-recursos",
+    "statement": "Um carro registrado em nome de uma empresa é multado por excesso de velocidade, e a empresa não indica o condutor no prazo. O que acontece?",
+    "options": [
+      "Os pontos são lançados na habilitação do sócio majoritário.",
+      "A multa original é mantida e a empresa recebe outra, de duas vezes o valor da original.",
+      "A multa é cancelada, por ser impossível atribuir pontos a uma empresa.",
+      "O veículo fica proibido de circular por 12 meses."
+    ],
+    "correctOption": 1,
+    "explanation": "Quando o veículo é de pessoa jurídica e o infrator não é identificado no prazo de 30 dias, é lavrada nova multa ao proprietário, mantida a original, com valor igual a duas vezes o da multa originária. A regra existe porque empresa não tem prontuário para receber pontos, e sem ela o condutor ficaria impune.",
+    "legalBasis": "CTB, art. 257, §§ 7º e 8º",
+    "sign": null,
+    "difficulty": 3
+  },
+  {
+    "id": "inf-066",
+    "module": "infracoes",
+    "topic": "notificacao-defesa-e-recursos",
+    "statement": "É preciso pagar a multa antes de recorrer contra ela?",
+    "options": [
+      "Sim. O pagamento é condição para o recurso ser aceito.",
+      "Sim, pelo menos metade do valor, a título de depósito.",
+      "Não. O recurso pode ser apresentado, no prazo, sem o recolhimento do valor.",
+      "Não, mas o veículo fica impedido de circular até o julgamento."
+    ],
+    "correctOption": 2,
+    "explanation": "O recurso contra a imposição de multa pode ser interposto no prazo legal sem o recolhimento do valor. Quem preferir pagar e recorrer não perde o direito: se a penalidade for julgada improcedente, a importância paga é devolvida, atualizada.",
+    "legalBasis": "CTB, art. 286, caput e § 2º",
+    "sign": null,
+    "difficulty": 2
+  },
+  {
+    "id": "inf-067",
+    "module": "infracoes",
+    "topic": "notificacao-defesa-e-recursos",
+    "statement": "Você se muda e não atualiza o endereço no órgão de trânsito. A notificação de uma multa é devolvida pelo correio. O que diz o CTB?",
+    "options": [
+      "A multa é anulada, por falta de notificação.",
+      "A notificação é considerada válida para todos os efeitos.",
+      "Os prazos ficam suspensos até você ser localizado.",
+      "O órgão é obrigado a notificar você por telefone."
+    ],
+    "correctOption": 1,
+    "explanation": "A notificação devolvida por desatualização do endereço do proprietário do veículo, ou por recusa em recebê-la, é considerada válida para todos os efeitos. O proprietário e o condutor têm o dever de manter o cadastro atualizado no órgão executivo de trânsito. Os prazos de defesa e de recurso correm normalmente.",
+    "legalBasis": "CTB, arts. 282, § 1º, e 282-A, § 1º",
+    "sign": null,
+    "difficulty": 2
+  },
+  {
+    "id": "inf-068",
+    "module": "infracoes",
+    "topic": "notificacao-defesa-e-recursos",
+    "statement": "Você recorreu de uma multa dentro do prazo e o recurso ainda não foi julgado. Chega a época do licenciamento do veículo. O órgão pode barrar o licenciamento por causa dessa multa?",
+    "options": [
+      "Sim. Toda multa lançada deve ser paga antes do licenciamento.",
+      "Não. Enquanto a instância administrativa não se encerrar, não pode haver restrição nem cobrança de juros.",
+      "Sim, a menos que o proprietário deposite metade do valor.",
+      "Não, mas os juros correm desde a data da infração."
+    ],
+    "correctOption": 1,
+    "explanation": "Enquanto não for encerrada a instância administrativa de julgamento de infrações e penalidades, não incide cobrança moratória e não pode ser aplicada nenhuma restrição, inclusive para fins de licenciamento e transferência. Encerrada a instância, a multa não paga até o vencimento passa a ser acrescida de juros.",
+    "legalBasis": "CTB, art. 284, §§ 3º e 4º",
+    "sign": null,
+    "difficulty": 3
+  }
+]

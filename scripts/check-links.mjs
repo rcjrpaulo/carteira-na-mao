@@ -1,169 +1,167 @@
-// npm run check: confere o site gerado em dist/.
-// - todo link e arquivo interno (href, src) aponta para algo que existe, respeitando o basePath;
-// - toda âncora interna (#id) existe na página de destino;
-// - toda página tem title, description, canonical, lang e um único h1, e o JSON-LD é válido;
-// - o sitemap lista páginas que existem; nenhum recurso é carregado de outro domínio.
-// Sai com código 1 se achar problema.
+// npm run check: checks the site generated in dist/.
+// - every internal link and file (href, src) points to something that exists, respecting the basePath;
+// - every internal anchor (#id) exists on the target page;
+// - every page has title, description, canonical, lang and a single h1, and the JSON-LD is valid;
+// - the sitemap lists pages that exist; no resource is loaded from another domain.
+// Exits with code 1 if it finds a problem.
 import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
-import { carregarConfig, pastaDoSite } from './lib/conteudo.mjs';
-import { chamadoDireto } from './lib/cli.mjs';
+import { loadConfig, siteFolder } from './lib/content.mjs';
+import { calledDirectly } from './lib/cli.mjs';
 
-const listar = dir =>
-  readdirSync(dir).flatMap(n => (statSync(join(dir, n)).isDirectory() ? listar(join(dir, n)) : [join(dir, n)]));
+const listFiles = dir =>
+  readdirSync(dir).flatMap(n => (statSync(join(dir, n)).isDirectory() ? listFiles(join(dir, n)) : [join(dir, n)]));
 
-/** O site gerado em `dist`: acha o arquivo de um caminho e as âncoras de uma página. */
-function abrirSite(dist, config) {
-  const idsPorArquivo = new Map();
+/** The site generated in `dist`: finds the file of a path and the anchors of a page. */
+function openSite(dist, config) {
+  const idsByFile = new Map();
   return {
     dist,
     base: (config.basePath || '').replace(/\/$/, ''),
-    origem: (config.baseUrl || '').replace(/\/$/, ''),
-    arquivos: listar(dist),
-    idsDe(arquivo) {
-      if (!idsPorArquivo.has(arquivo))
-        idsPorArquivo.set(
-          arquivo,
-          new Set([...readFileSync(arquivo, 'utf8').matchAll(/\sid="([^"]+)"/g)].map(m => m[1]))
-        );
-      return idsPorArquivo.get(arquivo);
+    origin: (config.baseUrl || '').replace(/\/$/, ''),
+    files: listFiles(dist),
+    idsOf(file) {
+      if (!idsByFile.has(file))
+        idsByFile.set(file, new Set([...readFileSync(file, 'utf8').matchAll(/\sid="([^"]+)"/g)].map(m => m[1])));
+      return idsByFile.get(file);
     },
-    /** Caminho do site (já sem basePath) -> arquivo em dist/, ou null. */
-    resolver(caminho) {
-      const alvo = join(dist, decodeURIComponent(caminho));
-      if (caminho.endsWith('/')) return existsSync(join(alvo, 'index.html')) ? join(alvo, 'index.html') : null;
-      if (existsSync(alvo) && statSync(alvo).isFile()) return alvo;
+    /** Site path (already without basePath) -> file in dist/, or null. */
+    resolvePath(path) {
+      const address = join(dist, decodeURIComponent(path));
+      if (path.endsWith('/')) return existsSync(join(address, 'index.html')) ? join(address, 'index.html') : null;
+      if (existsSync(address) && statSync(address).isFile()) return address;
       return null;
     },
   };
 }
 
-/** Título, descrição, canonical, um único h1 e JSON-LD válido. */
-function conferirSeo(html, rel, titulos, origem, erro) {
-  if (!html.includes('<html lang="pt-BR"')) erro('sem lang="pt-BR"');
-  const titulo = /<title>([^<]+)<\/title>/.exec(html)?.[1];
-  if (!titulo) erro('sem <title>');
-  else if (titulos.has(titulo)) erro(`título repetido (igual a ${titulos.get(titulo)})`);
-  else titulos.set(titulo, rel);
-  if (!/<meta name="description" content="[^"]{50,}"/.test(html)) erro('sem meta description');
-  if (!rel.endsWith('404.html') && !html.includes(`<link rel="canonical" href="${origem}`)) erro('sem canonical');
-  if ((html.match(/<h1[\s>]/g) || []).length !== 1) erro('deve ter exatamente um <h1>');
+/** Title, description, canonical, a single h1 and valid JSON-LD. */
+function checkSeo(html, rel, titles, origin, error) {
+  if (!html.includes('<html lang="pt-BR"')) error('missing lang="pt-BR"');
+  const title = /<title>([^<]+)<\/title>/.exec(html)?.[1];
+  if (!title) error('missing <title>');
+  else if (titles.has(title)) error(`repeated title (same as ${titles.get(title)})`);
+  else titles.set(title, rel);
+  if (!/<meta name="description" content="[^"]{50,}"/.test(html)) error('missing meta description');
+  if (!rel.endsWith('404.html') && !html.includes(`<link rel="canonical" href="${origin}`)) error('missing canonical');
+  if ((html.match(/<h1[\s>]/g) || []).length !== 1) error('must have exactly one <h1>');
   for (const m of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
     try {
       JSON.parse(m[1]);
     } catch {
-      erro('JSON-LD inválido');
+      error('invalid JSON-LD');
     }
   }
 }
 
-/** CSP e referrer em toda página, nenhum script, estilo ou evento embutido. */
-function conferirSeguranca(html, erro) {
+/** CSP and referrer on every page, no inline script, style or event handler. */
+function checkSecurity(html, error) {
   if (
     !html.includes('<meta http-equiv="Content-Security-Policy" content="default-src &#39;self&#39;') &&
     !html.includes(`<meta http-equiv="Content-Security-Policy" content="default-src 'self'`)
   )
-    erro('sem Content-Security-Policy');
-  if (!html.includes('<meta name="referrer" content="strict-origin-when-cross-origin">')) erro('sem meta referrer');
+    error('missing Content-Security-Policy');
+  if (!html.includes('<meta name="referrer" content="strict-origin-when-cross-origin">'))
+    error('missing meta referrer');
   for (const m of html.matchAll(/<script\b([^>]*)>/g))
-    if (!/type="application\/(ld\+)?json"/.test(m[1]) && !/type="module" src="/.test(m[1])) erro('script embutido');
-  if (/<style[\s>]/.test(html) || /<[a-z][^>]*\sstyle="/i.test(html)) erro('estilo embutido');
-  if (/<[a-z][^>]*\son[a-z]+\s*=/i.test(html)) erro('atributo de evento embutido');
+    if (!/type="application\/(ld\+)?json"/.test(m[1]) && !/type="module" src="/.test(m[1])) error('inline script');
+  if (/<style[\s>]/.test(html) || /<[a-z][^>]*\sstyle="/i.test(html)) error('inline style');
+  if (/<[a-z][^>]*\son[a-z]+\s*=/i.test(html)) error('inline event attribute');
 }
 
-/** Links externos em https com noopener noreferrer, e nenhum recurso carregado de outro domínio. */
-function conferirExternos(html, origem, erro) {
+/** External links in https with noopener noreferrer, and no resource loaded from another domain. */
+function checkExternalLinks(html, origin, error) {
   for (const m of html.matchAll(/<a\b([^>]*)>/g)) {
     const href = /\shref="([^"]*)"/.exec(m[1])?.[1] ?? '';
-    if (!/^https?:/.test(href) || href.startsWith(`${origem}/`)) continue;
+    if (!/^https?:/.test(href) || href.startsWith(`${origin}/`)) continue;
     const rel = /\srel="([^"]*)"/.exec(m[1])?.[1] ?? '';
-    if (!href.startsWith('https://')) erro(`link externo sem https: ${href}`);
+    if (!href.startsWith('https://')) error(`external link without https: ${href}`);
     if (!rel.includes('noopener') || !rel.includes('noreferrer'))
-      erro(`link externo sem rel="noopener noreferrer": ${href}`);
+      error(`external link without rel="noopener noreferrer": ${href}`);
   }
   for (const m of html.matchAll(/<(?:script|link|img|iframe)\b[^>]*\s(?:src|href)="(https?:\/\/[^"]+)"/g)) {
     if (/<link rel="canonical"/.test(m[0])) continue;
-    erro(`recurso carregado de outro domínio: ${m[1]}`);
+    error(`resource loaded from another domain: ${m[1]}`);
   }
 }
 
-/** Confere um href ou src. Devolve "externo", "interno" ou null (mailto, tel, data). */
-function conferirEndereco(alvo, arquivo, site, erro) {
-  const { base, origem, idsDe, resolver } = site;
-  if (/^(mailto:|tel:|data:)/.test(alvo)) return null;
-  const absolutoDoSite = alvo.startsWith(`${origem}/`) || alvo === origem;
-  if (/^https?:\/\//.test(alvo) && !absolutoDoSite) return 'externo';
-  if (alvo.startsWith('#')) {
-    if (alvo.length > 1 && !idsDe(arquivo).has(alvo.slice(1))) erro(`âncora inexistente ${alvo}`);
-    return 'interno';
+/** Checks an href or src. Returns "external", "internal" or null (mailto, tel, data). */
+function checkAddress(address, file, site, error) {
+  const { base, origin, idsOf, resolvePath } = site;
+  if (/^(mailto:|tel:|data:)/.test(address)) return null;
+  const absoluteToSite = address.startsWith(`${origin}/`) || address === origin;
+  if (/^https?:\/\//.test(address) && !absoluteToSite) return 'external';
+  if (address.startsWith('#')) {
+    if (address.length > 1 && !idsOf(file).has(address.slice(1))) error(`missing anchor ${address}`);
+    return 'internal';
   }
-  // URLs absolutas do próprio site já trazem o basePath dentro da origem.
-  const comecaNaOrigem = alvo.startsWith(origem);
-  if (!comecaNaOrigem && !alvo.startsWith(`${base}/`)) {
-    erro(`link interno fora do basePath: ${alvo}`);
-    return 'interno';
+  // Absolute URLs of the site itself already carry the basePath inside the origin.
+  const startsAtOrigin = address.startsWith(origin);
+  if (!startsAtOrigin && !address.startsWith(`${base}/`)) {
+    error(`internal link outside the basePath: ${address}`);
+    return 'internal';
   }
-  const [semHash, hash] = alvo.slice(comecaNaOrigem ? origem.length : base.length).split('#');
-  const destino = resolver(semHash.split('?')[0]);
-  if (!destino) erro(`link quebrado: ${alvo}`);
-  else if (hash && destino.endsWith('.html') && !idsDe(destino).has(hash)) erro(`âncora inexistente em ${alvo}`);
-  return 'interno';
+  const [withoutHash, hash] = address.slice(startsAtOrigin ? origin.length : base.length).split('#');
+  const target = resolvePath(withoutHash.split('?')[0]);
+  if (!target) error(`broken link: ${address}`);
+  else if (hash && target.endsWith('.html') && !idsOf(target).has(hash)) error(`missing anchor in ${address}`);
+  return 'internal';
 }
 
-/** O sitemap lista exatamente as páginas que existem. Devolve quantas URLs ele tem. */
-function conferirSitemap({ dist: DIST, origem, resolver }, htmls, problemas) {
+/** The sitemap lists exactly the pages that exist. Returns how many URLs it has. */
+function checkSitemap({ dist: DIST, origin, resolvePath }, htmls, problems) {
   const sitemap = existsSync(join(DIST, 'sitemap.xml')) ? readFileSync(join(DIST, 'sitemap.xml'), 'utf8') : '';
   const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
-  if (!locs.length) problemas.push('sitemap.xml vazio ou ausente');
+  if (!locs.length) problems.push('sitemap.xml empty or missing');
   for (const loc of locs) {
-    if (!loc.startsWith(`${origem}/`)) problemas.push(`sitemap: URL fora do baseUrl: ${loc}`);
-    else if (!resolver(loc.slice(origem.length))) problemas.push(`sitemap: página inexistente: ${loc}`);
+    if (!loc.startsWith(`${origin}/`)) problems.push(`sitemap: URL outside the baseUrl: ${loc}`);
+    else if (!resolvePath(loc.slice(origin.length))) problems.push(`sitemap: missing page: ${loc}`);
   }
-  const indexaveis = htmls.filter(f => !f.endsWith('404.html')).length;
-  if (locs.length !== indexaveis) problemas.push(`sitemap tem ${locs.length} URLs, mas há ${indexaveis} páginas`);
+  const indexable = htmls.filter(f => !f.endsWith('404.html')).length;
+  if (locs.length !== indexable) problems.push(`sitemap has ${locs.length} URLs, but there are ${indexable} pages`);
   return locs.length;
 }
 
-function conferirManifest({ dist: DIST, base, resolver }, problemas) {
+function checkManifest({ dist: DIST, base, resolvePath }, problems) {
   if (existsSync(join(DIST, 'manifest.webmanifest'))) {
     const manifest = JSON.parse(readFileSync(join(DIST, 'manifest.webmanifest'), 'utf8'));
-    if (manifest.start_url !== `${base}/`) problemas.push('manifest: start_url não respeita o basePath');
-    for (const icone of manifest.icons || [])
-      if (!resolver(icone.src.slice(base.length))) problemas.push(`manifest: ícone inexistente ${icone.src}`);
+    if (manifest.start_url !== `${base}/`) problems.push('manifest: start_url does not respect the basePath');
+    for (const icon of manifest.icons || [])
+      if (!resolvePath(icon.src.slice(base.length))) problems.push(`manifest: missing icon ${icon.src}`);
   }
 }
 
-/** Módulos JavaScript: os imports relativos precisam existir. */
-function conferirImports({ dist: DIST, arquivos }, problemas) {
-  for (const js of arquivos.filter(f => f.endsWith('.js'))) {
+/** JavaScript modules: the relative imports must exist. */
+function checkImports({ dist: DIST, files }, problems) {
+  for (const js of files.filter(f => f.endsWith('.js'))) {
     for (const m of readFileSync(js, 'utf8').matchAll(/from\s+['"](\.\/[^'"?]+)(?:\?[^'"]*)?['"]/g)) {
-      if (!existsSync(join(js, '..', m[1]))) problemas.push(`${js.slice(DIST.length)}: import inexistente ${m[1]}`);
+      if (!existsSync(join(js, '..', m[1]))) problems.push(`${js.slice(DIST.length)}: missing import ${m[1]}`);
     }
   }
 }
 
-/** Confere o site gerado na pasta `dist`. Devolve { problemas, paginas, links, externos, urlsNoSitemap }. */
-export function conferir(DIST, config) {
-  const site = abrirSite(DIST, config);
-  const htmls = site.arquivos.filter(f => f.endsWith('.html'));
-  const problemas = [];
-  const total = { interno: 0, externo: 0 };
-  const titulos = new Map();
-  for (const arquivo of htmls) {
-    const html = readFileSync(arquivo, 'utf8');
-    const rel = arquivo.slice(DIST.length);
-    const erro = msg => problemas.push(`${rel}: ${msg}`);
-    conferirSeo(html, rel, titulos, site.origem, erro);
-    conferirSeguranca(html, erro);
-    conferirExternos(html, site.origem, erro);
+/** Checks the site generated in the `dist` folder. Returns { problems, pages, links, externalLinks, sitemapUrls }. */
+export function checkSite(DIST, config) {
+  const site = openSite(DIST, config);
+  const htmls = site.files.filter(f => f.endsWith('.html'));
+  const problems = [];
+  const total = { internal: 0, external: 0 };
+  const titles = new Map();
+  for (const file of htmls) {
+    const html = readFileSync(file, 'utf8');
+    const rel = file.slice(DIST.length);
+    const error = msg => problems.push(`${rel}: ${msg}`);
+    checkSeo(html, rel, titles, site.origin, error);
+    checkSecurity(html, error);
+    checkExternalLinks(html, site.origin, error);
     for (const m of html.matchAll(/\s(href|src)="([^"]*)"/g)) {
-      const tipo = conferirEndereco(m[2].replace(/&amp;/g, '&'), arquivo, site, erro);
-      if (tipo) total[tipo]++;
+      const type = checkAddress(m[2].replace(/&amp;/g, '&'), file, site, error);
+      if (type) total[type]++;
     }
   }
 
-  const urlsNoSitemap = conferirSitemap(site, htmls, problemas);
-  for (const obrigatorio of [
+  const sitemapUrls = checkSitemap(site, htmls, problems);
+  for (const required of [
     '_headers',
     'robots.txt',
     'manifest.webmanifest',
@@ -171,34 +169,32 @@ export function conferir(DIST, config) {
     'favicon.svg',
     'favicon.ico',
     'og.png',
-    'dados/banco.json',
+    'data/bank.json',
     'assets/css/site.css',
   ]) {
-    if (!existsSync(join(DIST, obrigatorio))) problemas.push(`falta ${obrigatorio}`);
+    if (!existsSync(join(DIST, required))) problems.push(`missing ${required}`);
   }
-  conferirManifest(site, problemas);
-  conferirImports(site, problemas);
-  return { problemas, paginas: htmls.length, links: total.interno, externos: total.externo, urlsNoSitemap };
+  checkManifest(site, problems);
+  checkImports(site, problems);
+  return { problems, pages: htmls.length, links: total.internal, externalLinks: total.external, sitemapUrls };
 }
 
-if (chamadoDireto(import.meta.url)) {
-  const dist = pastaDoSite();
+if (calledDirectly(import.meta.url)) {
+  const dist = siteFolder();
   if (!existsSync(dist)) {
-    console.error('dist/ não existe. Rode "npm run build" antes.');
+    console.error('dist/ does not exist. Run "npm run build" first.');
     process.exit(1);
   }
-  const r = conferir(dist, carregarConfig());
-  const { problemas } = r;
+  const r = checkSite(dist, loadConfig());
+  const { problems } = r;
   console.log(
-    `Páginas: ${r.paginas}. Links e arquivos internos conferidos: ${r.links}. Links externos (não visitados): ${r.externos}. URLs no sitemap: ${r.urlsNoSitemap}.`
+    `Pages: ${r.pages}. Internal links and files checked: ${r.links}. External links (not visited): ${r.externalLinks}. URLs in the sitemap: ${r.sitemapUrls}.`
   );
-  if (problemas.length) {
-    for (const p of problemas.slice(0, 80)) console.error(`PROBLEMA ${p}`);
-    if (problemas.length > 80) console.error(`... e mais ${problemas.length - 80}.`);
-    console.error(`\n${problemas.length} problema(s).`);
+  if (problems.length) {
+    for (const p of problems.slice(0, 80)) console.error(`PROBLEM ${p}`);
+    if (problems.length > 80) console.error(`... and ${problems.length - 80} more.`);
+    console.error(`\n${problems.length} problem(s).`);
     process.exit(1);
   }
-  console.log(
-    'Nenhum link quebrado, nenhum problema de SEO básico, CSP e links externos conferidos em todas as páginas.'
-  );
+  console.log('No broken links, no basic SEO problems, CSP and external links checked on every page.');
 }

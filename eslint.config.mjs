@@ -1,13 +1,13 @@
-// Base comum dos sites estáticos. A folga pontual fica no arquivo que precisa, com o motivo ao lado.
+// Common base of the static sites. A one-off exception lives in the file that needs it, with the reason next to it.
 import js from '@eslint/js';
 import { defineConfig, globalIgnores } from 'eslint/config';
 import prettier from 'eslint-config-prettier/flat';
 import globals from 'globals';
 
-const semNode = Object.fromEntries(Object.keys(globals.node).map(nome => [nome, 'off']));
+const withoutNode = Object.fromEntries(Object.keys(globals.node).map(name => [name, 'off']));
 
 export default defineConfig([
-  globalIgnores(['**/dist*/**', '**/coverage/**', '**/node_modules/**'], 'site/ignorados'),
+  globalIgnores(['**/dist*/**', '**/coverage/**', '**/node_modules/**'], 'site/ignored'),
   {
     name: 'site/base',
     files: ['**/*.{js,mjs}'],
@@ -32,20 +32,20 @@ export default defineConfig([
     },
   },
   {
-    // O arquivo vai para o navegador como está: sintaxe mais nova que esta quebraria celular antigo.
-    // Sem as globais do Node: um "process" esquecido no código do navegador vira erro.
-    name: 'site/navegador',
+    // The file reaches the browser as written: newer syntax than this would break old phones.
+    // Without the Node globals: a "process" left behind in the browser code becomes an error.
+    name: 'site/browser',
     files: ['src/js/**'],
-    languageOptions: { ecmaVersion: 2021, globals: { ...semNode, ...globals.browser } },
+    languageOptions: { ecmaVersion: 2021, globals: { ...withoutNode, ...globals.browser } },
     rules: { 'no-console': 'error' },
   },
   {
-    name: 'site/testes',
+    name: 'site/tests',
     files: ['tests/**'],
     rules: { 'max-lines': 'off', 'max-lines-per-function': 'off' },
   },
   {
-    // O e2e também é teste, e os trechos dentro de page.evaluate rodam no navegador.
+    // The e2e is a test too, and the pieces inside page.evaluate run in the browser.
     name: 'site/e2e',
     files: ['scripts/e2e.mjs'],
     languageOptions: { globals: { ...globals.browser } },

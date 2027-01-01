@@ -1,8 +1,8 @@
-// Localiza o Chrome instalado na máquina (o projeto não baixa navegador).
+// Finds the Chrome installed on the machine (the project does not download a browser).
 import { existsSync } from 'node:fs';
 
-export function caminhoDoChrome() {
-  const candidatos = [
+export function chromePath() {
+  const candidates = [
     process.env.CHROME_PATH,
     '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
     '/usr/bin/google-chrome',
@@ -10,7 +10,7 @@ export function caminhoDoChrome() {
     '/usr/bin/chromium',
     '/usr/bin/chromium-browser',
   ].filter(Boolean);
-  const achado = candidatos.find(c => existsSync(c));
-  if (!achado) throw new Error('Chrome não encontrado. Defina CHROME_PATH com o caminho do executável.');
-  return achado;
+  const found = candidates.find(c => existsSync(c));
+  if (!found) throw new Error('Chrome not found. Set CHROME_PATH to the path of the executable.');
+  return found;
 }

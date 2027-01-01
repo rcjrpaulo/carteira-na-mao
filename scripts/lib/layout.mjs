@@ -1,13 +1,13 @@
-// Moldura comum de todas as páginas: <head>, cabeçalho, rodapé e utilitários de URL.
+// Common frame of every page: <head>, header, footer and URL utilities.
 import { esc } from './markdown.mjs';
-import { cspMeta, ADSENSE, GA4 } from './seguranca.mjs';
-import { dependenciasDe } from './modulos.mjs';
-import { adSlot, blocoAfiliados, blocoApoio, consentimentoHtml, migalhasHtml, migalhasLd } from './blocos.mjs';
+import { cspMeta, ADSENSE, GA4 } from './security.mjs';
+import { dependenciesOf } from './modules.mjs';
+import { adSlot, affiliatesBlock, supportBlock, consentHtml, breadcrumbsHtml, breadcrumbsLd } from './blocks.mjs';
 
 export { esc };
 
-/** Módulos que a página carrega: o comum e os da tela. */
-const entradas = p => ['comum', ...(p.scripts || [])];
+/** Modules the page loads: the common one and those of the screen. */
+const entries = p => ['common', ...(p.scripts || [])];
 
 const NAV = [
   ['/simulado/', 'Simulado'],
@@ -18,23 +18,23 @@ const NAV = [
   ['/progresso/', 'Progresso'],
 ];
 
-const LOGO = `<svg class="logo-marca" viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><rect x="7.500" y="7.500" width="25" height="25" rx="4" transform="rotate(45 20 20)" fill="#ffc400" stroke="#14181d" stroke-width="2.500"/><path d="M12.500 20.500l5 5 10-11" fill="none" stroke="#14181d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const LOGO = `<svg class="logo-mark" viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><rect x="7.500" y="7.500" width="25" height="25" rx="4" transform="rotate(45 20 20)" fill="#ffc400" stroke="#14181d" stroke-width="2.500"/><path d="M12.500 20.500l5 5 10-11" fill="none" stroke="#14181d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 
 const ld = obj => `<script type="application/ld+json">${JSON.stringify(obj).replace(/</g, '\\u003c')}</script>`;
 
-function cabeca(site, p) {
-  const { u, abs, ativo, csp, config } = site;
-  const canonical = abs(p.caminho);
-  const tituloCompleto = p.caminho === '/' ? p.titulo : `${p.titulo} | ${config.nome}`;
+function head(site, p) {
+  const { u, abs, asset, csp, config } = site;
+  const canonical = abs(p.path);
+  const fullTitle = p.path === '/' ? p.title : `${p.title} | ${config.name}`;
   const lds = [...(p.jsonld || [])];
-  if (p.migalhas && p.migalhas.length) lds.push(migalhasLd(site, p.migalhas, p.caminho));
+  if (p.breadcrumbs && p.breadcrumbs.length) lds.push(breadcrumbsLd(site, p.breadcrumbs, p.path));
   return `<head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="${esc(csp)}">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${esc(tituloCompleto)}</title>
-<meta name="description" content="${esc(p.descricao)}">
+<title>${esc(fullTitle)}</title>
+<meta name="description" content="${esc(p.description)}">
 ${p.noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${canonical}">`}
 <meta name="theme-color" content="#1f2a37">
 <meta name="color-scheme" content="light dark">
@@ -42,46 +42,46 @@ ${p.noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" 
 <link rel="icon" href="${u('/favicon.ico')}" sizes="32x32">
 <link rel="apple-touch-icon" href="${u('/icone-180.png')}">
 <link rel="manifest" href="${u('/manifest.webmanifest')}">
-<meta property="og:type" content="${p.ogTipo || 'website'}">
-<meta property="og:site_name" content="${esc(config.nome)}">
+<meta property="og:type" content="${p.ogType || 'website'}">
+<meta property="og:site_name" content="${esc(config.name)}">
 <meta property="og:locale" content="pt_BR">
-<meta property="og:title" content="${esc(p.titulo)}">
-<meta property="og:description" content="${esc(p.descricao)}">
+<meta property="og:title" content="${esc(p.title)}">
+<meta property="og:description" content="${esc(p.description)}">
 <meta property="og:url" content="${canonical}">
 <meta property="og:image" content="${abs('/og.png')}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="${esc(config.nome)}: simulado e estudo para a prova teórica da CNH">
+<meta property="og:image:alt" content="${esc(config.name)}: simulado e estudo para a prova teórica da CNH">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="${esc(p.titulo)}">
-<meta name="twitter:description" content="${esc(p.descricao)}">
+<meta name="twitter:title" content="${esc(p.title)}">
+<meta name="twitter:description" content="${esc(p.description)}">
 <meta name="twitter:image" content="${abs('/og.png')}">
-<link rel="stylesheet" href="${ativo('css/site.css')}">
-${dependenciasDe(entradas(p))
-  .map(m => `<link rel="modulepreload" href="${ativo(`js/${m}.js`)}">`)
+<link rel="stylesheet" href="${asset('css/site.css')}">
+${dependenciesOf(entries(p))
+  .map(m => `<link rel="modulepreload" href="${asset(`js/${m}.js`)}">`)
   .join('\n')}
 ${lds.map(ld).join('\n')}
 </head>`;
 }
 
-function topo({ u, config }, p) {
+function header({ u, config }, p) {
   const nav = NAV.map(
-    ([c, r]) => `<a href="${u(c)}"${p.caminho.startsWith(c) ? ' aria-current="page"' : ''}>${r}</a>`
+    ([c, r]) => `<a href="${u(c)}"${p.path.startsWith(c) ? ' aria-current="page"' : ''}>${r}</a>`
   ).join('');
-  return `<header class="topo">
-<div class="topo-linha largura">
-<a class="logo" href="${u('/')}">${LOGO}<span>${esc(config.nome)}</span></a>
+  return `<header class="header">
+<div class="header-row container">
+<a class="logo" href="${u('/')}">${LOGO}<span>${esc(config.name)}</span></a>
 <nav class="menu" aria-label="Principal">${nav}</nav>
 </div>
-<div class="faixa-pista" aria-hidden="true"></div>
+<div class="road-stripe" aria-hidden="true"></div>
 </header>`;
 }
 
-function rodape({ u, config, conferidoEm }) {
-  return `<footer class="rodape">
-<div class="largura rodape-grade">
+function footer({ u, config, checkedOn }) {
+  return `<footer class="footer">
+<div class="container footer-grid">
 <div>
-<p class="rodape-marca">${LOGO}<strong>${esc(config.nome)}</strong></p>
+<p class="footer-brand">${LOGO}<strong>${esc(config.name)}</strong></p>
 <p>Material de estudo independente. Não temos vínculo com Detran, Senatran, Contran ou qualquer órgão de trânsito. As questões são originais e não reproduzem o banco oficial.</p>
 <p>Canais oficiais: <a href="https://www.gov.br/transportes/pt-br/cnh-do-brasil" rel="noopener noreferrer external">programa CNH do Brasil</a>, <a href="https://www.gov.br/transportes/pt-br/assuntos/transito" rel="noopener noreferrer external">Senatran</a> e o <a href="${u('/detran/')}">Detran do seu estado</a>.</p>
 </div>
@@ -110,82 +110,82 @@ function rodape({ u, config, conferidoEm }) {
 <li><a href="${u('/termos/')}">Termos de uso</a></li>
 </ul></nav>
 </div>
-<p class="largura rodape-fim">Conteúdo conferido na legislação em vigor em ${conferidoEm ? dataCurta(conferidoEm) : 'data não informada'}. Regras de trânsito mudam: confirme sempre na fonte oficial citada em cada página.</p>
+<p class="container footer-bottom">Conteúdo conferido na legislação em vigor em ${checkedOn ? shortDate(checkedOn) : 'data não informada'}. Regras de trânsito mudam: confirme sempre na fonte oficial citada em cada página.</p>
 </footer>`;
 }
 
 /**
- * Monta a página completa.
- * p: { caminho, titulo, descricao, conteudo, migalhas, jsonld[], scripts[], classe, noindex, ogTipo, semAnuncio }
+ * Assembles the whole page.
+ * p: { path, title, description, content, breadcrumbs, jsonld[], scripts[], className, noindex, ogType, noAds }
  */
-function pagina(site, p) {
-  const { u, ativo, base, versao, temAds, temGa, config } = site;
+function page(site, p) {
+  const { u, asset, base, version, hasAds, hasGa, config } = site;
   return `<!DOCTYPE html>
-<html lang="pt-BR" data-base="${esc(base)}" data-banco="${u('/dados/banco.json')}?v=${versao}"${temAds ? ` data-ads="${esc(config.adsenseClient)}"` : ''}${temGa ? ` data-ga="${esc(config.ga4Id)}"` : ''}>
-${cabeca(site, p)}
-<body${p.classe ? ` class="${p.classe}"` : ''}>
-<a class="pular" href="#conteudo">Pular para o conteúdo</a>
-${topo(site, p)}
-<main id="conteudo" class="largura">
-${migalhasHtml(site, p.migalhas)}
-${p.conteudo}
-${p.semAnuncio ? '' : adSlot(site, 'rodape-conteudo')}
+<html lang="pt-BR" data-base="${esc(base)}" data-bank="${u('/data/bank.json')}?v=${version}"${hasAds ? ` data-ads="${esc(config.adsenseClient)}"` : ''}${hasGa ? ` data-ga="${esc(config.ga4Id)}"` : ''}>
+${head(site, p)}
+<body${p.className ? ` class="${p.className}"` : ''}>
+<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+${header(site, p)}
+<main id="conteudo" class="container">
+${breadcrumbsHtml(site, p.breadcrumbs)}
+${p.content}
+${p.noAds ? '' : adSlot(site, 'content-footer')}
 </main>
-${rodape(site)}
-${consentimentoHtml(site)}
-${entradas(p)
-  .map(s => `<script type="module" src="${ativo(`js/${s}.js`)}"></script>`)
+${footer(site)}
+${consentHtml(site)}
+${entries(p)
+  .map(s => `<script type="module" src="${asset(`js/${s}.js`)}"></script>`)
   .join('\n')}
 </body>
 </html>
 `;
 }
 
-/** O que as páginas usam para montar endereços e blocos, já com a configuração aplicada. */
-export function criarSite(config, versao, conferidoEm = '') {
+/** What the pages use to build addresses and blocks, with the configuration already applied. */
+export function createSite(config, version, checkedOn = '') {
   const base = (config.basePath || '').replace(/\/$/, '');
-  const origem = (config.baseUrl || '').replace(/\/$/, '');
-  // Os identificadores só valem no formato exato: eles entram na CSP e no endereço dos scripts.
-  const temAds = ADSENSE.test(config.adsenseClient || '');
-  const temGa = GA4.test(config.ga4Id || '');
+  const origin = (config.baseUrl || '').replace(/\/$/, '');
+  // The identifiers are only valid in the exact format: they go into the CSP and into the address of the scripts.
+  const hasAds = ADSENSE.test(config.adsenseClient || '');
+  const hasGa = GA4.test(config.ga4Id || '');
 
-  /** URL relativa ao domínio, respeitando o basePath. Aceita "/caminho/", "/caminho/#ancora" e "/a/?x=1". */
-  const u = caminho => `${base}${caminho.startsWith('/') ? caminho : `/${caminho}`}`;
-  /** URL absoluta (canonical, sitemap, Open Graph). */
-  const abs = caminho => `${origem}${caminho.startsWith('/') ? caminho : `/${caminho}`}`;
+  /** URL relative to the domain, respecting the basePath. Accepts "/path/", "/path/#anchor" and "/a/?x=1". */
+  const u = path => `${base}${path.startsWith('/') ? path : `/${path}`}`;
+  /** Absolute URL (canonical, sitemap, Open Graph). */
+  const abs = path => `${origin}${path.startsWith('/') ? path : `/${path}`}`;
 
   const site = {
     config,
-    versao,
-    conferidoEm,
+    version,
+    checkedOn,
     csp: cspMeta(config),
     base,
-    origem,
+    origin,
     u,
     abs,
-    ativo: arquivo => `${u(`/assets/${arquivo}`)}?v=${versao}`,
+    asset: file => `${u(`/assets/${file}`)}?v=${version}`,
     ld,
-    temAds,
-    temGa,
-    precisaConsentimento: temAds || temGa,
-    afiliados: Object.entries(config.afiliados || {}).filter(([, a]) => a && a.url && a.rotulo),
-    pagina: p => pagina(site, p),
-    adSlot: posicao => adSlot(site, posicao),
-    blocoApoio: () => blocoApoio(site),
-    blocoAfiliados: () => blocoAfiliados(site),
+    hasAds,
+    hasGa,
+    needsConsent: hasAds || hasGa,
+    affiliates: Object.entries(config.affiliates || {}).filter(([, a]) => a && a.url && a.label),
+    page: p => page(site, p),
+    adSlot: position => adSlot(site, position),
+    supportBlock: () => supportBlock(site),
+    affiliatesBlock: () => affiliatesBlock(site),
   };
   return site;
 }
 
-export const reais = v =>
+export const formatReais = v =>
   `R$ ${v
     .toFixed(2)
     .replace('.', ',')
     .replace(/\B(?=(\d{3})+(?!\d))/g, '.')}`;
 
-export function dataExtenso(iso) {
+export function longDate(iso) {
   const [a, m, d] = iso.split('-').map(Number);
-  const meses = [
+  const months = [
     'janeiro',
     'fevereiro',
     'março',
@@ -199,10 +199,10 @@ export function dataExtenso(iso) {
     'novembro',
     'dezembro',
   ];
-  return `${d} de ${meses[m - 1]} de ${a}`;
+  return `${d} de ${months[m - 1]} de ${a}`;
 }
 
-export function dataCurta(iso) {
+export function shortDate(iso) {
   const [a, m, d] = iso.split('-');
   return `${d}/${m}/${a}`;
 }

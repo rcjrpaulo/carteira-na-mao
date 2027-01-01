@@ -1,0 +1,1107 @@
+[
+  {
+    "id": "dir-001",
+    "module": "direcao-defensiva",
+    "topic": "fundamentos-da-direcao-defensiva",
+    "statement": "O que melhor define a direção defensiva?",
+    "options": [
+      "Dirigir sempre abaixo da velocidade mínima da via.",
+      "Dirigir reagindo com firmeza aos erros dos outros condutores, para que eles aprendam a respeitar as regras.",
+      "Dirigir de modo a evitar sinistros, apesar dos erros dos outros e das condições adversas.",
+      "Dirigir apenas em horários de pouco movimento."
+    ],
+    "correctOption": 2,
+    "explanation": "Direção defensiva é conduzir de forma a evitar sinistros mesmo diante das ações incorretas de outras pessoas e de condições adversas de tempo, via, luz, trânsito e veículo. Não significa andar devagar demais nem deixar de circular: significa antecipar o risco e agir antes que ele vire colisão.",
+    "legalBasis": "CTB, art. 28; Portaria Senatran nº 923/2025 (bloco de normas de circulação, conduta e direção defensiva)",
+    "sign": null,
+    "difficulty": 1
+  },
+  {
+    "id": "dir-002",
+    "module": "direcao-defensiva",
+    "topic": "fundamentos-da-direcao-defensiva",
+    "statement": "Você vê uma bola rolar para a rua e, antes de qualquer criança aparecer, já tira o pé do acelerador. Que elemento da direção defensiva você aplicou?",
+    "options": [
+      "Previsão.",
+      "Habilidade.",
+      "Conhecimento.",
+      "Resistência."
+    ],
+    "correctOption": 0,
+    "explanation": "Previsão é antecipar o que pode acontecer a partir dos sinais que a via dá (a bola indica que uma criança pode vir atrás) e preparar a reação. Os elementos clássicos da direção defensiva são conhecimento, atenção, previsão, decisão e habilidade.",
+    "legalBasis": "CTB, art. 28; Portaria Senatran nº 923/2025 (percepção de risco)",
+    "sign": null,
+    "difficulty": 1
+  },
+  {
+    "id": "dir-003",
+    "module": "direcao-defensiva",
+    "topic": "distancia-e-frenagem",
+    "statement": "A distância total de parada de um veículo é a soma de quais distâncias?",
+    "options": [
+      "Da distância de seguimento com a distância lateral.",
+      "Da distância de frenagem com o comprimento do veículo e a largura da faixa de trânsito.",
+      "Da distância de reação com a distância de seguimento.",
+      "Da distância percorrida durante o tempo de reação com a distância de frenagem."
+    ],
+    "correctOption": 3,
+    "explanation": "Entre perceber o perigo e pisar no freio, o veículo continua andando: é a distância de reação. Depois de acionado o freio, ele ainda percorre a distância de frenagem até parar. A soma das duas é a distância de parada, que cresce muito com a velocidade e com a pista molhada.",
+    "legalBasis": "CTB, art. 29, II; Portaria Senatran nº 923/2025 (velocidade segura)",
+    "sign": null,
+    "difficulty": 2
+  },
+  {
+    "id": "dir-004",
+    "module": "direcao-defensiva",
+    "topic": "distancia-e-frenagem",
+    "statement": "Em pista seca e com boa visibilidade, como o condutor de automóvel pode conferir, na prática, se está a uma distância segura do veículo da frente?",
+    "options": [
+      "Mantendo sempre um carro de distância, em qualquer velocidade.",
+      "Contando pelo menos dois segundos entre a passagem do veículo da frente e a sua por um mesmo ponto fixo.",
+      "Ficando perto o bastante para ler a placa do veículo da frente.",
+      "Acompanhando a distância usada pelos demais motoristas da via."
+    ],
+    "correctOption": 1,
+    "explanation": "A regra prática dos dois segundos usa um ponto fixo (poste, placa, sombra): quando o veículo da frente passa por ele, conta-se \"mil e um, mil e dois\". Se você chegar ao ponto antes de terminar, está perto demais. Como a medida é em tempo, ela se ajusta sozinha à velocidade. Com chuva, à noite ou com veículo pesado, o intervalo deve ser maior.",
+    "legalBasis": "CTB, art. 29, II, e art. 192",
+    "sign": null,
+    "difficulty": 2
+  },
+  {
+    "id": "dir-005",
+    "module": "direcao-defensiva",
+    "topic": "distancia-e-frenagem",
+    "statement": "Começa a chover forte na rodovia. O que o condutor deve fazer com a velocidade e a distância do veículo da frente?",
+    "options": [
+      "Manter as duas, pois os pneus novos compensam a pista molhada.",
+      "Aumentar a velocidade para sair logo da chuva.",
+      "Reduzir a velocidade e aumentar a distância.",
+      "Reduzir a distância para enxergar melhor as lanternas do veículo da frente."
+    ],
+    "correctOption": 2,
+    "explanation": "Com a pista molhada, a aderência cai e a distância de frenagem aumenta. A distância de segurança deve considerar a velocidade e as condições climáticas, e não guardá-la é infração grave. Deixar de reduzir a velocidade sob chuva também é infração grave.",
+    "legalBasis": "CTB, art. 29, II, art. 192 e art. 220, VIII",
+    "sign": null,
+    "difficulty": 1
+  },
+  {
+    "id": "dir-006",
+    "module": "direcao-defensiva",
+    "topic": "condicoes-adversas",
+    "statement": "Em uma poça longa, o carro começa a aquaplanar e a direção fica leve. Qual é a reação correta?",
+    "options": [
+      "Tirar o pé do acelerador aos poucos e segurar o volante firme, sem frear bruscamente.",
+      "Frear com força e reduzir a marcha de uma vez, para recuperar a aderência dos pneus com o asfalto.",
+      "Girar o volante rapidamente para os dois lados.",
+      "Acelerar para atravessar a água mais depressa."
+    ],
+    "correctOption": 0,
+    "explanation": "Na aquaplanagem, uma camada de água separa os pneus do asfalto e o carro perde contato com o solo. Frear forte ou esterçar pode fazer o veículo rodar quando a aderência voltar. O certo é aliviar o acelerador, manter o volante firme e reto e esperar os pneus voltarem a tocar a pista. Prevenção: velocidade menor na chuva e pneus em bom estado.",
+    "legalBasis": "CTB, arts. 28 e 43; Portaria Senatran nº 923/2025 (velocidade segura)",
+    "sign": null,
+    "difficulty": 2
+  },
+  {
+    "id": "dir-007",
+    "module": "direcao-defensiva",
+    "topic": "condicoes-adversas",
+    "statement": "Sob neblina densa, com o veículo em movimento, qual é o uso correto das luzes?",
+    "options": [
+      "Farol alto, para iluminar mais longe.",
+      "Apenas as luzes de posição (lanternas).",
+      "Pisca-alerta ligado durante todo o trecho.",
+      "Farol baixo, com velocidade reduzida."
+    ],
+    "correctOption": 3,
+    "explanation": "Sob chuva, neblina ou cerração, o CTB manda usar o farol baixo, mesmo de dia. O farol alto reflete nas gotículas e piora a visão. O pisca-alerta é para imobilizações e situações de emergência; usá-lo fora desses casos é infração média.",
+    "legalBasis": "CTB, art. 40, I, b, e V, e art. 251, I",
+    "sign": null,
+    "difficulty": 2
+  },
+  {
+    "id": "dir-008",
+    "module": "direcao-defensiva",
+    "topic": "condicoes-adversas",
+    "statement": "À noite, um veículo vem no sentido contrário com o farol alto e ofusca sua visão. O que fazer?",
+    "options": [
+      "Acender o farol alto também, para ele perceber.",
+      "Reduzir a velocidade e guiar-se pela margem direita da pista, sem olhar para os faróis.",
+      "Fechar os olhos por um instante até ele passar.",
+      "Frear bruscamente e parar na faixa de rolamento, com o pisca-alerta ligado, até o veículo passar."
+    ],
+    "correctOption": 1,
+    "explanation": "Olhar direto para os faróis prolonga o ofuscamento. O condutor deve reduzir a velocidade e usar como referência a linha de bordo ou a margem direita da pista até o veículo passar. Revidar com farol alto ofusca o outro condutor e é infração grave.",
+    "legalBasis": "CTB, art. 40, II, e art. 223",
+    "sign": null,
+    "difficulty": 2
+  },
+  {
+    "id": "dir-009",
+    "module": "direcao-defensiva",
+    "topic": "fator-humano",
+    "statement": "Sobre o efeito do álcool em quem dirige, qual afirmação está correta?",
+    "options": [
+      "Café forte, banho frio e uma refeição reforçada eliminam o efeito do álcool em poucos minutos.",
+      "Pequenas doses melhoram os reflexos e a atenção.",
+      "O álcool reduz os reflexos e a noção de risco, e só o tempo o elimina do organismo.",
+      "O efeito só existe quando a pessoa se sente embriagada."
+    ],
+    "correctOption": 2,
+    "explanation": "O álcool aumenta o tempo de reação, prejudica a visão e a coordenação e dá falsa sensação de confiança, mesmo em pequenas doses e antes de a pessoa se sentir alterada. Café, banho ou comida não aceleram a eliminação. Pela lei, qualquer concentração de álcool já configura infração.",
+    "legalBasis": "CTB, arts. 165 e 276; Portaria Senatran nº 923/2025 (fator humano)",
+    "sign": null,
+    "difficulty": 1
+  },
+  {
+    "id": "dir-010",
+    "module": "direcao-defensiva",
+    "topic": "fator-humano",
+    "statement": "Em uma viagem longa, você percebe que está com sono e os olhos pesam. Qual é a atitude segura?",
+    "options": [
+      "Parar em local seguro e descansar antes de seguir.",
+      "Abrir o vidro e aumentar o volume do som.",
+      "Acelerar para chegar mais rápido ao destino.",
+      "Tomar café ou energético e continuar dirigindo sem parar."
+    ],
+    "correctOption": 0,
+    "explanation": "O sono reduz a atenção e pode levar a cochilos de poucos segundos, suficientes para o veículo sair da pista. Vento no rosto, música alta e café só mascaram o cansaço por pouco tempo. A única medida eficaz é parar em local seguro e descansar.",
+    "legalBasis": "CTB, art. 28; Portaria Senatran nº 923/2025 (fator humano e saúde do condutor)",
+    "sign": null,
+    "difficulty": 1
+  },
+  {
+    "id": "dir-011",
+    "module": "direcao-defensiva",
+    "topic": "fator-humano",
+    "statement": "A 60 km/h, quantos metros, aproximadamente, um veículo percorre nos 3 segundos em que o condutor olha para a tela do celular?",
+    "options": [
+      "10 metros.",
+      "20 metros.",
+      "30 metros.",
+      "50 metros."
+    ],
+    "correctOption": 3,
+    "explanation": "60 km/h equivalem a cerca de 16,7 metros por segundo (60 dividido por 3,6). Em 3 segundos são uns 50 metros percorridos sem olhar para a via, mais do que o comprimento de dez carros. Por isso segurar ou manusear o celular ao dirigir é infração gravíssima.",
+    "legalBasis": "CTB, art. 252, parágrafo único (o cálculo é de conversão de unidades)",
+    "sign": null,
+    "difficulty": 3
+  },
+  {
+    "id": "dir-012",
+    "module": "direcao-defensiva",
+    "topic": "visibilidade-e-pontos-cegos",
+    "statement": "Antes de mudar de faixa, como o condutor deve lidar com os pontos cegos dos retrovisores?",
+    "options": [
+      "Mudar de faixa rapidamente, para ficar pouco tempo exposto.",
+      "Sinalizar com antecedência, olhar os retrovisores e conferir com um breve movimento de cabeça.",
+      "Confiar só no retrovisor interno, que cobre toda a traseira.",
+      "Buzinar e mudar de faixa, pois o aviso sonoro basta."
+    ],
+    "correctOption": 1,
+    "explanation": "Os espelhos não mostram tudo: há áreas laterais em que uma moto ou um carro some da visão. Antes de qualquer deslocamento lateral, o condutor deve se certificar de que pode fazer a manobra sem perigo e indicar a intenção com a seta, com antecedência. Regular bem os espelhos e virar levemente a cabeça reduz o ponto cego.",
+    "legalBasis": "CTB, arts. 34 e 35",
+    "sign": null,
+    "difficulty": 2
+  },
+  {
+    "id": "dir-013",
+    "module": "direcao-defensiva",
+    "topic": "visibilidade-e-pontos-cegos",
+    "statement": "Em uma via sem iluminação, você usa o farol alto. Em que momento deve trocar para o farol baixo?",
+    "options": [
+      "Somente quando o outro condutor piscar os faróis.",
+      "Apenas ao entrar em área urbana.",
+      "Ao cruzar com outro veículo ou ao seguir atrás de um.",
+      "Nunca, pois em via escura o farol alto é sempre obrigatório."
+    ],
+    "correctOption": 2,
+    "explanation": "Nas vias não iluminadas, o condutor deve usar luz alta, exceto ao cruzar com outro veículo ou ao segui-lo. O facho alto ofusca quem vem de frente e também quem vai à frente, pelos retrovisores. Transitar com luz alta perturbando a visão de outro condutor é infração grave.",
+    "legalBasis": "CTB, art. 40, II, e art. 223",
+    "sign": null,
+    "difficulty": 2
+  },
+  {
+    "id": "dir-014",
+    "module": "direcao-defensiva",
+    "topic": "convivencia-no-transito",
+    "statement": "Você estaciona junto à calçada e vai sair do carro pelo lado da rua. Que cuidado o CTB exige?",
+    "options": [
+      "Certificar-se, antes de abrir a porta, de que isso não cria perigo para você nem para os outros.",
+      "Abrir a porta rapidamente, para ficar pouco tempo na pista.",
+      "Ligar o pisca-alerta, o que dá preferência a quem desembarca.",
+      "Nenhum cuidado especial, pois quem vem atrás deve desviar."
+    ],
+    "correctOption": 0,
+    "explanation": "Condutor e passageiros não devem abrir a porta, deixá-la aberta ou descer sem antes se certificarem de que isso não constitui perigo para eles e para os outros usuários. Portas abertas de surpresa são causa comum de sinistros com ciclistas e motociclistas. O desembarque dos passageiros deve ser sempre pelo lado da calçada.",
+    "legalBasis": "CTB, art. 49",
+    "sign": null,
+    "difficulty": 1
+  },
+  {
+    "id": "dir-015",
+    "module": "direcao-defensiva",
+    "topic": "convivencia-no-transito",
+    "statement": "Segundo o CTB, como se distribui a responsabilidade pela segurança entre os diferentes usuários da via?",
+    "options": [
+      "Cada um responde só por si, sem dever de cuidado com os demais.",
+      "Os pedestres são responsáveis pela segurança de todos os veículos.",
+      "Os veículos menores respondem pela segurança dos maiores.",
+      "Os veículos maiores respondem pela segurança dos menores, os motorizados pela dos não motorizados, e todos pela dos pedestres."
+    ],
+    "correctOption": 3,
+    "explanation": "Em ordem decrescente, os veículos de maior porte são sempre responsáveis pela segurança dos menores, os motorizados pelos não motorizados e, juntos, pela incolumidade dos pedestres. É a regra de proteção do mais vulnerável.",
+    "legalBasis": "CTB, art. 29, § 2º",
+    "sign": null,
+    "difficulty": 1
+  },
+  {
+    "id": "dir-016",
+    "module": "direcao-defensiva",
+    "topic": "fundamentos-da-direcao-defensiva",
+    "statement": "Qual é o dever básico que o CTB impõe ao condutor durante todo o tempo em que dirige?",
+    "options": [
+      "Manter sempre a velocidade máxima permitida, para não atrapalhar o fluxo dos demais veículos.",
+      "Usar a buzina sempre que se aproximar de outro veículo, de um pedestre ou de um cruzamento.",
+      "Ter domínio do veículo, dirigindo com atenção e com os cuidados indispensáveis à segurança.",
+      "Dar preferência a todos os veículos maiores que o seu, em qualquer situação de trânsito."
+    ],
+    "correctOption": 2,
+    "explanation": "O CTB diz que o condutor deverá, a todo momento, ter domínio de seu veículo, dirigindo-o com atenção e cuidados indispensáveis à segurança do trânsito. É a regra que resume a direção defensiva. Dirigir sem atenção ou sem esses cuidados é infração leve.",
+    "legalBasis": "CTB, arts. 28 e 169",
+    "sign": null,
+    "difficulty": 1
+  },
+  {
+    "id": "dir-017",
+    "module": "direcao-defensiva",
+    "topic": "fundamentos-da-direcao-defensiva",
+    "statement": "Segundo o conteúdo oficial do curso teórico, qual é a causa predominante dos sinistros de trânsito?",
+    "options": [
+      "O erro humano, como a desatenção e a imprudência.",
+      "As condições do tempo, como chuva e neblina.",
+      "Os defeitos de fabricação dos veículos.",
+      "As falhas de sinalização e de pavimento das vias."
+    ],
+    "correctOption": 0,
+    "explanation": "O conteúdo programático trata o erro humano como causa predominante dos sinistros. Via, veículo e clima também contribuem, mas na maior parte das ocorrências há uma falha de quem dirige: distração, pressa, velocidade incompatível, desrespeito às regras. Por isso a direção defensiva se concentra no comportamento do condutor.",
+    "legalBasis": "Portaria Senatran nº 923/2025 (fundamentos da direção defensiva: erro humano como causa predominante de sinistros); CTB, art. 28",
+    "sign": null,
+    "difficulty": 1
+  },
+  {
+    "id": "dir-018",
+    "module": "direcao-defensiva",
+    "topic": "fundamentos-da-direcao-defensiva",
+    "statement": "Um condutor estudou a legislação, sabe o significado das placas e conhece os limites de velocidade de cada tipo de via. Que pilar da direção defensiva ele demonstra?",
+    "options": [
+      "Previsão.",
+      "Conhecimento.",
+      "Habilidade.",
+      "Autocontrole."
+    ],
+    "correctOption": 1,
+    "explanation": "Conhecimento é saber as normas de trânsito, a sinalização e as características do veículo e da via. Previsão é antecipar o que pode acontecer; habilidade é manejar bem os comandos do veículo; autocontrole é dominar as próprias emoções. Os pilares se completam: saber a regra não basta sem atenção e sem decisão segura.",
+    "legalBasis": "Portaria Senatran nº 923/2025 (pilares da direção defensiva: conhecimento das normas); CTB, art. 28",
+    "sign": null,
+    "difficulty": 2
+  },
+  {
+    "id": "dir-019",
+    "module": "direcao-defensiva",
+    "topic": "fundamentos-da-direcao-defensiva",
+    "statement": "Você trafega pela via preferencial e vê, na transversal, um carro que se aproxima rápido e não dá sinais de que vai parar. Qual é a atitude de direção defensiva?",
+    "options": [
+      "Buzinar de forma prolongada e seguir sem reduzir a velocidade.",
+      "Manter a velocidade, pois a preferência é sua e a culpa de uma colisão será toda dele.",
+      "Acelerar para passar pelo cruzamento antes que ele chegue.",
+      "Reduzir a velocidade e ficar pronto para parar, mesmo tendo a preferência."
+    ],
+    "correctOption": 3,
+    "explanation": "Ao se aproximar de qualquer cruzamento, o condutor deve demonstrar prudência especial e transitar em velocidade moderada, de forma que possa deter o veículo com segurança. Ter a preferência não evita a colisão se o outro errar. Na direção defensiva, prevenir é uma conduta ativa: abre-se mão da preferência quando isso evita o sinistro.",
+    "legalBasis": "CTB, arts. 28 e 44; Portaria Senatran nº 923/2025 (prevenção como conduta ativa)",
+    "sign": null,
+    "difficulty": 2
+  },
+  {
+    "id": "dir-020",
+    "module": "direcao-defensiva",
+    "topic": "fundamentos-da-direcao-defensiva",
+    "statement": "O que defende a abordagem conhecida como Visão Zero, incluída no conteúdo oficial do curso teórico?",
+    "options": [
+      "Que a velocidade em vias urbanas deve ser reduzida a zero perto de escolas e hospitais.",
+      "Que o condutor sem pontos na habilitação deve ter desconto no valor das multas.",
+      "Que nenhuma morte ou lesão grave no trânsito deve ser considerada aceitável.",
+      "Que os sinistros são inevitáveis e resta apenas reduzir os prejuízos materiais."
+    ],
+    "correctOption": 2,
+    "explanation": "A Visão Zero parte da ideia de que mortes e lesões graves no trânsito não são fatalidades: podem e devem ser eliminadas. O conteúdo programático fala em foco na eliminação de mortes e lesões graves. O próprio CTB manda os órgãos de trânsito darem prioridade à defesa da vida.",
+    "legalBasis": "Portaria Senatran nº 923/2025 (Sistema Seguro e Visão Zero); CTB, art. 1º, § 5º",
+    "sign": null,
+    "difficulty": 2
+  },
+  {
+    "id": "dir-021",
+    "module": "direcao-defensiva",
+    "topic": "fundamentos-da-direcao-defensiva",
+    "statement": "Na abordagem de Sistema Seguro, de quem é a responsabilidade pela segurança no trânsito?",
+    "options": [
+      "É só do poder público, que deve construir vias à prova de qualquer erro.",
+      "É só dos fabricantes, que devem produzir veículos capazes de evitar toda colisão.",
+      "É só do condutor, que deve compensar qualquer falha da via ou do veículo.",
+      "É compartilhada entre condutores, vias, veículos e gestão pública."
+    ],
+    "correctOption": 3,
+    "explanation": "O Sistema Seguro trata a segurança como responsabilidade compartilhada entre condutores, vias, veículos e gestão pública. Como as pessoas cometem erros, todas as partes do sistema devem trabalhar para que um erro não termine em morte ou lesão grave. Isso não diminui o dever individual de dirigir com atenção.",
+    "legalBasis": "Portaria Senatran nº 923/2025 (Sistema Seguro: segurança como responsabilidade compartilhada); CTB, art. 1º, §§ 2º e 5º",
+    "sign": null,
+    "difficulty": 3
+  },
+  {
+    "id": "dir-022",
+    "module": "direcao-defensiva",
+    "topic": "fundamentos-da-direcao-defensiva",
+    "statement": "A placa indica 80 km/h, mas há neblina e o asfalto está molhado. Qual é a velocidade correta para o trecho?",
+    "options": [
+      "Até 88 km/h, por causa da margem de tolerância dos radares.",
+      "Exatamente 80 km/h, pois é a velocidade regulamentada para a via.",
+      "Qualquer velocidade, desde que o pisca-alerta esteja ligado.",
+      "Uma velocidade menor, compatível com as condições do momento."
+    ],
+    "correctOption": 3,
+    "explanation": "Ao regular a velocidade, o condutor deve observar constantemente as condições da via, do veículo e da carga, as condições meteorológicas e a intensidade do trânsito, sempre dentro do limite máximo. A placa indica o teto, não a meta. Deixar de reduzir a velocidade sob chuva ou neblina é infração grave.",
+    "legalBasis": "CTB, art. 43 e art. 220, VIII; Portaria Senatran nº 923/2025 (velocidade máxima e velocidade adequada)",
+    "sign": null,
+    "difficulty": 1
+  },
+  {
+    "id": "dir-023",
+    "module": "direcao-defensiva",
+    "topic": "fundamentos-da-direcao-defensiva",
+    "statement": "Dirigir de chinelo solto, que não se firma nos pés, é:",
+    "options": [
+      "permitido nas vias urbanas e proibido apenas nas rodovias e estradas.",
+      "permitido, pois o CTB não trata do calçado de quem dirige.",
+      "infração média, pois o calçado compromete o uso dos pedais.",
+      "infração gravíssima, com suspensão do direito de dirigir."
+    ],
+    "correctOption": 2,
+    "explanation": "É infração média dirigir usando calçado que não se firme nos pés ou que comprometa a utilização dos pedais. O chinelo pode escapar ou prender embaixo do pedal no momento de frear. O texto da lei fala apenas do calçado inadequado: não menciona dirigir descalço.",
+    "legalBasis": "CTB, art. 252, IV",
+    "sign": null,
+    "difficulty": 2
+  },
+  {
+    "id": "dir-024",
+    "module": "direcao-defensiva",
+    "topic": "fundamentos-da-direcao-defensiva",
+    "statement": "Em qual destas situações o CTB admite que o condutor fique, por instantes, com apenas uma das mãos no volante?",
+    "options": [
+      "Ao trocar a marcha ou fazer sinal regulamentar de braço.",
+      "Ao segurar o celular para conferir o trajeto no aplicativo de navegação.",
+      "Ao segurar um lanche ou uma bebida enquanto o trânsito estiver lento.",
+      "Ao levar o braço para fora da janela em trechos de reta e com pouco trânsito."
+    ],
+    "correctOption": 0,
+    "explanation": "Dirigir com apenas uma das mãos é infração média, exceto quando o condutor deva fazer sinais regulamentares de braço, mudar a marcha ou acionar equipamentos e acessórios do veículo. Se a mão estiver segurando ou manuseando o celular, a infração passa a ser gravíssima. Dirigir com o braço do lado de fora também é infração média.",
+    "legalBasis": "CTB, art. 252, I, V e parágrafo único",
+    "sign": null,
+    "difficulty": 2
+  },
+  {
+    "id": "dir-025",
+    "module": "direcao-defensiva",
+    "topic": "condicoes-adversas",
+    "statement": "Na direção defensiva, buracos, ondulações, falta de acostamento e curvas mal sinalizadas são exemplos de condição adversa de:",
+    "options": [
+      "tempo.",
+      "trânsito.",
+      "luz.",
+      "via."
+    ],
+    "correctOption": 3,
+    "explanation": "Condições adversas são fatores que aumentam o risco e exigem mais cuidado. As de via se referem ao estado e ao traçado da pista. As de luz envolvem ofuscamento e pouca iluminação; as de tempo, chuva, neblina e vento; as de trânsito, congestionamentos e fluxo intenso. Quando o pavimento está escorregadio, defeituoso ou avariado, o condutor é obrigado a reduzir a velocidade.",
+    "legalBasis": "Portaria Senatran nº 923/2025 (influência do clima, iluminação, tráfego e condições da pista); CTB, art. 220, X",
+    "sign": null,
+    "difficulty": 2
+  },
+  {
+    "id": "dir-026",
+    "module": "direcao-defensiva",
+    "topic": "condicoes-adversas",
+    "statement": "Por que os primeiros minutos de chuva, depois de vários dias de tempo seco, são considerados os mais perigosos?",
+    "options": [
+      "Porque os limpadores de para-brisa levam alguns minutos para funcionar bem.",
+      "Porque a água ainda está fria e endurece a borracha dos pneus do veículo.",
+      "Porque a água se mistura com o óleo e a poeira acumulados na pista.",
+      "Porque a chuva fraca molha mais o asfalto do que a chuva forte e contínua."
+    ],
+    "correctOption": 2,
+    "explanation": "No tempo seco, o asfalto acumula óleo, poeira e resíduos de borracha. A primeira água forma com eles uma película escorregadia, até que a chuva lave a pista. Nesse início, reduza a velocidade, aumente a distância e evite freadas e movimentos bruscos. Deixar de reduzir a velocidade sob chuva ou com pavimento escorregadio é infração grave.",
+    "legalBasis": "CTB, art. 220, VIII e X; Portaria Senatran nº 923/2025 (influência do clima e das condições da pista)",
+    "sign": null,
+    "difficulty": 2
+  },
+  {
+    "id": "dir-027",
+    "module": "direcao-defensiva",
+    "topic": "condicoes-adversas",
+    "statement": "Em uma ponte, rajadas fortes de vento lateral começam a empurrar o carro para o lado. Qual é a conduta correta?",
+    "options": [
+      "Ligar o pisca-alerta e manter a velocidade que vinha usando.",
+      "Reduzir a velocidade e segurar o volante com firmeza, com as duas mãos.",
+      "Afrouxar as mãos no volante para o carro se alinhar sozinho.",
+      "Acelerar para atravessar o trecho exposto ao vento o mais depressa possível."
+    ],
+    "correctOption": 1,
+    "explanation": "O vento lateral desloca o veículo, principalmente os mais altos e as motocicletas. Com velocidade menor e mãos firmes, fica mais fácil corrigir a trajetória. As rajadas costumam surpreender em pontes, na saída de túneis e ao ultrapassar caminhões e ônibus. Deixar de reduzir a velocidade sob ventos fortes é infração grave.",
+    "legalBasis": "CTB, art. 220, VIII; Portaria Senatran nº 923/2025 (influência do clima)",
+    "sign": null,
+    "difficulty": 2
+  },
+  {
+    "id": "dir-028",
+    "module": "direcao-defensiva",
+    "topic": "condicoes-adversas",
+    "statement": "A 90 km/h, um pneu dianteiro estoura e o carro puxa para um lado. O que fazer?",
+    "options": [
+      "Segurar firme o volante e aliviar o acelerador, sem frear bruscamente.",
+      "Puxar o freio de estacionamento de uma vez, para travar as rodas traseiras.",
+      "Virar o volante rapidamente para o lado oposto ao que o carro está puxando.",
+      "Frear com toda a força imediatamente, para parar o veículo o quanto antes."
+    ],
+    "correctOption": 0,
+    "explanation": "Com um pneu vazio, o carro fica desequilibrado. Frear forte ou esterçar bruscamente pode fazê-lo rodar ou capotar. O certo é manter a direção firme, deixar a velocidade cair, sinalizar e sair da pista para um local seguro. Depois de parar, sinalize a imobilização do veículo. Pneus calibrados e em bom estado reduzem esse risco.",
+    "legalBasis": "CTB, arts. 28 e 46; Portaria Senatran nº 923/2025 (habilidade operacional)",
+    "sign": null,
+    "difficulty": 3
+  },
+  {
+    "id": "dir-029",
+    "module": "direcao-defensiva",
+    "topic": "condicoes-adversas",
+    "statement": "À noite, em rodovia sem iluminação, qual é o critério para escolher a velocidade?",
+    "options": [
+      "A mesma velocidade usada de dia, desde que a pista esteja seca.",
+      "Uma velocidade que permita parar dentro do trecho iluminado pelos faróis.",
+      "A velocidade máxima da via, mantendo sempre o farol alto aceso.",
+      "A velocidade dos veículos que vêm atrás, para não ser ultrapassado por eles."
+    ],
+    "correctOption": 1,
+    "explanation": "À noite, o condutor só enxerga o que os faróis alcançam. Se a distância necessária para parar for maior do que o trecho iluminado, um obstáculo só será visto quando já não der tempo de frear. Por isso a velocidade deve ser menor do que a usada de dia. Deixar de reduzir a velocidade quando houver má visibilidade é infração grave.",
+    "legalBasis": "CTB, art. 43 e art. 220, IX; Portaria Senatran nº 923/2025 (influência da iluminação)",
+    "sign": null,
+    "difficulty": 2
+  },
+  {
+    "id": "dir-030",
+    "module": "direcao-defensiva",
+    "topic": "condicoes-adversas",
+    "statement": "Em uma rodovia, a neblina fica tão densa que você não consegue mais seguir com segurança. Qual é a melhor decisão?",
+    "options": [
+      "Acender o farol alto e manter a velocidade, para sair logo do trecho com neblina.",
+      "Parar na própria faixa de rolamento, com o pisca-alerta ligado, até a neblina passar.",
+      "Seguir bem perto das lanternas do veículo da frente, usando-o como guia do caminho.",
+      "Procurar um local seguro fora da pista e aguardar a visibilidade melhorar."
+    ],
+    "correctOption": 3,
+    "explanation": "Parar na pista com visibilidade quase nula expõe o veículo a colisão traseira, e seguir colado no veículo da frente elimina o espaço para frear. O farol alto reflete na neblina e piora a visão: o correto é o farol baixo. Se não for possível seguir, saia da pista para um local seguro e espere.",
+    "legalBasis": "CTB, art. 40, I, b, e art. 220, VIII e IX; Portaria Senatran nº 923/2025 (influência do clima)",
+    "sign": null,
+    "difficulty": 2
+  },
+  {
+    "id": "dir-031",
+    "module": "direcao-defensiva",
+    "topic": "condicoes-adversas",
+    "statement": "Você avista bois soltos na pista de uma rodovia, logo adiante. O que o CTB exige do condutor?",
+    "options": [
+      "Passar depressa, antes que eles ocupem toda a pista.",
+      "Buzinar sem parar para espantá-los e manter a velocidade.",
+      "Reduzir a velocidade de forma compatível com a segurança.",
+      "Piscar o farol alto e desviar pela contramão sem reduzir."
+    ],
+    "correctOption": 2,
+    "explanation": "Deixar de reduzir a velocidade à aproximação de animais na pista é infração grave. O comportamento do animal é imprevisível: ele pode se assustar e mudar de direção de repente. Reduza, esteja pronto para parar e só passe quando houver espaço seguro.",
+    "legalBasis": "CTB, art. 220, XI",
+    "sign": null,
+    "difficulty": 1
+  },
+  {
+    "id": "dir-032",
+    "module": "direcao-defensiva",
+    "topic": "condicoes-adversas",
+    "statement": "Em um congestionamento do tipo anda e para, qual conduta reduz o risco de colisão traseira?",
+    "options": [
+      "Trocar de faixa sempre que a faixa vizinha andar um pouco mais.",
+      "Ficar colado no veículo da frente, para ninguém entrar no espaço.",
+      "Aproveitar cada parada para ler e responder mensagens no celular.",
+      "Manter distância do veículo da frente e olhar mais adiante."
+    ],
+    "correctOption": 3,
+    "explanation": "O trânsito intenso é uma condição adversa: há pouco espaço e as paradas são repentinas. Guardar distância e olhar mais longe permite frear com suavidade. As trocas de faixa repetidas quase não ganham tempo e aumentam o risco, inclusive para motociclistas. Não guardar distância de segurança é infração grave.",
+    "legalBasis": "CTB, art. 29, II, e art. 192; Portaria Senatran nº 923/2025 (influência do tráfego)",
+    "sign": null,
+    "difficulty": 1
+  },
+  {
+    "id": "dir-033",
+    "module": "direcao-defensiva",
+    "topic": "condicoes-adversas",
+    "statement": "Antes de iniciar uma descida longa e íngreme de serra, o que o condutor deve fazer?",
+    "options": [
+      "Reduzir a velocidade e engatar uma marcha reduzida, para usar o freio-motor.",
+      "Desligar o motor e descer usando apenas o freio de estacionamento.",
+      "Colocar o câmbio em ponto morto, para poupar o motor e os freios.",
+      "Manter a marcha mais alta e controlar a descida só com o pedal do freio."
+    ],
+    "correctOption": 0,
+    "explanation": "Em descidas longas, usar só o pedal superaquece os freios, que perdem eficiência. A marcha reduzida faz o motor segurar o veículo e poupa os freios para as emergências. Deixar de reduzir a velocidade em declive é infração grave, e descer com o veículo desligado ou desengrenado é infração média.",
+    "legalBasis": "CTB, art. 220, XII, e art. 231, IX",
+    "sign": null,
+    "difficulty": 2
+  },
+  {
+    "id": "dir-034",
+    "module": "direcao-defensiva",
+    "topic": "distancia-e-frenagem",
+    "statement": "O que é o tempo de reação do condutor?",
+    "options": [
+      "O tempo que o veículo leva para parar depois que o freio é acionado.",
+      "O intervalo entre a abertura do semáforo e a saída do veículo.",
+      "O tempo necessário para ultrapassar outro veículo com segurança.",
+      "O intervalo entre perceber o perigo e começar a agir, como pisar no freio."
+    ],
+    "correctOption": 3,
+    "explanation": "Entre ver o perigo, decidir e levar o pé ao freio passa um tempo em que o veículo continua na mesma velocidade. Esse é o tempo de reação, e a distância percorrida nele é a distância de reação. O que acontece depois de acionado o freio já é a frenagem.",
+    "legalBasis": "Portaria Senatran nº 923/2025 (tempo de reação e distância de frenagem); CTB, art. 28",
+    "sign": null,
+    "difficulty": 1
+  },
+  {
+    "id": "dir-035",
+    "module": "direcao-defensiva",
+    "topic": "distancia-e-frenagem",
+    "statement": "Qual destes conjuntos de fatores aumenta o tempo de reação do condutor?",
+    "options": [
+      "Pista em declive e asfalto liso.",
+      "Cansaço, álcool e distração com o celular.",
+      "Freios desregulados e excesso de carga.",
+      "Pneus gastos e pista molhada."
+    ],
+    "correctOption": 1,
+    "explanation": "O tempo de reação depende da pessoa: sono, álcool, medicamentos, distração e estresse fazem o condutor demorar mais para perceber e agir. Pneus, freios, peso e estado da pista não mudam a reação, e sim a distância de frenagem, que começa depois que o freio é acionado. Os dois efeitos se somam na distância de parada.",
+    "legalBasis": "Portaria Senatran nº 923/2025 (tempo de reação e distância de frenagem; fator humano); CTB, art. 28",
+    "sign": null,
+    "difficulty": 2
+  },
+  {
+    "id": "dir-036",
+    "module": "direcao-defensiva",
+    "topic": "distancia-e-frenagem",
+    "statement": "Mantidas as mesmas condições de pista, pneus e freios, o que acontece com a distância de frenagem quando a velocidade dobra, por exemplo de 50 km/h para 100 km/h?",
+    "options": [
+      "Aumenta só pela metade.",
+      "Fica cerca de quatro vezes maior.",
+      "Permanece igual, se o freio for ABS.",
+      "Também dobra, na mesma proporção."
+    ],
+    "correctOption": 1,
+    "explanation": "A energia de movimento do veículo cresce com o quadrado da velocidade. Por isso, ao dobrar a velocidade, a distância de frenagem não dobra: fica aproximadamente quatro vezes maior. É uma das razões pelas quais pequenos aumentos de velocidade pesam tanto na gravidade dos sinistros.",
+    "legalBasis": "CTB, art. 43; Portaria Senatran nº 923/2025 (tempo de reação e distância de frenagem; a proporção decorre da física do movimento)",
+    "sign": null,
+    "difficulty": 3
+  },
+  {
+    "id": "dir-037",
+    "module": "direcao-defensiva",
+    "topic": "distancia-e-frenagem",
+    "statement": "A 72 km/h, um veículo percorre 20 metros por segundo. Se o condutor leva 1,5 segundo para reagir a um obstáculo, que distância o carro percorre antes mesmo de o freio ser acionado?",
+    "options": [
+      "30 metros.",
+      "20 metros.",
+      "45 metros.",
+      "15 metros."
+    ],
+    "correctOption": 0,
+    "explanation": "72 km/h divididos por 3,6 dão 20 metros por segundo. Em 1,5 segundo de reação, o veículo percorre 20 x 1,5 = 30 metros sem reduzir nada. Só depois começa a distância de frenagem. Por isso a distância do veículo da frente deve considerar a velocidade e o estado de atenção de quem dirige.",
+    "legalBasis": "Portaria Senatran nº 923/2025 (tempo de reação e distância de frenagem); CTB, art. 29, II (o cálculo é de conversão de unidades)",
+    "sign": null,
+    "difficulty": 3
+  },
+  {
+    "id": "dir-038",
+    "module": "direcao-defensiva",
+    "topic": "distancia-e-frenagem",
+    "statement": "Em uma rodovia, um veículo segue colado na sua traseira. Qual é a atitude defensiva?",
+    "options": [
+      "Abrir mais distância do veículo da frente e deixar o apressado passar.",
+      "Acelerar acima do limite da via para abrir distância do veículo que vem atrás.",
+      "Reduzir bruscamente a velocidade, para forçar o outro a ultrapassar logo.",
+      "Dar toques no freio para assustar o condutor de trás e obrigá-lo a se afastar."
+    ],
+    "correctOption": 0,
+    "explanation": "Com mais espaço à frente, você pode frear aos poucos se algo acontecer, e quem vem colado tem tempo de reagir. Frear bruscamente sem razão de segurança é proibido, e acelerar para impedir a ultrapassagem também. O melhor é deixar o apressado passar.",
+    "legalBasis": "CTB, art. 29, II, e arts. 30 e 42",
+    "sign": null,
+    "difficulty": 2
+  },
+  {
+    "id": "dir-039",
+    "module": "direcao-defensiva",
+    "topic": "distancia-e-frenagem",
+    "statement": "A distância de segurança que o CTB manda o condutor guardar se refere a quê?",
+    "options": [
+      "Apenas à distância em relação ao veículo que segue logo à frente.",
+      "À distância entre o veículo e a faixa de pedestres ao parar no semáforo.",
+      "À distância frontal e lateral dos demais veículos e do bordo da pista.",
+      "Apenas à distância lateral ao ultrapassar motocicletas e bicicletas."
+    ],
+    "correctOption": 2,
+    "explanation": "O condutor deve guardar distância de segurança lateral e frontal entre o seu e os demais veículos, bem como em relação ao bordo da pista, considerando a velocidade e as condições do local, da circulação, do veículo e do clima. Deixar de guardar essa distância é infração grave.",
+    "legalBasis": "CTB, art. 29, II, e art. 192",
+    "sign": null,
+    "difficulty": 2
+  },
+  {
+    "id": "dir-040",
+    "module": "direcao-defensiva",
+    "topic": "distancia-e-frenagem",
+    "statement": "Em uma frenagem de emergência, qual é a vantagem do freio ABS?",
+    "options": [
+      "Acende o pisca-alerta e desliga o motor automaticamente após a parada.",
+      "Evita o travamento das rodas e ajuda a manter o controle da direção.",
+      "Deixa a distância de frenagem igual em pista seca e em pista molhada.",
+      "Dispensa a distância de segurança, pois o veículo para no mesmo instante."
+    ],
+    "correctOption": 1,
+    "explanation": "O ABS impede que as rodas travem na frenagem forte. Com as rodas girando, o condutor consegue desviar de um obstáculo enquanto freia. O sistema não faz milagre: a distância de parada continua dependendo da velocidade, dos pneus e da pista, e a distância de segurança continua obrigatória.",
+    "legalBasis": "Portaria Senatran nº 923/2025 (habilidade operacional; tempo de reação e distância de frenagem); CTB, art. 29, II",
+    "sign": null,
+    "difficulty": 2
+  },
+  {
+    "id": "dir-041",
+    "module": "direcao-defensiva",
+    "topic": "distancia-e-frenagem",
+    "statement": "Depois de ultrapassar um caminhão carregado, por que o condutor não deve voltar à faixa logo à frente dele e reduzir a velocidade?",
+    "options": [
+      "Porque o veículo pesado precisa de uma distância maior para parar.",
+      "Porque os caminhões são proibidos de frear em rodovias.",
+      "Porque o caminhão tem preferência de passagem sobre os automóveis.",
+      "Porque o motorista do caminhão não é obrigado a guardar distância."
+    ],
+    "correctOption": 0,
+    "explanation": "Quanto maior a massa, maior a distância de frenagem. Entrar de repente na frente de um caminhão tira dele o espaço de que precisa para parar. Quem ultrapassa deve retomar a faixa com cuidado para não pôr em perigo nem obstruir o veículo ultrapassado: só volte quando houver boa distância.",
+    "legalBasis": "CTB, art. 29, II e XI, c",
+    "sign": null,
+    "difficulty": 2
+  },
+  {
+    "id": "dir-042",
+    "module": "direcao-defensiva",
+    "topic": "fator-humano",
+    "statement": "Outro motorista fecha o seu carro e ainda faz gestos ofensivos. Qual é a reação de quem pratica a direção defensiva?",
+    "options": [
+      "Manter a calma, não revidar e seguir com atenção ao trânsito.",
+      "Colar na traseira dele e dar sinal de luz.",
+      "Emparelhar com ele para tirar satisfação.",
+      "Fechá-lo de volta, para ele aprender a lição."
+    ],
+    "correctOption": 0,
+    "explanation": "Estresse e agressividade são fatores de risco: quem revida passa a dirigir contra o outro, e não mais para chegar bem. O autocontrole é um dos pilares da direção defensiva. Afaste-se do condutor agressivo e não transforme um erro em disputa.",
+    "legalBasis": "Portaria Senatran nº 923/2025 (autocontrole; estresse e agressividade); CTB, art. 28",
+    "sign": null,
+    "difficulty": 1
+  },
+  {
+    "id": "dir-043",
+    "module": "direcao-defensiva",
+    "topic": "fator-humano",
+    "statement": "Você começou a tomar um remédio que pode causar sonolência. Qual é a conduta responsável antes de dirigir?",
+    "options": [
+      "Dirigir normalmente, pois apenas o álcool prejudica a capacidade de dirigir.",
+      "Dirigir somente à noite, quando há menos veículos nas ruas.",
+      "Tomar o remédio junto com café forte, para anular a sonolência.",
+      "Ler a bula ou consultar o médico sobre os efeitos na direção."
+    ],
+    "correctOption": 3,
+    "explanation": "Calmantes, antialérgicos, relaxantes musculares e outros medicamentos podem causar sono, tontura e reflexos lentos. O conteúdo oficial trata álcool, medicamentos e outras substâncias como fatores de risco. Dirigir com incapacidade física ou mental temporária que comprometa a segurança é infração média.",
+    "legalBasis": "Portaria Senatran nº 923/2025 (álcool, medicamentos e substâncias); CTB, art. 252, III",
+    "sign": null,
+    "difficulty": 2
+  },
+  {
+    "id": "dir-044",
+    "module": "direcao-defensiva",
+    "topic": "fator-humano",
+    "statement": "Falar ao telefone pelo viva-voz, sem segurar o aparelho, elimina o risco de distração ao volante?",
+    "options": [
+      "Não: as mãos ficam livres, mas parte da atenção continua na conversa.",
+      "Sim, porque a distração só existe quando os olhos saem da via.",
+      "Sim, desde que a ligação dure menos de um minuto.",
+      "Sim: sem o aparelho nas mãos, toda a atenção fica no trânsito."
+    ],
+    "correctOption": 0,
+    "explanation": "A distração não é só das mãos e dos olhos: é também da mente. Durante a conversa, o condutor demora mais para perceber o que acontece à volta. A lei pune com mais rigor quem segura ou manuseia o aparelho (infração gravíssima), mas o mais seguro é deixar a ligação para depois de parar.",
+    "legalBasis": "Portaria Senatran nº 923/2025 (distrações: celular, conversas, som); CTB, art. 252, parágrafo único",
+    "sign": null,
+    "difficulty": 2
+  },
+  {
+    "id": "dir-045",
+    "module": "direcao-defensiva",
+    "topic": "fator-humano",
+    "statement": "Dirigir ouvindo música com fones nos dois ouvidos é:",
+    "options": [
+      "permitido aos motociclistas, porque o capacete já abafa os sons externos.",
+      "permitido, desde que o volume esteja baixo o suficiente para ouvir o trânsito.",
+      "infração média, prevista expressamente no CTB.",
+      "infração leve, punida apenas com advertência por escrito ao condutor."
+    ],
+    "correctOption": 2,
+    "explanation": "É infração média dirigir utilizando-se de fones nos ouvidos conectados a aparelhagem sonora ou a telefone celular. Com os ouvidos tapados, o condutor deixa de perceber buzinas, sirenes de ambulância e outros sons que avisam do perigo.",
+    "legalBasis": "CTB, art. 252, VI",
+    "sign": null,
+    "difficulty": 2
+  },
+  {
+    "id": "dir-046",
+    "module": "direcao-defensiva",
+    "topic": "fator-humano",
+    "statement": "Em viagens longas, qual medida de fato previne a fadiga ao volante?",
+    "options": [
+      "Dormir bem antes de sair e fazer paradas regulares para descansar.",
+      "Deixar o som alto e o vidro aberto durante todo o trajeto.",
+      "Fazer uma refeição bem pesada antes de pegar a estrada.",
+      "Viajar de madrugada, para aproveitar a estrada vazia."
+    ],
+    "correctOption": 0,
+    "explanation": "A fadiga se previne com sono em dia e pausas para descanso. De madrugada o corpo pede sono, e refeições pesadas aumentam a sonolência. Som alto e vento no rosto apenas disfarçam o cansaço por alguns minutos. O conteúdo oficial trata sono e fadiga como fatores de risco do condutor.",
+    "legalBasis": "Portaria Senatran nº 923/2025 (fadiga e sonolência; saúde do condutor); CTB, art. 28",
+    "sign": null,
+    "difficulty": 1
+  },
+  {
+    "id": "dir-047",
+    "module": "direcao-defensiva",
+    "topic": "fator-humano",
+    "statement": "Na habilitação de um condutor consta a obrigação de usar lentes corretivas. Ele é flagrado dirigindo sem óculos nem lentes de contato. O que o CTB prevê?",
+    "options": [
+      "Infração leve, já que o documento de habilitação dele está dentro da validade.",
+      "Infração gravíssima, com retenção do veículo até a irregularidade ser sanada.",
+      "Apenas orientação, caso ele demonstre ao agente que enxerga bem sem os óculos.",
+      "Infração média, sem nenhuma medida administrativa sobre o veículo ou o condutor."
+    ],
+    "correctOption": 1,
+    "explanation": "Dirigir sem usar lentes corretoras de visão, aparelho auxiliar de audição, prótese física ou as adaptações do veículo impostas na concessão ou na renovação da habilitação é infração gravíssima. O veículo fica retido até o condutor colocar as lentes ou até a chegada de outro condutor habilitado.",
+    "legalBasis": "CTB, art. 162, VI",
+    "sign": null,
+    "difficulty": 2
+  },
+  {
+    "id": "dir-048",
+    "module": "direcao-defensiva",
+    "topic": "fator-humano",
+    "statement": "Dirigir com um cachorro no colo, entre os braços e o volante, é:",
+    "options": [
+      "permitido em trajetos curtos, dentro do mesmo bairro.",
+      "infração somente se o animal estiver sem coleira.",
+      "infração média, por transportar animal entre os braços e as pernas.",
+      "permitido, desde que o animal seja de pequeno porte e esteja tranquilo."
+    ],
+    "correctOption": 2,
+    "explanation": "É infração média dirigir transportando pessoas, animais ou volume à esquerda do condutor ou entre os braços e pernas. O animal pode se assustar, travar o volante ou cair sobre os pedais. Ele deve viajar contido, longe dos comandos do veículo.",
+    "legalBasis": "CTB, art. 252, II",
+    "sign": null,
+    "difficulty": 1
+  },
+  {
+    "id": "dir-049",
+    "module": "direcao-defensiva",
+    "topic": "fator-humano",
+    "statement": "A infração de dirigir sob influência, punida com multa de dez vezes e suspensão por 12 meses, vale apenas para bebida alcoólica?",
+    "options": [
+      "Não: vale também para o consumo de café e de bebidas energéticas em excesso.",
+      "Não: vale também para qualquer outra substância psicoativa que determine dependência.",
+      "Sim: o uso de drogas é assunto apenas da lei penal, não da lei de trânsito.",
+      "Sim: outras substâncias só geram punição quando há sinistro com vítima."
+    ],
+    "correctOption": 1,
+    "explanation": "O CTB pune quem dirige sob a influência de álcool ou de qualquer outra substância psicoativa que determine dependência: infração gravíssima, multa multiplicada por dez e suspensão do direito de dirigir por 12 meses. Essas substâncias alteram a percepção, os reflexos e a avaliação do risco.",
+    "legalBasis": "CTB, art. 165",
+    "sign": null,
+    "difficulty": 2
+  },
+  {
+    "id": "dir-050",
+    "module": "direcao-defensiva",
+    "topic": "visibilidade-e-pontos-cegos",
+    "statement": "Em que momento o condutor deve regular o banco e os espelhos retrovisores?",
+    "options": [
+      "Na primeira parada em semáforo depois de sair.",
+      "Antes de colocar o veículo em movimento.",
+      "Nos primeiros metros, com o trânsito ainda lento.",
+      "Só quando tiver dificuldade para ver outro veículo."
+    ],
+    "correctOption": 1,
+    "explanation": "Banco, encosto de cabeça, cinto e espelhos são ajustados com o veículo parado. Regulados antes da saída, os retrovisores reduzem os pontos cegos e o condutor mantém as mãos no volante e os olhos na via. Ajustar com o veículo em movimento é dirigir sem a atenção exigida pela lei.",
+    "legalBasis": "CTB, arts. 27 e 28; Portaria Senatran nº 923/2025 (ajustes de posição e retrovisores)",
+    "sign": null,
+    "difficulty": 1
+  },
+  {
+    "id": "dir-051",
+    "module": "direcao-defensiva",
+    "topic": "visibilidade-e-pontos-cegos",
+    "statement": "Você segue ao lado de um caminhão e não consegue ver os espelhos retrovisores dele. O que isso indica?",
+    "options": [
+      "Que você está na posição mais segura para acompanhá-lo.",
+      "Que o caminhão vai mudar de faixa e a preferência é sua.",
+      "Que o caminhão está com os retrovisores desregulados.",
+      "Que o motorista do caminhão provavelmente também não vê o seu veículo."
+    ],
+    "correctOption": 3,
+    "explanation": "Veículos grandes têm pontos cegos amplos nas laterais, logo atrás e junto à frente da cabine. Se você não enxerga o espelho do caminhão, o motorista não enxerga você. Não fique rodando ao lado: ultrapasse sem demora ou mantenha-se atrás, a uma distância em que possa ser visto.",
+    "legalBasis": "Portaria Senatran nº 923/2025 (pontos cegos; convivência com ônibus e caminhões); CTB, art. 29, II",
+    "sign": null,
+    "difficulty": 2
+  },
+  {
+    "id": "dir-052",
+    "module": "direcao-defensiva",
+    "topic": "visibilidade-e-pontos-cegos",
+    "statement": "Ao entrar em uma rotatória ou fazer uma conversão, por que é recomendável mover levemente a cabeça para os lados antes de avançar?",
+    "options": [
+      "Porque isso dispensa o uso da seta na entrada da rotatória ou da esquina.",
+      "Porque o CTB exige esse gesto como aviso de que o veículo vai entrar na via.",
+      "Porque as colunas do para-brisa podem esconder um pedestre ou uma moto.",
+      "Porque o movimento da cabeça ajusta automaticamente os retrovisores externos."
+    ],
+    "correctOption": 2,
+    "explanation": "As colunas que sustentam o teto, ao lado do para-brisa, criam pontos cegos para a frente e para os lados. Em curvas e rotatórias, um pedestre ou uma moto pode ficar escondido atrás delas por alguns instantes. Mover a cabeça amplia o campo de visão antes da manobra, que só deve ser feita sem perigo para os demais.",
+    "legalBasis": "Portaria Senatran nº 923/2025 (pontos cegos e estratégias para evitá-los); CTB, art. 34",
+    "sign": null,
+    "difficulty": 2
+  },
+  {
+    "id": "dir-053",
+    "module": "direcao-defensiva",
+    "topic": "visibilidade-e-pontos-cegos",
+    "statement": "Mudar de faixa sem dar seta, ou acioná-la só no instante da manobra, é:",
+    "options": [
+      "permitido em vias com três ou mais faixas por sentido.",
+      "permitido, se não houver nenhum veículo ao lado naquele exato momento.",
+      "infração grave, pois a manobra deve ser indicada com antecedência.",
+      "infração leve, resolvida com advertência verbal do agente."
+    ],
+    "correctOption": 2,
+    "explanation": "Antes de qualquer deslocamento lateral, o condutor deve indicar seu propósito de forma clara e com a devida antecedência, pela luz indicadora de direção ou por gesto de braço. Deixar de fazê-lo é infração grave. A seta avisa a intenção: não dá preferência nem autoriza a manobra.",
+    "legalBasis": "CTB, arts. 35 e 196",
+    "sign": null,
+    "difficulty": 2
+  },
+  {
+    "id": "dir-054",
+    "module": "direcao-defensiva",
+    "topic": "visibilidade-e-pontos-cegos",
+    "statement": "Segundo o CTB, em que casos o condutor pode piscar o farol, trocando luz baixa e alta por instantes, para advertir outros motoristas?",
+    "options": [
+      "Para avisar os motoristas que vêm em sentido contrário de que há fiscalização de trânsito logo adiante.",
+      "Para cumprimentar conhecidos ou agradecer uma gentileza recebida de outro condutor durante o trajeto.",
+      "Para indicar que vai ultrapassar ou para avisar quem vem em sentido contrário de um risco.",
+      "Para apressar o pedestre que atravessa devagar ou o veículo que demora a sair quando o semáforo abre."
+    ],
+    "correctOption": 2,
+    "explanation": "A troca de luz baixa e alta, de forma intermitente e por curto período, só pode ser usada para indicar a intenção de ultrapassar o veículo que segue à frente ou para indicar a existência de risco à segurança para os veículos que circulam no sentido contrário. Outros usos não estão previstos.",
+    "legalBasis": "CTB, art. 40, III",
+    "sign": null,
+    "difficulty": 3
+  },
+  {
+    "id": "dir-055",
+    "module": "direcao-defensiva",
+    "topic": "visibilidade-e-pontos-cegos",
+    "statement": "Segundo o CTB, transitar em marcha à ré é permitido:",
+    "options": [
+      "em qualquer distância, desde que o pisca-alerta do veículo esteja ligado.",
+      "para voltar a uma saída perdida na rodovia, desde que pelo acostamento.",
+      "somente em vias de mão única, onde não há veículos em sentido contrário.",
+      "apenas na distância necessária a pequenas manobras e sem causar riscos à segurança."
+    ],
+    "correctOption": 3,
+    "explanation": "Transitar em marcha à ré fora das pequenas manobras, ou de forma a causar risco, é infração grave. De ré, o condutor tem o maior ponto cego do veículo: crianças e objetos baixos somem dos espelhos. Confira a área antes de se mover e recue devagar. Câmeras e sensores ajudam, mas não substituem o olhar.",
+    "legalBasis": "CTB, art. 194",
+    "sign": null,
+    "difficulty": 2
+  },
+  {
+    "id": "dir-056",
+    "module": "direcao-defensiva",
+    "topic": "visibilidade-e-pontos-cegos",
+    "statement": "Na direção defensiva, o que significa o princípio de ver e ser visto?",
+    "options": [
+      "Olhar apenas para o veículo que segue imediatamente à frente.",
+      "Circular sempre pela faixa da esquerda, onde se enxerga mais longe.",
+      "Enxergar bem o trânsito e garantir que os outros percebam você.",
+      "Usar o farol alto o tempo todo, para chamar a atenção dos demais."
+    ],
+    "correctOption": 2,
+    "explanation": "Ver é manter vidros limpos, espelhos regulados e o olhar à frente, aos lados e para trás. Ser visto é usar corretamente os faróis, sinalizar as manobras com antecedência e evitar os pontos cegos dos outros veículos. Quem é percebido a tempo dá aos demais a chance de reagir.",
+    "legalBasis": "Portaria Senatran nº 923/2025 (ver e ser visto; uso de faróis; sinalização antecipada); CTB, arts. 35 e 40",
+    "sign": null,
+    "difficulty": 1
+  },
+  {
+    "id": "dir-057",
+    "module": "direcao-defensiva",
+    "topic": "visibilidade-e-pontos-cegos",
+    "statement": "Começa a chover e o condutor segue sem ligar o limpador de para-brisa, porque as palhetas estão ressecadas e fazem barulho. Essa conduta é:",
+    "options": [
+      "permitida, quando a chuva for fraca.",
+      "infração grave, com retenção do veículo para regularização.",
+      "permitida, se a velocidade for baixa.",
+      "infração leve, sem medida administrativa."
+    ],
+    "correctOption": 1,
+    "explanation": "Conduzir o veículo sem acionar o limpador de para-brisa sob chuva é infração grave, com retenção do veículo para regularização. Sem o limpador, a visão fica comprometida justamente quando a pista está mais perigosa. Palhetas ressecadas devem ser trocadas antes da próxima chuva.",
+    "legalBasis": "CTB, art. 230, XIX",
+    "sign": null,
+    "difficulty": 2
+  },
+  {
+    "id": "dir-058",
+    "module": "direcao-defensiva",
+    "topic": "convivencia-no-transito",
+    "statement": "Um ônibus está parado no ponto, embarcando passageiros, e você vai ultrapassá-lo. O que o CTB determina?",
+    "options": [
+      "Aguardar sempre atrás, pois é proibido ultrapassar ônibus parado.",
+      "Buzinar e passar rapidamente, antes que o ônibus volte a andar.",
+      "Ultrapassar pela direita, entre o ônibus e a calçada do ponto.",
+      "Reduzir a velocidade e redobrar a atenção, ou parar o veículo."
+    ],
+    "correctOption": 3,
+    "explanation": "Quem vai ultrapassar veículo de transporte coletivo parado para embarque ou desembarque deve reduzir a velocidade, dirigindo com atenção redobrada, ou parar, com vistas à segurança dos pedestres. É comum o passageiro que desceu atravessar pela frente do ônibus, sem ser visto por quem ultrapassa.",
+    "legalBasis": "CTB, art. 31",
+    "sign": null,
+    "difficulty": 2
+  },
+  {
+    "id": "dir-059",
+    "module": "direcao-defensiva",
+    "topic": "convivencia-no-transito",
+    "statement": "Em uma rua estreita, há um ciclista à sua frente e não existe espaço para ultrapassá-lo guardando a distância lateral exigida. O que fazer?",
+    "options": [
+      "Seguir atrás dele, devagar, até haver espaço para ultrapassar.",
+      "Acelerar para passar depressa e diminuir o tempo ao lado da bicicleta.",
+      "Ultrapassar bem rente ao ciclista, já que a rua não oferece outra opção.",
+      "Buzinar com insistência, para que ele suba na calçada e libere a passagem."
+    ],
+    "correctOption": 0,
+    "explanation": "Ao passar ou ultrapassar bicicleta, o condutor deve guardar distância lateral de 1,5 metro e reduzir a velocidade. Se não há espaço, a ultrapassagem espera. Na pista, a bicicleta tem preferência sobre os veículos automotores, e o veículo maior responde pela segurança do menor.",
+    "legalBasis": "CTB, arts. 58 e 201, e art. 220, XIII",
+    "sign": null,
+    "difficulty": 2
+  },
+  {
+    "id": "dir-060",
+    "module": "direcao-defensiva",
+    "topic": "convivencia-no-transito",
+    "statement": "O semáforo abre para você, mas um idoso ainda está terminando de atravessar a rua. O que fazer?",
+    "options": [
+      "Avançar devagar na direção dele, para que se apresse.",
+      "Aguardar que ele conclua a travessia, pois a preferência continua sendo dele.",
+      "Desviar por trás dele, sem reduzir a velocidade.",
+      "Buzinar, já que o sinal verde garante a sua passagem."
+    ],
+    "correctOption": 1,
+    "explanation": "Nos locais com semáforo, a preferência é dos pedestres que não tenham concluído a travessia, mesmo depois da mudança do sinal que libera os veículos. Deixar de dar essa preferência é infração gravíssima. Idosos, crianças e pessoas com deficiência podem precisar de mais tempo para atravessar.",
+    "legalBasis": "CTB, art. 70, parágrafo único, e art. 214, II",
+    "sign": null,
+    "difficulty": 1
+  },
+  {
+    "id": "dir-061",
+    "module": "direcao-defensiva",
+    "topic": "convivencia-no-transito",
+    "statement": "Acelerar o motor e avançar com o carro na direção de pedestres que atravessam, para apressá-los, é:",
+    "options": [
+      "infração gravíssima, com multa e suspensão do direito de dirigir.",
+      "infração média, sem outras consequências para o condutor.",
+      "permitido, quando o semáforo já estiver verde para os veículos.",
+      "infração leve, se nenhum pedestre chegar a ser atingido."
+    ],
+    "correctOption": 0,
+    "explanation": "Dirigir ameaçando os pedestres que estejam atravessando a via pública, ou os demais veículos, é infração gravíssima, com multa e suspensão do direito de dirigir, além de retenção do veículo e recolhimento do documento de habilitação. O veículo não pode ser usado para intimidar.",
+    "legalBasis": "CTB, art. 170",
+    "sign": null,
+    "difficulty": 2
+  },
+  {
+    "id": "dir-062",
+    "module": "direcao-defensiva",
+    "topic": "convivencia-no-transito",
+    "statement": "Ao ultrapassar uma motocicleta em uma rodovia, como o condutor de automóvel deve proceder?",
+    "options": [
+      "Passar bem perto da motocicleta, para voltar mais depressa à faixa.",
+      "Mudar de faixa por completo e guardar distância lateral.",
+      "Dividir a mesma faixa com a motocicleta, já que ela ocupa pouco espaço.",
+      "Buzinar para que a motocicleta vá para o acostamento e libere a faixa."
+    ],
+    "correctOption": 1,
+    "explanation": "A motocicleta tem direito à faixa inteira. Quem ultrapassa deve afastar-se do usuário ultrapassado, deixando livre uma distância lateral de segurança. Passar rente é perigoso: o deslocamento de ar e qualquer desvio de um buraco podem derrubar o motociclista.",
+    "legalBasis": "CTB, art. 29, II e XI, b",
+    "sign": null,
+    "difficulty": 2
+  },
+  {
+    "id": "dir-063",
+    "module": "direcao-defensiva",
+    "topic": "convivencia-no-transito",
+    "statement": "Um ônibus articulado à sua frente dá seta para a direita, mas antes da esquina abre para a esquerda. O que isso significa e como agir?",
+    "options": [
+      "Ele acionou a seta errada: acelere e passe pelo lado que estiver vazio.",
+      "Ele precisa de mais espaço para fazer a curva: fique atrás e não entre no vão à direita.",
+      "Ele desistiu da conversão: aproveite e ultrapasse pela direita.",
+      "Ele errou a manobra: buzine e ocupe logo o espaço que ficou livre."
+    ],
+    "correctOption": 1,
+    "explanation": "Veículos longos precisam abrir a trajetória para que as rodas traseiras não subam na calçada. O vão que surge à direita não é passagem: quem entra ali fica no ponto cego e pode ser prensado na curva. Acredite na seta, mantenha distância e espere a manobra terminar.",
+    "legalBasis": "Portaria Senatran nº 923/2025 (convivência com ônibus e caminhões; pontos cegos); CTB, art. 29, § 2º, e art. 34",
+    "sign": null,
+    "difficulty": 3
+  },
+  {
+    "id": "dir-064",
+    "module": "direcao-defensiva",
+    "topic": "convivencia-no-transito",
+    "statement": "O condutor que passa em frente a uma escola, na saída dos alunos, sem reduzir a velocidade de forma compatível com a segurança comete infração:",
+    "options": [
+      "média.",
+      "leve.",
+      "grave.",
+      "gravíssima."
+    ],
+    "correctOption": 3,
+    "explanation": "Deixar de reduzir a velocidade nas proximidades de escolas, hospitais, estações de embarque e desembarque de passageiros ou onde haja intensa movimentação de pedestres é infração gravíssima. A maioria das outras situações do mesmo artigo (chuva, neblina, curvas, animais na pista) é infração grave, o que torna esta uma pegadinha comum.",
+    "legalBasis": "CTB, art. 220, XIV",
+    "sign": null,
+    "difficulty": 2
+  },
+  {
+    "id": "dir-065",
+    "module": "direcao-defensiva",
+    "topic": "convivencia-no-transito",
+    "statement": "À sua frente, um veículo de aprendizagem deixa o motor morrer na saída do semáforo. Qual atitude combina com a convivência segura no trânsito?",
+    "options": [
+      "Ter paciência e aguardar, mantendo distância e sem buzinar para pressionar.",
+      "Encostar no para-choque dele, para mostrar que está com pressa.",
+      "Buzinar seguidamente, para o aprendiz se acostumar com a pressão.",
+      "Ultrapassar pela direita, passando bem perto do veículo parado."
+    ],
+    "correctOption": 0,
+    "explanation": "Todo condutor já foi aprendiz. Pressionar quem está aprendendo aumenta o nervosismo e a chance de erro. A buzina só pode ser usada em toque breve, para evitar sinistros ou, fora das áreas urbanas, para avisar de uma ultrapassagem. Empatia e comunicação clara fazem parte da direção defensiva.",
+    "legalBasis": "Portaria Senatran nº 923/2025 (comunicação clara e empatia); CTB, art. 41",
+    "sign": null,
+    "difficulty": 1
+  }
+]

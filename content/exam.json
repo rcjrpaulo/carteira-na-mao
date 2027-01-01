@@ -1,0 +1,17 @@
+{
+  "questionCount": 30,
+  "passingScore": 20,
+  "minutes": 60,
+  "optionCount": 4,
+  "source": "Resolução Contran nº 1.020/2025, arts. 31, 33 e 34",
+  "distribution": {
+    "sinalizacao": 6,
+    "infracoes": 9,
+    "circulacao": 5,
+    "direcao-defensiva": 5,
+    "primeiros-socorros": 3,
+    "meio-ambiente": 2
+  },
+  "distributionNote": "A Resolução 1.020/2025 diz que as 30 questões são distribuídas conforme critérios da Senatran, que não encontramos publicados. A distribuição acima é uma escolha do site, proporcional ao peso de cada bloco no conteúdo oficial (Portaria Senatran 923/2025).",
+  "checkedOn": "2026-12-30"
+}
