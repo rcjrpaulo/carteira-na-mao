@@ -1,36 +1,39 @@
-# Testes
+# Tests
 
-| Nível | Onde | O que prova |
+| Level | Where | What it proves |
 | --- | --- | --- |
-| Regra pura | `nucleo.test.mjs`, `markdown.test.mjs`, `validacao.test.mjs` | sorteio, correção, revisão espaçada, validador |
-| Site gerado | `site.test.mjs`, `scripts.test.mjs` | páginas montadas em memória, build e conferência em pasta temporária |
-| Segurança | `seguranca.test.mjs` | entradas maliciosas, CSP, SVG, segredos no repositório, fluxos do GitHub |
-| Telas | `tela-*.test.mjs`, `telas-estudo.test.mjs` | módulos de `src/js/` rodando em jsdom sobre a página real |
-| Ponta a ponta | `scripts/e2e.mjs` | Chrome de verdade; falha se alguma requisição sair do site |
+| Pure rule | `core.test.mjs`, `markdown.test.mjs`, `validation.test.mjs` | drawing, grading, spaced review, validator |
+| Generated site | `site.test.mjs`, `scripts.test.mjs` | pages assembled in memory, build and check in a temporary folder |
+| Security | `security.test.mjs` | malicious input, CSP, SVG, secrets in the repository, GitHub workflows |
+| Screens | `screen-*.test.mjs`, `study-screens.test.mjs`, `dom.test.mjs` | modules of `src/js/` running in jsdom on the real page |
+| Old data | `legacy-storage.test.mjs` | data saved by the Portuguese version of the site is converted and keeps working |
+| End to end | `scripts/e2e.mjs` | real Chrome; fails if any request leaves the site |
 
-`npm test` roda tudo menos o ponta a ponta. Um arquivo só: `node --test tests/nucleo.test.mjs`.
+`npm test` runs everything except the end to end. A single file: `node --test tests/core.test.mjs`.
 
-## Testar uma tela
+## Testing a screen
 
 ```js
-import { abrir, responder } from './apoio/navegador.mjs';
+import { open, answerWith } from './support/browser.mjs';
 
-const tela = await abrir('/treino/', { busca: '?m=sinalizacao', guardado: { 'cnm:v1': estado } });
-responder(tela, true);                       // marca a alternativa certa
-tela.guardado('cnm:v1');                     // o que ficou gravado
+const screen = await open('/treino/', { search: '?m=sinalizacao', stored: { 'cnm:state': state } });
+answerWith(screen, true);                    // ticks the right option
+screen.stored('cnm:state');                  // what was saved
 ```
 
-`abrir` gera a página com o mesmo código do build e carrega cópias novas dos módulos. Só uma página fica ativa por vez:
-abrir a segunda troca o `localStorage` e o `document` globais. `CONFIG_LIGADA` liga anúncios e estatísticas de teste.
+`open` generates the page with the same code as the build and loads new copies of the modules. Only one page is active at
+a time: opening the second one replaces the global `localStorage` and `document`. `CONFIG_ENABLED` turns on test ads and
+analytics.
 
-## Convenções
+## Conventions
 
-- Nome do teste em português, dizendo o comportamento: "três acertos seguidos tiram da caixa".
-- Compare com valor escrito à mão ou com o conteúdo de `conteudo/`, nunca com a mesma conta feita pelo código.
-- Relógio e sorteio são fixados (`criarRng`, parâmetro `agora`). Nada de esperar por tempo.
-- Regra com limite testa os dois lados: 19 reprova, 20 aprova.
+- Test name in English, stating the behaviour: "three correct answers in a row take it out of the box". The text the
+  visitor sees is checked in Portuguese, as it appears on the page.
+- Compare with a value written by hand or with the content of `content/`, never with the same calculation done by the code.
+- Clock and drawing are fixed (`createRng`, parameter `now`). No waiting for time to pass.
+- A rule with a limit tests both sides: 19 fails, 20 passes.
 
-## Cobertura
+## Coverage
 
-Mínimo de 99% em linhas, funções, ramos e instruções (`.c8rc.json`). Ficam de fora só os scripts que dependem do Chrome
-ou são rodados à mão, com o motivo em `_foraDaMedicao`. Cobertura não prova teste: estrague a regra e veja falhar.
+Minimum of 99% in lines, functions, branches and statements (`.c8rc.json`). Only the scripts that depend on Chrome or are
+run by hand are left out, with the reason in `_leftOutOfCoverage`. Coverage does not prove a test: break the rule and see it fail.
